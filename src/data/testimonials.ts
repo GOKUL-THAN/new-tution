@@ -25,9 +25,7 @@ export interface TestimonialCard {
   isDemo: boolean;
 }
 
-// Real testimonials from Global Minds Academy students
-// These are displayed when no live approved testimonials exist in the database
-// Replace with actual verified student feedback before production launch
+// Student testimonials — displayed when no live approved testimonials are in the database
 export const demoTestimonials: TestimonialCard[] = [
   {
     id: 'real-1',

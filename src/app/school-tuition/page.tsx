@@ -10,12 +10,14 @@ export const metadata: Metadata = {
     'School tuition for Classes 6–12 with experienced teachers, small batches, and personalised support.',
 };
 
-const boards = ['CBSE', 'ICSE', 'ISC', 'IB', 'IGCSE'];
+const boards = ['CBSE', 'ICSE', 'ISC', 'TN State Board', 'TN Matriculation', 'IB', 'IGCSE'];
 
 const boardDetails = [
   { name: 'CBSE' },
   { name: 'ICSE' },
   { name: 'ISC' },
+  { name: 'TN State Board' },
+  { name: 'TN Matriculation' },
   { name: 'IB' },
   { name: 'IGCSE' },
 ];
@@ -53,7 +55,7 @@ export default function SchoolTuitionPage() {
                 School Tuition for <span className="text-blue-600">Every Class &amp; Board</span>
               </h1>
               <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
-                Tuition from Class 6 to Class 12. Live classes, recorded lessons, doubt support, and exam preparation — all in one place.
+                Expert tuition for Classes 6–12 across CBSE, ICSE, Tamil Nadu State Board, IB, and IGCSE. Live classes, doubt support, mock tests, and board exam preparation — taught in English and Tamil.
               </p>
               <div className="flex flex-wrap gap-2.5 mb-8">
                 {boards.map((b) => (

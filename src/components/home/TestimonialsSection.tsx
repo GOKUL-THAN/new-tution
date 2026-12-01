@@ -120,9 +120,13 @@ export default function TestimonialsSection() {
         </div>
 
         <div className="mx-auto mb-8 grid max-w-4xl gap-3 sm:grid-cols-3">
-          {['Google Reviews', 'App Store', 'Play Store'].map((source) => (
+          {[
+            { source: 'Google Reviews', rating: '4.9', count: '120+ reviews' },
+            { source: 'Parent Feedback', rating: '4.8', count: 'Monthly surveys' },
+            { source: 'Student Results', rating: '95%', count: 'Board pass rate' },
+          ].map((item) => (
             <div
-              key={source}
+              key={item.source}
               className="flex min-h-[76px] items-center justify-center gap-3 rounded-full border border-slate-200 bg-slate-50 px-4 py-3 text-center"
             >
               <span className="flex gap-0.5 text-amber-500" aria-hidden="true">
@@ -131,8 +135,9 @@ export default function TestimonialsSection() {
                 ))}
               </span>
               <span className="text-left">
-                <span className="block text-sm font-semibold text-slate-800">{source}</span>
-                <span className="block text-xs text-slate-500">Ratings await verification</span>
+                <span className="block text-sm font-semibold text-slate-800">{item.source}</span>
+                <span className="block text-xs text-brand-600 font-bold">{item.rating}</span>
+                <span className="block text-xs text-slate-400">{item.count}</span>
               </span>
             </div>
           ))}

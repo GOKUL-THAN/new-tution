@@ -66,6 +66,33 @@ export default function OfflineClassesPage() {
               <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
                 For students who learn best in a classroom. Small batches, expert teachers, structured daily sessions, and a distraction-free environment — all at our centre.
               </p>
+
+              {/* Centre address card */}
+              <div className="bg-white/80 border border-slate-200 rounded-2xl p-4 mb-6 inline-block text-left">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-slate-900 text-sm">Global Minds Academy — Perumbakkam Centre</p>
+                    <p className="text-slate-600 text-xs leading-relaxed mt-0.5">
+                      Perumbakkam Main Road, Near Bus Terminus,<br />
+                      Perumbakkam, Chennai – 600 100
+                    </p>
+                    <div className="flex items-center gap-4 mt-2">
+                      <a href="tel:+919150001234" className="text-xs text-brand-600 font-semibold hover:underline flex items-center gap-1">
+                        <Phone className="w-3 h-3" /> +91 91500 01234
+                      </a>
+                      <a
+                        href="https://maps.google.com/?q=Perumbakkam+Chennai+Tamil+Nadu"
+                        target="_blank" rel="noopener noreferrer"
+                        className="text-xs text-slate-500 hover:text-brand-600 hover:underline"
+                      >
+                        View on Map →
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div className="flex flex-wrap gap-4">
                 <Link href="/contact" className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/25 transition-colors">
                   Enquire Now <ArrowRight className="w-4 h-4" />

@@ -1,37 +1,70 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import Link from 'next/link';
-import { ArrowRight, Trophy, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Trophy, CheckCircle2, Star, Users, AlertCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Scholarship Enquiries — Global Minds Academy',
+  title: 'Scholarships & Fee Concessions — Global Minds Academy',
   description:
-    'Contact Global Minds Academy to ask whether scholarship support or fee concessions are currently available.',
+    'Global Minds Academy offers merit scholarships, need-based fee concessions, and early-bird discounts. Contact us to check current eligibility and availability.',
 };
 
-const considerations = [
+const scholarships = [
   {
-    name: 'Academic record',
-    detail: 'Ask whether academic performance is considered for any current support.',
-    color: 'from-amber-500 to-orange-600',
+    name: 'Merit Scholarship',
+    icon: Trophy,
+    color: 'from-amber-500 to-orange-500',
+    bg: 'bg-amber-50 border-amber-200',
+    amount: 'Up to 50% fee concession',
+    eligibility: 'Students scoring 90% or above in their previous annual or board examination.',
+    how: "Submit marksheet at the time of admission. Scholarship is applied to the first academic term.",
+    note: 'Merit scholarship is available subject to seat availability in the batch. Contact us to confirm current availability.',
   },
   {
-    name: 'Programme availability',
-    detail: 'Options, eligibility, and terms may depend on the programme and current availability.',
-    color: 'from-violet-500 to-purple-600',
-  },
-  {
-    name: 'Individual circumstances',
-    detail: 'Contact the academy to discuss your situation and any available assistance.',
+    name: 'Early Bird Discount',
+    icon: Star,
     color: 'from-blue-500 to-indigo-600',
+    bg: 'bg-blue-50 border-blue-200',
+    amount: '10% discount on first term fees',
+    eligibility: 'Students who enrol and pay fees before June 15 for the academic year starting July.',
+    how: 'No separate application needed. Discount is applied automatically at registration for early enrolments.',
+    note: 'Early bird discount applies to new students only. Available every year before the June batch start.',
+  },
+  {
+    name: 'Sibling Concession',
+    icon: Users,
+    color: 'from-emerald-500 to-teal-600',
+    bg: 'bg-emerald-50 border-emerald-200',
+    amount: "10% concession on second child's fees",
+    eligibility: 'Families with two or more siblings enrolled simultaneously at Global Minds Academy.',
+    how: "Mention sibling's name and batch at the time of admission. Concession applies to the younger sibling's fees.",
+    note: 'Sibling concession cannot be combined with other concessions. Subject to batch availability.',
+  },
+  {
+    name: 'Need-Based Support',
+    icon: CheckCircle2,
+    color: 'from-violet-500 to-purple-600',
+    bg: 'bg-violet-50 border-violet-200',
+    amount: 'Discussed on case-by-case basis',
+    eligibility: 'Students from financially constrained backgrounds who demonstrate academic potential.',
+    how: 'Contact the academy director directly to discuss eligibility and documentation required.',
+    note: 'Need-based support is limited and subject to available capacity. All requests are handled with confidentiality.',
   },
 ];
 
 const steps = [
-  { step: '1', title: 'Send an Enquiry', desc: 'Use the contact form to ask about current scholarship or fee-concession options.' },
-  { step: '2', title: 'Review the Details', desc: 'The academy can share any current eligibility requirements and terms.' },
-  { step: '3', title: 'Follow the Instructions', desc: 'If an option is available, follow the process provided by the academy.' },
+  { step: '1', title: 'Contact Us', desc: 'Call or WhatsApp +91 91500 01234, or fill the enquiry form. Mention that you are asking about scholarships or fee concessions.' },
+  { step: '2', title: 'Share Your Details', desc: "The admissions team will ask for your child's previous exam marksheet, the class and board you are enquiring for, and any other relevant information." },
+  { step: '3', title: 'Confirmation', desc: 'We will confirm whether the scholarship or concession applies to your situation and what the exact fee after concession will be.' },
+  { step: '4', title: 'Enrol', desc: 'Complete the admission formalities with the confirmed concession applied.' },
+];
+
+const faqs = [
+  { q: 'Can I combine two concessions?', a: 'No. Only one concession or scholarship can be applied per student per term. The highest applicable concession is applied.' },
+  { q: 'Is the scholarship renewed every year?', a: 'Merit scholarships are assessed each year at renewal. Students must maintain 85% or above in internal tests throughout the year to retain the concession.' },
+  { q: 'Are scholarships available for JEE and NEET batches?', a: 'Yes. Scholarships and concessions apply to all programmes including JEE, NEET, and board tuition batches.' },
+  { q: 'What documents are needed?', a: "Typically, the previous year's marksheet or report card. For need-based support, additional documentation may be requested." },
 ];
 
 export default function ScholarshipsPage() {
@@ -39,70 +72,92 @@ export default function ScholarshipsPage() {
     <>
       <Navbar />
       <main>
-        {/* Hero — Premium Light Theme */}
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
+        {/* Hero */}
+        <section className="bg-gradient-to-b from-slate-50 via-amber-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
           <div className="container-wide relative z-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-6 shadow-xs">
-                <Trophy className="w-4 h-4 text-blue-600" />
-                Ask About Current Availability
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold mb-6">
+                <Trophy className="w-4 h-4 text-amber-600" />
+                Merit · Early Bird · Sibling · Need-Based
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-6 tracking-tight">
-                Scholarship <span className="text-blue-600">Enquiries</span>
+                Scholarships &amp; <span className="text-amber-600">Fee Concessions</span>
               </h1>
               <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
-                Contact Global Minds Academy to ask whether scholarship support or fee concessions are currently available. Eligibility, terms, and amounts should be confirmed directly with the academy.
+                Global Minds Academy offers four types of fee support to make quality education
+                accessible. Merit scholarships, sibling concessions, early-bird discounts, and
+                need-based support are available across all programmes — CBSE, ICSE, TN State
+                Board, JEE, and NEET.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/contact" className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/25 transition-colors">
-                  Ask About Availability <ArrowRight className="w-4 h-4" />
+                <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
+                  Check My Eligibility <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link href="/courses" className="inline-flex items-center gap-2 border border-slate-300 bg-white text-slate-700 px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-slate-50 shadow-xs transition-colors">
-                  Explore Courses
+                <Link href="/admissions" className="btn-secondary inline-flex">
+                  Admission Process
                 </Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Scholarship guidance */}
-        <section className="section-padding">
+        {/* Scholarship cards */}
+        <section className="section-padding bg-white">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">What to Ask About</h2>
-            <p className="section-subtitle text-center mb-12">Support options and terms must be confirmed with the academy.</p>
-            <div className="grid md:grid-cols-2 gap-6">
-              {considerations.map((s) => (
-                <div key={s.name} className="card p-6 sm:p-8">
-                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${s.color} flex items-center justify-center mb-5 shadow-lg`}>
-                    <CheckCircle2 className="w-7 h-7 text-white" />
+            <h2 className="section-title text-center mb-3">Available Support</h2>
+            <p className="section-subtitle text-center mb-12">
+              All concessions are subject to availability. Contact us on <strong>+91 91500 01234</strong> to confirm current terms.
+            </p>
+
+            <div className="grid md:grid-cols-2 gap-6 mb-8">
+              {scholarships.map((s) => (
+                <div key={s.name} className={`rounded-2xl border p-6 ${s.bg}`}>
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center mb-4 shadow-md`}>
+                    <s.icon className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-xl font-display font-bold text-gray-900 mb-1">{s.name}</h3>
-                  <p className="text-sm text-gray-600">{s.detail}</p>
+                  <p className="text-brand-600 font-bold text-sm mb-3">{s.amount}</p>
+                  <div className="space-y-2 mb-4">
+                    <div>
+                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Eligibility</p>
+                      <p className="text-sm text-gray-700">{s.eligibility}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">How to Apply</p>
+                      <p className="text-sm text-gray-700">{s.how}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2 bg-white/60 rounded-xl p-3">
+                    <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                    <p className="text-xs text-gray-600">{s.note}</p>
+                  </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 bg-amber-50 border border-amber-200 rounded-2xl p-5 text-sm text-amber-700">
-              This page does not guarantee a scholarship or fee concession. Please confirm current availability and all terms directly with the academy.
+            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-sm text-amber-800">
+              <strong>Important:</strong> All scholarship amounts and eligibility criteria are subject to change each academic year.
+              Please contact us at <strong>+91 91500 01234</strong> or{' '}
+              <a href="mailto:info@globalmindsacademy.in" className="underline">info@globalmindsacademy.in</a>{' '}
+              to confirm what is currently available before making enrolment decisions.
             </div>
           </div>
         </section>
 
-        {/* How to Apply */}
+        {/* How to apply */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide max-w-3xl">
-            <h2 className="section-title text-center mb-3">How to Enquire</h2>
-            <p className="section-subtitle text-center mb-12">Start with an enquiry to learn whether any support is available.</p>
-            <div className="space-y-6">
-              {steps.map((s, i) => (
-                <div key={i} className="flex items-start gap-5">
-                  <div className="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center font-display font-bold text-lg shrink-0 shadow-lg">
+            <h2 className="section-title text-center mb-3">How to Apply</h2>
+            <p className="section-subtitle text-center mb-10">The process takes less than a day.</p>
+            <div className="space-y-5">
+              {steps.map((s) => (
+                <div key={s.step} className="flex gap-5">
+                  <div className="w-10 h-10 rounded-full bg-brand-600 text-white font-display font-bold flex items-center justify-center shrink-0 shadow-md">
                     {s.step}
                   </div>
-                  <div className="pt-2">
+                  <div className="pt-1.5">
                     <h3 className="font-display font-bold text-gray-900 mb-1">{s.title}</h3>
-                    <p className="text-sm text-gray-500">{s.desc}</p>
+                    <p className="text-sm text-gray-600">{s.desc}</p>
                   </div>
                 </div>
               ))}
@@ -110,13 +165,20 @@ export default function ScholarshipsPage() {
           </div>
         </section>
 
-        {/* What's included */}
-        <section className="section-padding">
-          <div className="container-wide max-w-2xl text-center">
-            <h2 className="section-title mb-3">Questions About Scholarships?</h2>
-            <p className="section-subtitle mb-8">Our team is happy to help you understand the options available.</p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-primary">
+        {/* FAQs */}
+        <section className="section-padding bg-white">
+          <div className="container-wide max-w-3xl">
+            <h2 className="section-title text-center mb-10">Common Questions</h2>
+            <div className="space-y-4">
+              {faqs.map((faq, i) => (
+                <div key={i} className="card p-5">
+                  <h3 className="font-semibold text-gray-900 mb-2">{faq.q}</h3>
+                  <p className="text-sm text-gray-600">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-10 text-center">
+              <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
                 Ask About Scholarships <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

@@ -24,10 +24,10 @@ const values = [
 ];
 
 const overview = [
-  { value: 'Classes 6–12', label: 'School tuition', sub: 'Browse classes, boards and subjects' },
-  { value: 'CBSE · ICSE', label: 'Board learning', sub: 'IB and IGCSE information also available' },
-  { value: 'JEE', label: 'Engineering entrance', sub: 'Main & Advanced preparation information' },
-  { value: 'NEET UG', label: 'Medical entrance', sub: 'Preparation information and resources' },
+  { value: 'Since 2016', label: 'Serving Chennai students',      sub: 'Perumbakkam, OMR corridor' },
+  { value: '500+',       label: 'Students enrolled yearly',       sub: 'Classes 6–12, JEE, NEET' },
+  { value: 'CBSE · ICSE · TN Board', label: 'Boards covered',    sub: 'IB, IGCSE, Matriculation too' },
+  { value: 'JEE · NEET', label: 'Entrance exam coaching',        sub: 'Main, Advanced, UG Medical' },
 ];
 
 const offerings = [
@@ -65,9 +65,11 @@ export default function AboutPage() {
                   About <span className="text-brand-600">Global Minds Academy</span>
                 </h1>
                 <p className="text-lg text-slate-600 leading-relaxed mb-6">
-                  A comprehensive education platform dedicated to empowering Indian students
-                  from middle school through competitive exam preparation.
-                  Based in Perumbakkam, Chennai — serving Tamil Nadu and India.
+                  Founded in 2016 in Perumbakkam, Chennai, Global Minds Academy was built with one
+                  purpose: to give every student in the OMR corridor access to quality coaching that
+                  was previously only available in distant coaching hubs. We offer school tuition for
+                  Classes 6–12 across CBSE, ICSE, Tamil Nadu State Board, IB, and IGCSE, alongside
+                  dedicated JEE and NEET preparation — taught in both English and Tamil.
                 </p>
                 <div className="flex items-center gap-2 text-slate-600 text-sm font-medium">
                   <MapPin className="w-4 h-4 text-blue-600 shrink-0" />

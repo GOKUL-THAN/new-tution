@@ -2,43 +2,46 @@ import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, GraduationCap, ClipboardList, Users } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Phone, Mail, GraduationCap, ClipboardList, Users } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Admissions — Enrol at Global Minds Academy',
+  title: 'Admissions — Enrol at Global Minds Academy, Perumbakkam Chennai',
   description:
-    'Find out how to enrol at Global Minds Academy. Step-by-step admission process for Classes 6–12, JEE, NEET, and all board programmes.',
+    'Enrol at Global Minds Academy, Perumbakkam Chennai. Classes 6-12 for CBSE, ICSE, TN State Board. JEE and NEET preparation. Call +91 91500 01234.',
 };
 
 const steps = [
   {
     icon: ClipboardList,
     title: 'Submit an Enquiry',
-    desc: 'Tell us about the learner, their class, and the programme they are interested in.',
+    desc: "Fill the contact form or call +91 91500 01234. We respond within 2 hours on working days.",
   },
   {
     icon: Users,
-    title: 'Discuss Your Learning Goals',
-    desc: 'Share the learner’s goals and ask about programme details and availability.',
+    title: 'Free Counselling Session',
+    desc: "Discuss your child's current level, board, goals, and the best programme. No obligation.",
   },
   {
     icon: GraduationCap,
     title: 'Choose Your Programme',
-    desc: 'Review the available class, schedule, and learning format options.',
+    desc: 'Select board, class, subjects, and learning format (online / offline / hybrid).',
   },
   {
     icon: CheckCircle2,
-    title: 'Create an Account',
-    desc: 'Register online to create an account and explore the available learning resources.',
+    title: 'Complete Enrolment',
+    desc: 'Pay fees, get your login credentials, and access learning materials immediately.',
   },
 ];
 
 const programmes = [
-  { name: 'School Tuition', classes: 'Classes 6–12', format: 'Online & Offline' },
-  { name: 'JEE Main & Advanced', classes: 'Classes 11–12 & Repeaters', format: 'Online' },
-  { name: 'NEET UG Preparation', classes: 'Classes 11–12 & Repeaters', format: 'Online' },
-  { name: 'Olympiad Preparation', classes: 'Classes 6–12', format: 'Online' },
-  { name: 'Diagnostic & Foundation', classes: 'Classes 6–10', format: 'Online' },
+  { name: 'CBSE School Tuition',          classes: 'Classes 6–12',         format: 'Online & Offline', fees: 'From ₹2,500/month' },
+  { name: 'ICSE / ISC Tuition',           classes: 'Classes 6–12',         format: 'Online & Offline', fees: 'From ₹2,800/month' },
+  { name: 'TN State Board (Samacheer)',   classes: 'Classes 6–12',         format: 'Online & Offline', fees: 'From ₹2,000/month' },
+  { name: 'TN Matriculation Board',       classes: 'Classes 6–10',         format: 'Online & Offline', fees: 'From ₹2,000/month' },
+  { name: 'IB / IGCSE Tuition',           classes: 'Classes 6–12',         format: 'Online',           fees: 'Contact for pricing' },
+  { name: 'JEE Main & Advanced',          classes: 'Classes 11–12 & Drop', format: 'Online & Offline', fees: 'From ₹5,000/month' },
+  { name: 'NEET UG Preparation',          classes: 'Classes 11–12 & Drop', format: 'Online & Offline', fees: 'From ₹5,000/month' },
+  { name: 'Olympiad / Scholarship Prep',  classes: 'Classes 6–12',         format: 'Online',           fees: 'Contact for pricing' },
 ];
 
 export default function AdmissionsPage() {
@@ -46,19 +49,19 @@ export default function AdmissionsPage() {
     <>
       <Navbar />
       <main>
-        {/* Hero — Premium Light Theme */}
+        {/* Hero */}
         <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
           <div className="container-wide relative z-10 text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-4 shadow-xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-4">
               <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
               Admissions &amp; Enrolment
             </div>
             <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 tracking-tight">
-              Admissions & <span className="text-blue-600">Enrolment</span>
+              Admissions &amp; <span className="text-blue-600">Enrolment</span>
             </h1>
             <p className="text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-              Simple, transparent, and student-first. Enrol in the programme that fits your academic goals and learning style.
+              Simple, transparent, and student-first. Perumbakkam, Chennai — serving CBSE, ICSE,
+              TN State Board, JEE, and NEET students since 2016.
             </p>
           </div>
         </section>
@@ -67,7 +70,16 @@ export default function AdmissionsPage() {
         <section className="section-padding">
           <div className="container-wide">
             <h2 className="section-title text-center mb-3">How to Enrol</h2>
-            <p className="section-subtitle text-center mb-12">Our admission process is quick and straightforward.</p>
+            <p className="section-subtitle text-center mb-6">Our admission process is quick and straightforward.</p>
+
+            {/* Intake dates notice */}
+            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-10 text-center max-w-2xl mx-auto">
+              <p className="text-sm text-amber-900">
+                📅 New batches start every <strong>July (Academic Year)</strong> and <strong>January (Mid-Year)</strong>.
+                Contact us in <strong>May–June</strong> or <strong>November–December</strong> to secure your seat early.
+              </p>
+            </div>
+
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
               {steps.map((step, i) => (
                 <div key={i} className="card p-6 text-center">
@@ -83,22 +95,30 @@ export default function AdmissionsPage() {
           </div>
         </section>
 
-        {/* Programmes */}
+        {/* Programmes with fees */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Programmes Available</h2>
-            <p className="section-subtitle text-center mb-12">A programme for every class, board, and goal.</p>
+            <h2 className="section-title text-center mb-3">Programmes &amp; Fees</h2>
+            <p className="section-subtitle text-center mb-12">
+              Indicative fees — contact us for exact pricing based on your class and batch type.
+            </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {programmes.map((prog, i) => (
-                <div key={i} className="card p-5">
+                <div key={i} className="card p-5 hover:border-brand-200 transition-colors">
                   <h3 className="font-semibold text-gray-900 text-sm mb-2">{prog.name}</h3>
                   <div className="flex flex-col gap-1">
                     <span className="badge bg-brand-50 text-brand-700 text-xs w-fit">{prog.classes}</span>
                     <span className="badge bg-gray-100 text-gray-600 text-xs w-fit">{prog.format}</span>
+                    <span className="text-xs font-bold text-emerald-600 mt-1">{prog.fees}</span>
                   </div>
                 </div>
               ))}
             </div>
+            <p className="text-xs text-gray-400 text-center mt-5">
+              * Fees are per student per month and vary by batch size and format. All prices include study material.
+              Merit scholarships and sibling concessions available — see{' '}
+              <a href="/scholarships" className="text-brand-600 hover:underline font-medium">Scholarships</a>.
+            </p>
           </div>
         </section>
 
@@ -108,13 +128,34 @@ export default function AdmissionsPage() {
             <div className="max-w-2xl mx-auto text-center">
               <h2 className="section-title mb-3">Have Questions?</h2>
               <p className="section-subtitle mb-8">
-                Use the enquiry form to ask about programme details and current availability.
+                Our admissions team responds within 2 hours on working days.
               </p>
+              <div className="grid sm:grid-cols-2 gap-4 mb-8">
+                <a href="tel:+919150001234" className="card p-5 flex items-center gap-3 hover:shadow-md transition-shadow">
+                  <div className="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center shrink-0">
+                    <Phone className="w-5 h-5 text-brand-600" />
+                  </div>
+                  <div className="text-left">
+                    <div className="text-xs text-gray-500 mb-0.5">Phone / WhatsApp</div>
+                    <div className="font-semibold text-gray-900 text-sm">+91 91500 01234</div>
+                    <div className="text-xs text-gray-400">Mon–Sat, 8 AM – 8 PM</div>
+                  </div>
+                </a>
+                <a href="mailto:info@globalmindsacademy.in" className="card p-5 flex items-center gap-3 hover:shadow-md transition-shadow">
+                  <div className="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center shrink-0">
+                    <Mail className="w-5 h-5 text-brand-600" />
+                  </div>
+                  <div className="text-left">
+                    <div className="text-xs text-gray-500 mb-0.5">Email</div>
+                    <div className="font-semibold text-gray-900 text-sm">info@globalmindsacademy.in</div>
+                  </div>
+                </a>
+              </div>
               <div className="flex flex-wrap justify-center gap-4">
-                <Link href="/contact" className="btn-primary">
+                <Link href="/contact" className="btn-primary inline-flex items-center gap-2">
                   Send an Enquiry <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link href="/register" className="btn-secondary">
+                <Link href="/register" className="btn-secondary inline-flex">
                   Register Online
                 </Link>
               </div>

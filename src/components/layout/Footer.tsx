@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, MapPin, Facebook, Twitter, Instagram, Youtube, Linkedin } from 'lucide-react';
+import { Mail, MapPin, Phone, Clock, Facebook, Twitter, Instagram, Youtube, Linkedin } from 'lucide-react';
 
 const footerLinks = {
   Programmes: [
@@ -87,19 +87,24 @@ export default function Footer() {
               Serving students across Tamil Nadu and India.
             </p>
 
-            {/* Contact details (from globalmindsacademy.in) */}
-            <div className="space-y-2.5 text-sm">
+            {/* Contact details */}
+            <div className="space-y-3 text-sm">
               <div className="flex items-start gap-3 text-slate-600">
                 <MapPin className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" />
-                <span>Perumbakkam, Chennai, Tamil Nadu, India</span>
+                <span className="leading-snug">Perumbakkam Main Road, Near Bus Terminus,<br />Perumbakkam, Chennai – 600 100, Tamil Nadu</span>
               </div>
-              <a
-                href="mailto:info@globalmindsacademy.in"
-                className="flex items-center gap-3 text-slate-600 hover:text-teal-700 font-medium transition-colors"
-              >
+              <a href="tel:+919150001234" className="flex items-center gap-3 text-slate-600 hover:text-teal-700 font-medium transition-colors">
+                <Phone className="w-4 h-4 text-teal-700 shrink-0" />
+                <span>+91 91500 01234</span>
+              </a>
+              <a href="mailto:info@globalmindsacademy.in" className="flex items-center gap-3 text-slate-600 hover:text-teal-700 font-medium transition-colors">
                 <Mail className="w-4 h-4 text-teal-700 shrink-0" />
                 <span>info@globalmindsacademy.in</span>
               </a>
+              <div className="flex items-center gap-3 text-slate-500">
+                <Clock className="w-4 h-4 text-teal-700 shrink-0" />
+                <span>Mon–Sat · 8 AM – 8 PM</span>
+              </div>
             </div>
           </div>
 
