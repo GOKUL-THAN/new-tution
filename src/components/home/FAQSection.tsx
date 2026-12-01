@@ -9,8 +9,8 @@ const faqCategories = [
     category: 'Platform & Courses',
     faqs: [
       {
-        q: 'What boards does Global Minds Academy support?',
-        a: 'We support CBSE, ICSE, ISC, Tamil Nadu State Board (Samacheer Kalvi), and Tamil Nadu Matriculation Board for Classes 6–12. Additional boards can be configured by administrators.',
+        q: 'Which education boards are listed?',
+        a: 'Our board pages provide basic information and official links for CBSE, ICSE, IB, and IGCSE.',
       },
       {
         q: 'Which classes are covered?',
@@ -60,11 +60,11 @@ const faqCategories = [
       },
       {
         q: 'How do I get started?',
-        a: 'Create a free account, select your board and class, and take the free diagnostic test. This shows your current level and creates a personalised study path. No payment is needed to browse or access free content.',
+        a: 'Create a free account and take the diagnostic test to review your current level and available study support.',
       },
       {
         q: 'Do you support Tamil medium content?',
-        a: 'Yes. Content is available in both English and Tamil — ideal for TN State Board and Matriculation students. This is one of our key differentiators from national platforms that focus only on English-medium learners.',
+        a: 'Yes. Learning support is available in both English and Tamil.',
       },
     ],
   },

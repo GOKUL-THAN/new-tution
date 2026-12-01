@@ -5,61 +5,72 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  Menu, X, ChevronDown, BookOpen, FlaskConical,
-  Award, GraduationCap, Search, LogIn,
-  Trophy, Users, Globe, Calendar, Clock, Target, Zap, FileText as FileIcon,
+  Menu, X, ChevronDown, BookOpen, FlaskConical, Award,
+  GraduationCap, Trophy, Users, Globe, Clock, Target,
+  FileText as FileIcon, Landmark,
 } from 'lucide-react';
 
 const navigation = [
   { label: 'Home', href: '/' },
   {
-    label: 'Programmes',
+    label: 'Tuitions',
     children: [
-      { label: 'School Tuition (6–12)', href: '/school-tuition',  icon: BookOpen,      desc: 'CBSE, ICSE & State Board' },
-      { label: 'JEE Preparation',       href: '/jee',             icon: FlaskConical,  desc: 'Main & Advanced' },
-      { label: 'NEET Preparation',      href: '/neet',            icon: Award,         desc: 'UG Medical Entrance' },
-      { label: 'Entrance Exams',        href: '/entrance-exams',  icon: GraduationCap, desc: 'BITSAT, VITEEE & more' },
-      { label: 'Olympiads',             href: '/olympiads',       icon: Trophy,        desc: 'IMO, NSO, HBCSE' },
-      { label: 'Scholarships',          href: '/scholarships',    icon: Award,         desc: 'Scholarship guidance' },
-      { label: 'Batches',               href: '/batches',         icon: Users,         desc: 'Foundation, JEE, NEET, Crash' },
+      { label: 'School Tuition', href: '/school-tuition', icon: BookOpen, desc: 'Guidance for Classes 6–12' },
+      { label: 'CBSE Board', href: '/boards/cbse', icon: FileIcon, desc: 'National curriculum' },
+      { label: 'ICSE Board', href: '/boards/icse', icon: FileIcon, desc: 'CISCE curriculum' },
+      { label: 'IB Board', href: '/boards/ib', icon: FileIcon, desc: 'International Baccalaureate' },
+      { label: 'IGCSE Board', href: '/boards/igcse', icon: FileIcon, desc: 'Cambridge curriculum' },
     ],
   },
   {
-    label: 'Education Boards',
+    label: 'Courses',
     children: [
-      { label: 'All Boards (6–12)', href: '/boards', desc: 'Select Board → Class → Subject' },
-      { label: 'CBSE Board', href: '/boards/cbse', desc: 'NCERT aligned (Classes 6–12)' },
-      { label: 'ICSE Board', href: '/boards/icse', desc: 'CISCE curriculum (Classes 6–12)' },
-      { label: 'TN State Board', href: '/boards/tn-state-board', desc: 'Samacheer Kalvi (Classes 6–12)' },
-      { label: 'TN Matriculation', href: '/boards/tn-matriculation', desc: 'Matriculation (Classes 6–12)' },
-      { label: 'Curriculum Hierarchy', href: '/curriculum', desc: 'Board → Class → Subject → Chapter' },
+      { label: 'Course Catalog', href: '/courses', icon: BookOpen, desc: 'Browse available courses' },
+      { label: 'Subjects', href: '/subjects', icon: FileIcon, desc: 'Explore by subject' },
+      { label: 'Practice Hub', href: '/practice', icon: Target, desc: 'Practice and check understanding' },
     ],
   },
   {
-    label: 'Resources',
+    label: 'Curricular Activities',
+    badge: 'New',
     children: [
-      { label: 'Free Resources',       href: '/free-resources',       icon: BookOpen,  desc: 'Notes, worksheets, formulas' },
-      { label: 'NCERT Solutions',       href: '/ncert-solutions',      icon: BookOpen,  desc: 'Class 6–12 chapter solutions' },
-      { label: 'Previous Year Papers',  href: '/previous-year-papers', icon: FileIcon,  desc: 'JEE, NEET, CBSE, TN Board' },
-      { label: 'Official Resources',    href: '/official-resources',   icon: Globe,     desc: 'NCERT, DIKSHA, NTA, CBSE' },
-      { label: 'Exam Calendar',         href: '/exam-calendar',        icon: Calendar,  desc: 'All exam dates 2025–26' },
-      { label: 'Study Planner',         href: '/study-planner',        icon: Clock,     desc: 'Plan your preparation' },
-      { label: 'Diagnostic Test',       href: '/diagnostic-test',      icon: Target,    desc: 'Know your level' },
-      { label: 'Practice Hub',          href: '/practice',             icon: Zap,       desc: 'Chapter drills & speed tests' },
+      { label: 'Olympiads', href: '/olympiads', icon: Trophy, desc: 'Explore academic competitions' },
+      { label: 'Scholarships', href: '/scholarships', icon: Award, desc: 'Scholarship guidance' },
+      { label: 'Study Planner', href: '/study-planner', icon: Clock, desc: 'Plan a study routine' },
     ],
   },
   {
-    label: 'Explore',
+    label: 'Language',
+    badge: 'New',
     children: [
-      { label: 'College Guide',   href: '/college-guide',  desc: 'IITs, NITs, AIIMS & TN colleges' },
-      { label: 'Career Paths',    href: '/career-paths',   desc: 'Engineering, Medicine, Commerce' },
-      { label: 'JEE Main',        href: '/jee-main',       desc: 'JEE Main complete guide' },
-      { label: 'JEE Advanced',    href: '/jee-advanced',   desc: 'JEE Advanced — IIT pathway' },
-      { label: 'Admissions',      href: '/admissions',     desc: 'Enrolment process' },
+      { label: 'Japanese', href: '/subjects/japanese', icon: Globe, desc: 'Explore Japanese language learning' },
+      { label: 'Tamil', href: '/subjects/tamil', icon: Globe, desc: 'Explore Tamil language learning' },
+      { label: 'English', href: '/subjects/english', icon: Globe, desc: 'Explore English language learning' },
+      { label: 'German', href: '/subjects/german', icon: Globe, desc: 'Explore German language learning' },
+      { label: 'French', href: '/subjects/french', icon: Globe, desc: 'Explore French language learning' },
     ],
   },
-  { label: 'About',    href: '/about' },
-  { label: 'Contact',  href: '/contact' },
+  {
+    label: 'Crack Exam',
+    badge: 'New',
+    children: [
+      { label: 'JEE Main', href: '/jee-main', icon: FlaskConical, desc: 'Engineering entrance preparation' },
+      { label: 'JEE Advanced', href: '/jee-advanced', icon: Target, desc: 'Explore the IIT entrance exam' },
+      { label: 'NEET UG', href: '/neet', icon: Award, desc: 'Medical entrance preparation' },
+      { label: 'CUET UG', href: '/entrance-exams/cuet-ug', icon: BookOpen, desc: 'Central university admissions' },
+      { label: 'More Exams', href: '/entrance-exams', icon: GraduationCap, desc: 'View all government and university exams' },
+    ],
+  },
+  {
+    label: 'More',
+    children: [
+      { label: 'About the Academy', href: '/about', icon: Users, desc: 'Get to know the academy' },
+      { label: 'Admissions', href: '/admissions', icon: GraduationCap, desc: 'Explore admissions' },
+      { label: 'Contact Us', href: '/contact', icon: Globe, desc: 'Talk to our team' },
+      { label: 'College Guide', href: '/college-guide', icon: GraduationCap, desc: 'Explore college options' },
+      { label: 'Career Paths', href: '/career-paths', icon: Target, desc: 'Explore career options' },
+    ],
+  },
 ];
 
 export default function Navbar() {
@@ -91,43 +102,39 @@ export default function Navbar() {
           {/* ── Logo ─────────────────────────────────────────────── */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             <Image
-              src="/logo-emblem.svg"
+              src="/logo-new.png"
               alt="Global Minds Academy"
-              width={46}
-              height={37}
+              width={184}
+              height={46}
               priority
-              className="transition-transform group-hover:scale-105"
+              className="w-36 transition-transform group-hover:scale-105 xl:w-[184px]"
             />
-            <div className="hidden sm:flex flex-col leading-none">
-              <span className="font-display font-black text-[17px] uppercase tracking-wide text-[#0E3B43]">
-                GLOBAL MINDS
-              </span>
-              <span className="text-[9.5px] uppercase tracking-widest font-bold text-[#D98A12] mt-0.5">
-                BUILD SKILLS | OWN THE FUTURE
-              </span>
-            </div>
           </Link>
 
           {/* ── Desktop nav ──────────────────────────────────────── */}
-          <div className="hidden lg:flex items-center gap-0.5">
+          <div className="hidden lg:flex items-center gap-1.5">
             {navigation.map((item) =>
               item.children ? (
                 <div
                   key={item.label}
-                  className="relative"
+                  className="relative shrink-0"
                   onMouseEnter={() => setActiveDropdown(item.label)}
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
                   <button
-                    className={`flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                      isLightNav
-                        ? 'text-slate-700 hover:text-brand-600 hover:bg-brand-50'
-                        : 'text-white/90 hover:text-white hover:bg-white/10'
-                    }`}
+                    onClick={() =>
+                      setActiveDropdown(activeDropdown === item.label ? null : item.label)
+                    }
+                    className="relative flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium text-[#233b63] transition-colors hover:bg-[#f3f6fb] hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                     aria-expanded={activeDropdown === item.label}
                     aria-haspopup="true"
                   >
                     {item.label}
+                    {'badge' in item && item.badge && (
+                      <span className="absolute -right-1 -top-2.5 rounded bg-white px-1 text-[9px] font-bold leading-none text-orange-600">
+                        {item.badge}
+                      </span>
+                    )}
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform ${
                         activeDropdown === item.label ? 'rotate-180' : ''
@@ -165,11 +172,7 @@ export default function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href!}
-                  className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                    isLightNav
-                      ? 'text-slate-700 hover:text-brand-600 hover:bg-brand-50'
-                      : 'text-white/90 hover:text-white hover:bg-white/10'
-                  }`}
+                  className="flex shrink-0 items-center whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium text-[#233b63] transition-colors hover:bg-[#f3f6fb] hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                 >
                   {item.label}
                 </Link>
@@ -179,28 +182,6 @@ export default function Navbar() {
 
           {/* ── Right actions ────────────────────────────────────── */}
           <div className="flex items-center gap-2">
-            <Link
-              href="/courses"
-              className={`hidden md:flex items-center gap-1.5 px-3 py-2 text-sm rounded-lg transition-colors ${
-                isLightNav ? 'text-slate-600 hover:text-brand-600' : 'text-white/80 hover:text-white'
-              }`}
-            >
-              <Search className="w-4 h-4" />
-              <span className="hidden xl:inline">Search</span>
-            </Link>
-
-            <Link href="/login" className="btn-ghost hidden sm:inline-flex">
-              <LogIn className="w-4 h-4" />
-              Login
-            </Link>
-
-            <Link
-              href="/register"
-              className="btn-primary btn-sm !bg-accent-500 !text-slate-950 hover:!bg-accent-600 font-bold shadow-md shadow-accent-500/20"
-            >
-              Get Started
-            </Link>
-
             <button
               onClick={() => setIsOpen(!isOpen)}
               className={`lg:hidden p-2 rounded-lg transition-colors ${
@@ -219,11 +200,7 @@ export default function Navbar() {
           <div className="lg:hidden bg-white rounded-2xl shadow-xl mt-2 mb-4 p-4 animate-fade-in border border-gray-100">
             {/* Mobile logo row */}
             <div className="flex items-center gap-2.5 px-2 pb-4 border-b border-gray-100 mb-2">
-              <Image src="/logo-emblem.svg" alt="Global Minds Academy" width={38} height={31} priority />
-              <div className="flex flex-col leading-none">
-                <span className="font-display font-black text-sm text-[#0E3B43] uppercase tracking-wide">GLOBAL MINDS</span>
-                <span className="text-[9px] text-[#D98A12] uppercase tracking-widest font-bold mt-0.5">BUILD SKILLS | OWN THE FUTURE</span>
-              </div>
+              <Image src="/logo-new.png" alt="Global Minds Academy" width={152} height={38} priority />
             </div>
 
             <div className="space-y-1">
@@ -277,13 +254,6 @@ export default function Navbar() {
                 className="block w-full text-center btn-secondary"
               >
                 Login
-              </Link>
-              <Link
-                href="/register"
-                onClick={() => setIsOpen(false)}
-                className="block w-full text-center btn-primary !bg-accent-500 !text-slate-950 font-bold"
-              >
-                Get Started Free
               </Link>
             </div>
           </div>

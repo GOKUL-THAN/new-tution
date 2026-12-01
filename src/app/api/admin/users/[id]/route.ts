@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 const patchSchema = z.object({
   status: z.enum(['ACTIVE', 'SUSPENDED', 'DEACTIVATED', 'PENDING_VERIFICATION']).optional(),
-  role: z.enum(['STUDENT', 'PARENT', 'TEACHER', 'MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'FINANCE_ADMIN', 'SUPER_ADMIN']).optional(),
+  role: z.enum(['MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'FINANCE_ADMIN', 'SUPER_ADMIN']).optional(),
 });
 
 export async function PATCH(

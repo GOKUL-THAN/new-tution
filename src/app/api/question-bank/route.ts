@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
     const type = searchParams.get('type') ?? undefined;
     const search = searchParams.get('q') ?? undefined;
 
-    const isPrivileged = ['TEACHER', 'MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN'].includes(user.role);
+    const isPrivileged = ['MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN'].includes(user.role);
 
     const where = {
       ...(isPrivileged ? {} : { isPublished: true }),
@@ -83,10 +83,10 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// POST /api/question-bank — create a question (teacher+)
+// POST /api/question-bank — create a question (authorized staff)
 export async function POST(request: NextRequest) {
   try {
-    const user = await requireAuth(['TEACHER', 'MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN']);
+    const user = await requireAuth(['MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN']);
 
     const body = await request.json();
     const parsed = createQuestionSchema.safeParse(body);

@@ -1,10 +1,8 @@
-import { redirect } from 'next/navigation';
+﻿import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  GraduationCap, BarChart3, Users, BookOpen, ClipboardList,
-  Settings, Shield, Bell, FileText, CreditCard, MessageSquare,
-  Database, Calendar, User,
+  BarChart3, Users, BookOpen, MessageSquare, Settings,
 } from 'lucide-react';
 import { getCurrentUser } from '@/lib/auth';
 import type { UserRole } from '@prisma/client';
@@ -17,6 +15,7 @@ const adminNavItems = [
   { icon: 'dashboard', label: 'Dashboard', href: '/admin' },
   { icon: 'users', label: 'Users', href: '/admin/users' },
   { icon: 'courses', label: 'Courses', href: '/admin/courses' },
+  { icon: 'testimonials', label: 'Testimonials', href: '/admin/testimonials' },
   { icon: 'curriculum', label: 'Curriculum', href: '/admin/curriculum' },
   { icon: 'boards', label: 'Boards', href: '/admin/boards' },
   { icon: 'subjects', label: 'Subjects', href: '/admin/subjects' },
@@ -40,7 +39,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
         <div className="flex items-center justify-between px-4 sm:px-6 h-16">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <Image src="/logo-emblem.svg" alt="Global Minds Academy" width={36} height={29} priority className="shrink-0" />
+            <Image src="/logo-new.png" alt="Global Minds Academy" width={144} height={36} priority className="shrink-0" />
             <div className="hidden sm:block">
               <span className="font-display font-black text-[#0E3B43] text-sm block leading-tight">Global Minds Academy</span>
               <span className="text-[10px] text-brand-600 font-bold uppercase tracking-wider">Admin Panel</span>
@@ -62,7 +61,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       </header>
 
       <div className="flex">
-        <Sidebar navItems={adminNavItems} portalName="Administration" />
+        <Sidebar
+          navItems={user.role === 'FINANCE_ADMIN'
+            ? adminNavItems.filter((item) => item.href !== '/admin/testimonials')
+            : adminNavItems}
+          portalName="Administration"
+        />
         <main className="flex-1 p-4 sm:p-6 lg:p-8 min-w-0">{children}</main>
       </div>
 
@@ -72,9 +76,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             { icon: BarChart3, label: 'Home', href: '/admin' },
             { icon: Users, label: 'Users', href: '/admin/users' },
             { icon: BookOpen, label: 'Courses', href: '/admin/courses' },
+            { icon: MessageSquare, label: 'Stories', href: '/admin/testimonials' },
             { icon: MessageSquare, label: 'Enquiries', href: '/admin/enquiries' },
             { icon: Settings, label: 'Settings', href: '/admin/settings' },
-          ].map((item) => (
+          ].filter((item) => user.role !== 'FINANCE_ADMIN' || item.href !== '/admin/testimonials').map((item) => (
             <Link key={item.href} href={item.href} className="flex flex-col items-center gap-1 px-3 py-1">
               <item.icon className="w-5 h-5 text-gray-400" aria-hidden="true" />
               <span className="text-[10px] text-gray-500">{item.label}</span>

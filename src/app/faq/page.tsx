@@ -13,16 +13,15 @@ const faqCategories = [
   {
     category: 'General',
     questions: [
-      { q: 'What is Global Minds Academy?', a: 'Global Minds Academy is a comprehensive education platform for Indian students covering school tuition (Classes 6–12), competitive exam preparation (JEE, NEET), curriculum resources, mock tests, and personalised learning analytics.' },
+      { q: 'What is Global Minds Academy?', a: 'Global Minds Academy is an education platform for Indian students covering school tuition (Classes 6–12), competitive exam preparation (JEE, NEET), courses, mock tests, and personalised learning analytics.' },
       { q: 'Who is this platform for?', a: 'Students from Classes 6–12, JEE and NEET aspirants, parents who want to track their child\'s progress, and teachers who want to manage their classes and assessments.' },
       { q: 'Is this platform free?', a: 'We offer both free and paid content. Free resources include select notes, worksheets, and practice sets. Premium courses include full video lessons, mock tests, and teacher support.' },
     ],
   },
   {
-    category: 'Curriculum & Boards',
+    category: 'Education Boards',
     questions: [
-      { q: 'Which boards do you support?', a: 'CBSE, ICSE, ISC, Tamil Nadu State Board (Samacheer Kalvi), and Tamil Nadu Matriculation Board. Additional boards can be configured by administrators.' },
-      { q: 'Is the content aligned to official syllabi?', a: 'Yes, all study material is aligned to the respective board\'s syllabus. We clearly distinguish verified official syllabus coverage from supplementary material created by our academy.' },
+      { q: 'Where can I find education board information?', a: 'Visit the Education Boards page for basic information and official links for CBSE, ICSE, IB, and IGCSE.' },
     ],
   },
   {

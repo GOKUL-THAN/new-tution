@@ -50,7 +50,7 @@ ParentProfile
 ### Curriculum Structure
 
 ```
-Board (CBSE, ICSE, ISC, TN State Board, TN Matriculation)
+Board (CBSE, ICSE, ISC, IB, IGCSE)
   ├── BoardClass[]           (many:many with Class)
   ├── BoardSubject[]         (many:many with Subject)
   └── StudentProfile[]
@@ -89,6 +89,19 @@ CourseModule → Lesson[]
 Lesson → LessonProgress[], LessonResource[]
 Enrolment → Order? (payment link)
 ```
+
+### Student Testimonials
+
+`Testimonial` is separate from course reviews and includes the student profile,
+curriculum, class, location, quote, rating, achievement, aspiration, categories,
+consent, and moderation state. New records are pending, unverified, and
+unpublished by default. The public API returns only records that are approved,
+verified, consented to, and published.
+
+`TestimonialStatus` values are `PENDING | APPROVED | REJECTED`. Admin changes
+are authenticated, role-restricted, and written to the audit log. Example
+homepage stories and review-source badges are visibly identified as demo or
+awaiting verified data; they are not genuine reviews or ratings.
 
 ### Assessments
 
@@ -144,6 +157,8 @@ TestAttempt → AttemptResponse[]
 | TestAttempt | `testId, userId` | Student result lookup |
 | Enquiry | `status`, `createdAt` | CRM filtering |
 | Order | `orderNo`, `userId`, `status` | Payment lookup |
+| Testimonial | `status, isVerified, hasConsent, isPublished` | Public moderation filter |
+| Testimonial | `createdAt` | Admin listing order |
 
 ---
 

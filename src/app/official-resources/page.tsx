@@ -5,9 +5,9 @@ import Footer from '@/components/layout/Footer';
 import { ExternalLink, BookOpen, Globe, FileText, GraduationCap, AlertCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Official Learning Resources — NCERT, DIKSHA, TN Board, CBSE',
+  title: 'Official Learning Resources — NCERT, DIKSHA & NTA',
   description:
-    'Curated links to official government educational resources: NCERT textbooks, DIKSHA platform, Tamil Nadu School Education, CBSE sample papers, and NTA exam portals.',
+    'Links to official textbook, digital learning, education board, and examination portals.',
 };
 
 const sections = [
@@ -17,7 +17,7 @@ const sections = [
     color: 'bg-blue-600',
     bg: 'bg-blue-50 border-blue-200',
     resources: [
-      { label: 'NCERT Official Website', url: 'https://ncert.nic.in/', desc: 'Textbooks, syllabuses, and publications for Classes 1–12.' },
+      { label: 'NCERT Official Website', url: 'https://ncert.nic.in/', desc: 'Official textbooks and publications for school students.' },
       { label: 'NCERT Textbook Downloads', url: 'https://ncert.nic.in/textbook.php', desc: 'Free PDF downloads of all NCERT textbooks in English, Hindi, and Urdu.' },
       { label: 'NCERT Exemplar Problems', url: 'https://ncert.nic.in/exemplar-problems.php', desc: 'Higher-order practice problems for Science and Mathematics, Classes 6–12.' },
       { label: 'NCERT Solutions (Official)', url: 'https://ncert.nic.in/', desc: 'Official resource portal — no direct solution PDFs; solutions available in textbooks.' },
@@ -31,34 +31,27 @@ const sections = [
     bg: 'bg-emerald-50 border-emerald-200',
     resources: [
       { label: 'DIKSHA Platform', url: 'https://diksha.gov.in/', desc: 'India\'s national digital education platform with learning resources for all boards.' },
-      { label: 'DIKSHA — Tamil Nadu Content', url: 'https://diksha.gov.in/explore?board=Tamil%20Nadu%20Government%20Schools', desc: 'Tamil Nadu school education content on DIKSHA.' },
+      { label: 'DIKSHA Digital Learning', url: 'https://diksha.gov.in/', desc: 'National digital learning resources and textbooks on DIKSHA.' },
       { label: 'DIKSHA e-Books', url: 'https://diksha.gov.in/resources/textbooks', desc: 'Interactive digital textbooks for multiple states and boards.' },
     ],
   },
   {
-    title: 'CBSE — Central Board of Secondary Education',
+    title: 'CBSE Official Website',
     icon: FileText,
     color: 'bg-orange-500',
     bg: 'bg-orange-50 border-orange-200',
     resources: [
-      { label: 'CBSE Official Website', url: 'https://www.cbse.gov.in/', desc: 'Circulars, results, and official notifications.' },
-      { label: 'CBSE Curriculum & Syllabuses', url: 'https://www.cbse.gov.in/cbsenew/curriculum.html', desc: 'Updated syllabus documents for all classes and subjects.' },
-      { label: 'CBSE Sample Question Papers', url: 'https://cbseacademic.nic.in/SQP.html', desc: 'Official sample papers and marking schemes for board examinations.' },
-      { label: 'CBSE Previous Year Papers', url: 'https://cbse.digitallocker.gov.in/', desc: 'Board exam question papers from previous years.' },
-      { label: 'CBSE Academic Content', url: 'https://cbseacademic.nic.in/', desc: 'Curriculum documents, support materials, and teacher resources.' },
+      { label: 'CBSE Official Website', url: 'https://www.cbse.gov.in/', desc: 'Official board website and announcements.' },
     ],
   },
   {
-    title: 'Tamil Nadu School Education',
+    title: 'International Board Websites',
     icon: BookOpen,
     color: 'bg-blue-600',
     bg: 'bg-blue-50 border-blue-200',
     resources: [
-      { label: 'TN School Education Department', url: 'https://www.tnschools.gov.in/', desc: 'Official portal of Tamil Nadu Department of School Education.' },
-      { label: 'Samacheer Kalvi Textbooks (Official)', url: 'https://www.tnschools.gov.in/textbooks', desc: 'Official TN State Board textbook downloads for Classes 1–12.' },
-      { label: 'TN SCERT', url: 'https://www.tntextbook.com/', desc: 'Tamil Nadu State Council of Educational Research and Training.' },
-      { label: 'TN Government — Education Portal', url: 'https://www.tn.gov.in/department/8', desc: 'Tamil Nadu government education department official page.' },
-      { label: 'TNPSC Group Exams', url: 'https://www.tnpsc.gov.in/', desc: 'Tamil Nadu Public Service Commission — for students planning government careers.' },
+      { label: 'International Baccalaureate Official Website', url: 'https://www.ibo.org/', desc: 'Official organization website.' },
+      { label: 'Cambridge International Official Website', url: 'https://www.cambridgeinternational.org/', desc: 'Official organization website.' },
     ],
   },
   {
@@ -120,7 +113,7 @@ export default function OfficialResourcesPage() {
             </h1>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
               Curated links to official government educational portals — NCERT, DIKSHA,
-              Tamil Nadu School Education, CBSE, NTA, IITs, and Olympiad organisations.
+              Cambridge, IBO, CBSE, NTA, IITs, and Olympiad organisations.
               All links go directly to official government websites.
             </p>
           </div>
@@ -200,8 +193,7 @@ export default function OfficialResourcesPage() {
               Want Guided Preparation?
             </h2>
             <p className="text-gray-500 mb-6 max-w-lg mx-auto">
-              Browse our courses for structured learning, mock tests, and expert guidance
-              aligned to NCERT, CBSE, and TN State Board syllabuses.
+              Browse our courses for structured learning, mock tests, and expert guidance.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/courses" className="btn-primary bg-blue-600 hover:bg-blue-700">Browse Courses</Link>

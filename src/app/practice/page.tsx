@@ -69,7 +69,7 @@ const practiceTypes = [
   {
     icon: CheckCircle2,
     title: 'PYQ Practice',
-    desc: 'Previous year questions from JEE Main, NEET, CBSE boards, and TN State Board — practised in timed mode.',
+    desc: 'Previous year questions from JEE Main, NEET, CBSE boards, and IB — practised in timed mode.',
     tag: 'PYQ',
     tagColor: 'bg-emerald-100 text-emerald-700',
     color: 'bg-emerald-600',

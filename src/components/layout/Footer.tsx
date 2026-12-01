@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube, Linkedin } from 'lucide-react';
+import { Mail, MapPin, Facebook, Twitter, Instagram, Youtube, Linkedin } from 'lucide-react';
 
 const footerLinks = {
   Programmes: [
@@ -15,14 +15,13 @@ const footerLinks = {
     { label: 'Batches',               href: '/batches' },
     { label: 'All Courses',           href: '/courses' },
   ],
-  Curriculum: [
+  'Education Boards': [
     { label: 'All Boards (6–12)',     href: '/boards' },
     { label: 'CBSE Board',            href: '/boards/cbse' },
     { label: 'ICSE Board',            href: '/boards/icse' },
-    { label: 'TN State Board',        href: '/boards/tn-state-board' },
-    { label: 'TN Matriculation',      href: '/boards/tn-matriculation' },
+    { label: 'IB',                   href: '/boards/ib' },
+    { label: 'IGCSE',                href: '/boards/igcse' },
     { label: 'Classes 6–12',          href: '/classes' },
-    { label: 'Curriculum Hierarchy',  href: '/curriculum' },
     { label: 'Online Learning',       href: '/online-learning' },
     { label: 'Offline Classes',       href: '/offline-classes' },
   ],
@@ -39,6 +38,7 @@ const footerLinks = {
   ],
   Company: [
     { label: 'About Us',              href: '/about' },
+    { label: 'Blog',                  href: '/blog' },
     { label: 'Contact',               href: '/contact' },
     { label: 'Admissions',            href: '/admissions' },
     { label: 'FAQ',                   href: '/faq' },
@@ -73,20 +73,12 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-3.5 mb-5 group">
               <Image
-                src="/logo-emblem.svg"
+                src="/logo-new.png"
                 alt="Global Minds Academy"
-                width={54}
-                height={44}
+                width={216}
+                height={54}
                 className="transition-transform group-hover:scale-105"
               />
-              <div className="flex flex-col leading-none">
-                <span className="font-display font-black text-lg text-[#0E3B43] uppercase tracking-wide">
-                  GLOBAL MINDS
-                </span>
-                <span className="text-[10px] uppercase tracking-widest font-bold text-[#D98A12] mt-0.5">
-                  BUILD SKILLS | OWN THE FUTURE
-                </span>
-              </div>
             </Link>
 
             <p className="text-sm text-slate-600 mb-6 max-w-xs leading-relaxed">
@@ -107,13 +99,6 @@ export default function Footer() {
               >
                 <Mail className="w-4 h-4 text-teal-700 shrink-0" />
                 <span>info@globalmindsacademy.in</span>
-              </a>
-              <a
-                href="https://wa.me/919876543210"
-                className="flex items-center gap-3 text-slate-600 hover:text-teal-700 font-medium transition-colors"
-              >
-                <Phone className="w-4 h-4 text-teal-700 shrink-0" />
-                <span>Contact via WhatsApp</span>
               </a>
             </div>
           </div>

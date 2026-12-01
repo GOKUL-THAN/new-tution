@@ -4,49 +4,42 @@ import Footer from '@/components/layout/Footer';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  GraduationCap, BookOpen, Users, Target, Award, Heart,
+  GraduationCap, Users, Heart,
   Lightbulb, Shield, Globe, CheckCircle2, MapPin, Mail,
 } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'About Us — Global Minds Academy',
   description:
-    'Global Minds Academy — premier education platform for Classes 6–12, JEE, NEET, and Tamil Nadu board students. Based in Perumbakkam, Chennai. Build Skills | Own the Future.',
+    'Global Minds Academy — education platform for Classes 6–12 and JEE and NEET preparation. Based in Perumbakkam, Chennai. Build Skills | Own the Future.',
 };
 
 const values = [
-  { icon: GraduationCap, title: 'Academic Excellence',   desc: 'Curriculum-aligned content by experienced educators with proven results.' },
-  { icon: Heart,         title: 'Student-Centred',        desc: 'Every learner deserves personalised attention and support.' },
-  { icon: Shield,        title: 'Trust & Safety',         desc: 'Privacy-first platform — student data never shared publicly.' },
-  { icon: Globe,         title: 'Accessible Education',   desc: 'Quality learning in Tamil and English — designed for Tamil Nadu students.' },
-  { icon: Lightbulb,     title: 'Continuous Innovation',  desc: 'Smart analytics, adaptive learning paths, and modern teaching tools.' },
-  { icon: Users,         title: 'Community',              desc: 'Connecting students, parents, and teachers on one integrated platform.' },
+  { icon: GraduationCap, title: 'Academic Focus', desc: 'Study resources and practice for school and entrance preparation.' },
+  { icon: Heart,         title: 'Student-Centred', desc: 'Learning information organised around classes, boards, and goals.' },
+  { icon: Shield,        title: 'Trust & Safety', desc: 'We respect learner privacy and handle account information responsibly.' },
+  { icon: Globe,         title: 'Accessible Education', desc: 'Based in Chennai, with information about online and offline learning.' },
+  { icon: Lightbulb,     title: 'Useful Learning Tools', desc: 'Course information, study planning, and practice resources in one place.' },
+  { icon: Users,         title: 'Community', desc: 'Tools and information for students, parents, and teachers.' },
 ];
 
-const stats = [
-  { value: '15,000+', label: 'Students Trained',    sub: 'Across 25+ countries' },
-  { value: '350+',    label: 'Hiring Partners',      sub: 'Top tech enterprises' },
-  { value: '4.9/5',   label: 'Student Rating',       sub: 'From 8,000+ reviews' },
-  { value: '98.4%',   label: 'Placement Success',    sub: 'Within 6 months' },
+const overview = [
+  { value: 'Classes 6–12', label: 'School tuition', sub: 'Browse classes, boards and subjects' },
+  { value: 'CBSE · ICSE', label: 'Board learning', sub: 'IB and IGCSE information also available' },
+  { value: 'JEE', label: 'Engineering entrance', sub: 'Main & Advanced preparation information' },
+  { value: 'NEET UG', label: 'Medical entrance', sub: 'Preparation information and resources' },
 ];
 
 const offerings = [
-  'School tuition for Classes 6–12',
-  'CBSE, ICSE, ISC curriculum-aligned content',
-  'Tamil Nadu State Board (Samacheer Kalvi)',
-  'Tamil Nadu Matriculation Board',
-  'JEE Main & JEE Advanced preparation',
-  'NEET UG preparation',
-  'Full-length mock tests with NTA interface',
-  'Daily Practice Problems (DPPs)',
-  'Error Notebook & spaced revision',
-  'Rank predictor & syllabus checklist',
-  'Parent progress dashboard',
-  'Doubt resolution with qualified teachers',
-  'Assignment & homework management',
-  'Attendance tracking',
-  'Admin & teacher management tools',
-  'Tamil and English language support',
+  'Tuition information for Classes 6–12',
+  'Course discovery by class, board, and subject',
+  'JEE Main and JEE Advanced exam preparation',
+  'NEET UG exam preparation',
+  'Olympiad and scholarship information',
+  'Free learning resources and NCERT solutions',
+  'Practice and study-planning tools',
+  'Online and offline learning information',
+  'Admissions and enquiry support',
 ];
 
 export default function AboutPage() {
@@ -62,7 +55,7 @@ export default function AboutPage() {
             <div className="grid lg:grid-cols-2 gap-10 items-center">
               <div>
                 <div className="flex items-center gap-3.5 mb-5">
-                  <Image src="/logo-emblem.svg" alt="Global Minds Academy" width={56} height={45} priority />
+                  <Image src="/logo-new.png" alt="Global Minds Academy" width={224} height={56} priority />
                   <div>
                     <p className="font-display font-black text-xl text-[#0E3B43] uppercase tracking-wide">GLOBAL MINDS</p>
                     <p className="text-[10px] text-[#D98A12] uppercase tracking-widest font-bold">BUILD SKILLS | OWN THE FUTURE</p>
@@ -87,11 +80,11 @@ export default function AboutPage() {
                   </a>
                 </div>
               </div>
-              {/* Stats */}
+              {/* Learning pathways */}
               <div className="grid grid-cols-2 gap-4">
-                {stats.map((s) => (
+                {overview.map((s) => (
                   <div key={s.value} className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm shadow-slate-100/50 hover:shadow-md hover:border-teal-300 transition-all text-center">
-                    <p className="text-3xl font-display font-black text-blue-600 mb-1">{s.value}</p>
+                    <p className="text-2xl sm:text-3xl font-display font-black text-blue-600 mb-1">{s.value}</p>
                     <p className="font-bold text-slate-800 text-sm">{s.label}</p>
                     <p className="text-slate-500 text-xs mt-0.5">{s.sub}</p>
                   </div>
@@ -114,10 +107,9 @@ export default function AboutPage() {
               </span>
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto">
-              Global Minds Academy brings school tuition, entrance preparation, curriculum resources,
-              practice tests, live learning, student analytics, parent communication, and academy
-              management into one coherent platform — built by studying the best features of
-              BYJU&apos;S, Physics Wallah, Vedantu, Khan Academy, Aakash, Allen, Embibe, and 50+ more platforms.
+              Global Minds Academy brings information about school tuition, entrance preparation,
+              courses, and study resources together, so learners and families can explore options
+              and contact the academy from one place.
             </p>
           </div>
         </section>
@@ -163,18 +155,14 @@ export default function AboutPage() {
         <section className="section-padding bg-gray-50">
           <div className="container-wide max-w-3xl text-center">
             <h2 className="text-xl font-display font-bold text-gray-900 mb-4">
-              Built on Deep Research
+              Find a Learning Path
             </h2>
             <p className="text-gray-500 text-sm leading-relaxed mb-6">
-              Global Minds Academy was designed after analysing publicly available features of
-              60+ platforms including BYJU&apos;S, Physics Wallah, Vedantu, Unacademy, Khan Academy,
-              Aakash, Allen, FIITJEE, Embibe, Toppr, Doubtnut, Extramarks, Shiksha, Careers360,
-              CollegeDekho, Testbook, NCERT, DIKSHA, Samacheer Kalvi, and many more.
-              We are an independent platform and are not affiliated with any of these organisations.
+              Explore the available tuition, course, and exam-preparation information, or contact
+              the academy to ask about current programme details and availability.
             </p>
             <p className="text-xs text-gray-400 mb-8">
-              Global Minds Academy is an independent educational platform. We are not affiliated with any
-              examination authority, government body, or the organisations mentioned above.
+              Exam information should always be checked against the relevant official authority.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/contact" className="btn-primary bg-blue-600 hover:bg-blue-700">

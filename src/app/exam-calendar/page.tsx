@@ -5,9 +5,9 @@ import Footer from '@/components/layout/Footer';
 import { Calendar, AlertCircle, ExternalLink, Clock } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Exam Calendar 2025–26 — JEE, NEET, CBSE, TN Board Dates',
+  title: 'Exam Calendar 2025–26 — JEE, NEET, CBSE, IB, IGCSE Dates',
   description:
-    'Complete exam calendar for 2025–26: JEE Main, JEE Advanced, NEET UG, CUET, BITSAT, CBSE boards, Tamil Nadu State Board, NTSE, and Olympiad dates.',
+    'Complete exam calendar for 2025–26: JEE Main, JEE Advanced, NEET UG, CUET, BITSAT, CBSE boards, IGCSE, NTSE, and Olympiad dates.',
 };
 
 /* NOTE: All dates are indicative based on historical patterns.
@@ -47,8 +47,8 @@ const examsByMonth: { month: string; exams: { name: string; type: string; color:
     exams: [
       { name: 'CBSE Class 10 Board Exams', type: 'Board', color: 'bg-orange-500', note: 'CBSE Class 10 board exams typically Feb–Mar. Exact datesheet at cbse.gov.in.', url: 'https://www.cbse.gov.in/', status: 'Exam' },
       { name: 'CBSE Class 12 Board Exams', type: 'Board', color: 'bg-red-600', note: 'CBSE Class 12 board exams typically Feb–Apr. Exact datesheet at cbse.gov.in.', url: 'https://www.cbse.gov.in/', status: 'Exam' },
-      { name: 'TN State Board — Class 10 (SSLC)', type: 'Board', color: 'bg-amber-500', note: 'TN SSLC typically March–April. Exact dates from tnschools.gov.in.', url: 'https://www.tnschools.gov.in/', status: 'Exam' },
-      { name: 'TN State Board — Class 12', type: 'Board', color: 'bg-amber-600', note: 'TN Class 12 typically March–April. Exact dates from tnschools.gov.in.', url: 'https://www.tnschools.gov.in/', status: 'Exam' },
+      { name: 'IGCSE Examination Series', type: 'Board', color: 'bg-cyan-600', note: 'IGCSE examination dates vary by subject and series. Verify with Cambridge International.', url: 'https://www.cambridgeinternational.org/', status: 'Exam' },
+      { name: 'IB Diploma Examination Series', type: 'Board', color: 'bg-violet-600', note: 'IB examination dates are published by the International Baccalaureate.', url: 'https://www.ibo.org/', status: 'Exam' },
       { name: 'JEE Main 2026 — Session 2', type: 'Engineering', color: 'bg-violet-600', note: 'Session 2 typically April. Verify dates at jeemain.nta.nic.in.', url: 'https://jeemain.nta.nic.in/', status: 'Exam' },
       { name: 'VITEEE 2026', type: 'Engineering', color: 'bg-indigo-600', note: 'VIT Engineering Entrance Exam typically April. Verify at viteee.vit.ac.in.', url: 'https://viteee.vit.ac.in/', status: 'Exam' },
     ],
@@ -74,7 +74,7 @@ const examsByMonth: { month: string; exams: { name: string; type: string; color:
   {
     month: 'August–September 2026',
     exams: [
-      { name: 'TN State Board Results', type: 'Board', color: 'bg-amber-500', note: 'TN Class 10 and 12 results typically May–June. Supplementary exams August–September.', url: 'https://www.tnschools.gov.in/', status: 'Results' },
+      { name: 'IGCSE and IB Results', type: 'Board', color: 'bg-cyan-600', note: 'Result dates are published by Cambridge International and the International Baccalaureate.', url: 'https://www.cambridgeinternational.org/', status: 'Results' },
       { name: 'HBCSE Olympiad Stage 2', type: 'Olympiad', color: 'bg-rose-600', note: 'HBCSE national Olympiad stage 2 typically Jan–April. Training camps in summer. Verify at hbcse.tifr.res.in.', url: 'https://olympiads.hbcse.tifr.res.in/', status: 'Training/Selection' },
     ],
   },
@@ -126,7 +126,7 @@ export default function ExamCalendarPage() {
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
                 Indicative exam dates for JEE Main, JEE Advanced, NEET UG, CUET, BITSAT,
-                CBSE boards, Tamil Nadu State Board, NTSE, and Olympiads.
+                CBSE boards, IGCSE, NTSE, and Olympiads.
                 All dates must be verified from official sources before acting on them.
               </p>
             </div>
@@ -144,11 +144,11 @@ export default function ExamCalendarPage() {
                 </p>
                 <p className="text-xs text-red-700">
                   Dates shown are based on historical patterns and may change each year.
-                  NTA, CBSE, and Tamil Nadu School Education may shift dates without prior notice.
+                  NTA, CBSE, Cambridge, and IBO may shift dates without prior notice.
                   Always check{' '}
                   <a href="https://www.nta.ac.in/" target="_blank" rel="noopener noreferrer" className="underline">nta.ac.in</a>,{' '}
                   <a href="https://www.cbse.gov.in/" target="_blank" rel="noopener noreferrer" className="underline">cbse.gov.in</a>, and{' '}
-                  <a href="https://www.tnschools.gov.in/" target="_blank" rel="noopener noreferrer" className="underline">tnschools.gov.in</a>{' '}
+                  <a href="https://www.cambridgeinternational.org/" target="_blank" rel="noopener noreferrer" className="underline">cambridgeinternational.org</a>{' '}
                   for confirmed dates.
                 </p>
               </div>
@@ -226,7 +226,7 @@ export default function ExamCalendarPage() {
                   { label: 'JEE Advanced',         url: 'https://jeeadv.ac.in/' },
                   { label: 'NEET UG',              url: 'https://neet.nta.nic.in/' },
                   { label: 'CBSE',                 url: 'https://www.cbse.gov.in/' },
-                  { label: 'TN School Education',  url: 'https://www.tnschools.gov.in/' },
+                  { label: 'Cambridge International', url: 'https://www.cambridgeinternational.org/' },
                   { label: 'JoSAA Counselling',    url: 'https://josaa.admissions.nic.in/' },
                   { label: 'MCC MBBS Counselling', url: 'https://mcc.nic.in/' },
                 ].map((r) => (

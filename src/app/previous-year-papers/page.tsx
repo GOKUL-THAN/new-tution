@@ -5,9 +5,9 @@ import Footer from '@/components/layout/Footer';
 import { ExternalLink, FileText, AlertCircle, Download } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Previous Year Question Papers — JEE, NEET, CBSE, TN Board',
+  title: 'Previous Year Question Papers — JEE, NEET, CBSE, IB, IGCSE',
   description:
-    'Access previous year question papers for JEE Main, JEE Advanced, NEET UG, CBSE board exams, and Tamil Nadu State Board exams. Official sources and links.',
+    'Access previous year question papers for JEE Main, JEE Advanced, NEET UG, CBSE board exams, and IGCSE exams. Official sources and links.',
 };
 
 const paperCategories = [
@@ -72,16 +72,16 @@ const paperCategories = [
     subjectBreakdown: ['Physics, Chemistry, Maths/Biology', 'Accountancy, Economics, Business Studies', 'English Core', 'Computer Science / Informatics Practices'],
   },
   {
-    category: 'Tamil Nadu State Board Papers',
+    category: 'IGCSE Papers',
     color: 'bg-amber-500',
     bg: 'border-amber-200 bg-amber-50',
-    icon: '🌴',
-    description: 'Tamil Nadu Class 10 (SSLC) and Class 12 board question papers in Tamil and English medium.',
-    officialUrl: 'https://www.tnschools.gov.in/',
-    officialLabel: 'TN School Education Official',
+    icon: 'IG',
+    description: 'Cambridge IGCSE past papers and subject resources for secondary students.',
+    officialUrl: 'https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/',
+    officialLabel: 'Cambridge IGCSE Official',
     years: ['2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017'],
-    keyNote: 'Official TN board papers and model question papers at tnschools.gov.in. Both Tamil and English medium available.',
-    subjectBreakdown: ['Class 10 SSLC — Tamil, English, Maths, Science, Social Science', 'Class 11 & 12 — All streams (Science, Commerce, Arts)', 'Tamil Medium and English Medium papers'],
+    keyNote: 'Official Cambridge IGCSE past papers, specimen papers, and mark schemes are available through Cambridge International.',
+    subjectBreakdown: ['Class 9–10 — Core and extended subject papers', 'Class 11–12 — International course pathways', 'Subject-specific mark schemes and examiner reports'],
   },
 ];
 
@@ -113,14 +113,14 @@ export default function PreviousYearPapersPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-5 shadow-xs">
                 <FileText className="w-4 h-4 text-blue-600" />
-                JEE · NEET · CBSE · TN Board Archive
+                JEE · NEET · CBSE · IB · IGCSE Archive
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5 tracking-tight">
                 Previous Year <span className="text-blue-600">Question Papers</span>
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
                 Practice with actual board and entrance exam question papers.
-                All papers reference official government sources — NTA, CBSE, and TN School Education.
+                All papers reference official sources — NTA, CBSE, Cambridge, and IBO.
               </p>
             </div>
           </div>
@@ -131,10 +131,10 @@ export default function PreviousYearPapersPage() {
           <div className="container-wide py-5">
             <div className="flex flex-wrap items-center justify-around gap-4 text-sm text-center">
               {[
-                { stat: '#1', label: 'Most recommended preparation strategy by Allen, Aakash, FIITJEE' },
-                { stat: '60%', label: 'JEE/NEET questions follow patterns from past papers' },
-                { stat: '3–5x', label: 'Improvement in speed after practising 5+ past papers' },
-                { stat: 'Free', label: 'All PYQs officially available from NTA and CBSE websites' },
+                { stat: 'Use', label: 'Check the current syllabus before choosing a paper' },
+                { stat: 'Practise', label: 'Review your answers and note topics to revisit' },
+                { stat: 'Verify', label: 'Use official sources for exam notices and papers' },
+                { stat: 'Plan', label: 'Include timed practice in your revision routine' },
               ].map((s) => (
                 <div key={s.label} className="flex items-center gap-3">
                   <span className="text-2xl font-display font-black text-amber-600">{s.stat}</span>
@@ -236,7 +236,7 @@ export default function PreviousYearPapersPage() {
               ))}
             </div>
             <p className="text-xs text-gray-400 mt-6 text-center">
-              Links verified October 2026. All links go to official government/institutional websites.
+              Check official websites for the latest exam information and availability of papers.
             </p>
           </div>
         </section>
@@ -245,15 +245,14 @@ export default function PreviousYearPapersPage() {
         <section className="section-padding bg-gradient-to-b from-blue-50/50 via-slate-50 to-white border-t border-blue-100">
           <div className="container-wide text-center">
             <h2 className="text-2xl sm:text-3xl font-display font-black text-slate-900 mb-4">
-              Practise with Full Mock Tests
+              Continue Your Exam Preparation
             </h2>
             <p className="text-slate-600 mb-8 max-w-lg mx-auto font-medium">
-              Take timed full-length mock tests in our platform — JEE and NEET pattern with
-              server-side scoring, rank predictor, and detailed question analysis.
+              Explore practice resources and exam information for JEE, NEET, and other entrance pathways.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/register" className="btn bg-blue-600 text-white hover:bg-blue-700 font-bold px-8 py-3 shadow-md shadow-blue-500/25">
-                Start Free Mock Test
+              <Link href="/practice" className="btn bg-blue-600 text-white hover:bg-blue-700 font-bold px-8 py-3 shadow-md shadow-blue-500/25">
+                Open Practice Hub
               </Link>
               <Link href="/entrance-exams" className="btn bg-white border-2 border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 shadow-sm px-8 py-3">
                 View All Exam Prep

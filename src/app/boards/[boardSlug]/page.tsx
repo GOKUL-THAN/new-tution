@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, BookOpen, GraduationCap, ExternalLink, ShieldCheck, FileText } from 'lucide-react';
+import { ArrowRight, GraduationCap, ExternalLink, ShieldCheck } from 'lucide-react';
 import EmptyState from '@/components/ui/EmptyState';
 import { getBoardBySlug, getAllEducationBoards } from '@/data/education';
 
@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${board.name} (${board.fullName}) — Classes 6 to 12 Curriculum & Study Materials`,
-    description: `${board.description} Explore verified board curriculum, syllabus, subjects, notes, and assessments.`,
+    title: `${board.name} (${board.fullName}) — Education Board`,
+    description: `${board.description} View available classes and the official board website.`,
   };
 }
 
@@ -78,7 +78,7 @@ export default async function BoardDetailPage({ params }: PageProps) {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs font-semibold mb-4 shadow-xs">
                 <ShieldCheck className="w-4 h-4 text-accent-500" />
-                {board.badge} · Classes {classes[0]}–{classes[classes.length - 1]}
+                Education Board · Classes {classes[0]}–{classes[classes.length - 1]}
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-2 tracking-tight">
                 {board.name} <span className="bg-gradient-to-r from-brand-700 to-accent-600 bg-clip-text text-transparent">Education System</span>
@@ -115,13 +115,13 @@ export default async function BoardDetailPage({ params }: PageProps) {
           <div className="container-wide">
             <div className="text-center max-w-2xl mx-auto mb-10">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-bold mb-2">
-                Step 2 in Curriculum Navigation
+                Class Information
               </div>
               <h2 className="text-3xl font-display font-black text-slate-900 mb-3">
-                Select Your Class under {board.name}
+                Available Classes under {board.name}
               </h2>
               <p className="text-sm sm:text-base text-slate-600">
-                Choose your specific class (Classes 6 to 12) to view the dedicated subjects, syllabus, chapter materials, and assessments.
+                Select a class to view its board and class information.
               </p>
             </div>
 
@@ -155,7 +155,7 @@ export default async function BoardDetailPage({ params }: PageProps) {
                     </div>
 
                     <div className="pt-3 border-t border-slate-100 flex items-center justify-center gap-1 text-xs font-bold text-brand-600 group-hover:text-brand-700">
-                      <span>View Subjects</span>
+                      <span>View Class</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </div>
                   </Link>
@@ -165,61 +165,6 @@ export default async function BoardDetailPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* Board Details & Specifications */}
-        <section className="section-padding bg-slate-50/60">
-          <div className="container-wide max-w-5xl">
-            <div className="grid md:grid-cols-2 gap-8">
-              {/* Features Card */}
-              <div className="card p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
-                <h3 className="text-xl font-display font-bold text-slate-900 mb-4 flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-brand-600" />
-                  What We Cover for {board.name}
-                </h3>
-                <ul className="space-y-3">
-                  {board.features.map((f) => (
-                    <li key={f} className="flex items-start gap-3 text-sm text-slate-700 leading-relaxed">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Exam & Evaluation Card */}
-              <div className="card p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-sm space-y-5">
-                <div>
-                  <h3 className="text-xl font-display font-bold text-slate-900 mb-2 flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-brand-600" />
-                    Examination Architecture
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {board.examPattern}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-slate-100">
-                  <h4 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-1">
-                    Evaluation Scheme
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    {board.markingScheme}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-slate-100">
-                  <a
-                    href={board.officialWebsite}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-700"
-                  >
-                    Official Regulatory Guidelines at {new URL(board.officialWebsite).hostname} <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
       <Footer />
     </>

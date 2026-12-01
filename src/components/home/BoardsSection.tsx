@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, ArrowRight, CheckCircle2, ShieldCheck, GraduationCap } from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { getAllEducationBoards } from '@/data/education';
 
 export default function BoardsSection() {
@@ -11,13 +11,13 @@ export default function BoardsSection() {
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs font-semibold mb-4 shadow-xs">
             <ShieldCheck className="w-3.5 h-3.5 text-accent-500" />
-            Four Independent Boards · Classes 6 to 12
+            Education Boards · Classes 6 to 12
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black text-slate-900 mb-4 tracking-tight">
-            Learn with Your <span className="bg-gradient-to-r from-brand-700 via-brand-600 to-accent-600 bg-clip-text text-transparent">Board&apos;s Curriculum</span>
+            Explore <span className="bg-gradient-to-r from-brand-700 via-brand-600 to-accent-600 bg-clip-text text-transparent">Education Boards</span>
           </h2>
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-medium">
-            Strictly segregated courses, syllabus, and study materials for CBSE, ICSE, Tamil Nadu State Board, and Tamil Nadu Matriculation.
+            Find board information and official links for classes 6 to 12.
           </p>
         </div>
 
@@ -67,14 +67,6 @@ export default function BoardsSection() {
                   </div>
                 </div>
 
-                <ul className="space-y-1.5 mb-5 border-t border-slate-100 pt-3 text-xs text-slate-600">
-                  {board.features.slice(0, 3).map((f) => (
-                    <li key={f} className="flex items-center gap-1.5 line-clamp-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
 
               <div className="pt-3 border-t border-slate-100">

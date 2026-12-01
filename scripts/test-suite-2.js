@@ -67,7 +67,7 @@ async function runDynamicTests() {
   console.log('\n--- TESTING DYNAMIC ROUTES & CRITICAL WORKFLOWS ---\n');
 
   // 1. Dynamic Board Pages
-  const boards = ['cbse', 'icse', 'isc', 'tn-state-board', 'tn-matriculation'];
+  const boards = ['cbse', 'icse', 'isc', 'ib', 'igcse'];
   for (const b of boards) {
     await test(`Dynamic Board Page [GET /boards/${b}]`, async () => {
       const res = await request(`/boards/${b}`);

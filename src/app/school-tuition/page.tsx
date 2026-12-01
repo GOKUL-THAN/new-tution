@@ -7,40 +7,25 @@ import { ArrowRight, BookOpen, GraduationCap, CheckCircle2, Star, Clock, Users }
 export const metadata: Metadata = {
   title: 'School Tuition — Classes 6–12 All Boards',
   description:
-    'Comprehensive school tuition for Classes 6–12 covering CBSE, ICSE, ISC, Tamil Nadu State Board, and TN Matriculation. Structured curriculum, experienced teachers, and personalised learning.',
+    'School tuition for Classes 6–12 with experienced teachers, small batches, and personalised support.',
 };
 
-const boards = ['CBSE', 'ICSE', 'ISC', 'TN State Board', 'TN Matriculation'];
+const boards = ['CBSE', 'ICSE', 'ISC', 'IB', 'IGCSE'];
 
 const boardDetails = [
-  {
-    name: 'CBSE',
-    description: 'Structured national curriculum for schools that need strong conceptual learning, regular assessments, and board-focused academic support.',
-  },
-  {
-    name: 'ICSE',
-    description: 'Detailed, language-rich learning model that builds analytical skills, writing confidence, and well-rounded subject understanding.',
-  },
-  {
-    name: 'ISC',
-    description: 'Senior-secondary academic preparation designed for students aiming for deeper subject mastery and higher education admissions.',
-  },
-  {
-    name: 'TN State Board',
-    description: 'Tamil Nadu State Board coaching aligned to the Samacheer Kalvi syllabus, helping students prepare for board exams with clarity and consistency.',
-  },
-  {
-    name: 'TN Matriculation',
-    description: 'Matriculation-focused tuition with subjectwise revision, practice papers, and examination strategy suited to state board expectations.',
-  },
+  { name: 'CBSE' },
+  { name: 'ICSE' },
+  { name: 'ISC' },
+  { name: 'IB' },
+  { name: 'IGCSE' },
 ];
 
 const features = [
-  { icon: BookOpen, title: 'Board-Aligned Content', desc: 'Every lesson follows the official syllabus — no extra, no gaps.' },
+  { icon: BookOpen, title: 'Clear Lessons', desc: 'Structured explanations and practice for each learner.' },
   { icon: Star, title: 'Experienced Teachers', desc: 'Teachers with strong subject knowledge and classroom practice.' },
   { icon: Clock, title: 'Flexible Scheduling', desc: 'Choose online live classes, recorded sessions, or offline batches.' },
   { icon: Users, title: 'Small Batches', desc: 'Limited batch sizes ensure personalised attention for every student.' },
-  { icon: GraduationCap, title: 'Exam Preparation', desc: 'Board exam-focused practice with past papers, mock tests, and revision.' },
+  { icon: GraduationCap, title: 'Study Support', desc: 'Guided practice and progress check-ins throughout the year.' },
   { icon: CheckCircle2, title: 'Progress Tracking', desc: 'Weekly assessments and parent reports keep everyone aligned.' },
 ];
 
@@ -68,7 +53,7 @@ export default function SchoolTuitionPage() {
                 School Tuition for <span className="text-blue-600">Every Class &amp; Board</span>
               </h1>
               <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
-                Structured, board-aligned tuition from Class 6 to Class 12. Live classes, recorded lessons, doubt support, and exam preparation — all in one place.
+                Tuition from Class 6 to Class 12. Live classes, recorded lessons, doubt support, and exam preparation — all in one place.
               </p>
               <div className="flex flex-wrap gap-2.5 mb-8">
                 {boards.map((b) => (
@@ -110,14 +95,14 @@ export default function SchoolTuitionPage() {
 
         <section className="section-padding">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Board-Wise Tuition Coverage</h2>
-            <p className="section-subtitle text-center mb-12">Designed to suit the learning style, exam pattern, and academic expectations of every board.</p>
+            <h2 className="section-title text-center mb-3">Education Boards</h2>
+            <p className="section-subtitle text-center mb-12">View information about the boards represented on our website.</p>
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
               {boardDetails.map((board) => (
-                <div key={board.name} className="card p-6">
+                <Link key={board.name} href={`/boards/${board.name.toLowerCase()}`} className="card p-6 hover:border-brand-500 transition-colors">
                   <h3 className="font-display font-bold text-gray-900 mb-2">{board.name}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">{board.description}</p>
-                </div>
+                  <p className="text-sm text-gray-600 leading-relaxed">View board information and available classes.</p>
+                </Link>
               ))}
             </div>
           </div>
@@ -127,7 +112,7 @@ export default function SchoolTuitionPage() {
         <section className="section-padding">
           <div className="container-wide">
             <h2 className="section-title text-center mb-3">Pick Your Class Group</h2>
-            <p className="section-subtitle text-center mb-12">Curriculum and teaching approach tailored to each stage of learning.</p>
+            <p className="section-subtitle text-center mb-12">Support tailored to each stage of learning.</p>
             <div className="grid md:grid-cols-2 gap-6">
               {classGroups.map((group) => (
                 <div key={group.label} className="card p-6 sm:p-8">

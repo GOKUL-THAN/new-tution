@@ -14,9 +14,11 @@ export async function GET() {
   }
 
   return NextResponse.json({
-    status: 'ok',
+    status: dbStatus,
     timestamp: new Date().toISOString(),
     environment: process.env.NODE_ENV,
     db_status: dbStatus,
+  }, {
+    status: dbStatus === 'ok' ? 200 : 503,
   });
 }

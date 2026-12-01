@@ -4,12 +4,6 @@ import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import EmptyState from '@/components/ui/EmptyState';
-import {
-  getBoardCurriculum,
-  getBoardsOfferingSubject,
-  getClassesForSubject,
-  getSubjectLabel,
-} from '@/lib/curriculum';
 
 interface PageProps {
   params: Promise<{ subjectSlug: string }>;
@@ -140,59 +134,35 @@ const SUBJECTS: Record<
     color: 'from-stone-500 to-zinc-700',
     desc: 'Master German language — grammar, vocabulary, comprehension, and writing skills.',
   },
+  french: {
+    name: 'French',
+    icon: 'Fr',
+    color: 'from-blue-500 to-rose-500',
+    desc: 'Build French vocabulary, grammar, pronunciation, reading, and conversation skills.',
+  },
 };
 
-function formatClassList(classes: number[]): string {
-  if (classes.length === 0) return 'No classes currently listed';
-
-  const ranges: string[] = [];
-  let start = classes[0];
-  let previous = classes[0];
-
-  for (const classNumber of classes.slice(1)) {
-    if (classNumber === previous + 1) {
-      previous = classNumber;
-      continue;
-    }
-
-    ranges.push(start === previous ? String(start) : `${start}–${previous}`);
-    start = classNumber;
-    previous = classNumber;
-  }
-
-  ranges.push(start === previous ? String(start) : `${start}–${previous}`);
-  return `Classes ${ranges.join(', ')}`;
-}
-
-function getCourseHref(subjectSlug: string, boardSlug?: string, classNumber?: number): string {
+function getCourseHref(subjectSlug: string): string {
   const query = new URLSearchParams({ subject: subjectSlug });
-  if (boardSlug) query.set('board', boardSlug);
-  if (classNumber) query.set('class', String(classNumber));
   return `/courses?${query.toString()}`;
 }
 
-export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { subjectSlug } = await params;
-  const { board, class: classQuery } = await searchParams;
   const subject = SUBJECTS[subjectSlug];
 
   if (!subject) {
     return { title: 'Subject Not Found' };
   }
 
-  const selectedBoard = getBoardCurriculum(board);
-  const classNumber = classQuery && /^\d+$/.test(classQuery) ? Number(classQuery) : undefined;
-  const classLabel = classNumber ? `Class ${classNumber}` : '';
-
   return {
-    title: `${subject.name}${classLabel ? ` — ${classLabel}` : ''}${selectedBoard ? ` | ${selectedBoard.name}` : ''}`,
-    description: `${subject.desc} Available across ${getBoardsOfferingSubject(subjectSlug).map((item) => item.name).join(', ')} at Global Minds Academy.`,
+    title: `${subject.name} Learning`,
+    description: `${subject.desc} Explore related courses at Global Minds Academy.`,
   };
 }
 
-export default async function SubjectDetailPage({ params, searchParams }: PageProps) {
+export default async function SubjectDetailPage({ params }: PageProps) {
   const { subjectSlug } = await params;
-  const { board, class: classQuery } = await searchParams;
   const subject = SUBJECTS[subjectSlug];
 
   if (!subject) {
@@ -215,13 +185,7 @@ export default async function SubjectDetailPage({ params, searchParams }: PagePr
     );
   }
 
-  const selectedBoard = getBoardCurriculum(board);
-  const requestedClass = classQuery && /^\d+$/.test(classQuery) ? Number(classQuery) : undefined;
-  const subjectBoards = getBoardsOfferingSubject(subjectSlug);
-  const availableClasses = getClassesForSubject(subjectSlug, selectedBoard?.slug);
-  const selectedClass = requestedClass && availableClasses.includes(requestedClass) ? requestedClass : undefined;
-  const classMismatch = Boolean(selectedBoard && requestedClass && !selectedClass);
-  const courseHref = getCourseHref(subjectSlug, selectedBoard?.slug, selectedClass);
+  const courseHref = getCourseHref(subjectSlug);
 
   return (
     <>
@@ -237,13 +201,8 @@ export default async function SubjectDetailPage({ params, searchParams }: PagePr
               </Link>
               <div className="text-5xl mb-4">{subject.icon}</div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-2 tracking-tight">
-                {subject.name} <span className="text-blue-600">Curriculum</span>
+                {subject.name} <span className="text-blue-600">Learning</span>
               </h1>
-              <p className="text-sm font-semibold text-slate-500 mb-3">
-                {selectedBoard
-                  ? `${selectedBoard.name} · ${formatClassList(availableClasses)}`
-                  : formatClassList(getClassesForSubject(subjectSlug))}
-              </p>
               <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">{subject.desc}</p>
               <div className="flex flex-wrap gap-4">
                 <Link
@@ -264,72 +223,17 @@ export default async function SubjectDetailPage({ params, searchParams }: PagePr
         </section>
 
         <section className="section-padding">
-          <div className="container-wide">
-            <div className="grid lg:grid-cols-2 gap-12">
-              <div>
-                <h2 className="text-2xl font-display font-bold text-gray-900 mb-6">
-                  Boards Offering {subject.name}
-                </h2>
-                <div className="space-y-3">
-                  {subjectBoards.map((curriculum) => {
-                    const boardClasses = getClassesForSubject(subjectSlug, curriculum.slug);
-
-                    return (
-                      <div key={curriculum.slug} className="card p-4">
-                        <div className="flex items-center justify-between gap-3">
-                          <Link
-                            href={`/boards/${curriculum.slug}`}
-                            className="font-medium text-gray-800 hover:text-brand-600"
-                          >
-                            {curriculum.name}
-                          </Link>
-                          <span className="text-xs text-gray-500">{formatClassList(boardClasses)}</span>
-                        </div>
-                        <Link
-                          href={`/classes?board=${curriculum.slug}&subject=${subjectSlug}`}
-                          className="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-brand-600 hover:text-brand-700"
-                        >
-                          Explore classes <ArrowRight className="w-4 h-4" />
-                        </Link>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div>
-                <h2 className="text-2xl font-display font-bold text-gray-900 mb-6">
-                  Curriculum Details
-                </h2>
-                <div className="card p-6">
-                  {selectedBoard ? (
-                    <>
-                      <p className="text-gray-700 text-sm mb-2">
-                        {subject.name} in {selectedBoard.name}: {formatClassList(availableClasses)}.
-                      </p>
-                      {classMismatch ? (
-                        <p className="text-sm text-amber-700 mb-4">
-                          {subject.name} is not listed for Class {requestedClass} in {selectedBoard.name}.
-                        </p>
-                      ) : selectedClass ? (
-                        <p className="text-sm text-gray-600 mb-4">{getSubjectLabel(subjectSlug)} curriculum selected for Class {selectedClass}.</p>
-                      ) : null}
-                    </>
-                  ) : (
-                    <p className="text-gray-700 text-sm mb-4">
-                      {subjectBoards.length
-                        ? `Available across ${subjectBoards.length} supported boards. Select a board to see its class-level curriculum.`
-                        : 'No board curriculum is currently listed for this subject.'}
-                    </p>
-                  )}
-                  <Link
-                    href={courseHref}
-                    className="btn-primary w-full text-center"
-                  >
-                    View {subject.name} Courses
-                  </Link>
-                </div>
-              </div>
+          <div className="container-wide max-w-3xl">
+            <div className="card p-6 sm:p-8 text-center">
+              <h2 className="text-2xl font-display font-bold text-gray-900 mb-3">
+                Explore {subject.name} Courses
+              </h2>
+              <p className="text-sm text-gray-600 mb-6">
+                Browse available courses and class information in the catalogue.
+              </p>
+              <Link href={courseHref} className="btn-primary">
+                View {subject.name} Courses <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </section>

@@ -1,17 +1,24 @@
 import { MetadataRoute } from 'next';
 import prisma from '@/lib/db';
+import { blogPosts } from '@/data/blogPosts';
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
 const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/`, changeFrequency: 'weekly', priority: 1.0 },
   { url: `${BASE_URL}/about`, changeFrequency: 'monthly', priority: 0.8 },
+  { url: `${BASE_URL}/blog`, changeFrequency: 'weekly', priority: 0.7 },
+  { url: `${BASE_URL}/results`, changeFrequency: 'monthly', priority: 0.5 },
   { url: `${BASE_URL}/contact`, changeFrequency: 'monthly', priority: 0.7 },
   { url: `${BASE_URL}/boards`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${BASE_URL}/classes`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${BASE_URL}/subjects`, changeFrequency: 'monthly', priority: 0.8 },
+  ...['japanese', 'tamil', 'english', 'german', 'french'].map((subjectSlug) => ({
+    url: `${BASE_URL}/subjects/${subjectSlug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  })),
   { url: `${BASE_URL}/courses`, changeFrequency: 'weekly', priority: 0.9 },
-  { url: `${BASE_URL}/curriculum`, changeFrequency: 'monthly', priority: 0.7 },
   { url: `${BASE_URL}/entrance-exams`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${BASE_URL}/jee`, changeFrequency: 'monthly', priority: 0.9 },
   { url: `${BASE_URL}/jee-main`, changeFrequency: 'monthly', priority: 0.9 },
@@ -47,20 +54,25 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/boards/cbse`, changeFrequency: 'monthly', priority: 0.7 },
   { url: `${BASE_URL}/boards/icse`, changeFrequency: 'monthly', priority: 0.7 },
   { url: `${BASE_URL}/boards/isc`, changeFrequency: 'monthly', priority: 0.7 },
-  { url: `${BASE_URL}/boards/tn-state-board`, changeFrequency: 'monthly', priority: 0.7 },
-  { url: `${BASE_URL}/boards/tn-matriculation`, changeFrequency: 'monthly', priority: 0.7 },
-  // Board-specific class pages (4 boards × 7 classes)
-  ...['cbse', 'icse', 'tn-state-board', 'tn-matriculation'].flatMap((b) =>
-    Array.from({ length: 7 }, (_, i) => ({
-      url: `${BASE_URL}/boards/${b}/class-${i + 6}`,
+  { url: `${BASE_URL}/boards/igcse`, changeFrequency: 'monthly', priority: 0.7 },
+  { url: `${BASE_URL}/boards/ib`, changeFrequency: 'monthly', priority: 0.7 },
+  // Board class information pages
+  ...['cbse', 'icse', 'igcse', 'ib'].flatMap((board) =>
+    Array.from({ length: 7 }, (_, index) => ({
+      url: `${BASE_URL}/boards/${board}/class-${index + 6}`,
       changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    }))
+      priority: 0.6,
+    })),
   ),
   // Class pages (6–12 only — primary classes not served)
   ...Array.from({ length: 7 }, (_, i) => ({
     url: `${BASE_URL}/classes/class-${i + 6}`,
     changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  })),
+  ...blogPosts.map((post) => ({
+    url: `${BASE_URL}/blog/${post.slug}`,
+    changeFrequency: 'yearly' as const,
     priority: 0.6,
   })),
 ];
@@ -98,8 +110,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: exam.updatedAt,
       });
     }
-  } catch {
-    // DB unavailable — return static routes only
+  } catch (error) {
+    console.error('Unable to add dynamic course and exam routes to sitemap:', error);
   }
 
   return routes;

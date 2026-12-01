@@ -7,13 +7,13 @@ import { ArrowRight, MapPin, Users, Clock, BookOpen, CheckCircle2, Phone } from 
 export const metadata: Metadata = {
   title: 'Offline Classes — In-Person Tuition',
   description:
-    'Join Global Minds Academy\'s in-person offline classes in Tamil Nadu. Small batch sizes, experienced teachers, and board-aligned curriculum for Classes 6–12, JEE, and NEET.',
+    'Join Global Minds Academy\'s in-person offline classes in Chennai. Small batch sizes, experienced teachers, and personalised support for Classes 6–12.',
 };
 
 const benefits = [
   { icon: Users, title: 'Small Batch Sizes', desc: 'Limited seats per batch ensure focused attention and personal interaction with teachers.' },
   { icon: Clock, title: 'Scheduled Sessions', desc: 'Regular timetabled classes help students maintain consistent learning habits.' },
-  { icon: BookOpen, title: 'Structured Teaching', desc: 'Board-aligned lessons with textbook coverage, practice, and revision built in.' },
+  { icon: BookOpen, title: 'Structured Teaching', desc: 'Clear lessons, practice, and review built into each session.' },
   { icon: CheckCircle2, title: 'Doubt Clearing', desc: 'Dedicated doubt sessions after each class to address individual questions.' },
   { icon: MapPin, title: 'Convenient Location', desc: 'Classes held at our centre with a safe, distraction-free learning environment.' },
   { icon: Phone, title: 'Parent Updates', desc: 'Regular feedback and attendance reports shared with parents and guardians.' },

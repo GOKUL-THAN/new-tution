@@ -1,8 +1,5 @@
-import prisma from '@/lib/db';
-import { getCurrentUser, requireAuth } from '@/lib/auth';
-import StatsCard from '@/components/ui/StatsCard';
-import { Users, UserCheck, Shield, Search } from 'lucide-react';
-import Table from '@/components/ui/Table';
+﻿import prisma from '@/lib/db';
+import { getCurrentUser } from '@/lib/auth';
 
 export const metadata = {
   title: 'User Management — Admin',
@@ -32,9 +29,6 @@ export default async function AdminUsersPage() {
   const users = await getUsers();
 
   const roleColors: Record<string, string> = {
-    STUDENT: 'bg-blue-100 text-blue-700',
-    PARENT: 'bg-emerald-100 text-emerald-700',
-    TEACHER: 'bg-violet-100 text-violet-700',
     MENTOR: 'bg-indigo-100 text-indigo-700',
     CONTENT_EDITOR: 'bg-amber-100 text-amber-700',
     ACADEMIC_ADMIN: 'bg-rose-100 text-rose-700',

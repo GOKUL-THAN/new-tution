@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { Search } from 'lucide-react';
 
@@ -14,7 +14,7 @@ interface CourseFiltersProps {
   onChange: (filters: CourseFilterState) => void;
 }
 
-const BOARDS = ['', 'CBSE', 'ICSE', 'ISC', 'TN State Board', 'TN Matriculation', 'JEE', 'NEET'];
+const BOARDS = ['', 'CBSE', 'ICSE', 'ISC', 'IB', 'IGCSE', 'JEE', 'NEET'];
 const CLASSES = ['', ...Array.from({ length: 12 }, (_, i) => `Class ${i + 1}`)];
 const SUBJECTS = [
   '',

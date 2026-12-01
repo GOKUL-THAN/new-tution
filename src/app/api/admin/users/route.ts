@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 const patchSchema = z.object({
   status: z.enum(['ACTIVE', 'SUSPENDED', 'DEACTIVATED']).optional(),
-  role: z.enum(['STUDENT', 'PARENT', 'TEACHER', 'MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'FINANCE_ADMIN', 'SUPER_ADMIN']).optional(),
+  role: z.enum(['MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'FINANCE_ADMIN', 'SUPER_ADMIN']).optional(),
 });
 
 export async function GET(request: NextRequest) {
@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     const search = searchParams.get('q') ?? undefined;
 
     const where = {
-      ...(role ? { role: role as 'STUDENT' | 'PARENT' | 'TEACHER' | 'MENTOR' | 'CONTENT_EDITOR' | 'ACADEMIC_ADMIN' | 'FINANCE_ADMIN' | 'SUPER_ADMIN' } : {}),
+      ...(role ? { role: role as 'MENTOR' | 'CONTENT_EDITOR' | 'ACADEMIC_ADMIN' | 'FINANCE_ADMIN' | 'SUPER_ADMIN' } : {}),
       ...(status ? { status: status as 'ACTIVE' | 'SUSPENDED' | 'DEACTIVATED' | 'PENDING_VERIFICATION' } : {}),
       ...(search ? {
         OR: [

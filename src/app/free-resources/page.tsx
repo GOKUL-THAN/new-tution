@@ -10,7 +10,7 @@ import {
 export const metadata: Metadata = {
   title: 'Free Resources — Notes, Worksheets, Formula Sheets, PYQ & Official Links',
   description:
-    'Download free study materials — class notes, worksheets, formula sheets, previous year papers, and curated official resource links for CBSE, ICSE, and Tamil Nadu State Board students.',
+    'Download free study materials — class notes, worksheets, formula sheets, previous year papers, and curated official resource links for CBSE, ICSE, and IGCSE students.',
 };
 
 /* ── Resource categories ──────────────────────────────────────────────── */
@@ -42,7 +42,7 @@ const formulaBankSubjects = [
       { ch: 'Mole Concept', formulas: ['n = m/M', 'N = n × Nₐ', 'Molarity = n/V(L)'] },
       { ch: 'Thermodynamics', formulas: ['ΔG = ΔH – TΔS', 'q = mcΔT', 'ΔH = ΔU + ΔnRT'] },
       { ch: 'Electrochemistry', formulas: ['E°cell = E°cathode – E°anode', 'ΔG = –nFE', 'Q = It'] },
-      { ch: 'Kinetics', formulas: ['Rate = k[A]ᵐ[B]ⁿ', 't½ = 0.693/k', 'k = Ae^(–Ea/RT)'] },
+      { ch: 'Kinetics', formulas: ['Rate = k[A]áµ[B]ⁿ', 't½ = 0.693/k', 'k = Ae^(–Ea/RT)'] },
     ],
   },
   {
@@ -63,7 +63,7 @@ const officialLinks = [
   { label: 'NCERT Exemplar Problems', url: 'https://ncert.nic.in/exemplar-problems.php', source: 'ncert.nic.in', color: 'bg-blue-500' },
   { label: 'DIKSHA Digital Textbooks', url: 'https://diksha.gov.in/', source: 'diksha.gov.in', color: 'bg-emerald-600' },
   { label: 'CBSE Sample Papers', url: 'https://cbseacademic.nic.in/SQP.html', source: 'cbseacademic.nic.in', color: 'bg-orange-500' },
-  { label: 'TN Board Textbooks', url: 'https://www.tnschools.gov.in/textbooks', source: 'tnschools.gov.in', color: 'bg-amber-500' },
+  { label: 'Cambridge IGCSE Resources', url: 'https://www.cambridgeinternational.org/', source: 'cambridgeinternational.org', color: 'bg-amber-500' },
   { label: 'NTA Abhyas (Free Mocks)', url: 'https://abhyas.nta.ac.in/', source: 'abhyas.nta.ac.in', color: 'bg-violet-600' },
   { label: 'JEE Previous Papers', url: 'https://jeemain.nta.nic.in/', source: 'jeemain.nta.nic.in', color: 'bg-indigo-600' },
   { label: 'NEET Previous Papers', url: 'https://neet.nta.nic.in/', source: 'neet.nta.nic.in', color: 'bg-blue-600' },
@@ -76,7 +76,7 @@ const pyqExams = [
   { name: 'NEET UG PYQs', years: '2013–2024', url: 'https://neet.nta.nic.in/', color: 'bg-emerald-600' },
   { name: 'CBSE Class 10 Papers', years: '2018–2025', url: 'https://cbseacademic.nic.in/SQP.html', color: 'bg-orange-500' },
   { name: 'CBSE Class 12 Papers', years: '2018–2025', url: 'https://cbseacademic.nic.in/SQP.html', color: 'bg-red-600' },
-  { name: 'TN Board Papers', years: '2017–2024', url: 'https://www.tnschools.gov.in/', color: 'bg-amber-500' },
+  { name: 'IGCSE Papers', years: '2017–2024', url: 'https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/', color: 'bg-amber-500' },
 ];
 
 export default function FreeResourcesPage() {
@@ -97,7 +97,7 @@ export default function FreeResourcesPage() {
             </h1>
             <p className="text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
               Notes, worksheets, formula sheets, previous year papers, and curated
-              official links — all free for CBSE, ICSE, and TN Board students.
+              official links — all free for CBSE, ICSE, IB, and IGCSE students.
             </p>
           </div>
         </section>
@@ -139,16 +139,15 @@ export default function FreeResourcesPage() {
               ))}
             </div>
 
-            {/* DB-backed resources placeholder */}
+            {/* Published database resources */}
             <div className="bg-white rounded-2xl border border-gray-100 p-8 text-center">
               <BookOpen className="w-12 h-12 text-blue-600/30 mx-auto mb-4" />
-              <h3 className="font-display font-bold text-gray-900 mb-2">Resources Coming Soon</h3>
+              <h3 className="font-display font-bold text-gray-900 mb-2">More Study Resources</h3>
               <p className="text-gray-500 text-sm mb-6 max-w-md mx-auto">
-                Our team is preparing high-quality study materials. Register to get notified
-                when new resources are added, or browse our courses for full content access.
+                Browse the formula bank below or explore currently published courses.
+                Additional downloadable resources will appear here when available.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <Link href="/register" className="btn-primary bg-blue-600 hover:bg-blue-700 text-sm">Get Notified</Link>
                 <Link href="/courses" className="btn-secondary text-sm">Browse Courses</Link>
               </div>
             </div>
@@ -228,7 +227,7 @@ export default function FreeResourcesPage() {
           <div className="container-wide">
             <h2 className="section-title mb-3">Official Resource Links</h2>
             <p className="text-gray-500 mb-10">
-              Direct links to official government educational portals — NCERT, DIKSHA, CBSE, TN Board, and NTA.
+              Direct links to official educational portals — NCERT, DIKSHA, CBSE, IBO, Cambridge, and NTA.
             </p>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">

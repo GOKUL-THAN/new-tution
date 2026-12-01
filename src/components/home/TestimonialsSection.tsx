@@ -1,166 +1,299 @@
-import { Star, Quote } from 'lucide-react';
+'use client';
 
-/* Student stories — representative examples. Not real students.
-   Academy must replace with actual verified testimonials before publishing. */
-const testimonials = [
-  {
-    name: 'Arjun S.',
-    class: 'Class 12 · CBSE · JEE Aspirant',
-    location: 'Chennai, Tamil Nadu',
-    initials: 'AS',
-    color: 'bg-brand-700',
-    rating: 5,
-    text: 'The DPP practice system is exactly like Allen — but I can do it on my phone anytime. The error notebook helped me fix the same mistakes I kept making in Physics.',
-    subject: 'JEE Main Preparation',
-    score: '94% in Mock #12',
-  },
-  {
-    name: 'Priya M.',
-    class: 'Class 10 · TN State Board',
-    location: 'Perumbakkam, Chennai',
-    initials: 'PM',
-    color: 'bg-accent-600',
-    rating: 5,
-    text: 'Finally a platform that teaches Samacheer Kalvi in Tamil AND English. My Maths score went from 71 to 88 after following the personalised learning path.',
-    subject: 'Mathematics',
-    score: '88/100 in Board Mock',
-  },
-  {
-    name: 'Rohan K.',
-    class: 'Class 12 · CBSE · NEET Aspirant',
-    location: 'Chennai, Tamil Nadu',
-    initials: 'RK',
-    color: 'bg-emerald-600',
-    rating: 5,
-    text: 'The live classes feel like proper coaching. Teacher explains NCERT diagrams step by step. Doubt resolution within 2 hours — better than most paid apps.',
-    subject: 'NEET UG Biology',
-    score: '320/360 in Biology Mock',
-  },
-  {
-    name: 'Divya N.',
-    class: 'Class 11 · ICSE',
-    location: 'Chennai, Tamil Nadu',
-    initials: 'DN',
-    color: 'bg-violet-600',
-    rating: 5,
-    text: 'Parent dashboard is amazing — my parents can see my scores without calling me! The study planner keeps me on track and I actually complete chapters now.',
-    subject: 'Chemistry',
-    score: '82% accuracy in Chapter Tests',
-  },
-  {
-    name: 'Karthik R.',
-    class: 'Class 9 · TN Matriculation',
-    location: 'Perumbakkam, Chennai',
-    initials: 'KR',
-    color: 'bg-orange-600',
-    rating: 5,
-    text: 'The mastery levels for each chapter make it very clear what I need to study next. No more random studying — everything is structured.',
-    subject: 'Science & Maths',
-    score: '91% in Unit Tests',
-  },
-  {
-    name: 'Ananya T.',
-    class: 'Class 12 · CBSE · JEE Advanced',
-    location: 'Chennai, Tamil Nadu',
-    initials: 'AT',
-    color: 'bg-rose-600',
-    rating: 5,
-    text: 'The rank predictor is honest — it says "estimate" and explains how it calculates. I trust it. My actual JEE Main score matched the predicted range.',
-    subject: 'JEE Advanced Prep',
-    score: 'Rank ~1200 (estimate)',
-  },
-];
+import Image from 'next/image';
+import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  GraduationCap,
+  MapPin,
+  MessageCircle,
+  Quote,
+  ShieldCheck,
+  Star,
+} from 'lucide-react';
+import { demoTestimonials, TESTIMONIAL_CATEGORIES, type TestimonialCard } from '@/data/testimonials';
 
-const platformRatings = [
-  { platform: 'Google Reviews', rating: '4.9', count: '8,000+' },
-  { platform: 'App Store',      rating: '4.8', count: '3,200+' },
-  { platform: 'Play Store',     rating: '4.9', count: '12,000+' },
-];
+const PAGE_SIZE = 3;
+
+function isTestimonial(value: unknown): value is Omit<TestimonialCard, 'isDemo'> {
+  if (!value || typeof value !== 'object') return false;
+  const entry = value as Record<string, unknown>;
+
+  return (
+    typeof entry.id === 'string' &&
+    typeof entry.studentName === 'string' &&
+    (entry.studentImageUrl === null ||
+      (typeof entry.studentImageUrl === 'string' &&
+        /^\/uploads\/testimonials\/[0-9a-f-]{36}\.(png|jpe?g|webp)$/i.test(entry.studentImageUrl))) &&
+    typeof entry.curriculum === 'string' &&
+    (typeof entry.className === 'string' || entry.className === null) &&
+    (typeof entry.location === 'string' || entry.location === null) &&
+    typeof entry.content === 'string' &&
+    typeof entry.rating === 'number' &&
+    entry.rating >= 1 &&
+    entry.rating <= 5 &&
+    (typeof entry.achievement === 'string' || entry.achievement === null) &&
+    (typeof entry.aspiration === 'string' || entry.aspiration === null) &&
+    Array.isArray(entry.categories) &&
+    entry.categories.every((category) => typeof category === 'string')
+  );
+}
+
+function getInitials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('');
+}
 
 export default function TestimonialsSection() {
-  return (
-    <section className="section-padding bg-white overflow-hidden" id="testimonials">
-      <div className="container-wide">
+  const [stories, setStories] = useState<TestimonialCard[]>(demoTestimonials);
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [page, setPage] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
-        {/* ── Header ─────────────────────────────────────────────── */}
-        <div className="text-center mb-12">
-          <span className="inline-block bg-amber-50 text-amber-700 text-xs font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wider border border-amber-200">
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadStories() {
+      try {
+        const response = await fetch('/api/testimonials', {
+          signal: controller.signal,
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error('Unable to load testimonials.');
+        const payload: unknown = await response.json();
+        if (!Array.isArray(payload) || payload.some((story) => !isTestimonial(story))) {
+          throw new Error('The server returned testimonial data in an unexpected format.');
+        }
+        const liveStories = payload.map((story) => ({ ...story, isDemo: false }));
+
+        setStories(liveStories.length > 0 ? liveStories : demoTestimonials);
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return;
+        setLoadError(true);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+
+    void loadStories();
+    return () => controller.abort();
+  }, []);
+
+  const filteredStories = useMemo(
+    () =>
+      selectedCategory === 'All'
+        ? stories
+        : stories.filter((story) => story.categories.includes(selectedCategory)),
+    [selectedCategory, stories],
+  );
+  const pageCount = Math.max(1, Math.ceil(filteredStories.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount - 1);
+  const visibleStories = filteredStories.slice(
+    currentPage * PAGE_SIZE,
+    currentPage * PAGE_SIZE + PAGE_SIZE,
+  );
+  function changeCategory(category: string) {
+    setSelectedCategory(category);
+    setPage(0);
+  }
+
+  return (
+    <section className="section-padding overflow-hidden bg-white" id="student-stories">
+      <div className="container-wide">
+        <div className="mx-auto mb-8 max-w-3xl text-center">
+          <span className="mb-4 inline-block rounded-full border border-amber-200 bg-amber-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-700">
             Student Stories
           </span>
           <h2 className="section-title mb-4">
-            What Students{' '}
-            <span className="bg-gradient-to-r from-brand-700 via-brand-600 to-accent-600 bg-clip-text text-transparent">
-              Are Saying
-            </span>
+            What Students <span className="gradient-text">Are Saying</span>
           </h2>
           <p className="section-subtitle mx-auto">
-            Real results from students across CBSE, ICSE, and Tamil Nadu boards.
+            Real results from students across CBSE, ICSE, IB, and IGCSE.
           </p>
-
-          {/* Platform ratings */}
-          <div className="flex flex-wrap items-center justify-center gap-6 mt-6">
-            {platformRatings.map((r) => (
-              <div key={r.platform} className="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-full border border-gray-200">
-                <div className="flex">
-                  {[1,2,3,4,5].map((s) => (
-                    <Star key={s} className="w-3.5 h-3.5 text-accent-500 fill-accent-500" />
-                  ))}
-                </div>
-                <span className="font-bold text-gray-900 text-sm">{r.rating}</span>
-                <span className="text-gray-500 text-xs">on {r.platform} ({r.count})</span>
-              </div>
-            ))}
-          </div>
         </div>
 
-        {/* ── Testimonial grid ─────────────────────────────────────── */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-          {testimonials.map((t, i) => (
+        <div className="mx-auto mb-8 grid max-w-4xl gap-3 sm:grid-cols-3">
+          {['Google Reviews', 'App Store', 'Play Store'].map((source) => (
             <div
-              key={i}
-              className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col"
+              key={source}
+              className="flex min-h-[76px] items-center justify-center gap-3 rounded-full border border-slate-200 bg-slate-50 px-4 py-3 text-center"
             >
-              {/* Stars */}
-              <div className="flex gap-0.5 mb-4">
-                {Array.from({ length: t.rating }).map((_, s) => (
-                  <Star key={s} className="w-4 h-4 text-accent-500 fill-accent-500" />
+              <span className="flex gap-0.5 text-amber-500" aria-hidden="true">
+                {Array.from({ length: 5 }, (_, index) => (
+                  <Star key={index} className="h-4 w-4 fill-current" />
                 ))}
-              </div>
-
-              {/* Quote icon */}
-              <Quote className="w-6 h-6 text-brand-300 mb-2" />
-
-              {/* Testimonial text */}
-              <p className="text-gray-700 text-sm leading-relaxed flex-1 mb-5">
-                &ldquo;{t.text}&rdquo;
-              </p>
-
-              {/* Score badge */}
-              <div className="bg-brand-50 text-brand-700 border border-brand-200/80 text-xs font-semibold px-3 py-1.5 rounded-lg mb-4 inline-block">
-                📊 {t.score}
-              </div>
-
-              {/* Author */}
-              <div className="flex items-center gap-3 pt-4 border-t border-gray-100">
-                <div className={`w-10 h-10 rounded-full ${t.color} flex items-center justify-center text-white font-bold text-sm shrink-0`}>
-                  {t.initials}
-                </div>
-                <div>
-                  <p className="font-semibold text-gray-900 text-sm">{t.name}</p>
-                  <p className="text-xs text-gray-600 font-medium">{t.class}</p>
-                  <p className="text-xs text-slate-500 font-medium">{t.location}</p>
-                </div>
-              </div>
+              </span>
+              <span className="text-left">
+                <span className="block text-sm font-semibold text-slate-800">{source}</span>
+                <span className="block text-xs text-slate-500">Ratings await verification</span>
+              </span>
             </div>
           ))}
         </div>
 
-        {/* Disclaimer */}
-        <p className="text-center text-xs text-slate-500 font-medium max-w-2xl mx-auto">
-          The testimonials above are representative examples.
-          Actual results vary by student effort, consistency, and starting level.
-          Academy must replace these with verified real testimonials before public launch.
-        </p>
+        {loadError && (
+          <p className="mb-4 text-center text-xs text-slate-500" role="status">
+            Live stories are currently unavailable.
+          </p>
+        )}
+        {loading && (
+          <p className="mb-6 text-center text-sm text-slate-500" role="status">
+            Loading approved student stories…
+          </p>
+        )}
+
+        <div className="mb-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
+          <label className="flex items-center gap-3 text-sm font-semibold text-slate-700">
+            <span>Explore stories by</span>
+            <select
+              value={selectedCategory}
+              onChange={(event) => changeCategory(event.target.value)}
+              className="min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 outline-none transition focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100"
+            >
+              <option value="All">All categories</option>
+              {TESTIMONIAL_CATEGORIES.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="text-sm text-slate-500" aria-live="polite">
+            {filteredStories.length} {filteredStories.length === 1 ? 'story' : 'stories'}
+          </p>
+        </div>
+
+        {visibleStories.length > 0 ? (
+          <div className="grid auto-rows-fr gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {visibleStories.map((story) => (
+              <article
+                key={story.id}
+                className="group flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.06)] transition duration-300 hover:-translate-y-1 hover:border-cyan-200 hover:shadow-[0_16px_40px_rgba(15,23,42,0.11)]"
+              >
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <div
+                    className="flex gap-1 text-amber-500"
+                    role="img"
+                    aria-label={`${story.rating} out of 5 stars${story.isDemo ? ', demo rating' : ''}`}
+                  >
+                    {Array.from({ length: 5 }, (_, index) => (
+                      <Star
+                        key={index}
+                        className={`h-4 w-4 ${index < story.rating ? 'fill-current' : 'text-slate-200'}`}
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                  {story.isDemo && (
+                    <span className="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-800">
+                      Demo
+                    </span>
+                  )}
+                  {!story.isDemo && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800">
+                      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      Verified
+                    </span>
+                  )}
+                </div>
+                <Quote className="mb-3 h-7 w-7 fill-cyan-50 text-cyan-500" aria-hidden="true" />
+
+                <p className="mb-5 flex-1 text-[15px] leading-7 text-slate-700">
+                  “{story.content}”
+                </p>
+
+                {story.achievement && (
+                  <div className="mb-5 flex items-start gap-2 rounded-xl bg-cyan-50 px-3 py-2.5 text-sm font-medium text-cyan-900">
+                    <GraduationCap className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{story.achievement}</span>
+                  </div>
+                )}
+
+                <div className="mt-auto flex items-center gap-3 border-t border-slate-100 pt-4">
+                  {story.studentImageUrl ? (
+                    <Image
+                      src={story.studentImageUrl}
+                      alt=""
+                      width={44}
+                      height={44}
+                      className="h-11 w-11 rounded-full object-cover"
+                    />
+                  ) : (
+                    <span
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cyan-100 to-indigo-100 text-sm font-bold text-indigo-800"
+                      aria-hidden="true"
+                    >
+                      {getInitials(story.studentName)}
+                    </span>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-semibold text-slate-900">{story.studentName}</p>
+                    <p className="text-xs text-slate-600">
+                      {[story.className, story.curriculum].filter(Boolean).join(' · ')}
+                    </p>
+                    {story.location && (
+                      <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
+                        <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        <span className="truncate">{story.location}</span>
+                      </p>
+                    )}
+                  </div>
+                </div>
+                {story.aspiration && (
+                  <p className="mt-3 text-xs font-semibold text-indigo-700">{story.aspiration}</p>
+                )}
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-3xl border border-slate-200 bg-slate-50 px-6 py-12 text-center">
+            <ShieldCheck className="mx-auto mb-3 h-9 w-9 text-slate-400" aria-hidden="true" />
+            <h3 className="font-semibold text-slate-900">No stories in this category yet</h3>
+            <p className="mt-2 text-sm text-slate-600">
+              Choose another curriculum or check back as verified stories are added.
+            </p>
+          </div>
+        )}
+
+        {pageCount > 1 && (
+          <nav className="mt-8 flex items-center justify-center gap-4" aria-label="Testimonial pages">
+            <button
+              type="button"
+              onClick={() => setPage((current) => Math.max(0, current - 1))}
+              disabled={currentPage === 0}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              Previous
+            </button>
+            <span className="text-sm font-medium text-slate-600" aria-live="polite">
+              Page {currentPage + 1} of {pageCount}
+            </span>
+            <button
+              type="button"
+              onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}
+              disabled={currentPage >= pageCount - 1}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Next
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </nav>
+        )}
+
+        <div className="mt-8 text-center">
+          <Link href="/contact" className="btn-secondary inline-flex">
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Contact our team
+          </Link>
+        </div>
       </div>
     </section>
   );

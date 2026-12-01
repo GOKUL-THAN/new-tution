@@ -75,6 +75,7 @@ model User {
   reviews          Review[]
   attendanceMarked AttendanceRecord[] @relation("AttendanceMarker")
   studyPlans       StudyPlan[]
+  orders           Order[]
 
   @@index([email])
   @@index([role])
@@ -867,6 +868,7 @@ model Order {
   id           String   @id @default(cuid())
   orderNo      String   @unique @default(cuid())
   userId       String
+  user         User     @relation(fields: [userId], references: [id])
   enrolmentId  String?  @unique
   courseId      String?
   amount       Int      // in paise
@@ -950,6 +952,37 @@ model Review {
   course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
   @@unique([userId, courseId])
+}
+
+enum TestimonialStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Testimonial {
+  id              String             @id @default(cuid())
+  studentName     String
+  studentImageUrl String?
+  curriculum      String
+  className       String?
+  location        String?
+  content         String
+  rating          Int                @default(5)
+  achievement     String?
+  aspiration      String?
+  categories      String[]           @default([])
+  status          TestimonialStatus  @default(PENDING)
+  isVerified      Boolean            @default(false)
+  hasConsent      Boolean            @default(false)
+  isPublished     Boolean            @default(false)
+  approvedById    String?
+  approvedAt      DateTime?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  @@index([status, isVerified, hasConsent, isPublished])
+  @@index([createdAt])
 }
 
 model StudyPlan {

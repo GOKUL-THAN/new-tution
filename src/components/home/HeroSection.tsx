@@ -1,167 +1,117 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import {
-  ArrowRight, Play, BookOpen, GraduationCap, Users, Star,
-  Sparkles, Target, TrendingUp, CheckCircle2,
+  ArrowRight,
+  BookOpen,
+  GraduationCap,
+  Languages,
+  Sparkles,
+  Target,
 } from 'lucide-react';
 
-const badges = [
-  { icon: BookOpen,    label: 'Classes 6–12' },
-  { icon: Target,      label: 'JEE & NEET' },
-  { icon: TrendingUp,  label: 'Personalised Learning' },
-];
-
-const boardBadges = [
-  'CBSE Aligned', 'ICSE Aligned', 'TN State Board',
-  'Samacheer Kalvi', 'JEE Main & Advanced', 'NEET UG',
-];
-
-const featureCards = [
+const pathways = [
   {
     icon: BookOpen,
-    title: 'Multi-Board Curriculum',
-    desc: 'CBSE, ICSE, ISC, TN State Board & Matriculation',
-    color: 'from-brand-700 to-teal-400',
+    title: 'Multi-board curriculum',
+    description: 'CBSE, ICSE, IB, and IGCSE information.',
+    href: '/boards',
+    color: 'bg-teal-100 text-teal-700',
   },
   {
     icon: GraduationCap,
-    title: 'Entrance Exam Prep',
-    desc: 'JEE Main, JEE Advanced, NEET UG & more',
-    color: 'from-accent-600 to-accent-400',
+    title: 'Entrance exam prep',
+    description: 'JEE Main, JEE Advanced, and NEET UG.',
+    href: '/entrance-exams',
+    color: 'bg-amber-100 text-amber-700',
   },
   {
-    icon: Users,
-    title: 'Personalised Learning',
-    desc: 'Adaptive study plans tailored to your pace',
-    color: 'from-rose-500 to-pink-500',
+    icon: Target,
+    title: 'Classes and subjects',
+    description: 'Explore school learning for Classes 6–12.',
+    href: '/classes',
+    color: 'bg-rose-100 text-rose-700',
   },
   {
-    icon: Star,
-    title: '4.9 / 5.0 Rating',
-    desc: 'Rated by students across 25+ countries',
-    color: 'from-amber-500 to-orange-400',
+    icon: Languages,
+    title: 'Language subjects',
+    description: 'Japanese, Tamil, English, German, and French.',
+    href: '/subjects',
+    color: 'bg-orange-100 text-orange-700',
   },
 ];
 
+const highlights = ['Classes 6–12', 'JEE & NEET', 'Board learning'];
+
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-b from-slate-50 via-teal-50/20 to-white pt-24 pb-16 lg:pt-32 lg:pb-20 border-b border-slate-200/80">
-      {/* Background subtle light decorative glows */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(26,107,90,0.06),transparent_60%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(245,197,24,0.08),transparent_60%)] pointer-events-none" />
+    <section className="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/50 to-amber-50/50 pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
+      <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-teal-200/30 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 left-0 h-96 w-96 rounded-full bg-amber-200/25 blur-3xl" />
 
-      {/* Subtle grid */}
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230F4C5C' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }}
-      />
-
-      {/* Floating soft blobs */}
-      <div className="absolute top-1/4 left-10 w-72 h-72 bg-amber-300/10 rounded-full blur-3xl animate-float pointer-events-none" />
-      <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-teal-400/10 rounded-full blur-3xl animate-float pointer-events-none" style={{ animationDelay: '3s' }} />
-
-      <div className="container-wide relative z-10 py-8 lg:py-12">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
-          {/* ── Left content ─────────────────────────────────────── */}
+      <div className="container-wide relative">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div className="text-center lg:text-left">
-
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-50 border border-teal-200/80 text-teal-900 text-sm font-semibold mb-6 animate-fade-in shadow-sm">
-              <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
-              <span>Premier Education Platform · Chennai, Tamil Nadu</span>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-4 py-2 text-sm font-semibold text-brand-800 shadow-sm">
+              <Sparkles className="h-4 w-4 text-accent-500" />
+              Learning pathways for every goal
             </div>
 
-            {/* Logo + Academy name */}
-            <div className="flex items-center gap-4 justify-center lg:justify-start mb-6 animate-fade-up">
-              <Image
-                src="/logo-emblem.svg"
-                alt="Global Minds Academy"
-                width={72}
-                height={58}
-                priority
-              />
-              <div className="text-left">
-                <p className="font-display font-black text-2xl sm:text-3xl text-[#0E3B43] uppercase tracking-wide leading-none">
-                  GLOBAL MINDS
-                </p>
-                <p className="text-[11px] text-[#D98A12] uppercase tracking-widest font-bold mt-1">
-                  BUILD SKILLS | OWN THE FUTURE
-                </p>
-              </div>
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-slate-900 leading-[1.1] mb-5 animate-fade-up">
+            <h1 className="mb-5 text-balance text-4xl font-black leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
               Unlock Your
-              <span className="block mt-1 bg-gradient-to-r from-brand-700 via-brand-600 to-accent-600 bg-clip-text text-transparent">
+              <span className="mt-1 block bg-gradient-to-r from-brand-700 via-brand-600 to-accent-600 bg-clip-text text-transparent">
                 Academic Potential
               </span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-slate-700 max-w-xl mx-auto lg:mx-0 mb-7 leading-relaxed font-medium animate-fade-up" style={{ animationDelay: '200ms' }}>
-              Comprehensive learning for Classes 6–12, JEE, NEET, and competitive exams.
-              Personalised study plans, structured curriculum, and resources aligned with
-              CBSE, ICSE, and Tamil Nadu State Board.
+            <p className="mx-auto mb-7 max-w-xl text-lg leading-relaxed text-slate-600 lg:mx-0">
+              Explore school subjects, board information, and preparation resources for
+              JEE Main, JEE Advanced, and NEET UG.
             </p>
 
-            {/* Trust indicators */}
-            <div className="flex flex-wrap items-center gap-3 justify-center lg:justify-start mb-8 animate-fade-up" style={{ animationDelay: '300ms' }}>
-              {badges.map((b, i) => (
-                <div key={i} className="flex items-center gap-2 text-slate-800 bg-white border border-slate-200/90 px-3.5 py-1.5 rounded-full shadow-sm text-sm font-semibold">
-                  <b.icon className="w-4 h-4 text-teal-600 shrink-0" />
-                  <span>{b.label}</span>
-                </div>
+            <div className="mb-8 flex flex-wrap justify-center gap-2.5 lg:justify-start">
+              {highlights.map((label) => (
+                <span
+                  key={label}
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm"
+                >
+                  {label}
+                </span>
               ))}
             </div>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start animate-fade-up" style={{ animationDelay: '400ms' }}>
-              <Link
-                href="/register"
-                className="btn bg-accent-500 text-slate-950 hover:bg-accent-600 shadow-lg shadow-accent-500/25 px-8 py-4 text-base font-black rounded-2xl w-full sm:w-auto group transition-all"
-              >
-                Start Learning Free
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
+            <div className="flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
               <Link
                 href="/courses"
-                className="btn bg-white text-brand-700 border-2 border-brand-200 hover:border-brand-600 hover:bg-brand-50 shadow-sm px-8 py-4 text-base font-bold rounded-2xl w-full sm:w-auto transition-all"
+                className="btn rounded-xl bg-accent-500 px-7 py-3.5 font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-accent-600"
               >
-                <Play className="w-5 h-5" />
                 Explore Courses
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+              <Link
+                href="/boards"
+                className="btn rounded-xl border border-slate-300 bg-white px-7 py-3.5 font-semibold text-slate-800 shadow-sm transition hover:border-brand-500 hover:text-brand-700"
+              >
+                Browse Boards
               </Link>
             </div>
           </div>
 
-          {/* ── Right — feature cards ─────────────────────────────── */}
-          <div className="hidden lg:grid grid-cols-2 gap-4 animate-fade-in" style={{ animationDelay: '500ms' }}>
-            {featureCards.map((card, i) => (
-              <div
-                key={i}
-                className="group bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:border-teal-300 transition-all duration-300 hover:-translate-y-1"
+          <div className="grid gap-4 sm:grid-cols-2">
+            {pathways.map(({ icon: Icon, title, description, href, color }) => (
+              <Link
+                key={title}
+                href={href}
+                className="group min-h-48 rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${card.color} flex items-center justify-center mb-4 shadow-md group-hover:scale-110 transition-transform`}>
-                  <card.icon className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="font-bold text-slate-900 text-base mb-1">{card.title}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">{card.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom board badges */}
-        <div className="mt-14 pt-8 border-t border-slate-200/80 animate-fade-up" style={{ animationDelay: '700ms' }}>
-          <div className="flex flex-wrap items-center justify-center gap-6 text-slate-700 font-medium">
-            {boardBadges.map((badge) => (
-              <div key={badge} className="flex items-center gap-2 text-sm">
-                <CheckCircle2 className="w-4 h-4 text-teal-600" />
-                {badge}
-              </div>
+                <span className={`mb-5 flex h-14 w-14 items-center justify-center rounded-2xl ${color}`}>
+                  <Icon className="h-7 w-7" />
+                </span>
+                <h2 className="mb-2 font-display text-lg font-bold text-slate-900 group-hover:text-brand-700">
+                  {title}
+                </h2>
+                <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+              </Link>
             ))}
           </div>
         </div>

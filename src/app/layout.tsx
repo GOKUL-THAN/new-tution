@@ -21,10 +21,10 @@ export const metadata: Metadata = {
     template: '%s | Global Minds Academy',
   },
   description:
-    'Comprehensive education platform for Indian students — CBSE, ICSE, Tamil Nadu State Board, JEE Main, JEE Advanced, NEET UG preparation with live classes, structured curriculum, and personalised learning.',
+    'Education and exam-preparation platform for Indian students — classes 6–12, JEE Main, JEE Advanced, and NEET UG, with live classes and personalised support.',
   keywords: [
     'education', 'tuition', 'coaching', 'JEE preparation', 'NEET preparation',
-    'CBSE', 'ICSE', 'Tamil Nadu State Board', 'Samacheer Kalvi',
+    'CBSE', 'ICSE', 'IB', 'International Baccalaureate', 'IGCSE', 'Cambridge IGCSE',
     'online learning', 'classes 6-12', 'mock tests', 'entrance exam',
   ],
   openGraph: {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: '/logo.svg',
-    shortcut: '/logo-emblem.svg',
+    shortcut: '/logo-new.png',
     apple: '/logo.png',
   },
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
@@ -55,7 +55,7 @@ export default function RootLayout({
     <html lang="en" className={`scroll-smooth ${inter.variable} ${outfit.variable}`}>
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+        <link rel="icon" href="/logo-new.png" type="image/png" />
         <meta name="theme-color" content="#0F4C5C" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />

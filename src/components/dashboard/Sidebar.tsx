@@ -55,6 +55,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   'question-bank': FileText,
   exams: Calendar,
   enquiries: MessageSquare,
+  testimonials: MessageSquare,
   payments: CreditCard,
   notifications: Bell,
   'audit-logs': Shield,

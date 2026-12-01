@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Target, Stethoscope, Atom, FileText, GraduationCap } from 'lucide-react';
+import { ArrowRight, BookOpen, Target, Stethoscope, Atom, FileText, GraduationCap, Scale, Palette, Shield, Landmark } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Entrance Exam Preparation',
@@ -54,6 +54,22 @@ const examCategories = [
         color: 'from-cyan-500 to-blue-500',
         desc: 'SRM Institute of Science and Technology admission test for students aiming for top engineering institutions with a strong exam-focused curriculum.',
       },
+      {
+        name: 'NATA',
+        slug: 'nata',
+        authority: 'Council of Architecture',
+        icon: Palette,
+        color: 'from-fuchsia-600 to-purple-600',
+        desc: 'A national test for architecture admissions covering drawing, visual perception, mathematical reasoning, and aptitude.',
+      },
+      {
+        name: 'IISER Aptitude Test',
+        slug: 'iiser-iat',
+        authority: 'IISERs',
+        icon: Atom,
+        color: 'from-teal-500 to-cyan-600',
+        desc: 'Admission test for BS-MS and integrated science programmes offered by IISERs and related institutions.',
+      },
     ],
   },
   {
@@ -90,6 +106,58 @@ const examCategories = [
         color: 'from-amber-500 to-orange-500',
         desc: 'High-level academic competitions such as IMO and NSO that reward conceptual depth, reasoning, and excellence in mathematics and science.',
       },
+      {
+        name: 'CLAT',
+        slug: 'clat',
+        authority: 'Consortium of NLUs',
+        icon: Scale,
+        color: 'from-slate-700 to-blue-600',
+        desc: 'Common Law Admission Test for undergraduate and postgraduate law programmes at National Law Universities.',
+      },
+      {
+        name: 'NCHM JEE',
+        slug: 'nchm-jee',
+        authority: 'NTA',
+        icon: Landmark,
+        color: 'from-rose-500 to-orange-500',
+        desc: 'National Council for Hotel Management Joint Entrance Examination for hospitality and hotel administration programmes.',
+      },
+      {
+        name: 'NDA',
+        slug: 'nda',
+        authority: 'UPSC',
+        icon: Shield,
+        color: 'from-green-700 to-emerald-500',
+        desc: 'National Defence Academy and Naval Academy Examination for entry into the Army, Navy, and Air Force wings.',
+      },
+      {
+        name: 'AFCAT',
+        slug: 'afcat',
+        authority: 'Indian Air Force',
+        icon: Shield,
+        color: 'from-sky-600 to-indigo-600',
+        desc: 'Air Force Common Admission Test for officers in the flying and ground duty branches of the Indian Air Force.',
+      },
+    ],
+  },
+  {
+    category: 'Government & International',
+    summary: 'Preparation pathways for central government recruitment, postgraduate eligibility, graduate engineering, and major international admissions and language tests.',
+    exams: [
+      { name: 'ACT', slug: 'act', authority: 'ACT, Inc.', icon: GraduationCap, color: 'from-red-500 to-orange-500', desc: 'A standardised US college admissions test covering English, mathematics, reading, science, and optional writing.' },
+      { name: 'GATE', slug: 'gate', authority: 'IITs / IISc', icon: Target, color: 'from-indigo-600 to-violet-600', desc: 'Graduate Aptitude Test in Engineering for postgraduate engineering admissions and PSU recruitment.' },
+      { name: 'IBPS', slug: 'ibps', authority: 'Institute of Banking Personnel Selection', icon: Landmark, color: 'from-blue-600 to-cyan-500', desc: 'Recruitment examinations for clerical, probationary officer, specialist officer, and regional rural bank posts.' },
+      { name: 'Joint Entrance Examination', slug: 'joint-entrance-examination', authority: 'NTA / IITs', icon: Atom, color: 'from-blue-600 to-indigo-600', desc: 'Engineering entrance pathway covering JEE Main and JEE Advanced preparation stages.' },
+      { name: 'Medical Entrance', slug: 'medical-entrance', authority: 'NTA', icon: Stethoscope, color: 'from-emerald-600 to-cyan-600', desc: 'Guidance and preparation for national medical and allied healthcare entrance examinations.' },
+      { name: 'SAT', slug: 'sat', authority: 'College Board', icon: GraduationCap, color: 'from-purple-600 to-pink-500', desc: 'A standardised college admissions test used for undergraduate applications in the US and internationally.' },
+      { name: 'SSC', slug: 'ssc', authority: 'Staff Selection Commission', icon: Landmark, color: 'from-green-600 to-emerald-500', desc: 'Central government recruitment examinations for CGL, CHSL, GD, CPO, MTS, and other posts.' },
+      { name: 'TOEFL', slug: 'toefl', authority: 'ETS', icon: BookOpen, color: 'from-sky-600 to-blue-500', desc: 'English-language proficiency test commonly required for study and admissions in English-speaking countries.' },
+      { name: 'UGC NET', slug: 'ugc-net', authority: 'National Testing Agency', icon: GraduationCap, color: 'from-violet-600 to-purple-600', desc: 'National eligibility test for assistant professorship and Junior Research Fellowship in Indian universities.' },
+      { name: 'IELTS', slug: 'ielts', authority: 'British Council / IDP / Cambridge', icon: BookOpen, color: 'from-rose-500 to-red-500', desc: 'International English Language Testing System for study, work, and migration in English-speaking destinations.' },
+      { name: 'UPSC Civil Services', slug: 'upsc-cse', authority: 'Union Public Service Commission', icon: Landmark, color: 'from-slate-700 to-amber-600', desc: 'Civil Services Examination for IAS, IPS, IFS, IRS, and other central services.' },
+      { name: 'RRB NTPC', slug: 'rrb-ntpc', authority: 'Railway Recruitment Boards', icon: Landmark, color: 'from-red-600 to-orange-500', desc: 'Non-Technical Popular Categories recruitment examination for railway posts.' },
+      { name: 'RBI Grade B', slug: 'rbi-grade-b', authority: 'Reserve Bank of India', icon: Landmark, color: 'from-teal-700 to-cyan-500', desc: 'Officer recruitment examination for the Reserve Bank of India.' },
+      { name: 'CSIR NET', slug: 'csir-net', authority: 'NTA / CSIR', icon: Atom, color: 'from-violet-700 to-blue-500', desc: 'National eligibility test for Junior Research Fellowship and lectureship in science subjects.' },
     ],
   },
 ];
@@ -142,9 +210,9 @@ export default function EntranceExamsPage() {
             ))}
 
             <div className="bg-gray-50 rounded-2xl p-8 text-center">
-              <h3 className="font-display font-bold text-gray-900 mb-2">More Examinations Coming Soon</h3>
+              <h3 className="font-display font-bold text-gray-900 mb-2">Looking for Another Exam?</h3>
               <p className="text-sm text-gray-500 mb-4">
-                NATA, CLAT, NIFT, NDA, IISER IAT, NEST, and state-specific entrance exams will be added as the platform grows.
+                Contact us to ask about an entrance exam that is not listed here. We will share information only when it is available and can be verified.
               </p>
               <p className="text-xs text-gray-400">
                 All examination information is sourced from official websites. Dates and patterns may change — always verify with the official conducting authority.

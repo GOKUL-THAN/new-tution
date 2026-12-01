@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { Send, Loader2, CheckCircle2 } from 'lucide-react';
@@ -159,8 +159,8 @@ export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
               <option value="CBSE">CBSE</option>
               <option value="ICSE">ICSE</option>
               <option value="ISC">ISC</option>
-              <option value="TN State Board">TN State Board</option>
-              <option value="TN Matriculation">TN Matriculation</option>
+              <option value="IB">IB</option>
+              <option value="IGCSE">IGCSE</option>
             </select>
           </div>
         </div>

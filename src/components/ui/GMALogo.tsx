@@ -29,23 +29,13 @@ export default function GMALogo({
   const content = (
     <span className={`flex items-center gap-2.5 group ${className}`}>
       <Image
-        src="/logo-emblem.svg"
+        src="/logo-new.png"
         alt="Global Minds Academy Logo"
-        width={img}
-        height={Math.round((img * 365) / 450)}
+        width={Math.round(img * 4)}
+        height={img}
         className="flex-shrink-0"
         priority
       />
-      {showTagline && (
-        <span className="flex flex-col leading-none">
-          <span className={`font-display font-black tracking-wide uppercase ${titleClass} ${titleCol}`}>
-            GLOBAL MINDS
-          </span>
-          <span className={`font-bold uppercase tracking-widest ${subClass} ${subCol}`}>
-            BUILD SKILLS | OWN THE FUTURE
-          </span>
-        </span>
-      )}
     </span>
   );
 

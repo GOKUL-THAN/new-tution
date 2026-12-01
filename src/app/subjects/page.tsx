@@ -6,7 +6,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Subjects',
   description:
-    'Browse all subjects offered at Global Minds Academy — Mathematics, Physics, Chemistry, Biology, English, Tamil, Japanese, German, Social Science, and more.',
+    'Browse subjects at Global Minds Academy, including Japanese, Tamil, English, German, and French language learning.',
 };
 
 const subjects = [
@@ -27,6 +27,7 @@ const subjects = [
   { name: 'Physical Education', slug: 'physical-education', icon: '🏃', color: 'from-red-500 to-rose-600', desc: 'Sports science & health education' },
   { name: 'Japanese', slug: 'japanese', icon: '日', color: 'from-pink-500 to-fuchsia-600', desc: 'Language, kanji & Japanese culture' },
   { name: 'German', slug: 'german', icon: 'De', color: 'from-stone-500 to-zinc-700', desc: 'Language, grammar & German culture' },
+  { name: 'French', slug: 'french', icon: 'Fr', color: 'from-blue-500 to-rose-500', desc: 'Language, grammar & conversation' },
 ];
 
 export default function SubjectsPage() {

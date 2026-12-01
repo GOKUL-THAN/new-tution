@@ -43,7 +43,7 @@ export default function ForgotPasswordForm() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(26,107,90,0.06),transparent_60%)] pointer-events-none" />
         <div className="relative z-10 text-center max-w-md">
           <Link href="/" className="inline-flex items-center gap-3.5 mb-8">
-            <Image src="/logo-emblem.svg" alt="Global Minds Academy" width={56} height={45} priority className="shrink-0" />
+            <Image src="/logo-new.png" alt="Global Minds Academy" width={224} height={56} priority className="shrink-0" />
             <div className="text-left">
               <span className="font-display font-black text-2xl text-[#0E3B43] block">GLOBAL MINDS</span>
               <span className="text-[10px] uppercase tracking-widest text-[#D98A12] font-bold">BUILD SKILLS | OWN THE FUTURE</span>
@@ -63,7 +63,7 @@ export default function ForgotPasswordForm() {
       <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 bg-gray-50">
         <div className="w-full max-w-md">
           <Link href="/" className="lg:hidden flex items-center gap-2.5 mb-8">
-            <Image src="/logo-emblem.svg" alt="Global Minds Academy" width={40} height={32} priority className="shrink-0" />
+            <Image src="/logo-new.png" alt="Global Minds Academy" width={160} height={40} priority className="shrink-0" />
             <div className="text-left">
               <span className="font-display font-black text-base text-[#0E3B43] block">GLOBAL MINDS</span>
               <span className="text-[9px] uppercase tracking-widest text-[#D98A12] font-bold">BUILD SKILLS | OWN THE FUTURE</span>

@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
-import { CheckCircle2, ArrowRight, ExternalLink, GraduationCap, ShieldCheck, BookOpen } from 'lucide-react';
+import { ArrowRight, ExternalLink, GraduationCap, ShieldCheck } from 'lucide-react';
 import { getAllEducationBoards } from '@/data/education';
 
 export const metadata: Metadata = {
-  title: 'Education Boards — CBSE, ICSE, TN State Board & TN Matriculation (Classes 6–12)',
+  title: 'Education Boards — CBSE, ICSE, IB & IGCSE',
   description:
-    'Independent curriculum, syllabus, subjects, chapter learning materials, and assessments for CBSE, ICSE, Tamil Nadu State Board, and Tamil Nadu Matriculation Board for Classes 6 to 12.',
+    'View information and official links for CBSE, ICSE, IB, and IGCSE.',
 };
 
 export default function BoardsPage() {
@@ -24,13 +24,13 @@ export default function BoardsPage() {
           <div className="container-wide text-center relative z-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs font-semibold mb-4 shadow-xs">
               <ShieldCheck className="w-4 h-4 text-accent-500" />
-              Four Independent Academic Boards · Classes 6 to 12
+              Education Boards · Classes 6 to 12
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-slate-900 mb-5 tracking-tight">
               Select Your <span className="bg-gradient-to-r from-brand-700 via-brand-600 to-accent-600 bg-clip-text text-transparent">Education Board</span>
             </h1>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-6 font-medium">
-              Every education board follows its own dedicated curriculum, subjects, textbooks, and assessment schemes. Choose your board to access class-specific learning materials.
+              Choose a board to view its basic information, available classes, and official website.
             </p>
 
             {/* Quick Board Pills */}
@@ -71,7 +71,7 @@ export default function BoardsPage() {
                           {board.name}
                         </h2>
                         <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-50 text-brand-700 border border-brand-200">
-                          {board.badge}
+                          Education Board
                         </span>
                       </div>
                       <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -92,54 +92,21 @@ export default function BoardsPage() {
                   </div>
                 </div>
 
-                {/* Description & Overview */}
+                {/* Board information */}
                 <div className="py-6">
                   <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
                     {board.description}
                   </p>
 
-                  <div className="grid sm:grid-cols-2 gap-4 my-5 bg-slate-50 p-4 rounded-2xl border border-slate-200/60">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                        Examination Pattern
-                      </p>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-snug">
-                        {board.examPattern}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                        Evaluation &amp; Marking
-                      </p>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-snug">
-                        {board.markingScheme}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Features */}
-                  <div className="mt-4">
-                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-                      Distinctive Board Features
-                    </p>
-                    <div className="grid sm:grid-cols-2 gap-2.5">
-                      {board.features.map((f) => (
-                        <div key={f} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                          <span>{f}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
                 </div>
 
-                {/* Class Selection — Mandatory Navigation Requirement */}
+                {/* Available classes */}
                 <div className="pt-6 border-t border-slate-100">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-2">
                       <GraduationCap className="w-5 h-5 text-brand-600" />
                       <h3 className="font-display font-bold text-slate-900 text-base">
-                        Select Class under {board.name} (Classes 6–12)
+                        Available Classes under {board.name}
                       </h3>
                     </div>
                     <Link
@@ -180,24 +147,11 @@ export default function BoardsPage() {
         <section className="bg-slate-100/70 py-16 border-t border-slate-200/80">
           <div className="container-wide max-w-4xl text-center">
             <h2 className="text-2xl font-display font-bold text-slate-900 mb-3">
-              Rigorous Curriculum Hierarchy
+              Board Information
             </h2>
-            <p className="text-sm text-slate-600 mb-8 max-w-xl mx-auto">
-              Our academic architecture strictly enforces zero cross-mixing between boards. Each subject, syllabus unit, and assessment is verified directly against official board standards.
+            <p className="text-sm text-slate-600 max-w-xl mx-auto">
+              Use the official links on each board page for the latest information.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-semibold text-slate-700">
-              <span className="px-3 py-1.5 bg-white rounded-lg border border-slate-200 shadow-2xs">1. Select Board</span>
-              <span className="text-slate-400">→</span>
-              <span className="px-3 py-1.5 bg-white rounded-lg border border-slate-200 shadow-2xs">2. Select Class (6–12)</span>
-              <span className="text-slate-400">→</span>
-              <span className="px-3 py-1.5 bg-white rounded-lg border border-slate-200 shadow-2xs">3. Select Subject</span>
-              <span className="text-slate-400">→</span>
-              <span className="px-3 py-1.5 bg-white rounded-lg border border-slate-200 shadow-2xs">4. Subject Description</span>
-              <span className="text-slate-400">→</span>
-              <span className="px-3 py-1.5 bg-white rounded-lg border border-slate-200 shadow-2xs">5. Chapters &amp; Materials</span>
-              <span className="text-slate-400">→</span>
-              <span className="px-3 py-1.5 bg-brand-50 text-brand-700 border border-brand-200 shadow-2xs font-bold">6. Assessments</span>
-            </div>
           </div>
         </section>
       </main>

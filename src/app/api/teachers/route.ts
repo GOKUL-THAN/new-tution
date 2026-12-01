@@ -7,7 +7,12 @@ export async function GET() {
   try {
     const teachers = await prisma.teacherProfile.findMany({
       where: { showOnWebsite: true, isVerified: true },
-      include: {
+      select: {
+        id: true,
+        qualification: true,
+        specializations: true,
+        experience: true,
+        subjects: true,
         user: {
           select: {
             firstName: true,
@@ -22,6 +27,9 @@ export async function GET() {
     return NextResponse.json(teachers);
   } catch (error) {
     console.error('Teachers API error:', error);
-    return NextResponse.json([]);
+    return NextResponse.json(
+      { error: 'The teacher directory is temporarily unavailable.' },
+      { status: 503 },
+    );
   }
 }

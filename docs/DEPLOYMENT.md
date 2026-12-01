@@ -13,7 +13,8 @@ Before deploying, ensure:
 
 | Variable | Required | Notes |
 |---|---|---|
-| `DATABASE_URL` | ✅ Required | PostgreSQL connection string |
+| `DATABASE_URL` | ✅ Required | PostgreSQL runtime connection string; use Supabase's transaction pooler on Vercel |
+| `DIRECT_URL` | ✅ Required | Direct/session-pooler PostgreSQL URL used for Prisma schema operations |
 | `JWT_SECRET` | ✅ Required | Min 32 characters, random |
 | `NEXTAUTH_URL` | ✅ Required | Full public URL, e.g. `https://globalmindsacademy.com` |
 | `JWT_EXPIRY` | Optional | Default `7d` |
@@ -25,15 +26,23 @@ See [ENVIRONMENT_VARIABLES.md](ENVIRONMENT_VARIABLES.md) for the complete list i
 ## Database Setup
 
 ```bash
-# 1. Push schema (dev / first deploy)
+# First setup only: push the Prisma schema to a new database
 npx prisma db push
 
-# 2. OR run migrations (recommended for production)
-npx prisma migrate deploy
-
-# 3. Seed demo data (development only — do NOT run in production)
+# Seed demo data in development only — do NOT run in production
 npm run db:seed
 ```
+
+This repository currently has no `prisma/migrations` directory. Do not use
+`prisma migrate deploy` until migrations have been created and committed.
+Review the `Testimonial` schema changes, then run `npx prisma db push` against
+the intended database before enabling the testimonial API.
+
+The current testimonial image upload stores files under
+`public/uploads/testimonials` on the application server. This requires a
+persistent writable disk; serverless deployments such as Vercel do not provide
+durable local uploads. Configure object storage before using profile-image
+uploads in those environments.
 
 ## Build Steps
 
@@ -81,9 +90,10 @@ Configure your load balancer or uptime monitor to poll this endpoint.
 ## Vercel Deployment (Recommended)
 
 1. Connect the repository to Vercel.
-2. Set environment variables in the Vercel project settings.
+2. Set `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, and `NEXT_PUBLIC_APP_URL` in the Vercel project settings. Keep database URLs and signing secrets private.
+   For Supabase, use the transaction pooler URL with `pgbouncer=true` for `DATABASE_URL`, and a direct or session-pooler URL for `DIRECT_URL`.
 3. Vercel automatically runs `npm run build` on each push.
-4. Run `npx prisma migrate deploy` in Vercel's build command or as a post-deploy hook.
+4. For a new database, run `npx prisma db push` once from a trusted environment with the Vercel database variables configured.
 
 Example `vercel.json`:
 ```json

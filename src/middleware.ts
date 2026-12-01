@@ -7,11 +7,11 @@ import type { NextRequest } from 'next/server';
  * Strategy: check for auth_token cookie presence only (edge-compatible, no Prisma).
  * Full role-based checks are performed inside the layout server components via getCurrentUser().
  *
- * Protected prefixes: /student, /teacher, /parent, /admin
+ * Protected prefix: /admin
  * Redirect: /login?next=<original path> when cookie is absent.
  */
 
-const PROTECTED_PREFIXES = ['/student', '/teacher', '/parent', '/admin'];
+const PROTECTED_PREFIXES = ['/admin'];
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -36,9 +36,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/student/:path*',
-    '/teacher/:path*',
-    '/parent/:path*',
     '/admin/:path*',
   ],
 };

@@ -4,7 +4,7 @@ import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { GraduationCap, Mail, Lock, Eye, EyeOff, ArrowRight, Loader2, CheckCircle } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, ArrowRight, Loader2, CheckCircle } from 'lucide-react';
 
 function LoginForm() {
   const router = useRouter();
@@ -37,18 +37,11 @@ function LoginForm() {
         return;
       }
 
-      // Redirect based on role
-      const dashboardMap: Record<string, string> = {
-        STUDENT: '/student/dashboard',
-        PARENT: '/parent/dashboard',
-        TEACHER: '/teacher/dashboard',
-        MENTOR: '/teacher/dashboard',
-        CONTENT_EDITOR: '/admin',
-        ACADEMIC_ADMIN: '/admin',
-        FINANCE_ADMIN: '/admin',
-        SUPER_ADMIN: '/admin',
-      };
-      router.push(dashboardMap[data.user.role] || '/student/dashboard');
+      if (['CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'FINANCE_ADMIN', 'SUPER_ADMIN'].includes(data.user.role)) {
+        router.push('/admin');
+      } else {
+        setError('This account does not have administration access.');
+      }
     } catch {
       setError('Network error. Please check your connection.');
     } finally {
@@ -63,7 +56,7 @@ function LoginForm() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(26,107,90,0.06),transparent_60%)] pointer-events-none" />
         <div className="relative z-10 text-center max-w-md">
           <Link href="/" className="inline-flex items-center gap-3.5 mb-8">
-            <Image src="/logo-emblem.svg" alt="Global Minds Academy" width={56} height={45} priority className="shrink-0" />
+            <Image src="/logo-new.png" alt="Global Minds Academy" width={224} height={56} priority className="shrink-0" />
             <div className="text-left">
               <span className="font-display font-black text-2xl text-[#0E3B43] block">GLOBAL MINDS</span>
               <span className="text-[10px] uppercase tracking-widest text-[#D98A12] font-bold">BUILD SKILLS | OWN THE FUTURE</span>
@@ -73,8 +66,7 @@ function LoginForm() {
             Welcome Back
           </h1>
           <p className="text-slate-600 font-medium leading-relaxed">
-            Continue your learning journey. Access your courses, tests, and
-            personalised study plans.
+            Sign in to manage content, users, courses, enquiries, and academy operations.
           </p>
         </div>
       </div>
@@ -83,7 +75,7 @@ function LoginForm() {
       <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 bg-gray-50">
         <div className="w-full max-w-md">
           <Link href="/" className="lg:hidden flex items-center gap-2.5 mb-8">
-            <Image src="/logo-emblem.svg" alt="Global Minds Academy" width={40} height={32} priority className="shrink-0" />
+            <Image src="/logo-new.png" alt="Global Minds Academy" width={160} height={40} priority className="shrink-0" />
             <div className="text-left">
               <span className="font-display font-black text-base text-[#0E3B43] block">GLOBAL MINDS</span>
               <span className="text-[9px] uppercase tracking-widest text-[#D98A12] font-bold">BUILD SKILLS | OWN THE FUTURE</span>
@@ -91,7 +83,7 @@ function LoginForm() {
           </Link>
 
           <h2 className="text-2xl font-display font-bold text-gray-900 mb-2">Sign in to your account</h2>
-          <p className="text-gray-500 mb-8">Access your dashboard, courses, and more.</p>
+          <p className="text-gray-500 mb-8">Access the administration dashboard.</p>
 
           {verified === '1' && (
             <div className="flex items-center gap-2 bg-success-50 text-success-700 px-4 py-3 rounded-xl text-sm mb-6">
@@ -177,12 +169,6 @@ function LoginForm() {
             </button>
           </form>
 
-          <p className="text-sm text-gray-500 mt-6 text-center">
-            Don&apos;t have an account?{' '}
-            <Link href="/register" className="text-brand-600 font-semibold hover:text-brand-700">
-              Create one free
-            </Link>
-          </p>
         </div>
       </div>
     </div>

@@ -23,12 +23,12 @@ const createTestSchema = z.object({
   availableUntil: z.string().optional(),
 });
 
-// GET /api/tests — list published tests (students) or all tests (admin/teacher)
+// GET /api/tests — list published tests or all tests for administration
 export async function GET(request: NextRequest) {
   try {
     const user = await getCurrentUser();
     const isPrivileged =
-      user && ['TEACHER', 'MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN'].includes(user.role);
+      user && ['MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN'].includes(user.role);
 
     const { searchParams } = new URL(request.url);
     const page = Math.max(1, parseInt(searchParams.get('page') ?? '1', 10));
@@ -75,10 +75,10 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// POST /api/tests — create a test (teacher/admin)
+// POST /api/tests — create a test (admin)
 export async function POST(request: NextRequest) {
   try {
-    const user = await requireAuth(['TEACHER', 'MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN']);
+    const user = await requireAuth(['MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN']);
 
     const body = await request.json();
     const parsed = createTestSchema.safeParse(body);

@@ -85,7 +85,9 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
-                      <p className="text-sm text-gray-500">info@globalmindsacademy.com</p>
+                      <a href="mailto:info@globalmindsacademy.in" className="text-sm text-gray-500 hover:text-brand-600">
+                        info@globalmindsacademy.in
+                      </a>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -99,7 +101,7 @@ export default function ContactPage() {
                   </div>
                 </div>
                 <p className="text-xs text-gray-400">
-                  Contact details shown are configurable by administrators. Email and phone will be updated once academy operations begin.
+                  For phone support, please use the enquiry form and include a contact number.
                 </p>
               </div>
 
@@ -155,8 +157,8 @@ export default function ContactPage() {
                           <option value="CBSE">CBSE</option>
                           <option value="ICSE">ICSE</option>
                           <option value="ISC">ISC</option>
-                          <option value="TN State Board">TN State Board</option>
-                          <option value="TN Matriculation">TN Matriculation</option>
+                          <option value="IB">IB</option>
+                          <option value="IGCSE">IGCSE</option>
                         </select>
                       </div>
                     </div>

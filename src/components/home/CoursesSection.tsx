@@ -29,9 +29,9 @@ const sampleCourses = [
     color: 'from-emerald-600 to-green-500',
   },
   {
-    title: 'Class 10 Mathematics — Full Syllabus',
+    title: 'Class 10 Mathematics — Course Preview',
     slug: 'class-10-mathematics-full',
-    board: 'CBSE',
+    board: 'School Tuition',
     classRange: 'Class 10',
     subject: 'Mathematics',
     level: 'Intermediate',
@@ -43,7 +43,7 @@ const sampleCourses = [
   {
     title: 'Free Chemistry Basics — Classes 9–10',
     slug: 'free-chemistry-basics-9-10',
-    board: 'CBSE',
+    board: 'School Tuition',
     classRange: 'Class 9–10',
     subject: 'Chemistry',
     level: 'Beginner',
@@ -53,9 +53,9 @@ const sampleCourses = [
     color: 'from-accent-600 to-accent-400',
   },
   {
-    title: 'TN Class 12 Physics — Samacheer Kalvi',
-    slug: 'tn-class-12-physics',
-    board: 'TN State Board',
+    title: 'Class 12 Physics — Advanced Concepts',
+    slug: 'class-12-physics-advanced',
+    board: 'School Tuition',
     classRange: 'Class 12',
     subject: 'Physics',
     level: 'Advanced',
@@ -65,9 +65,9 @@ const sampleCourses = [
     color: 'from-violet-600 to-purple-500',
   },
   {
-    title: 'ICSE Class 9 — English Language',
-    slug: 'icse-class-9-english',
-    board: 'ICSE',
+    title: 'Class 9 English — Language Skills',
+    slug: 'class-9-english-language',
+    board: 'School Tuition',
     classRange: 'Class 9',
     subject: 'English',
     level: 'Intermediate',
@@ -88,7 +88,7 @@ export default function CoursesSection() {
               Popular <span className="gradient-text">Courses</span>
             </h2>
             <p className="section-subtitle">
-              Explore our most popular courses across boards, Classes 6–12, and competitive exams.
+              Explore courses for Classes 6–12 and competitive exams.
             </p>
           </div>
           <Link href="/courses" className="btn-secondary shrink-0">

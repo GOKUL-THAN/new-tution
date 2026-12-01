@@ -6,7 +6,8 @@ Copy `.env.example` to `.env.local` and fill in the values before running the pr
 
 | Variable | Type | Required | Example | Description |
 |---|---|---|---|---|
-| `DATABASE_URL` | string | ✅ Required | `postgresql://user:pass@localhost:5432/gma_dev` | PostgreSQL connection string. Must include database name. |
+| `DATABASE_URL` | string | ✅ Required | `postgresql://user:pass@localhost:5432/gma_dev` | PostgreSQL runtime connection string. For Supabase on Vercel, use the transaction pooler URL. |
+| `DIRECT_URL` | string | ✅ Required | `postgresql://user:pass@localhost:5432/gma_dev` | Direct or session-pooler connection used by Prisma schema operations. |
 | `JWT_SECRET` | string | ✅ Required | `change-me-use-a-long-random-secret-here-32chars` | JWT signing secret. Must be at least 32 characters. Use a cryptographically random value in production. |
 | `NEXTAUTH_URL` | string | ✅ Required | `http://localhost:3000` | The canonical public URL of the app. Used in auth callbacks and email links. Set to the production URL in production. |
 
@@ -50,6 +51,7 @@ Copy `.env.example` to `.env.local` and fill in the values before running the pr
 ```bash
 # Database
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/global_minds_academy"
+DIRECT_URL="postgresql://postgres:postgres@localhost:5432/global_minds_academy"
 
 # Auth
 JWT_SECRET="change-me-use-a-long-random-secret-here-min-32-chars"

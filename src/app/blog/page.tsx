@@ -3,161 +3,37 @@ import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { ArrowRight, Clock, Tag, BookOpen, ExternalLink } from 'lucide-react';
+import { blogPosts as posts } from '@/data/blogPosts';
 
 export const metadata: Metadata = {
   title: 'Blog — Study Tips, Exam Updates & Career Guidance | Global Minds Academy',
   description:
-    'Expert study tips, JEE/NEET exam updates, board exam strategies, career guidance, and education news from Global Minds Academy.',
+    'Study tips, JEE/NEET exam updates, board exam strategies, career guidance, and education news from Global Minds Academy.',
 };
-
-/* ── Blog posts ─────────────────────────────────────────────────────────────
-   These are original academy-authored articles. No content is copied from
-   other platforms. Inspired by Allen, Sri Chaitanya, Motion, Resonance blogs.
-   ─────────────────────────────────────────────────────────────────────────── */
-const posts = [
-  {
-    slug: 'how-to-use-error-notebook',
-    category: 'Study Strategy',
-    categoryColor: 'bg-violet-100 text-violet-700',
-    title: 'How to Build and Use an Error Notebook for JEE & NEET',
-    excerpt:
-      'An error notebook is one of the most underrated preparation tools. Learn how to set it up, what to record, and how to use it for targeted revision that actually improves your score.',
-    readTime: '6 min read',
-    date: 'October 18, 2026',
-    tags: ['JEE', 'NEET', 'Study Tips', 'Revision'],
-    featured: true,
-    color: 'from-violet-600 to-violet-800',
-    icon: '📓',
-  },
-  {
-    slug: 'jee-main-2026-preparation-plan',
-    category: 'JEE',
-    categoryColor: 'bg-blue-100 text-blue-700',
-    title: 'JEE Main 2026 — Month-by-Month Preparation Plan for Class 12 Students',
-    excerpt:
-      'A realistic, chapter-wise monthly plan from August to January. Covers Physics, Chemistry, and Mathematics with DPP targets, mock test frequency, and revision milestones.',
-    readTime: '8 min read',
-    date: 'October 15, 2026',
-    tags: ['JEE Main', 'Preparation Plan', 'Class 12'],
-    featured: true,
-    color: 'from-blue-600 to-indigo-700',
-    icon: '⚛️',
-  },
-  {
-    slug: 'neet-biology-ncert-strategy',
-    category: 'NEET',
-    categoryColor: 'bg-emerald-100 text-emerald-700',
-    title: 'NEET Biology: Why NCERT is Everything and How to Master It',
-    excerpt:
-      '95% of NEET Biology questions come directly from NCERT. Learn the line-by-line reading strategy, diagram practice method, and how to use NCERT exemplar for the remaining 5%.',
-    readTime: '7 min read',
-    date: 'October 10, 2026',
-    tags: ['NEET', 'Biology', 'NCERT', 'Strategy'],
-    featured: false,
-    color: 'from-emerald-600 to-indigo-600',
-    icon: '🩺',
-  },
-  {
-    slug: 'cbse-class-10-board-exam-tips',
-    category: 'Board Exams',
-    categoryColor: 'bg-orange-100 text-orange-700',
-    title: 'CBSE Class 10 Board Exam 2026 — Complete Preparation Strategy',
-    excerpt:
-      'How to score 90%+ in CBSE Class 10. Covers subject-wise strategy, time table for the last 3 months, important chapters, and how to attempt the paper for maximum marks.',
-    readTime: '9 min read',
-    date: 'October 5, 2026',
-    tags: ['CBSE', 'Class 10', 'Board Exam', 'Strategy'],
-    featured: false,
-    color: 'from-orange-600 to-red-600',
-    icon: '📚',
-  },
-  {
-    slug: 'tn-board-samacheer-kalvi-tips',
-    category: 'TN Board',
-    categoryColor: 'bg-amber-50 text-amber-700',
-    title: 'Tamil Nadu State Board Class 12 — Scoring 500/600 in 5 Steps',
-    excerpt:
-      'Samacheer Kalvi Class 12 requires a different strategy than CBSE. Learn chapter weighting, question patterns, and how to write answers that fetch full marks in TN board exams.',
-    readTime: '7 min read',
-    date: 'September 28, 2026',
-    tags: ['TN State Board', 'Samacheer Kalvi', 'Class 12'],
-    featured: false,
-    color: 'from-amber-500 to-orange-500',
-    icon: '🌴',
-  },
-  {
-    slug: 'time-management-competitive-exams',
-    category: 'Study Strategy',
-    categoryColor: 'bg-violet-100 text-violet-700',
-    title: 'Time Management in JEE & NEET — 5 Techniques from Toppers',
-    excerpt:
-      'How AIR toppers manage their 3-hour exam time. Covers section-switching strategy, time allocation per question type, and what to do when stuck on a difficult problem.',
-    readTime: '5 min read',
-    date: 'September 22, 2026',
-    tags: ['JEE', 'NEET', 'Time Management', 'Exam Strategy'],
-    featured: false,
-    color: 'from-rose-600 to-pink-700',
-    icon: '⏱',
-  },
-  {
-    slug: 'difference-jee-main-advanced',
-    category: 'JEE',
-    categoryColor: 'bg-blue-100 text-blue-700',
-    title: 'JEE Main vs JEE Advanced — Key Differences Students Get Wrong',
-    excerpt:
-      'Many students prepare for JEE Main and JEE Advanced the same way — and that is a critical mistake. This article explains the fundamental differences in question types, syllabus depth, and preparation approach.',
-    readTime: '6 min read',
-    date: 'September 15, 2026',
-    tags: ['JEE Main', 'JEE Advanced', 'Comparison'],
-    featured: false,
-    color: 'from-indigo-600 to-violet-700',
-    icon: '🎓',
-  },
-  {
-    slug: 'olympiad-preparation-guide',
-    category: 'Olympiads',
-    categoryColor: 'bg-amber-100 text-amber-700',
-    title: 'How to Prepare for IMO and NSO Olympiads — A Complete Guide',
-    excerpt:
-      'School Olympiads test problem-solving at a depth far beyond textbooks. Learn the preparation timeline, recommended resources, and how Olympiad training strengthens your JEE preparation.',
-    readTime: '8 min read',
-    date: 'September 8, 2026',
-    tags: ['Olympiad', 'IMO', 'NSO', 'HBCSE'],
-    featured: false,
-    color: 'from-amber-600 to-orange-700',
-    icon: '🏆',
-  },
-  {
-    slug: 'parent-guide-jee-neet-support',
-    category: 'For Parents',
-    categoryColor: 'bg-blue-100 text-blue-600',
-    title: 'Parent\'s Guide: How to Support Your JEE/NEET Aspirant',
-    excerpt:
-      'The pressure of JEE/NEET preparation affects the whole family. This guide gives parents practical, evidence-based ways to support their child without adding to the pressure.',
-    readTime: '6 min read',
-    date: 'September 1, 2026',
-    tags: ['Parents', 'JEE', 'NEET', 'Mental Health'],
-    featured: false,
-    color: 'from-blue-600 to-sky-600',
-    icon: '👨‍👩‍👧',
-  },
-];
 
 const categories = [
   { name: 'All', count: posts.length },
   { name: 'JEE', count: posts.filter(p => p.category === 'JEE').length },
   { name: 'NEET', count: posts.filter(p => p.category === 'NEET').length },
-  { name: 'Board Exams', count: posts.filter(p => p.category === 'Board Exams').length },
-  { name: 'TN Board', count: posts.filter(p => p.category === 'TN Board').length },
   { name: 'Study Strategy', count: posts.filter(p => p.category === 'Study Strategy').length },
   { name: 'Olympiads', count: posts.filter(p => p.category === 'Olympiads').length },
   { name: 'For Parents', count: posts.filter(p => p.category === 'For Parents').length },
 ];
 
-const featuredPosts = posts.filter(p => p.featured);
-const regularPosts = posts.filter(p => !p.featured);
+interface BlogPageProps {
+  searchParams: { category?: string | string[] };
+}
 
-export default function BlogPage() {
+export default function BlogPage({ searchParams }: BlogPageProps) {
+  const requestedCategory = typeof searchParams.category === 'string' ? searchParams.category : 'All';
+  const activeCategory = categories.some((category) => category.name === requestedCategory)
+    ? requestedCategory
+    : 'All';
+  const visiblePosts = activeCategory === 'All'
+    ? posts
+    : posts.filter((post) => post.category === activeCategory);
+  const featuredPosts = visiblePosts.filter((post) => post.featured);
+  const regularPosts = visiblePosts.filter((post) => !post.featured);
   return (
     <>
       <Navbar />
@@ -174,8 +50,8 @@ export default function BlogPage() {
               Academic <span className="text-blue-600">Insights &amp; Blog</span>
             </h1>
             <p className="text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-              Expert articles from our educators on JEE, NEET, board exam strategies,
-              career guidance, and effective learning techniques.
+              Practical reading on JEE, NEET, board exam strategies, career guidance,
+              and effective learning techniques.
             </p>
           </div>
         </section>
@@ -185,15 +61,21 @@ export default function BlogPage() {
           <div className="container-wide py-3">
             <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
               {categories.map((cat) => (
-                <button
+                <Link
                   key={cat.name}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors bg-gray-50 border border-gray-200 text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-600"
+                  href={cat.name === 'All' ? '/blog' : `/blog?category=${encodeURIComponent(cat.name)}`}
+                  aria-current={activeCategory === cat.name ? 'page' : undefined}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors border ${
+                    activeCategory === cat.name
+                      ? 'bg-blue-50 border-blue-400 text-blue-700'
+                      : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-blue-50 hover:border-blue-400 hover:text-blue-600'
+                  }`}
                 >
                   {cat.name}
                   <span className="bg-gray-200 text-gray-500 rounded-full px-1.5 py-0.5 text-[10px] font-bold">
                     {cat.count}
                   </span>
-                </button>
+                </Link>
               ))}
             </div>
           </div>
@@ -202,12 +84,14 @@ export default function BlogPage() {
         {/* Featured posts */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="text-lg font-display font-bold text-gray-900 mb-6">
-              Featured Articles
-            </h2>
+            {featuredPosts.length > 0 && (
+              <>
+                <h2 className="text-lg font-display font-bold text-gray-900 mb-6">
+                  Featured Articles
+                </h2>
 
-            <div className="grid md:grid-cols-2 gap-6 mb-14">
-              {featuredPosts.map((post) => (
+                <div className="grid md:grid-cols-2 gap-6 mb-14">
+                  {featuredPosts.map((post) => (
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
@@ -242,8 +126,10 @@ export default function BlogPage() {
                     </div>
                   </div>
                 </Link>
-              ))}
-            </div>
+                  ))}
+                </div>
+              </>
+            )}
 
             {/* All posts grid */}
             <h2 className="text-lg font-display font-bold text-gray-900 mb-6">
@@ -302,7 +188,7 @@ export default function BlogPage() {
                 { label: 'NTA Official Updates', url: 'https://www.nta.ac.in/', desc: 'JEE Main, NEET UG notifications' },
                 { label: 'CBSE Notices', url: 'https://www.cbse.gov.in/', desc: 'Board exam dates and circulars' },
                 { label: 'JEE Advanced Updates', url: 'https://jeeadv.ac.in/', desc: 'IIT admission notices' },
-                { label: 'TN Education News', url: 'https://www.tnschools.gov.in/', desc: 'Tamil Nadu board updates' },
+                { label: 'Cambridge International', url: 'https://www.cambridgeinternational.org/', desc: 'Official organization information' },
               ].map((r) => (
                 <a key={r.label} href={r.url} target="_blank" rel="noopener noreferrer"
                   className="bg-gray-50 border border-gray-100 rounded-2xl p-4 hover:border-blue-400 hover:shadow-sm transition-all group">
@@ -323,11 +209,10 @@ export default function BlogPage() {
         <section className="section-padding bg-gradient-to-b from-blue-50/50 via-slate-50 to-white border-t border-blue-100">
           <div className="container-wide text-center">
             <h2 className="text-2xl font-display font-black text-slate-900 mb-3">
-              Get New Articles in Your Dashboard
+              Continue Learning with an Account
             </h2>
             <p className="text-slate-600 mb-6 max-w-md mx-auto font-medium">
-              Register for a free account to get personalised article recommendations
-              based on your board, class, and exam goals.
+              Create an account to access your learner dashboard and the available learning tools.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/register" className="btn bg-blue-600 text-white hover:bg-blue-700 font-bold px-8 py-3 shadow-md shadow-blue-500/25">

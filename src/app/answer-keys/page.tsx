@@ -5,9 +5,9 @@ import Footer from '@/components/layout/Footer';
 import { Key, ExternalLink, AlertCircle, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Answer Keys & Solutions — JEE Main, NEET, CBSE, TN Board | Global Minds Academy',
+  title: 'Answer Keys & Solutions — JEE Main, NEET, CBSE, IB, IGCSE | Global Minds Academy',
   description:
-    'Download official answer keys and detailed solutions for JEE Main, JEE Advanced, NEET UG, CBSE board exams, and Tamil Nadu State Board exams.',
+    'Download official answer keys and detailed solutions for JEE Main, JEE Advanced, NEET UG, CBSE board exams, and IGCSE exams.',
 };
 
 const answerKeyExams = [
@@ -89,18 +89,18 @@ const answerKeyExams = [
     ],
   },
   {
-    exam: 'Tamil Nadu Board 2025 (SSLC & +2)',
-    sessions: ['Class 10 SSLC', 'Class 11', 'Class 12 HSC'],
-    officialUrl: 'https://www.dge.tn.gov.in/',
-    pdfNote: 'TN DGE releases answer keys and model answer sheets after board examinations at dge.tn.gov.in.',
-    color: 'bg-amber-500',
-    bg: 'bg-amber-50 border-amber-200',
-    icon: '🌴',
+    exam: 'IGCSE 2025',
+    sessions: ['Class 10', 'Class 11', 'Class 12'],
+    officialUrl: 'https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/',
+    pdfNote: 'Cambridge IGCSE resources, specimen papers, and subject information are available from Cambridge International.',
+    color: 'bg-cyan-600',
+    bg: 'bg-cyan-50 border-cyan-200',
+    icon: 'IG',
     keySteps: [
-      'Go to dge.tn.gov.in',
-      'Check "Question Papers and Keys" section',
-      'Select class and subject',
-      'Download the official key or model answers',
+      'Visit the Cambridge IGCSE subject page',
+      'Open the "Past papers and resources" section',
+      'Select the syllabus and examination series',
+      'Download the official papers and marking materials',
     ],
   },
   {
@@ -154,7 +154,7 @@ export default function AnswerKeysPage() {
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
                 Step-by-step guides to download official answer keys for JEE Main,
-                JEE Advanced, NEET UG, CBSE, Tamil Nadu Board, and more.
+                JEE Advanced, NEET UG, CBSE, IB, IGCSE, and more.
                 All links go directly to official government and institutional portals.
               </p>
             </div>
@@ -168,7 +168,7 @@ export default function AnswerKeysPage() {
               <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
               <p className="text-sm text-amber-800">
                 <strong>Official Sources:</strong> Global Minds Academy does not host answer key PDFs.
-                All keys are available directly from official portals (NTA, CBSE, TN DGE, BITS Pilani).
+                All keys are available directly from official portals (NTA, CBSE, Cambridge, BITS Pilani).
                 We provide step-by-step navigation guides. Check official sites for the latest availability.
               </p>
             </div>

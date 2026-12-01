@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Phone, Mail, GraduationCap, ClipboardList, Users } from 'lucide-react';
+import { ArrowRight, CheckCircle2, GraduationCap, ClipboardList, Users } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Admissions — Enrol at Global Minds Academy',
@@ -14,30 +14,27 @@ const steps = [
   {
     icon: ClipboardList,
     title: 'Submit an Enquiry',
-    desc: 'Fill in our online enquiry form or call us. Our counsellor will get in touch within 24 hours.',
+    desc: 'Tell us about the learner, their class, and the programme they are interested in.',
   },
   {
     icon: Users,
-    title: 'Free Counselling Session',
-    desc: 'Discuss your child\'s current level, goals, and the best programme. No obligation.',
+    title: 'Discuss Your Learning Goals',
+    desc: 'Share the learner’s goals and ask about programme details and availability.',
   },
   {
     icon: GraduationCap,
     title: 'Choose Your Programme',
-    desc: 'Select board, class, subjects, and learning format (online / offline / hybrid).',
+    desc: 'Review the available class, schedule, and learning format options.',
   },
   {
     icon: CheckCircle2,
-    title: 'Complete Enrolment',
-    desc: 'Pay fees, get login credentials, and access learning materials immediately.',
+    title: 'Create an Account',
+    desc: 'Register online to create an account and explore the available learning resources.',
   },
 ];
 
 const programmes = [
-  { name: 'CBSE School Tuition', classes: 'Classes 6–12', format: 'Online & Offline' },
-  { name: 'ICSE / ISC Tuition', classes: 'Classes 6–12', format: 'Online & Offline' },
-  { name: 'TN State Board / Samacheer', classes: 'Classes 6–12', format: 'Online & Offline' },
-  { name: 'TN Matriculation', classes: 'Classes 6–10', format: 'Online & Offline' },
+  { name: 'School Tuition', classes: 'Classes 6–12', format: 'Online & Offline' },
   { name: 'JEE Main & Advanced', classes: 'Classes 11–12 & Repeaters', format: 'Online' },
   { name: 'NEET UG Preparation', classes: 'Classes 11–12 & Repeaters', format: 'Online' },
   { name: 'Olympiad Preparation', classes: 'Classes 6–12', format: 'Online' },
@@ -55,7 +52,7 @@ export default function AdmissionsPage() {
           <div className="container-wide relative z-10 text-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-4 shadow-xs">
               <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-              Admissions Open 2025–26
+              Admissions &amp; Enrolment
             </div>
             <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 tracking-tight">
               Admissions & <span className="text-blue-600">Enrolment</span>
@@ -111,28 +108,8 @@ export default function AdmissionsPage() {
             <div className="max-w-2xl mx-auto text-center">
               <h2 className="section-title mb-3">Have Questions?</h2>
               <p className="section-subtitle mb-8">
-                Our admissions team is happy to help. Reach out by phone, email, or the contact form.
+                Use the enquiry form to ask about programme details and current availability.
               </p>
-              <div className="grid sm:grid-cols-2 gap-4 mb-8">
-                <a href="tel:+919999999999" className="card p-5 flex items-center gap-3 hover:shadow-md transition-shadow">
-                  <div className="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5 text-brand-600" />
-                  </div>
-                  <div className="text-left">
-                    <div className="text-xs text-gray-500 mb-0.5">Phone / WhatsApp</div>
-                    <div className="font-semibold text-gray-900 text-sm">+91 99999 99999</div>
-                  </div>
-                </a>
-                <a href="mailto:admissions@globalmindsacademy.in" className="card p-5 flex items-center gap-3 hover:shadow-md transition-shadow">
-                  <div className="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5 text-brand-600" />
-                  </div>
-                  <div className="text-left">
-                    <div className="text-xs text-gray-500 mb-0.5">Email</div>
-                    <div className="font-semibold text-gray-900 text-sm">admissions@globalmindsacademy.in</div>
-                  </div>
-                </a>
-              </div>
               <div className="flex flex-wrap justify-center gap-4">
                 <Link href="/contact" className="btn-primary">
                   Send an Enquiry <ArrowRight className="w-4 h-4" />

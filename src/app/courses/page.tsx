@@ -5,16 +5,8 @@ import Link from 'next/link';
 import { BookOpen, Clock, Search, Filter } from 'lucide-react';
 import { Prisma } from '@prisma/client';
 import prisma from '@/lib/db';
-import {
-  BOARD_CURRICULA,
-  getBoardClasses,
-  getBoardSubjects,
-  getBoardsOfferingSubject,
-  getClassesForSubject,
-  getCourseSubjectSlug,
-  getSubjectLabel,
-  getSubjectsForBoardClass,
-} from '@/lib/curriculum';
+import { getAllEducationBoards } from '@/data/education';
+import { getCourseSubjectSlug, getSubjectLabel } from '@/lib/subjects';
 
 export const metadata: Metadata = {
   title: 'Courses',
@@ -23,7 +15,7 @@ export const metadata: Metadata = {
 
 const boardOptions = [
   { key: 'all', label: 'All' },
-  ...BOARD_CURRICULA.map((board) => ({ key: board.slug, label: board.name })),
+  ...getAllEducationBoards().map((board) => ({ key: board.slug, label: board.name })),
 ];
 
 const courseGradients = [
@@ -61,24 +53,13 @@ export default async function CoursesPage({ searchParams }: PageProps) {
   const selectedSubject = params.subject ? params.subject.toLowerCase() : 'all';
   const selectedClass = params.class && /^\d+$/.test(params.class) ? Number(params.class) : null;
   const invalidClassFilter = params.class !== undefined && (selectedClass === null || selectedClass < 1 || selectedClass > 12);
-  const selectedBoardCurriculum = selectedBoard === 'all'
+  const selectedBoardInfo = selectedBoard === 'all'
     ? undefined
-    : BOARD_CURRICULA.find((board) => board.slug === selectedBoard);
-  const invalidCurriculumFilter = selectedBoard !== 'all' && (
-    !selectedBoardCurriculum ||
-    (selectedClass !== null && !getBoardClasses(selectedBoard).includes(selectedClass)) ||
-    (selectedSubject !== 'all' && !getBoardSubjects(selectedBoard).some((subject) => subject === selectedSubject)) ||
-    (selectedClass !== null && selectedSubject !== 'all' &&
-      !getSubjectsForBoardClass(selectedBoard, selectedClass).some((subject) => subject === selectedSubject))
-  ) || (
-    selectedBoard === 'all' && selectedSubject !== 'all' && (
-      getBoardsOfferingSubject(selectedSubject).length === 0 ||
-      (selectedClass !== null && !getClassesForSubject(selectedSubject).includes(selectedClass))
-    )
-  );
+    : getAllEducationBoards().find((board) => board.slug === selectedBoard);
+  const invalidBoardFilter = selectedBoard !== 'all' && !selectedBoardInfo;
 
   const where: Prisma.CourseWhereInput = { status: 'PUBLISHED' };
-  if (selectedBoardCurriculum) where.board = { is: { shortName: selectedBoardCurriculum.shortName } };
+  if (selectedBoardInfo) where.board = { is: { shortName: selectedBoardInfo.name } };
   if (selectedSubject !== 'all') {
     where.subject = { is: { slug: getCourseSubjectSlug(selectedSubject) } };
   }
@@ -87,7 +68,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
   let publishedCourses: CourseListing[] = [];
   let catalogueUnavailable = false;
 
-  if (!invalidClassFilter && !invalidCurriculumFilter) {
+  if (!invalidClassFilter && !invalidBoardFilter) {
     try {
       publishedCourses = await prisma.course.findMany({
         where,
@@ -101,9 +82,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
     }
   }
 
-  const filterBoardLabel = selectedBoard === 'all'
-    ? 'All boards'
-    : boardOptions.find((board) => board.key === selectedBoard)?.label ?? selectedBoard;
+  const filterBoardLabel = selectedBoard === 'all' ? 'All boards' : selectedBoardInfo?.name ?? selectedBoard;
   const filterSubjectLabel = selectedSubject === 'all' ? 'All subjects' : getSubjectLabel(selectedSubject);
   const filterClassLabel = selectedClass === null ? 'All classes' : `Class ${selectedClass}`;
 
@@ -116,7 +95,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
           <div className="container-wide text-center relative z-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-4 shadow-xs">
-              Curriculum &amp; Exam Catalogue
+              Course Catalogue
             </div>
             <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 tracking-tight">
               Course <span className="text-blue-600">Catalogue</span>
@@ -170,7 +149,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
             ) : publishedCourses.length === 0 ? (
               <div className="card p-10 text-center text-gray-600">
                 <p>No published courses match these board, class, and subject filters yet.</p>
-                <p className="mt-2 text-sm">Curriculum details remain available on the selected subject and class pages.</p>
+                <p className="mt-2 text-sm">Try changing the filters or check back later.</p>
               </div>
             ) : (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

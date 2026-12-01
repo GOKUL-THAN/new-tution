@@ -12,7 +12,7 @@ All educational content published on the platform — questions, explanations, l
 
 **Prohibited without explicit licensing:**
 
-- Copying questions or passages from NCERT textbooks, Tamil Nadu State Board textbooks, or any other official textbook.
+- Copying questions or passages from NCERT textbooks or any other official textbook.
 - Reproducing copyrighted practice questions from JEE, NEET, BITSAT, or any examination authority's question papers.
 - Copying text, diagrams, or images from competitor platforms (BYJU'S, Vedantu, Physics Wallah, etc.).
 - Reproducing copyrighted content from international platforms (Khan Academy, BBC Bitesize, etc.) without their specific license.
@@ -30,8 +30,8 @@ Information about examinations (JEE Main, JEE Advanced, NEET UG, BITSAT, CUET, e
 | NEET UG official | https://neet.nta.ac.in | Exam dates, eligibility, pattern |
 | NTA (National Testing Agency) | https://nta.ac.in | Official notifications |
 | CBSE official | https://cbse.gov.in | Syllabus references |
-| Tamil Nadu School Education | https://www.tnschools.gov.in | TN Board curriculum |
-| Samacheer Kalvi | https://www.textbooksonline.tn.gov.in | Textbook reference (titles only) |
+| International Baccalaureate | https://www.ibo.org | IB curriculum references |
+| Cambridge IGCSE | https://www.cambridgeinternational.org | IGCSE curriculum references |
 
 **Verification rule**: All examination dates, cut-offs, eligibility criteria, and syllabus information must cite the official source URL and the date it was verified. Never publish unverified figures.
 
