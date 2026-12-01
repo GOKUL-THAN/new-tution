@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
@@ -7,7 +7,7 @@ import Image from 'next/image';
 import {
   Menu, X, ChevronDown, BookOpen, FlaskConical, Award,
   GraduationCap, Trophy, Users, Globe, Clock, Target,
-  FileText as FileIcon, Landmark,
+  FileText as FileIcon, Landmark, Atom,
 } from 'lucide-react';
 
 const navigation = [
@@ -15,9 +15,11 @@ const navigation = [
   {
     label: 'Tuitions',
     children: [
-      { label: 'School Tuition', href: '/school-tuition', icon: BookOpen, desc: 'Guidance for Classes 6–12' },
+      { label: 'School Tuition', href: '/school-tuition', icon: BookOpen, desc: 'All boards · Classes 6–12' },
       { label: 'CBSE Board', href: '/boards/cbse', icon: FileIcon, desc: 'National curriculum' },
-      { label: 'ICSE Board', href: '/boards/icse', icon: FileIcon, desc: 'CISCE curriculum' },
+      { label: 'ICSE / ISC Board', href: '/boards/icse', icon: FileIcon, desc: 'CISCE curriculum' },
+      { label: 'TN State Board', href: '/boards/tn-state-board', icon: FileIcon, desc: 'Samacheer Kalvi' },
+      { label: 'TN Matriculation', href: '/boards/tn-matriculation', icon: FileIcon, desc: 'Tamil Nadu Matric' },
       { label: 'IB Board', href: '/boards/ib', icon: FileIcon, desc: 'International Baccalaureate' },
       { label: 'IGCSE Board', href: '/boards/igcse', icon: FileIcon, desc: 'Cambridge curriculum' },
     ],
@@ -54,11 +56,13 @@ const navigation = [
     label: 'Crack Exam',
     badge: 'New',
     children: [
-      { label: 'JEE Main', href: '/jee-main', icon: FlaskConical, desc: 'Engineering entrance preparation' },
-      { label: 'JEE Advanced', href: '/jee-advanced', icon: Target, desc: 'Explore the IIT entrance exam' },
-      { label: 'NEET UG', href: '/neet', icon: Award, desc: 'Medical entrance preparation' },
+      { label: 'JEE (Overview)', href: '/jee', icon: Atom, desc: 'JEE Main + Advanced pathway' },
+      { label: 'JEE Main', href: '/jee-main', icon: FlaskConical, desc: 'NITs, IIITs entrance' },
+      { label: 'JEE Advanced', href: '/jee-advanced', icon: Target, desc: 'IIT entrance exam' },
+      { label: 'NEET UG', href: '/neet', icon: Award, desc: 'MBBS / Medical entrance' },
+      { label: 'NEET PG', href: '/neet-pg', icon: Award, desc: 'MD / MS postgraduate medical' },
       { label: 'CUET UG', href: '/entrance-exams/cuet-ug', icon: BookOpen, desc: 'Central university admissions' },
-      { label: 'More Exams', href: '/entrance-exams', icon: GraduationCap, desc: 'View all government and university exams' },
+      { label: 'More Exams', href: '/entrance-exams', icon: GraduationCap, desc: 'All competitive exams' },
     ],
   },
   {

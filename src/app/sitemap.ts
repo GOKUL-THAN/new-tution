@@ -1,4 +1,4 @@
-import { MetadataRoute } from 'next';
+﻿import { MetadataRoute } from 'next';
 import prisma from '@/lib/db';
 import { blogPosts } from '@/data/blogPosts';
 
@@ -57,7 +57,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/boards/igcse`, changeFrequency: 'monthly', priority: 0.7 },
   { url: `${BASE_URL}/boards/ib`, changeFrequency: 'monthly', priority: 0.7 },
   // Board class information pages
-  ...['cbse', 'icse', 'igcse', 'ib'].flatMap((board) =>
+  ...['cbse', 'icse', 'igcse', 'ib', 'tn-state-board'].flatMap((board) =>
     Array.from({ length: 7 }, (_, index) => ({
       url: `${BASE_URL}/boards/${board}/class-${index + 6}`,
       changeFrequency: 'monthly' as const,

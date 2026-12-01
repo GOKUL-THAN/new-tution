@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
@@ -6,9 +6,8 @@ import { ArrowRight, ExternalLink, GraduationCap, ShieldCheck } from 'lucide-rea
 import { getAllEducationBoards } from '@/data/education';
 
 export const metadata: Metadata = {
-  title: 'Education Boards — CBSE, ICSE, IB & IGCSE',
-  description:
-    'View information and official links for CBSE, ICSE, IB, and IGCSE.',
+  title: 'Education Boards — CBSE, ICSE, TN State Board, IB & IGCSE',
+  description: 'View information and official links for CBSE, ICSE, TN State Board, TN Matriculation, IB, and IGCSE — all boards taught at Global Minds Academy, Perumbakkam Chennai.',
 };
 
 export default function BoardsPage() {

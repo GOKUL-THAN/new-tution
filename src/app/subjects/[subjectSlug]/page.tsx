@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
@@ -67,9 +67,57 @@ const SUBJECTS: Record<string, SubjectInfo> = {
     name: 'Hindi',
     icon: 'हिं',
     color: 'from-red-500 to-orange-600',
-    desc: 'Develop Hindi reading, writing, grammar, comprehension, and communication skills through structured lessons and practice.',
-  },
-  tamil: {
+    desc: 'Hindi language and literature for CBSE Classes 6-12 — reading, writing, grammar, comprehension, and board exam preparation in Hindi Course A and Course B.',
+    examBoards: ['CBSE Hindi Course A (Classes 9-12)', 'CBSE Hindi Course B (Classes 9-12)', 'NCERT Hindi (Classes 6-8)'],
+    certificationPath: 'CBSE Class 10 Hindi · CBSE Class 12 Hindi',
+    curriculum: [
+      {
+        level: 'Classes 6-8 — Foundation',
+        topics: [
+          'NCERT Vasant textbook — prose and poetry reading',
+          'NCERT Durva — supplementary reader with short stories',
+          'Vyakaran basics — Sangya, Sarvanam, Visheshan, Kriya (noun, pronoun, adjective, verb)',
+          'Varn Vichar — Hindi script, matras, and conjunct consonants',
+          'Patra Lekhan (letter writing) — informal letters',
+          'Anuchchhed Lekhan (paragraph writing) — 5-8 sentence paragraphs',
+          'Shabda Bhandar — antonyms, synonyms, and word meanings',
+          'Muhavare and Lokoktiyan — common idioms and proverbs',
+        ],
+      },
+      {
+        level: 'Classes 9-10 — Board Preparation',
+        topics: [
+          'NCERT Kshitij — Class 9 and 10 prose and poetry anthology',
+          'NCERT Kritika — supplementary prose reader',
+          'Gadya Khand (prose) — chapter questions, character analysis, theme',
+          'Kavya Khand (poetry) — meaning, figure of speech, poetic devices',
+          'Vyakaran — Vaky Rachna, Vaky Bhed (sentence structure and types)',
+          'Rachnatmak Lekhan — Nibandh (essay writing, 150-250 words)',
+          'Patra Lekhan — formal and informal letters',
+          'Hindi Course A vs B — scope and question paper pattern',
+          'Class 10 CBSE board paper analysis — previous year questions (5 years)',
+        ],
+      },
+      {
+        level: 'Classes 11-12 — Senior Secondary Board',
+        topics: [
+          'NCERT Aroh — Class 11 and 12 poetry and prose anthology',
+          'NCERT Vitan — supplementary reader with longer narratives',
+          'Prescribed poets — Kabir, Mirabai, Tulsi Das, Sumitranandan Pant, Mahadevi Verma',
+          'Prescribed prose writers — Premchand, Jaishankar Prasad, Harivansh Rai Bachchan',
+          'Practical Hindi Grammar — advanced Vyakaran for Class 12 paper',
+          'Prayojanmulak Hindi — applied writing: report, notice, poster, interview',
+          'Nibandh Lekhan — 300-400 word essays on current and social topics',
+          'CBSE Class 12 board exam structure — section-wise analysis and time management',
+          'Previous year papers (last 5 years) with full solutions',
+        ],
+      },
+    ],
+    officialLinks: [
+      { label: 'NCERT Hindi Textbooks (Free PDF)', url: 'https://ncert.nic.in/textbook.php' },
+      { label: 'CBSE Hindi Syllabus', url: 'https://www.cbse.gov.in/' },
+    ],
+  },  tamil: {
     name: 'Tamil',
     icon: 'த',
     color: 'from-orange-500 to-amber-600',
