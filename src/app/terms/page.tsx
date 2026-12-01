@@ -48,9 +48,7 @@ export default function TermsPage() {
               <p>We are not affiliated with any examination authority, government body, or educational board. Exam dates, patterns, and eligibility information are provided for reference and must be verified from official sources. We do not guarantee admission, scores, or results.</p>
             </section>
 
-            <div className="mt-8 p-4 bg-amber-50 rounded-xl text-amber-800 text-xs">
-              <strong>Note:</strong> These terms are a template and must be reviewed by qualified legal counsel before publication.
-            </div>
+
           </div>
         </div>
         </div>

@@ -69,6 +69,40 @@ export const EDUCATION_BOARDS: BoardInfo[] = [
     },
     classes: [6, 7, 8, 9, 10, 11, 12],
   },
+  {
+    id: 'board-tn-state',
+    slug: 'tn-state-board',
+    name: 'TN State Board',
+    fullName: 'Tamil Nadu State Board (Samacheer Kalvi)',
+    authority: 'Tamil Nadu School Education Department',
+    officialWebsite: 'https://www.tnschoolbooks.com/',
+    description: 'Tamil Nadu Samacheer Kalvi (uniform school education) board — the most widely followed board in Tamil Nadu for government and many aided schools.',
+    color: {
+      primary: '#0F4C5C',
+      gradient: 'from-teal-600 via-cyan-600 to-emerald-600',
+      accent: '#0D9488',
+      light: '#F0FDFA',
+      border: 'border-teal-200',
+    },
+    classes: [6, 7, 8, 9, 10, 11, 12],
+  },
+  {
+    id: 'board-tn-matric',
+    slug: 'tn-matriculation',
+    name: 'TN Matriculation',
+    fullName: 'Tamil Nadu Matriculation Board',
+    authority: 'Tamil Nadu Matriculation Schools Association',
+    officialWebsite: 'https://www.tnmatricboard.gov.in/',
+    description: 'Tamil Nadu Matriculation Board for private matriculation schools — covers Classes 6–10 with Tamil Nadu state-aligned syllabus.',
+    color: {
+      primary: '#78350F',
+      gradient: 'from-amber-500 via-orange-500 to-yellow-600',
+      accent: '#D97706',
+      light: '#FFFBEB',
+      border: 'border-amber-200',
+    },
+    classes: [6, 7, 8, 9, 10],
+  },
 ];
 
 export const BOARD_ALIASES: Record<string, string> = {

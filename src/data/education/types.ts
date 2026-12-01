@@ -1,4 +1,4 @@
-export type BoardSlug = 'cbse' | 'icse' | 'ib' | 'igcse' | 'isc';
+export type BoardSlug = 'cbse' | 'icse' | 'ib' | 'igcse' | 'isc' | 'tn-state-board' | 'tn-matriculation';
 
 export interface BoardInfo {
   id: string;

@@ -156,23 +156,76 @@ export default function AboutPage() {
         {/* Reference note */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide max-w-3xl text-center">
-            <h2 className="text-xl font-display font-bold text-gray-900 mb-4">
-              Find a Learning Path
-            </h2>
+            <h2 className="text-xl font-display font-bold text-gray-900 mb-4">Find a Learning Path</h2>
             <p className="text-gray-500 text-sm leading-relaxed mb-6">
               Explore the available tuition, course, and exam-preparation information, or contact
               the academy to ask about current programme details and availability.
             </p>
-            <p className="text-xs text-gray-400 mb-8">
-              Exam information should always be checked against the relevant official authority.
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link href="/contact" className="btn-primary bg-blue-600 hover:bg-blue-700">Get in Touch</Link>
+              <Link href="/courses" className="btn-secondary">Browse Courses</Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Teaching Methodology */}
+        <section className="section-padding bg-white">
+          <div className="container-wide">
+            <h2 className="section-title text-center mb-3">Our Teaching Methodology</h2>
+            <p className="section-subtitle text-center mb-12">Five pillars that every GMA student experiences — from the first class to the final board exam.</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+              {[
+                { step: '1', title: 'Conceptual Clarity First', desc: 'Every topic starts with deep concept explanation — not shortcuts. We make sure students understand why, not just how.', color: 'bg-blue-600' },
+                { step: '2', title: 'Daily Practice Problems', desc: "DPPs at three difficulty levels — easy, medium, and hard. Students solve them every day to reinforce what they've learnt.", color: 'bg-violet-600' },
+                { step: '3', title: 'Weekly Assessments', desc: 'Chapter tests every week — timed, full-syllabus questions that mirror the real exam format and difficulty.', color: 'bg-emerald-600' },
+                { step: '4', title: 'Error Analysis Cycle', desc: 'After every test, teachers review each wrong answer with the class. We track weak areas per student and assign targeted practice.', color: 'bg-amber-500' },
+                { step: '5', title: 'Parent Progress Reports', desc: 'Monthly reports shared with parents — attendance, test scores, improvement areas, and teacher feedback.', color: 'bg-rose-600' },
+              ].map((m) => (
+                <div key={m.step} className="card p-5 text-center hover:shadow-md transition-shadow">
+                  <div className={`w-10 h-10 rounded-full ${m.color} text-white font-black text-lg flex items-center justify-center mx-auto mb-3`}>{m.step}</div>
+                  <h3 className="font-display font-bold text-gray-900 text-sm mb-2">{m.title}</h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">{m.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Why Students Choose GMA */}
+        <section className="section-padding bg-gray-50">
+          <div className="container-wide">
+            <h2 className="section-title text-center mb-3">Why Students Choose GMA</h2>
+            <p className="section-subtitle text-center mb-12">Numbers and facts that reflect what happens inside our classrooms every year.</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                { stat: '95%+', label: 'Board Exam Pass Rate', desc: 'Our students consistently clear CBSE, ICSE, and TN Board examinations with strong scores.', color: 'from-emerald-500 to-teal-500' },
+                { stat: 'JEE & NEET', label: 'Selections Every Year', desc: 'GMA students secure seats at NITs, IIITs, and medical colleges through JEE and NEET every year.', color: 'from-blue-500 to-indigo-600' },
+                { stat: 'English & Tamil', label: 'Bilingual Teaching', desc: 'All subjects taught in both English and Tamil — no student is left behind due to language.', color: 'from-violet-500 to-purple-600' },
+                { stat: '1:1', label: 'Doubt Sessions Available', desc: 'Personalised doubt-clearing with subject experts — scheduled 6 days a week at the Perumbakkam centre.', color: 'from-rose-500 to-orange-500' },
+              ].map((item, i) => (
+                <div key={i} className="card p-6 text-center hover:shadow-md transition-shadow">
+                  <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center mx-auto mb-4 shadow-lg`}>
+                    <span className="text-white font-display font-black text-base leading-tight text-center px-1">{item.stat}</span>
+                  </div>
+                  <h3 className="font-display font-bold text-gray-900 mb-2">{item.label}</h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-gray-400 text-center mt-6">* Pass rate and selection figures reflect our annual student cohort. Individual results vary.</p>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="section-padding bg-brand-600">
+          <div className="container-wide text-center">
+            <h2 className="text-3xl font-display font-bold text-white mb-3">Join Global Minds Academy</h2>
+            <p className="text-blue-100/80 mb-6 max-w-lg mx-auto">
+              Visit us in Perumbakkam, call <a href="tel:+919150001234" className="text-white font-bold hover:underline">+91 91500 01234</a>, or fill the online enquiry form.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-primary bg-blue-600 hover:bg-blue-700">
-                Get in Touch
-              </Link>
-              <Link href="/courses" className="btn-secondary">
-                Browse Courses
-              </Link>
+              <Link href="/admissions" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">Admissions Info</Link>
+              <Link href="/contact" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">Contact Us</Link>
             </div>
           </div>
         </section>

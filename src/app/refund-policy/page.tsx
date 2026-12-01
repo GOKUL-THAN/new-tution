@@ -136,11 +136,7 @@ export default function RefundPolicyPage() {
               </p>
             </section>
 
-            <div className="mt-8 p-4 bg-amber-50 rounded-xl text-amber-800 text-xs">
-              <strong>Note:</strong> This refund policy is a template and must be reviewed by qualified legal
-              counsel before publication. Specific amounts and timelines should be adjusted to reflect actual
-              academy operations.
-            </div>
+
           </div>
         </article>
         </section>

@@ -53,9 +53,7 @@ export default function PrivacyPage() {
               <p>For privacy-related questions, contact our team through the enquiry form on our Contact page or email us at info@globalmindsacademy.in.</p>
             </section>
 
-            <div className="mt-8 p-4 bg-amber-50 rounded-xl text-amber-800 text-xs">
-              <strong>Note:</strong> This privacy policy is a template and must be reviewed by qualified legal counsel before publication, especially regarding child data protection under Indian law.
-            </div>
+
           </div>
         </div>
         </div>

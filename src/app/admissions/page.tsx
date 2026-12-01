@@ -162,6 +162,117 @@ export default function AdmissionsPage() {
             </div>
           </div>
         </section>
+
+        {/* Documents Required */}
+        <section className="section-padding bg-gray-50">
+          <div className="container-wide max-w-2xl mx-auto">
+            <h2 className="section-title text-center mb-3">Documents Required at Enrolment</h2>
+            <p className="section-subtitle text-center mb-8">Please bring originals and one photocopy of each when visiting the centre.</p>
+            <div className="card p-6">
+              <ul className="space-y-3">
+                {[
+                  { doc: 'Previous class mark sheet', note: 'Latest available results (Class 9, 10, 11 as applicable)' },
+                  { doc: 'School Identity Card or Transfer Certificate (TC)', note: 'TC required only if moving from another school or coaching centre' },
+                  { doc: 'Aadhaar card or Date of Birth proof', note: 'Any government-issued document acceptable' },
+                  { doc: '2 passport-size photographs', note: 'Recent, white background preferred' },
+                  { doc: 'Parent / Guardian contact details', note: 'Mobile number and WhatsApp number for progress reports' },
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-gray-900 text-sm">{item.doc}</p>
+                      <p className="text-xs text-gray-500">{item.note}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-gray-400 mt-5 border-t pt-4">
+                All documents are used for verification only and are stored securely. We do not share student data with third parties.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Batch Start Dates */}
+        <section className="section-padding bg-white">
+          <div className="container-wide max-w-3xl mx-auto">
+            <h2 className="section-title text-center mb-3">Upcoming Batch Start Dates</h2>
+            <p className="section-subtitle text-center mb-8">
+              Contact us to confirm current batch availability and seat status before enquiring.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border-collapse bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+                <thead>
+                  <tr className="bg-brand-600 text-white">
+                    <th className="text-left px-5 py-3.5 font-semibold">Batch Type</th>
+                    <th className="text-left px-5 py-3.5 font-semibold">Start Period</th>
+                    <th className="text-left px-5 py-3.5 font-semibold">Who Should Enrol</th>
+                    <th className="text-left px-5 py-3.5 font-semibold">Enquiry Window</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { batch: 'Academic Year Regular Batch', start: 'June / July', who: 'Class 6–12 (all boards), JEE Year 1, NEET Year 1', enquiry: 'May – June' },
+                    { batch: 'January Mid-Year Batch', start: 'January / February', who: 'Students joining mid-year after transfer or gap', enquiry: 'November – December' },
+                    { batch: 'Crash Course (Board Exam)', start: 'March (pre-exam)', who: 'Class 10 & 12 students for final board exam revision', enquiry: 'January – February' },
+                    { batch: 'Dropper Batch (JEE / NEET)', start: 'August', who: 'Class 12 passouts re-appearing for JEE or NEET', enquiry: 'June – July' },
+                    { batch: 'Summer Intensive', start: 'April / May', who: 'All classes — advance preparation for next academic year', enquiry: 'March – April' },
+                  ].map((row, i) => (
+                    <tr key={row.batch} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                      <td className="px-5 py-3 font-semibold text-gray-900 text-sm">{row.batch}</td>
+                      <td className="px-5 py-3 text-gray-700 text-sm">{row.start}</td>
+                      <td className="px-5 py-3 text-gray-600 text-xs">{row.who}</td>
+                      <td className="px-5 py-3 text-brand-600 font-semibold text-xs">{row.enquiry}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-gray-400 text-center mt-3">
+              * Dates are approximate and subject to change. Contact +91 91500 01234 to confirm current availability and register your interest early — batches fill quickly.
+            </p>
+          </div>
+        </section>
+
+        {/* FAQ Strip */}
+        <section className="section-padding bg-gray-50">
+          <div className="container-wide max-w-3xl mx-auto">
+            <h2 className="section-title text-center mb-8">Admissions FAQ</h2>
+            <div className="space-y-4">
+              {[
+                {
+                  q: 'Can my child join mid-year?',
+                  a: 'Yes. We accept students throughout the academic year for most classes and boards. Mid-year students receive additional catch-up support in the first two weeks to ensure they are aligned with the batch.',
+                },
+                {
+                  q: 'Is there a sibling discount?',
+                  a: 'Yes — siblings of currently enrolled students receive a 10% fee concession on the second child\'s monthly fee. Please mention this during your counselling session.',
+                },
+                {
+                  q: 'What happens if my child misses classes?',
+                  a: 'All classroom sessions are recorded and uploaded to the student portal within 24 hours. Students who miss class can watch the recording and ask questions in the next session or in a dedicated doubt period.',
+                },
+                {
+                  q: 'Is there a free trial class before I decide?',
+                  a: 'Yes — we offer one free demo class for any subject or programme. Contact us to book a slot. There is no commitment required after the demo class.',
+                },
+              ].map((faq, i) => (
+                <details key={i} className="card p-5 group">
+                  <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-gray-900 text-sm">
+                    {faq.q}
+                    <span className="ml-4 text-brand-500 shrink-0 group-open:rotate-45 transition-transform text-xl leading-none">+</span>
+                  </summary>
+                  <p className="mt-3 text-sm text-gray-600 leading-relaxed">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+            <div className="text-center mt-8">
+              <Link href="/faq" className="text-sm text-brand-600 hover:underline font-semibold">
+                See all FAQs →
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>
