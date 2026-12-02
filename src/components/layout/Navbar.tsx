@@ -16,9 +16,6 @@ const navigation = [
     children: [
       { label: 'School Tuition', href: '/school-tuition', icon: BookOpen, desc: 'All boards · Classes 6–12' },
       { label: 'CBSE Board', href: '/boards/cbse', icon: FileIcon, desc: 'National curriculum' },
-      { label: 'ICSE / ISC Board', href: '/boards/icse', icon: FileIcon, desc: 'CISCE curriculum' },
-      { label: 'TN State Board', href: '/boards/tn-state-board', icon: FileIcon, desc: 'Samacheer Kalvi' },
-      { label: 'TN Matriculation', href: '/boards/tn-matriculation', icon: FileIcon, desc: 'Tamil Nadu Matric' },
       { label: 'IB Board', href: '/boards/ib', icon: FileIcon, desc: 'International Baccalaureate' },
       { label: 'IGCSE Board', href: '/boards/igcse', icon: FileIcon, desc: 'Cambridge curriculum' },
     ],
