@@ -1,7 +1,7 @@
 /**
- * Global Minds Academy — Database Seed Script
+ * Global Minds Academy â€” Database Seed Script
  * Idempotent: safe to run multiple times (uses upsert throughout).
- * Never overwrites production data — all demo records are clearly labelled.
+ * Never overwrites production data â€” all demo records are clearly labelled.
  */
 
 import { PrismaClient } from '@prisma/client';
@@ -16,59 +16,12 @@ async function hash(password: string) {
 }
 
 async function main() {
-  console.log('🌱  Starting seed...');
+  console.log('ðŸŒ±  Starting seed...');
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // 1. BOARDS
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Boards');
-
-  await prisma.board.deleteMany({
-    where: {
-      OR: [
-        { shortName: { in: ['TN State Board', 'TN Matriculation'] } },
-        { name: { in: ['Tamil Nadu State Board', 'Tamil Nadu Matriculation'] } },
-      ],
-    },
-  });
-
-  const boardData = [
-    { name: 'CBSE', shortName: 'CBSE', description: 'Central Board of Secondary Education', sortOrder: 1 },
-    { name: 'ICSE', shortName: 'ICSE', description: 'Indian Certificate of Secondary Education (Classes 1–10)', sortOrder: 2 },
-    { name: 'ISC', shortName: 'ISC', description: 'Indian School Certificate (Classes 11–12)', sortOrder: 3 },
-    { name: 'IB', shortName: 'IB', description: 'International Baccalaureate', sortOrder: 4 },
-    { name: 'IGCSE', shortName: 'IGCSE', description: 'Cambridge International General Certificate of Secondary Education', sortOrder: 5 },
-  ];
-
-  const boards: Record<string, { id: string }> = {};
-  for (const b of boardData) {
-    const board = await prisma.board.upsert({
-      where: { shortName: b.shortName },
-      create: { ...b, isActive: true },
-      update: { name: b.name, description: b.description, sortOrder: b.sortOrder },
-    });
-    boards[b.shortName] = board;
-  }
-
-  // ──────────────────────────────────────────────────────────────────────────
-  // 2. CLASSES (1–12)
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Classes');
-
-  const classes: Record<number, { id: string }> = {};
-  for (let num = 1; num <= 12; num++) {
-    const cls = await prisma.class.upsert({
-      where: { number: num },
-      create: { name: `Class ${num}`, number: num, isActive: true, sortOrder: num },
-      update: { name: `Class ${num}`, isActive: true, sortOrder: num },
-    });
-    classes[num] = cls;
-  }
-
-  // ──────────────────────────────────────────────────────────────────────────
-  // 3. SUBJECTS
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Subjects');
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // 1. SUBJECTS
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  console.log('  â†’ Subjects');
 
   const subjectData = [
     { name: 'Mathematics', slug: 'mathematics', iconName: 'calculator', color: '#2563eb', sortOrder: 1 },
@@ -101,108 +54,10 @@ async function main() {
     subjects[s.slug] = subject;
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // 4. BOARD–CLASS MAPPINGS
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Board–Class mappings');
-
-  const boardClassMappings: { boardShort: string; classNums: number[] }[] = [
-    { boardShort: 'CBSE', classNums: [1,2,3,4,5,6,7,8,9,10,11,12] },
-    { boardShort: 'ICSE', classNums: [1,2,3,4,5,6,7,8,9,10] },
-    { boardShort: 'ISC', classNums: [11,12] },
-    { boardShort: 'IB', classNums: [6,7,8,9,10,11,12] },
-    { boardShort: 'IGCSE', classNums: [6,7,8,9,10,11,12] },
-  ];
-
-  for (const { boardShort, classNums } of boardClassMappings) {
-    const board = boards[boardShort];
-    if (!board) continue;
-    for (const num of classNums) {
-      const cls = classes[num];
-      if (!cls) continue;
-      await prisma.boardClass.upsert({
-        where: { boardId_classId: { boardId: board.id, classId: cls.id } },
-        create: { boardId: board.id, classId: cls.id },
-        update: {},
-      });
-    }
-  }
-
-  // ──────────────────────────────────────────────────────────────────────────
-  // 5. BOARD–SUBJECT MAPPINGS
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Board–Subject mappings');
-
-  const commonSubjects = ['mathematics', 'physics', 'chemistry', 'biology', 'english', 'computer-science'];
-  const allBoardSlugs = Object.keys(boards);
-
-  for (const boardShort of allBoardSlugs) {
-    const board = boards[boardShort];
-    for (const slug of commonSubjects) {
-      const subject = subjects[slug];
-      if (!subject) continue;
-      await prisma.boardSubject.upsert({
-        where: { boardId_subjectId: { boardId: board.id, subjectId: subject.id } },
-        create: { boardId: board.id, subjectId: subject.id },
-        update: {},
-      }).catch(() => {});
-    }
-  }
-
-  // ──────────────────────────────────────────────────────────────────────────
-  // 6. CLASS–SUBJECT MAPPINGS (representative — not exhaustive)
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Class–Subject mappings');
-
-  // Lower classes (1-5): English, Mathematics, Science, Social Studies, EVS
-  const lowerClassSubjects = ['mathematics', 'english', 'science', 'social-science', 'environmental-studies'];
-  for (let num = 1; num <= 5; num++) {
-    for (const slug of lowerClassSubjects) {
-      const subject = subjects[slug];
-      const cls = classes[num];
-      if (!subject || !cls) continue;
-      await prisma.classSubject.upsert({
-        where: { classId_subjectId: { classId: cls.id, subjectId: subject.id } },
-        create: { classId: cls.id, subjectId: subject.id },
-        update: {},
-      }).catch(() => {});
-    }
-  }
-
-  // Middle classes (6-10): Maths, Science, Social Science, English, Hindi/Tamil
-  const middleClassSubjects = ['mathematics', 'science', 'social-science', 'english', 'hindi', 'tamil'];
-  for (let num = 6; num <= 10; num++) {
-    for (const slug of middleClassSubjects) {
-      const subject = subjects[slug];
-      const cls = classes[num];
-      if (!subject || !cls) continue;
-      await prisma.classSubject.upsert({
-        where: { classId_subjectId: { classId: cls.id, subjectId: subject.id } },
-        create: { classId: cls.id, subjectId: subject.id },
-        update: {},
-      }).catch(() => {});
-    }
-  }
-
-  // Senior classes (11-12): Physics, Chemistry, Biology, Maths, CS, Economics, Accountancy
-  const seniorClassSubjects = ['mathematics', 'physics', 'chemistry', 'biology', 'computer-science', 'economics', 'accountancy', 'business-studies', 'statistics'];
-  for (let num = 11; num <= 12; num++) {
-    for (const slug of seniorClassSubjects) {
-      const subject = subjects[slug];
-      const cls = classes[num];
-      if (!subject || !cls) continue;
-      await prisma.classSubject.upsert({
-        where: { classId_subjectId: { classId: cls.id, subjectId: subject.id } },
-        create: { classId: cls.id, subjectId: subject.id },
-        update: {},
-      }).catch(() => {});
-    }
-  }
-
-  // ──────────────────────────────────────────────────────────────────────────
-  // 7. CHAPTERS (sample data for key subjects)
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Chapters');
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // 2. CHAPTERS (sample data for key subjects)
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  console.log('  â†’ Chapters');
 
   const chapterData: { subjectSlug: string; chapters: { name: string; number: number }[] }[] = [
     {
@@ -280,10 +135,10 @@ async function main() {
     }
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
-  // 8. DEMO USERS
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Demo users');
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // 3. DEMO USERS
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  console.log('  â†’ Demo users');
 
   const demoPassword = await hash('Demo@1234');
 
@@ -308,14 +163,12 @@ async function main() {
     where: { userId: studentUser.id },
     create: {
       userId: studentUser.id,
-      boardId: boards['CBSE'].id,
-      classId: classes[11].id,
       stream: 'Science',
       city: 'Chennai',
       state: 'Tamil Nadu',
       academicYear: '2025-26',
     },
-    update: { boardId: boards['CBSE'].id, classId: classes[11].id },
+    update: { stream: 'Science' },
   });
 
   // Teacher
@@ -340,7 +193,7 @@ async function main() {
     create: {
       userId: teacherUser.id,
       qualification: 'M.Sc. Physics, B.Ed.',
-      experience: '8 years — JEE/NEET Physics coaching',
+      experience: '8 years â€” JEE/NEET Physics coaching',
       specializations: ['Mechanics', 'Electromagnetism', 'Optics'],
       subjects: ['Physics', 'Mathematics'],
       isVerified: true,
@@ -400,21 +253,47 @@ async function main() {
     });
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // 9. SAMPLE COURSES
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Courses');
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  console.log('  â†’ Courses');
 
   const teacherProfile = await prisma.teacherProfile.findUnique({ where: { userId: teacherUser.id } });
 
+  const removedCourseSlugs = [
+    'class-10-mathematics-full',
+    'free-chemistry-basics-9-10',
+    'tn-class-12-physics',
+  ];
+  await prisma.enrolment.deleteMany({
+    where: { course: { slug: { in: removedCourseSlugs } } },
+  });
+  await prisma.course.deleteMany({
+    where: { slug: { in: removedCourseSlugs } },
+  });
+  await prisma.test.deleteMany({ where: { slug: 'class-10-maths-chapter-drill' } });
+  await prisma.test.deleteMany({ where: { testType: 'BOARD_EXAM_PRACTICE' } });
+  await prisma.enquiry.deleteMany({
+    where: {
+      OR: [
+        { referenceNo: 'ENQ-DEMO-002' },
+        { interest: { equals: 'School Tuition', mode: 'insensitive' } },
+      ],
+    },
+  });
+  await prisma.testimonial.deleteMany({
+    where: { categories: { hasSome: ['CBSE', 'ICSE', 'TN State Board', 'Classes 6-12'] } },
+  });
+  await prisma.examCatalogue.deleteMany({
+    where: { category: { equals: 'SCHOLARSHIP', mode: 'insensitive' } },
+  });
+
   const courseData = [
     {
-      title: 'JEE Main Physics — Complete Course',
+      title: 'JEE Main Physics â€” Complete Course',
       slug: 'jee-main-physics-complete',
-      description: 'Comprehensive Physics preparation for JEE Main covering all NCERT topics with practice problems, mock tests, and concept videos.',
+      description: 'Comprehensive Physics preparation for JEE Main with practice problems, mock tests, and concept videos.',
       shortDescription: 'Complete JEE Main Physics from basics to advanced level.',
-      boardId: boards['CBSE'].id,
-      classId: classes[12].id,
       subjectId: subjects['physics'].id,
       examCategory: 'JEE_MAIN',
       price: 299900,
@@ -423,12 +302,10 @@ async function main() {
       publishedAt: new Date(),
     },
     {
-      title: 'NEET Biology — Cell Biology & Genetics',
+      title: 'NEET Biology â€” Cell Biology & Genetics',
       slug: 'neet-biology-cell-genetics',
       description: 'Deep dive into Cell Biology, Genetics, and Molecular Biology for NEET UG aspirants.',
       shortDescription: 'Cell Biology, Genetics, and Molecular Biology for NEET.',
-      boardId: boards['CBSE'].id,
-      classId: classes[12].id,
       subjectId: subjects['biology'].id,
       examCategory: 'NEET',
       price: 249900,
@@ -437,40 +314,10 @@ async function main() {
       publishedAt: new Date(),
     },
     {
-      title: 'Class 10 Mathematics — Full Syllabus',
-      slug: 'class-10-mathematics-full',
-      description: 'Complete Class 10 Mathematics covering all chapters with solved examples, practice exercises, and previous year questions.',
-      shortDescription: 'Full Class 10 Maths syllabus with practice and tests.',
-      boardId: boards['CBSE'].id,
-      classId: classes[10].id,
-      subjectId: subjects['mathematics'].id,
-      examCategory: null,
-      price: 149900,
-      isFree: false,
-      status: 'PUBLISHED' as const,
-      publishedAt: new Date(),
-    },
-    {
-      title: 'Free Chemistry Basics — Classes 9–10',
-      slug: 'free-chemistry-basics-9-10',
-      description: 'Introduction to Chemistry for Class 9 and 10 students. Covers atomic structure, chemical reactions, and periodic table basics. Free access.',
-      shortDescription: 'Free introduction to Chemistry for Classes 9–10.',
-      boardId: boards['CBSE'].id,
-      classId: classes[9].id,
-      subjectId: subjects['chemistry'].id,
-      examCategory: null,
-      price: 0,
-      isFree: true,
-      status: 'PUBLISHED' as const,
-      publishedAt: new Date(),
-    },
-    {
       title: 'BITSAT Complete Preparation',
       slug: 'bitsat-complete-preparation',
       description: 'Exam-focused preparation for BITSAT covering PCM, English proficiency, and logical reasoning with timed speed practice.',
       shortDescription: 'Complete BITSAT preparation with speed and accuracy drills.',
-      boardId: boards['CBSE'].id,
-      classId: classes[12].id,
       subjectId: subjects['mathematics'].id,
       examCategory: 'BITSAT',
       price: 299900,
@@ -483,8 +330,6 @@ async function main() {
       slug: 'cuet-ug-domain-general-test',
       description: 'Domain-subject preparation and General Test practice for CUET UG, including English, quantitative aptitude, reasoning, and GK.',
       shortDescription: 'Domain and General Test preparation for CUET UG.',
-      boardId: boards['CBSE'].id,
-      classId: classes[12].id,
       subjectId: subjects['english'].id,
       examCategory: 'CUET',
       price: 199900,
@@ -497,8 +342,6 @@ async function main() {
       slug: 'clat-law-entrance-foundation',
       description: 'Comprehension-based CLAT preparation covering English, current affairs, legal reasoning, logical reasoning, and quantitative techniques.',
       shortDescription: 'CLAT foundation course for aspiring law students.',
-      boardId: boards['CBSE'].id,
-      classId: classes[12].id,
       subjectId: subjects['english'].id,
       examCategory: 'CLAT',
       price: 249900,
@@ -511,8 +354,6 @@ async function main() {
       slug: 'nda-mathematics-general-ability',
       description: 'UPSC NDA preparation for Mathematics and General Ability Test with chapter practice, timed mocks, and revision plans.',
       shortDescription: 'Complete NDA written-exam preparation.',
-      boardId: boards['CBSE'].id,
-      classId: classes[12].id,
       subjectId: subjects['mathematics'].id,
       examCategory: 'NDA',
       price: 299900,
@@ -525,8 +366,6 @@ async function main() {
       slug: 'gate-engineering-aptitude-core',
       description: 'GATE preparation covering Engineering Mathematics, General Aptitude, and core discipline concepts with topic tests and mock exams.',
       shortDescription: 'GATE preparation for engineering postgraduate admissions.',
-      boardId: boards['CBSE'].id,
-      classId: classes[12].id,
       subjectId: subjects['mathematics'].id,
       examCategory: 'GATE',
       price: 349900,
@@ -539,8 +378,6 @@ async function main() {
       slug: 'ssc-government-exam-foundation',
       description: 'SSC CGL and CHSL preparation covering quantitative aptitude, reasoning, English, and general awareness.',
       shortDescription: 'Foundation preparation for SSC government examinations.',
-      boardId: boards['CBSE'].id,
-      classId: classes[12].id,
       subjectId: subjects['mathematics'].id,
       examCategory: 'SSC',
       price: 199900,
@@ -553,8 +390,6 @@ async function main() {
       slug: 'ibps-banking-entrance-preparation',
       description: 'IBPS PO and Clerk preparation with reasoning, quantitative aptitude, English, computer awareness, and speed mock tests.',
       shortDescription: 'Complete IBPS banking examination preparation.',
-      boardId: boards['CBSE'].id,
-      classId: classes[12].id,
       subjectId: subjects['mathematics'].id,
       examCategory: 'IBPS',
       price: 249900,
@@ -567,8 +402,6 @@ async function main() {
       slug: 'upsc-civil-services-foundation',
       description: 'UPSC CSE foundation preparation covering General Studies, CSAT, current affairs, optional subjects, and answer writing.',
       shortDescription: 'Foundation course for UPSC Civil Services Examination.',
-      boardId: boards['CBSE'].id,
-      classId: classes[12].id,
       subjectId: subjects['social-science'].id,
       examCategory: 'UPSC_CSE',
       price: 499900,
@@ -581,8 +414,6 @@ async function main() {
       slug: 'rrb-ntpc-railway-preparation',
       description: 'RRB NTPC preparation covering mathematics, general intelligence, reasoning, general awareness, and current affairs.',
       shortDescription: 'Complete RRB NTPC railway recruitment preparation.',
-      boardId: boards['CBSE'].id,
-      classId: classes[12].id,
       subjectId: subjects['mathematics'].id,
       examCategory: 'RRB_NTPC',
       price: 199900,
@@ -612,10 +443,10 @@ async function main() {
     });
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // 10. EXAM CATALOGUE
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Exam catalogue');
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  console.log('  â†’ Exam catalogue');
 
   const examData = [
     {
@@ -625,9 +456,9 @@ async function main() {
       category: 'ENGINEERING',
       conductingAuth: 'National Testing Agency (NTA)',
       officialWebsite: 'https://jeemain.nta.nic.in/',
-      description: 'Joint Entrance Examination (Main) — gateway to NITs, IIITs, and other CFTIs. Also eligibility test for JEE Advanced.',
-      eligibility: 'Passed or appearing in Class 12 with Physics and Mathematics. Verify current eligibility from NTA notification.',
-      examPattern: 'Paper 1: 90 questions (Physics, Chemistry, Maths) — 75 to be attempted. 300 marks. 3 hours. MCQ + Numerical types.',
+      description: 'Joint Entrance Examination (Main) â€” gateway to NITs, IIITs, and other CFTIs. Also eligibility test for JEE Advanced.',
+      eligibility: 'Passed or appearing for a qualifying examination with Physics and Mathematics. Verify current eligibility from NTA notification.',
+      examPattern: 'Paper 1: 90 questions (Physics, Chemistry, Maths) â€” 75 to be attempted. 300 marks. 3 hours. MCQ + Numerical types.',
       status: 'UPCOMING',
       sortOrder: 1,
     },
@@ -639,7 +470,7 @@ async function main() {
       conductingAuth: 'One of the IITs (rotational basis)',
       officialWebsite: 'https://jeeadv.ac.in/',
       description: 'The qualifying examination for admission to IITs. Only top ~2.5 lakh JEE Main qualifiers are eligible.',
-      eligibility: 'Must qualify JEE Main. Additional criteria apply — verify from official JEE Advanced brochure.',
+      eligibility: 'Must qualify JEE Main. Additional criteria apply â€” verify from official JEE Advanced brochure.',
       examPattern: 'Two papers (Paper 1 and Paper 2), each 3 hours. Physics, Chemistry, Mathematics. Mixed question types. Pattern varies each year.',
       status: 'UPCOMING',
       sortOrder: 2,
@@ -651,9 +482,9 @@ async function main() {
       category: 'MEDICAL',
       conductingAuth: 'National Testing Agency (NTA)',
       officialWebsite: 'https://neet.nta.nic.in/',
-      description: 'National Eligibility cum Entrance Test (Undergraduate) — single entrance for MBBS, BDS, AYUSH, Nursing, and Veterinary courses.',
-      eligibility: 'Passed or appearing in Class 12 with Physics, Chemistry, and Biology. Verify current eligibility from official NTA notification.',
-      examPattern: '180 questions. Physics (45), Chemistry (45), Biology (90). 720 marks. 3 hours 20 minutes. +4 for correct, –1 for wrong.',
+      description: 'National Eligibility cum Entrance Test (Undergraduate) â€” single entrance for MBBS, BDS, AYUSH, Nursing, and Veterinary courses.',
+      eligibility: 'Passed or appearing for a qualifying examination with Physics, Chemistry, and Biology. Verify current eligibility from official NTA notification.',
+      examPattern: '180 questions. Physics (45), Chemistry (45), Biology (90). 720 marks. 3 hours 20 minutes. +4 for correct, â€“1 for wrong.',
       status: 'UPCOMING',
       sortOrder: 3,
     },
@@ -665,7 +496,7 @@ async function main() {
       conductingAuth: 'Birla Institute of Technology and Science (BITS)',
       officialWebsite: 'https://www.bitsadmission.com/',
       description: 'BITS Admission Test for admission to BITS Pilani, Goa, and Hyderabad campuses.',
-      eligibility: 'Minimum 75% in PCM in Class 12 (or equivalent). Verify from official notification.',
+      eligibility: 'Minimum 75% aggregate in PCM (or equivalent). Verify from official notification.',
       examPattern: '130 questions. Physics (30), Chemistry (30), Mathematics (40), English (15), Logical Reasoning (15). 390 marks. 3 hours. Computer-based.',
       status: 'UPCOMING',
       sortOrder: 4,
@@ -678,7 +509,7 @@ async function main() {
       conductingAuth: 'VIT University',
       officialWebsite: 'https://viteee.vit.ac.in/',
       description: 'VIT Engineering Entrance Exam for admission to VIT campuses across India.',
-      eligibility: 'Minimum 60% aggregate in Physics, Chemistry, and Mathematics/Biology in Class 12. Verify from official VIT notification.',
+      eligibility: 'Minimum 60% aggregate in Physics, Chemistry, and Mathematics/Biology. Verify from official VIT notification.',
       examPattern: '125 questions. Physics (35), Chemistry (35), Mathematics or Biology (40), English & Aptitude (15). Computer-based. 2.5 hours.',
       status: 'UPCOMING',
       sortOrder: 5,
@@ -691,7 +522,7 @@ async function main() {
       conductingAuth: 'National Testing Agency (NTA)',
       officialWebsite: 'https://cuet.samarth.ac.in/',
       description: 'Common University Entrance Test for undergraduate admissions to central universities and participating institutions.',
-      eligibility: 'Class 12 pass or appearing. Eligibility varies by university and programme.',
+      eligibility: 'Qualifying examination requirements vary by university and programme.',
       examPattern: 'Section IA/IB (Languages), Section II (Domain subjects), Section III (General Test). Computer-based.',
       status: 'UPCOMING',
       sortOrder: 6,
@@ -704,7 +535,7 @@ async function main() {
       conductingAuth: 'Union Public Service Commission (UPSC)',
       officialWebsite: 'https://www.upsc.gov.in/',
       description: 'National Defence Academy and Naval Academy Examination for admission to the Army, Navy, and Air Force wings of NDA.',
-      eligibility: 'Males and females who are unmarried, aged 16.5–19.5 years. Class 12 pass or appearing. Verify from official UPSC notification.',
+      eligibility: 'Unmarried candidates aged 16.5â€“19.5 years. Verify qualification requirements from the official UPSC notification.',
       examPattern: 'Mathematics (120 questions, 300 marks) and General Ability Test (150 questions, 600 marks). 2.5 hours each paper.',
       status: 'UPCOMING',
       sortOrder: 7,
@@ -717,7 +548,7 @@ async function main() {
       conductingAuth: 'SRM Institute of Science and Technology',
       officialWebsite: 'https://www.srmist.edu.in/admission-india/',
       description: 'Online engineering entrance examination for programmes at SRMIST campuses.',
-      eligibility: 'Class 12 pass or appearing with Physics, Mathematics, and Chemistry or Biology as applicable.',
+      eligibility: 'Qualifying examination requirements include relevant science subjects. Verify from the official notification.',
       examPattern: 'Computer-based test covering Physics, Chemistry, Mathematics/Biology, English, and Aptitude.',
       status: 'UPCOMING',
       sortOrder: 8,
@@ -730,7 +561,7 @@ async function main() {
       conductingAuth: 'Council of Architecture',
       officialWebsite: 'https://nata.in/',
       description: 'National Aptitude Test in Architecture for admission to approved architecture programmes.',
-      eligibility: 'Class 12 pass or appearing; subject and score rules apply. Verify the latest Council of Architecture notification.',
+      eligibility: 'Subject and score requirements apply. Verify the latest Council of Architecture notification.',
       examPattern: 'Aptitude test covering drawing, visual perception, mathematical reasoning, general aptitude, and logical reasoning.',
       status: 'UPCOMING',
       sortOrder: 9,
@@ -743,7 +574,7 @@ async function main() {
       conductingAuth: 'IISER admission authorities',
       officialWebsite: 'https://iiseradmission.in/',
       description: 'Joint entrance test for BS-MS and integrated science programmes at IISERs.',
-      eligibility: 'Meet the KVPY, JEE Advanced, or IAT channel criteria and Class 12 science subject requirements.',
+      eligibility: 'Meet the KVPY, JEE Advanced, or IAT channel criteria and applicable science subject requirements.',
       examPattern: 'Computer-based test in Biology, Chemistry, Mathematics, and Physics.',
       status: 'UPCOMING',
       sortOrder: 10,
@@ -756,7 +587,7 @@ async function main() {
       conductingAuth: 'Consortium of National Law Universities',
       officialWebsite: 'https://consortiumofnlus.ac.in/',
       description: 'Common Law Admission Test for undergraduate and postgraduate law programmes at participating National Law Universities.',
-      eligibility: 'Class 12 pass or appearing for UG; an undergraduate law degree for PG eligibility. Age restrictions may differ.',
+      eligibility: 'Qualifying examination for undergraduate entry or an undergraduate law degree for postgraduate eligibility. Age restrictions may differ.',
       examPattern: 'Comprehension-based sections: English, Current Affairs, Legal Reasoning, Logical Reasoning, and Quantitative Techniques.',
       status: 'UPCOMING',
       sortOrder: 11,
@@ -769,7 +600,7 @@ async function main() {
       conductingAuth: 'National Testing Agency (NTA)',
       officialWebsite: 'https://nchmjee.nta.nic.in/',
       description: 'Joint entrance test for B.Sc. Hospitality and Hotel Administration and related hospitality programmes.',
-      eligibility: 'Class 12 pass or appearing, subject to the latest NTA eligibility conditions.',
+      eligibility: 'Subject to the latest NTA eligibility conditions.',
       examPattern: 'Numerical ability, reasoning, general knowledge, English, and aptitude for service sector.',
       status: 'UPCOMING',
       sortOrder: 12,
@@ -834,7 +665,7 @@ async function main() {
       conductingAuth: 'NTA and IITs',
       officialWebsite: 'https://jeemain.nta.nic.in/',
       description: 'Joint engineering entrance pathway covering JEE Main and JEE Advanced preparation.',
-      eligibility: 'Class 12 pass or appearing with Physics and Mathematics; JEE Advanced has additional Main qualification and attempt rules.',
+      eligibility: 'Requires Physics and Mathematics; JEE Advanced has additional Main qualification and attempt rules.',
       examPattern: 'Physics, Chemistry, and Mathematics across JEE Main and JEE Advanced formats.',
       status: 'UPCOMING',
       sortOrder: 17,
@@ -847,7 +678,7 @@ async function main() {
       conductingAuth: 'National Testing Agency and state authorities',
       officialWebsite: 'https://neet.nta.nic.in/',
       description: 'Medical and allied-health entrance preparation, with NEET UG as the principal national pathway.',
-      eligibility: 'Class 12 pass or appearing with Physics, Chemistry, and Biology or Biotechnology, subject to current rules.',
+      eligibility: 'Requires Physics, Chemistry, and Biology or Biotechnology, subject to current rules.',
       examPattern: 'Physics, Chemistry, and Biology; specific pattern depends on the selected medical entrance examination.',
       status: 'UPCOMING',
       sortOrder: 18,
@@ -938,7 +769,7 @@ async function main() {
       conductingAuth: 'Railway Recruitment Boards',
       officialWebsite: 'https://www.rrbcdg.gov.in/',
       description: 'Recruitment examination for non-technical popular category posts in Indian Railways.',
-      eligibility: 'Class 12 or graduation, depending on the selected post. Age and qualification rules vary.',
+      eligibility: 'Secondary or higher education, depending on the selected post. Age and qualification rules vary.',
       examPattern: 'Computer-based tests cover mathematics, general intelligence and reasoning, and general awareness.',
       status: 'UPCOMING',
       sortOrder: 25,
@@ -984,15 +815,20 @@ async function main() {
         name: exam.name,
         conductingAuth: exam.conductingAuth,
         officialWebsite: exam.officialWebsite,
+        description: exam.description,
+        eligibility: exam.eligibility,
+        examPattern: exam.examPattern,
         status: exam.status,
+        lastVerified: new Date(),
+        isActive: true,
       },
     });
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // 11. SAMPLE ENQUIRIES
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Sample enquiries');
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  console.log('  â†’ Sample enquiries');
 
   const enquiryData = [
     {
@@ -1000,25 +836,10 @@ async function main() {
       name: 'Kavitha Ramesh',
       email: 'kavitha.demo@example.com',
       phone: '9876500001',
-      studentClass: 'Class 11',
-      board: 'CBSE',
       interest: 'JEE Main & Advanced',
       learningFormat: 'Online',
-      message: 'My son is in Class 11 CBSE PCM. Looking for JEE coaching with online classes.',
+      message: 'Looking for JEE coaching with online classes.',
       status: 'NEW',
-      consentGiven: true,
-    },
-    {
-      referenceNo: 'ENQ-DEMO-002',
-      name: 'Suresh Kumar',
-      email: 'suresh.demo@example.com',
-      phone: '9876500002',
-      studentClass: 'Class 10',
-      board: 'IGCSE',
-      interest: 'School Tuition — Maths & Science',
-      learningFormat: 'Offline',
-      message: 'My daughter needs tuition for Class 10 Maths and Science for board exams.',
-      status: 'CONTACTED',
       consentGiven: true,
     },
     {
@@ -1026,11 +847,9 @@ async function main() {
       name: 'Deepa Nair',
       email: 'deepa.demo@example.com',
       phone: '9876500003',
-      studentClass: 'Class 12',
-      board: 'CBSE',
       interest: 'NEET UG Preparation',
       learningFormat: 'Hybrid',
-      message: 'Looking for NEET Biology and Chemistry coaching for Class 12.',
+      message: 'Looking for NEET Biology and Chemistry coaching.',
       status: 'ENROLLED',
       consentGiven: true,
     },
@@ -1044,10 +863,10 @@ async function main() {
     });
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // 12. SAMPLE QUESTIONS (question bank)
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Sample questions');
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  console.log('  â†’ Sample questions');
 
   const physicsSubject = subjects['physics'];
   const mathsSubject = subjects['mathematics'];
@@ -1057,13 +876,13 @@ async function main() {
       where: { id: 'demo-q-physics-001' },
       create: {
         id: 'demo-q-physics-001',
-        text: 'A body is thrown vertically upward with a velocity of 20 m/s. What is the maximum height reached? (Take g = 10 m/s²)',
+        text: 'A body is thrown vertically upward with a velocity of 20 m/s. What is the maximum height reached? (Take g = 10 m/sÂ²)',
         type: 'SINGLE_MCQ',
         subjectId: physicsSubject.id,
         difficulty: 'MEDIUM',
         marks: 4,
         negativeMarks: 1,
-        explanation: 'Using v² = u² – 2gh. At maximum height v = 0. So h = u²/2g = (20)²/(2×10) = 400/20 = 20 m.',
+        explanation: 'Using vÂ² = uÂ² â€“ 2gh. At maximum height v = 0. So h = uÂ²/2g = (20)Â²/(2Ã—10) = 400/20 = 20 m.',
         authorId: adminUser.id,
         isPublished: true,
         isReviewed: true,
@@ -1088,13 +907,13 @@ async function main() {
       where: { id: 'demo-q-maths-001' },
       create: {
         id: 'demo-q-maths-001',
-        text: 'If A = {1, 2, 3} and B = {2, 3, 4}, find n(A ∪ B).',
+        text: 'If A = {1, 2, 3} and B = {2, 3, 4}, find n(A âˆª B).',
         type: 'SINGLE_MCQ',
         subjectId: mathsSubject.id,
         difficulty: 'EASY',
         marks: 2,
         negativeMarks: 0.5,
-        explanation: 'A ∪ B = {1, 2, 3, 4}. So n(A ∪ B) = 4. Using formula: n(A∪B) = n(A) + n(B) – n(A∩B) = 3 + 3 – 2 = 4.',
+        explanation: 'A âˆª B = {1, 2, 3, 4}. So n(A âˆª B) = 4. Using formula: n(AâˆªB) = n(A) + n(B) â€“ n(Aâˆ©B) = 3 + 3 â€“ 2 = 4.',
         authorId: adminUser.id,
         isPublished: true,
         isReviewed: true,
@@ -1114,24 +933,15 @@ async function main() {
     });
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // 13. DEMO ENROLMENT (student in free course)
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Demo enrolment');
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  console.log('  â†’ Demo enrolment');
 
-  const freeCourse = await prisma.course.findUnique({ where: { slug: 'free-chemistry-basics-9-10' } });
-  if (freeCourse) {
-    await prisma.enrolment.upsert({
-      where: { userId_courseId: { userId: studentUser.id, courseId: freeCourse.id } },
-      create: { userId: studentUser.id, courseId: freeCourse.id, status: 'ACTIVE', progress: 15 },
-      update: {},
-    });
-  }
-
-  // ──────────────────────────────────────────────────────────────────────────
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // 14. DEMO TESTS
-  // ──────────────────────────────────────────────────────────────────────────
-  console.log('  → Demo tests & sections');
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  console.log('  â†’ Demo tests & sections');
 
   const q1 = await prisma.question.findUnique({ where: { id: 'demo-q-physics-001' } });
   const q2 = await prisma.question.findUnique({ where: { id: 'demo-q-maths-001' } });
@@ -1175,59 +985,20 @@ async function main() {
     });
   }
 
-  const existingTest2 = await prisma.test.findUnique({ where: { slug: 'class-10-maths-chapter-drill' } });
-  if (!existingTest2 && q2) {
-    const t2 = await prisma.test.create({
-      data: {
-        id: 'demo-test-maths-002',
-        title: 'Class 10 Mathematics Chapter Drill',
-        slug: 'class-10-maths-chapter-drill',
-        description: 'Sets, Number Systems & Algebra drill for Class 10.',
-        testType: 'CHAPTER_TEST',
-        durationMinutes: 30,
-        totalMarks: 50,
-        passingMarks: 20,
-        negativeMarking: false,
-        maxAttempts: 10,
-        isPublished: true,
-        showResults: 'AFTER_SUBMIT',
-      },
-    });
-
-    const sec2 = await prisma.testSection.create({
-      data: {
-        testId: t2.id,
-        title: 'Section A - Foundation',
-        number: 1,
-      },
-    });
-
-    await prisma.testQuestion.create({
-      data: {
-        testId: t2.id,
-        sectionId: sec2.id,
-        questionId: q2.id,
-        number: 1,
-        marks: 2,
-        negMarks: 0,
-      },
-    });
-  }
-
-  console.log('✅  Seed complete.');
+  console.log('âœ…  Seed complete.');
   console.log('');
   console.log('Demo accounts (password: Demo@1234):');
-  console.log('  student@demo.com  →  STUDENT');
-  console.log('  teacher@demo.com  →  TEACHER');
-  console.log('  parent@demo.com   →  PARENT');
-  console.log('  admin@demo.com    →  SUPER_ADMIN');
+  console.log('  student@demo.com  â†’  STUDENT');
+  console.log('  teacher@demo.com  â†’  TEACHER');
+  console.log('  parent@demo.com   â†’  PARENT');
+  console.log('  admin@demo.com    â†’  SUPER_ADMIN');
   console.log('');
-  console.log('⚠  Remove or change demo accounts before production deployment.');
+  console.log('âš   Remove or change demo accounts before production deployment.');
 }
 
 main()
   .catch((e) => {
-    console.error('❌  Seed failed:', e);
+    console.error('âŒ  Seed failed:', e);
     process.exit(1);
   })
   .finally(async () => {
