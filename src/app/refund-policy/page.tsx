@@ -90,7 +90,7 @@ export default function RefundPolicyPage() {
               <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">5. How to Request a Refund</h2>
               <p>
                 To request a refund, contact us via the enquiry form on our Contact page or email us at
-                refunds@globalmindsacademy.in with the following information:
+                globalminds.learn@gmail.com with the following information:
               </p>
               <ul className="list-disc ml-5 mt-3 space-y-1">
                 <li>Your registered email address</li>
@@ -131,7 +131,7 @@ export default function RefundPolicyPage() {
             <section>
               <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">9. Contact</h2>
               <p>
-                For refund-related questions, contact us at refunds@globalmindsacademy.in or through the Contact
+                For refund-related questions, contact us at globalminds.learn@gmail.com or through the Contact
                 page on our website.
               </p>
             </section>

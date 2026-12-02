@@ -413,13 +413,13 @@ export default async function NEETPage() {
           <div className="container-wide text-center">
             <h2 className="text-3xl font-display font-bold text-white mb-3">Start Your MBBS Journey</h2>
             <p className="text-blue-100/80 mb-6 max-w-lg mx-auto">
-              Call us at <a href="tel:+919150001234" className="text-white font-bold hover:underline">+91 91500 01234</a> to book a free demo class or fill the enquiry form.
+              Call us at <a href="tel:+919597437333" className="text-white font-bold hover:underline">+91 95974 37333</a> to book a free demo class or fill the enquiry form.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/register" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
                 Enrol Now <ArrowRight className="w-4 h-4" />
               </Link>
-              <a href="tel:+919150001234" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
+              <a href="tel:+919597437333" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
                 <Phone className="w-4 h-4" /> Call Us
               </a>
               <Link href="/neet-pg" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">

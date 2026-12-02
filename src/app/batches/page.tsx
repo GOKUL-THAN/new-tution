@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -76,7 +76,7 @@ export default function BatchesPage() {
                 {[
                   { icon: Users, label: 'Max Batch Size', value: '15 students' },
                   { icon: Clock, label: 'Centre Hours', value: 'Mon–Sat, 7 AM–8 PM' },
-                  { icon: Phone, label: 'Enquiries', value: '+91 91500 01234' },
+                  { icon: Phone, label: 'Enquiries', value: '+91 95974 37333' },
                 ].map((item, i) => (
                   <div key={i} className="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-xs flex items-center gap-3">
                     <item.icon className="w-5 h-5 text-brand-600 shrink-0" />
@@ -169,7 +169,7 @@ export default function BatchesPage() {
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-gray-400 text-center mt-3">* Dates are approximate. Call +91 91500 01234 to confirm current batch status.</p>
+            <p className="text-xs text-gray-400 text-center mt-3">* Dates are approximate. Call +91 95974 37333 to confirm current batch status.</p>
           </div>
         </section>
 
@@ -192,13 +192,13 @@ export default function BatchesPage() {
           <div className="container-wide text-center">
             <h2 className="text-3xl font-display font-bold text-white mb-3">Book a Free Demo Class</h2>
             <p className="text-blue-100/80 mb-6 max-w-lg mx-auto">
-              Call <a href="tel:+919150001234" className="text-white font-bold hover:underline">+91 91500 01234</a> or fill the enquiry form to book a free trial class before you decide.
+              Call <a href="tel:+919597437333" className="text-white font-bold hover:underline">+91 95974 37333</a> or fill the enquiry form to book a free trial class before you decide.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
                 Send Enquiry <ArrowRight className="w-4 h-4" />
               </Link>
-              <a href="tel:+919150001234" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
+              <a href="tel:+919597437333" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
                 <Phone className="w-4 h-4" /> Call Now
               </a>
             </div>

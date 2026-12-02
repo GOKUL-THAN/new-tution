@@ -8,8 +8,8 @@ import {
   Clock, MessageCircle,
 } from 'lucide-react';
 
-const WHATSAPP_NUMBER = '919150001234'; // Replace with real WhatsApp number
-const PHONE_DISPLAY   = '+91 91500 01234'; // Replace with real phone
+const WHATSAPP_NUMBER = '919597437333'; 
+const PHONE_DISPLAY   = '+91 95974 37333'; 
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -76,9 +76,9 @@ export default function ContactPage() {
               <MessageCircle className="w-4 h-4" />
               WhatsApp Us
             </a>
-            <a href="mailto:info@globalmindsacademy.in" className="flex items-center gap-2 hover:text-amber-300 transition-colors">
+            <a href="mailto:globalminds.learn@gmail.com" className="flex items-center gap-2 hover:text-amber-300 transition-colors">
               <Mail className="w-4 h-4" />
-              info@globalmindsacademy.in
+              globalminds.learn@gmail.com
             </a>
             <span className="flex items-center gap-2 text-white/80">
               <Clock className="w-4 h-4" />
@@ -138,8 +138,8 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
-                        <a href="mailto:info@globalmindsacademy.in" className="text-sm text-brand-600 hover:underline">
-                          info@globalmindsacademy.in
+                        <a href="mailto:globalminds.learn@gmail.com" className="text-sm text-brand-600 hover:underline">
+                          globalminds.learn@gmail.com
                         </a>
                       </div>
                     </div>

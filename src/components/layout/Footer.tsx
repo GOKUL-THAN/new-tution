@@ -68,8 +68,8 @@ export default function Footer() {
           ))}
         </div>
         <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} Global Minds Academy, Perumbakkam, Chennai. All rights reserved.</p>
-          <p>Enquiries: +91 91500 01234 · info@globalmindsacademy.in</p>
+          <p>© {new Date().getFullYear()} Global Minds Academy, Perumbakkam, Chennai, Tamil Nadu, India. All rights reserved.</p>
+          <p>Enquiries: +91 95974 37333 · globalminds.learn@gmail.com</p>
         </div>
       </div>
     </footer>

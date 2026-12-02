@@ -14,7 +14,7 @@ const steps = [
   {
     icon: ClipboardList,
     title: 'Submit an Enquiry',
-    desc: "Fill the contact form or call +91 91500 01234. We respond within 2 hours on working days.",
+    desc: "Fill the contact form or call +91 95974 37333. We respond within 2 hours on working days.",
   },
   {
     icon: Users,
@@ -121,23 +121,23 @@ export default function AdmissionsPage() {
                 Our admissions team responds within 2 hours on working days.
               </p>
               <div className="grid sm:grid-cols-2 gap-4 mb-8">
-                <a href="tel:+919150001234" className="card p-5 flex items-center gap-3 hover:shadow-md transition-shadow">
+                <a href="tel:+919597437333" className="card p-5 flex items-center gap-3 hover:shadow-md transition-shadow">
                   <div className="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5 text-brand-600" />
                   </div>
                   <div className="text-left">
                     <div className="text-xs text-gray-500 mb-0.5">Phone / WhatsApp</div>
-                    <div className="font-semibold text-gray-900 text-sm">+91 91500 01234</div>
+                    <div className="font-semibold text-gray-900 text-sm">+91 95974 37333</div>
                     <div className="text-xs text-gray-400">Mon–Sat, 8 AM – 8 PM</div>
                   </div>
                 </a>
-                <a href="mailto:info@globalmindsacademy.in" className="card p-5 flex items-center gap-3 hover:shadow-md transition-shadow">
+                <a href="mailto:globalminds.learn@gmail.com" className="card p-5 flex items-center gap-3 hover:shadow-md transition-shadow">
                   <div className="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5 text-brand-600" />
                   </div>
                   <div className="text-left">
                     <div className="text-xs text-gray-500 mb-0.5">Email</div>
-                    <div className="font-semibold text-gray-900 text-sm">info@globalmindsacademy.in</div>
+                    <div className="font-semibold text-gray-900 text-sm">globalminds.learn@gmail.com</div>
                   </div>
                 </a>
               </div>
@@ -216,7 +216,7 @@ export default function AdmissionsPage() {
               </table>
             </div>
             <p className="text-xs text-gray-400 text-center mt-3">
-              * Dates are approximate and subject to change. Contact +91 91500 01234 to confirm current availability and register your interest early — batches fill quickly.
+              * Dates are approximate and subject to change. Contact +91 95974 37333 to confirm current availability and register your interest early — batches fill quickly.
             </p>
           </div>
         </section>

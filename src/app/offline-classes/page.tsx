@@ -66,8 +66,8 @@ export default function OfflineClassesPage() {
                       Perumbakkam, Chennai – 600 100
                     </p>
                     <div className="flex items-center gap-4 mt-2">
-                      <a href="tel:+919150001234" className="text-xs text-brand-600 font-semibold hover:underline flex items-center gap-1">
-                        <Phone className="w-3 h-3" /> +91 91500 01234
+                      <a href="tel:+919597437333" className="text-xs text-brand-600 font-semibold hover:underline flex items-center gap-1">
+                        <Phone className="w-3 h-3" /> +91 95974 37333
                       </a>
                       <a
                         href="https://maps.google.com/?q=Perumbakkam+Chennai+Tamil+Nadu"

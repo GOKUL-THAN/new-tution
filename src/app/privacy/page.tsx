@@ -50,7 +50,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">7. Contact</h2>
-              <p>For privacy-related questions, contact our team through the enquiry form on our Contact page or email us at info@globalmindsacademy.in.</p>
+              <p>For privacy-related questions, contact our team through the enquiry form on our Contact page or email us at globalminds.learn@gmail.com.</p>
             </section>
 
 

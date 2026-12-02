@@ -38,8 +38,8 @@ export default async function VerifyEmailPage({ searchParams }: PageProps) {
           </p>
           <p className="text-sm text-gray-400 mb-8">
             Didn&apos;t receive it? Check your spam folder, or contact us at{' '}
-            <a href="mailto:support@globalmindsacademy.in" className="text-brand-600 hover:underline">
-              support@globalmindsacademy.in
+            <a href="mailto:globalminds.learn@gmail.com" className="text-brand-600 hover:underline">
+              globalminds.learn@gmail.com
             </a>
           </p>
           <Link href="/login" className="btn-primary btn-lg inline-flex">

@@ -72,8 +72,8 @@ export default function AboutPage() {
                 </div>
                 <div className="flex items-center gap-2 text-slate-600 text-sm mt-2 font-medium">
                   <Mail className="w-4 h-4 text-blue-600 shrink-0" />
-                  <a href="mailto:info@globalmindsacademy.in" className="hover:text-blue-600 text-slate-700 transition-colors">
-                    info@globalmindsacademy.in
+                  <a href="mailto:globalminds.learn@gmail.com" className="hover:text-blue-600 text-slate-700 transition-colors">
+                    globalminds.learn@gmail.com
                   </a>
                 </div>
               </div>
@@ -214,7 +214,7 @@ export default function AboutPage() {
           <div className="container-wide text-center">
             <h2 className="text-3xl font-display font-bold text-white mb-3">Join Global Minds Academy</h2>
             <p className="text-blue-100/80 mb-6 max-w-lg mx-auto">
-              Visit us in Perumbakkam, call <a href="tel:+919150001234" className="text-white font-bold hover:underline">+91 91500 01234</a>, or fill the online enquiry form.
+              Visit us in Perumbakkam, call <a href="tel:+919597437333" className="text-white font-bold hover:underline">+91 95974 37333</a>, or fill the online enquiry form.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/admissions" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">Admissions Info</Link>

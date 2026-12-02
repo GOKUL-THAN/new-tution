@@ -396,14 +396,14 @@ export default async function BoardDetailPage({ params }: PageProps) {
                 Start {board.menuName} Tuition at GMA
               </h2>
               <p className="text-white/80 mb-6 max-w-lg mx-auto">
-                Call us at <a href="tel:+919150001234" className="text-white font-bold hover:underline">+91 91500 01234</a> to book a free demo class or fill the enquiry form.
+                Call us at <a href="tel:+919597437333" className="text-white font-bold hover:underline">+91 95974 37333</a> to book a free demo class or fill the enquiry form.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-slate-900 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
                   Free Counselling <ArrowRight className="w-4 h-4" />
                 </Link>
-                <a href="tel:+919150001234" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
-                  <Phone className="w-4 h-4" /> +91 91500 01234
+                <a href="tel:+919597437333" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
+                  <Phone className="w-4 h-4" /> +91 95974 37333
                 </a>
               </div>
             </div>
