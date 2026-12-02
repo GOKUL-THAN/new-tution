@@ -90,6 +90,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: result.course.title,
     description,
+    alternates: { canonical: `/courses/${result.course.slug}` },
     openGraph: { title: result.course.title, description, type: 'website' },
   };
 }
@@ -155,9 +156,34 @@ export default async function CourseDetailPage({ params }: PageProps) {
 
   const isFree = course.isFree || course.price === 0;
   const priceDisplay = isFree ? 'Free' : `₹${(course.price / 100).toLocaleString('en-IN')}`;
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://new-tution.vercel.app';
+  const courseJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: course.title,
+    description: course.shortDescription || course.description.slice(0, 240),
+    provider: {
+      '@type': 'EducationalOrganization',
+      name: 'Global Minds Academy',
+      sameAs: baseUrl,
+    },
+  };
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+      { '@type': 'ListItem', position: 2, name: 'Courses', item: `${baseUrl}/courses` },
+      { '@type': 'ListItem', position: 3, name: course.title, item: `${baseUrl}/courses/${course.slug}` },
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([courseJsonLd, breadcrumbJsonLd]) }}
+      />
       <Navbar />
       <main>
         <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">

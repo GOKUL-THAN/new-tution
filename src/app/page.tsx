@@ -42,6 +42,8 @@ const organizationJsonLd = {
   name: 'Global Minds Academy',
   url: BASE_URL,
   logo: `${BASE_URL}/logo-new.png`,
+  telephone: '+91-95974-37333',
+  email: 'globalminds.learn@gmail.com',
   description: 'Learning pathways and study resources for School Boards, JEE, and NEET UG.',
   address: {
     '@type': 'PostalAddress',

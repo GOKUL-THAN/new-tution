@@ -43,6 +43,9 @@ export const metadata: Metadata = {
     apple: '/logo.png',
   },
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
+  alternates: {
+    canonical: './',
+  },
 };
 
 export default function RootLayout({
