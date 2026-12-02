@@ -6,6 +6,8 @@ import HeroSection from '@/components/home/HeroSection';
 import CourseDiscoverySection from '@/components/home/CourseDiscoverySection';
 import HomeLearningPathsSection from '@/components/home/HomeLearningPathsSection';
 import AcademicEcosystemSection from '@/components/home/AcademicEcosystemSection';
+import BoardsAndSubjectsShowcaseSection from '@/components/home/BoardsAndSubjectsShowcaseSection';
+import ExamHubAndGuidanceSection from '@/components/home/ExamHubAndGuidanceSection';
 import PortalHighlightsSection from '@/components/home/PortalHighlightsSection';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import ConnectSection from '@/components/home/ConnectSection';
@@ -101,7 +103,9 @@ export default async function HomePage() {
         <HeroSection />
         <CourseDiscoverySection />
         <HomeLearningPathsSection />
+        <BoardsAndSubjectsShowcaseSection />
         <AcademicEcosystemSection />
+        <ExamHubAndGuidanceSection />
         <PortalHighlightsSection />
         <ConnectSection />
         <TestimonialsSection />
