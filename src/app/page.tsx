@@ -5,6 +5,8 @@ import Footer from '@/components/layout/Footer';
 import HeroSection from '@/components/home/HeroSection';
 import CourseDiscoverySection from '@/components/home/CourseDiscoverySection';
 import HomeLearningPathsSection from '@/components/home/HomeLearningPathsSection';
+import AcademicEcosystemSection from '@/components/home/AcademicEcosystemSection';
+import PortalHighlightsSection from '@/components/home/PortalHighlightsSection';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import ConnectSection from '@/components/home/ConnectSection';
 import CTASection from '@/components/home/CTASection';
@@ -99,6 +101,8 @@ export default async function HomePage() {
         <HeroSection />
         <CourseDiscoverySection />
         <HomeLearningPathsSection />
+        <AcademicEcosystemSection />
+        <PortalHighlightsSection />
         <ConnectSection />
         <TestimonialsSection />
         <CTASection />
