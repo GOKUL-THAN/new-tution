@@ -19,6 +19,7 @@ enum UserRole {
   PARENT
   TEACHER
   MENTOR
+  ADMISSION_COUNSELLOR
   CONTENT_EDITOR
   ACADEMIC_ADMIN
   FINANCE_ADMIN
@@ -76,6 +77,15 @@ model User {
   attendanceMarked AttendanceRecord[] @relation("AttendanceMarker")
   studyPlans       StudyPlan[]
   orders           Order[]
+  diagnosticReports DiagnosticReport[]
+  certificates     Certificate[]
+  errorNotebook    ErrorNotebookEntry[]
+  feeInvoices      FeeInvoice[]
+  refundRequests   RefundRequest[]
+  sentMessages     DirectMessage[]   @relation("MessageSender")
+  receivedMessages DirectMessage[]   @relation("MessageReceiver")
+  enquiryFollowUps EnquiryFollowUp[]
+  cmsContents      CmsContent[]
 
   @@index([email])
   @@index([role])
@@ -117,6 +127,8 @@ model StudentProfile {
 
   parentLinks   ParentStudent[]
   attendances   AttendanceRecord[]
+  batchStudents BatchStudent[]
+  feeInvoices   FeeInvoice[]
 }
 
 model TeacherProfile {
@@ -134,6 +146,8 @@ model TeacherProfile {
   courses         Course[] @relation("CourseInstructor")
   liveSessions    LiveSession[]
   assignmentsGiven Assignment[]
+  batches         Batch[]
+  timetableSlots  TimetableSlot[]
 }
 
 model ParentProfile {
@@ -158,13 +172,15 @@ model ParentStudent {
 }
 
 // ============================================================
-// CURRICULUM STRUCTURE
+// CURRICULUM STRUCTURE & ACADEMIC CONTENT
 // ============================================================
 
 model Board {
   id          String  @id @default(cuid())
   name        String  @unique
   shortName   String  @unique
+  slug        String?
+  curriculum  String?
   description String?
   isActive    Boolean @default(true)
   sortOrder   Int     @default(0)
@@ -325,6 +341,9 @@ model Course {
   isFeatured      Boolean      @default(false)
   isFree          Boolean      @default(false)
   capacity        Int?
+  prerequisites   String?
+  eligibility     String?
+  certificateEnabled Boolean   @default(true)
   startDate       DateTime?
   endDate         DateTime?
   publishedAt     DateTime?
@@ -341,10 +360,13 @@ model Course {
   enrolments  Enrolment[]
   reviews     Review[]
   tests       Test[]
+  batches     Batch[]
+  certificates Certificate[]
 
   @@index([slug])
   @@index([status])
   @@index([boardId, classId, subjectId])
+  @@index([subjectId])
 }
 
 model CourseModule {
@@ -490,7 +512,9 @@ model Question {
 
   options  QuestionOption[]
   testQuestions TestQuestion[]
+  errorEntries  ErrorNotebookEntry[]
 
+  @@index([boardId, classId, subjectId])
   @@index([subjectId, chapterId])
   @@index([type])
   @@index([difficulty])
@@ -655,18 +679,22 @@ model AssignmentSubmission {
 model AttendanceRecord {
   id          String   @id @default(cuid())
   studentId   String
+  batchId     String?
   date        DateTime @db.Date
   sessionName String?
+  mode        String   @default("OFFLINE") // ONLINE, OFFLINE
   status      String   @default("PRESENT") // PRESENT, ABSENT, LATE, EXCUSED
   markedById  String
   notes       String?
   createdAt   DateTime @default(now())
 
   student  StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  batch    Batch?         @relation(fields: [batchId], references: [id])
   markedBy User           @relation("AttendanceMarker", fields: [markedById], references: [id])
 
   @@unique([studentId, date, sessionName])
   @@index([studentId, date])
+  @@index([batchId, date])
 }
 
 // ============================================================
@@ -776,7 +804,7 @@ model ExamCatalogue {
   name              String
   shortName         String  @unique
   slug              String  @unique
-  category          String  // ENGINEERING, MEDICAL, UNIVERSITY, PROFESSIONAL, OLYMPIAD, SCHOLARSHIP
+  category          String  // ENGINEERING, MEDICAL, UNIVERSITY, PROFESSIONAL, OLYMPIAD
   conductingAuth    String?
   officialWebsite   String?
   notificationLink  String?
@@ -791,8 +819,10 @@ model ExamCatalogue {
   academicYear      String?
   status            String  @default("UPCOMING") // UPCOMING, APPLICATIONS_OPEN, CLOSED, COMPLETED, RESULTS, ARCHIVED
   feeInfo           String?
-  faq               String? @db.Text
   prepRoadmap       String? @db.Text
+  counselingInfo    String? @db.Text
+  negativeMarkingInfo String?
+  reviewedBy        String?
   lastVerified      DateTime?
   sourceLinks       String[]
   isActive          Boolean @default(true)
@@ -855,6 +885,8 @@ model Enquiry {
   updatedAt      DateTime @updatedAt
 
   handler User? @relation("EnquiryHandler", fields: [handlerId], references: [id])
+  followUps EnquiryFollowUp[]
+  admissions AdmissionApplication[]
 
   @@index([status])
   @@index([createdAt])
@@ -964,7 +996,7 @@ model Testimonial {
   id              String             @id @default(cuid())
   studentName     String
   studentImageUrl String?
-  curriculum      String
+  curriculum      String             @default("General")
   className       String?
   location        String?
   content         String
@@ -1025,4 +1057,406 @@ model SiteConfig {
   key   String @unique
   value Json
   updatedAt DateTime @updatedAt
+}
+
+// ============================================================
+// ACADEMIC YEARS, TUITION PROGRAMMES, BATCHES & CLASSROOMS
+// ============================================================
+
+model AcademicYear {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  startDate DateTime
+  endDate   DateTime
+  isCurrent Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model TuitionProgramme {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  name            String
+  programmeType   String   // SCHOOL_TUITION, SUBJECT_TUITION, INDIVIDUAL, GROUP, ONLINE, OFFLINE, HYBRID, FOUNDATION, ADVANCED, COMPETITIVE, WEEKEND, HOLIDAY, REVISION, CRASH, REPEAT
+  academicLevel   String
+  eligibleClasses String[] @default([])
+  subjects        String[] @default([])
+  syllabusSummary String?  @db.Text
+  duration        String?
+  batchFormat     String   @default("HYBRID") // ONLINE, OFFLINE, HYBRID, INDIVIDUAL, GROUP
+  timetableSummary String?
+  feeAmount       Int      @default(0) // in paise
+  feePeriod       String   @default("MONTH") // MONTH, TERM, YEAR, COURSE
+  capacity        Int?
+  admissionOpen   Boolean  @default(true)
+  isPublished     Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  batches Batch[]
+
+  @@index([programmeType])
+  @@index([isPublished])
+}
+
+model Branch {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  address   String
+  city      String   @default("Chennai")
+  state     String   @default("Tamil Nadu")
+  phone     String?
+  email     String?
+  hours     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  classrooms Classroom[]
+  batches    Batch[]
+  holidays   Holiday[]
+}
+
+model Classroom {
+  id        String   @id @default(cuid())
+  branchId  String
+  name      String
+  capacity  Int      @default(15)
+  equipment String?
+  isActive  Boolean  @default(true)
+
+  branch         Branch          @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  batches        Batch[]
+  timetableSlots TimetableSlot[]
+
+  @@unique([branchId, name])
+}
+
+model Batch {
+  id           String    @id @default(cuid())
+  name         String
+  code         String    @unique
+  programmeId  String?
+  courseId     String?
+  branchId     String?
+  classroomId  String?
+  teacherId    String?
+  mode         String    @default("HYBRID") // ONLINE, OFFLINE, HYBRID
+  scheduleText String?
+  startDate    DateTime?
+  endDate      DateTime?
+  capacity     Int       @default(15)
+  feePaise     Int       @default(0)
+  status       String    @default("ACTIVE") // UPCOMING, ACTIVE, COMPLETED, CANCELLED
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  programme   TuitionProgramme? @relation(fields: [programmeId], references: [id])
+  course      Course?           @relation(fields: [courseId], references: [id])
+  branch      Branch?           @relation(fields: [branchId], references: [id])
+  classroom   Classroom?        @relation(fields: [classroomId], references: [id])
+  teacher     TeacherProfile?   @relation(fields: [teacherId], references: [id])
+  students    BatchStudent[]
+  timetable   TimetableSlot[]
+  attendances AttendanceRecord[]
+
+  @@index([status])
+  @@index([mode])
+}
+
+model BatchStudent {
+  id         String   @id @default(cuid())
+  batchId    String
+  studentId  String
+  status     String   @default("ACTIVE") // ACTIVE, TRANSFERRED, WITHDRAWN, GRADUATED
+  enrolledAt DateTime @default(now())
+
+  batch   Batch          @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, studentId])
+}
+
+model TimetableSlot {
+  id          String  @id @default(cuid())
+  batchId     String
+  dayOfWeek   Int     // 1 = Monday .. 7 = Sunday
+  startTime   String  // "16:00"
+  endTime     String  // "18:00"
+  subjectName String
+  teacherId   String?
+  classroomId String?
+  topic       String?
+
+  batch     Batch           @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  teacher   TeacherProfile? @relation(fields: [teacherId], references: [id])
+  classroom Classroom?      @relation(fields: [classroomId], references: [id])
+
+  @@index([batchId, dayOfWeek])
+}
+
+model Holiday {
+  id          String   @id @default(cuid())
+  title       String
+  date        DateTime @db.Date
+  branchId    String?
+  description String?
+
+  branch Branch? @relation(fields: [branchId], references: [id])
+
+  @@index([date])
+}
+
+// ============================================================
+// CURRICULAR & EXTRACURRICULAR ACTIVITIES
+// ============================================================
+
+model Activity {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  category         String   // SCIENCE_EXHIBITION, MATH_COMPETITION, SCIENCE_COMPETITION, DEBATE, QUIZ, PUBLIC_SPEAKING, CREATIVE_WRITING, ART, CODING, ROBOTICS, INNOVATION, WORKSHOP, SEMINAR, ACADEMIC_EVENT, CLUB, CULTURAL, SPORTS
+  description      String   @db.Text
+  eligibility      String?
+  scheduleText     String?
+  location         String?
+  coordinator      String?
+  capacity         Int?
+  registrationOpen Boolean  @default(true)
+  isPublished      Boolean  @default(true)
+  imageUrl         String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  registrations ActivityRegistration[]
+  certificates  Certificate[]
+
+  @@index([category])
+  @@index([isPublished])
+}
+
+model ActivityRegistration {
+  id          String   @id @default(cuid())
+  activityId  String
+  userId      String?
+  studentName String
+  email       String
+  phone       String
+  grade       String?
+  status      String   @default("REGISTERED") // REGISTERED, ATTENDED, WINNER, CANCELLED
+  notes       String?
+  createdAt   DateTime @default(now())
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@index([activityId])
+  @@index([email])
+}
+
+// ============================================================
+// ADMISSIONS, DIAGNOSTICS, ERROR NOTEBOOK, CERTIFICATES
+// ============================================================
+
+model EnquiryFollowUp {
+  id               String    @id @default(cuid())
+  enquiryId        String
+  authorId         String
+  stage            String
+  note             String    @db.Text
+  nextFollowUpDate DateTime?
+  createdAt        DateTime  @default(now())
+
+  enquiry Enquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  author  User    @relation(fields: [authorId], references: [id])
+
+  @@index([enquiryId])
+}
+
+model AdmissionApplication {
+  id                String   @id @default(cuid())
+  applicationNo     String   @unique @default(cuid())
+  enquiryId         String?
+  userId            String?
+  studentName       String
+  email             String
+  phone             String
+  guardianName      String?
+  guardianPhone     String?
+  board             String?
+  classGrade        String?
+  programme         String
+  learningMode      String   @default("HYBRID")
+  documentsVerified Boolean  @default(false)
+  status            String   @default("APPLIED") // APPLIED, COUNSELLING, DOCS_VERIFIED, APPROVED, ENROLLED, REJECTED
+  notes             String?  @db.Text
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  enquiry Enquiry? @relation(fields: [enquiryId], references: [id])
+
+  @@index([status])
+  @@index([email])
+}
+
+model DiagnosticReport {
+  id               String   @id @default(cuid())
+  userId           String
+  examCategory     String
+  academicProfile  Json?
+  subjects         String[] @default([])
+  totalQuestions   Int
+  correctCount     Int
+  score            Float
+  percentage       Float
+  timeSpentSec     Int      @default(0)
+  subjectBreakdown Json
+  weakTopics       String[] @default([])
+  strongTopics     String[] @default([])
+  recommendations  Json
+  createdAt        DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model ErrorNotebookEntry {
+  id         String   @id @default(cuid())
+  userId     String
+  questionId String
+  attemptId  String?
+  note       String?  @db.Text
+  resolved   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([userId, resolved])
+}
+
+model Certificate {
+  id            String   @id @default(cuid())
+  certificateNo String   @unique @default(cuid())
+  userId        String
+  courseId      String?
+  activityId    String?
+  title         String
+  issuedAt      DateTime @default(now())
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course   Course?   @relation(fields: [courseId], references: [id])
+  activity Activity? @relation(fields: [activityId], references: [id])
+
+  @@index([userId])
+}
+
+// ============================================================
+// FEE INVOICES, REFUNDS, MESSAGING, CMS, ASSETS
+// ============================================================
+
+model FeeInvoice {
+  id              String    @id @default(cuid())
+  invoiceNo       String    @unique @default(cuid())
+  userId          String
+  studentId       String?
+  orderId         String?
+  description     String
+  amountPaise     Int
+  discountPaise   Int       @default(0)
+  scholarshipName String?
+  paidPaise       Int       @default(0)
+  dueDate         DateTime?
+  status          String    @default("PENDING") // PENDING, PARTIAL, PAID, OVERDUE, REFUNDED, CANCELLED
+  receiptNo       String?
+  paidAt          DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  student StudentProfile? @relation(fields: [studentId], references: [id])
+  refunds RefundRequest[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model RefundRequest {
+  id           String   @id @default(cuid())
+  userId       String
+  orderId      String?
+  invoiceId    String?
+  amountPaise  Int
+  reason       String   @db.Text
+  status       String   @default("REQUESTED") // REQUESTED, APPROVED, REJECTED, PROCESSED
+  reviewedById String?
+  adminNotes   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoice FeeInvoice? @relation(fields: [invoiceId], references: [id])
+
+  @@index([status])
+  @@index([userId])
+}
+
+model DirectMessage {
+  id         String   @id @default(cuid())
+  senderId   String
+  receiverId String
+  subject    String
+  body       String   @db.Text
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  sender   User @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User @relation("MessageReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@index([receiverId, isRead])
+  @@index([senderId])
+}
+
+model CmsContent {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  sectionKey  String
+  title       String
+  content     Json
+  status      String    @default("PUBLISHED") // DRAFT, PUBLISHED
+  authorId    String?
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  author    User?             @relation(fields: [authorId], references: [id])
+  revisions ContentRevision[]
+
+  @@index([sectionKey, status])
+}
+
+model ContentRevision {
+  id           String   @id @default(cuid())
+  cmsContentId String
+  version      Int
+  content      Json
+  editedById   String?
+  summary      String?
+  createdAt    DateTime @default(now())
+
+  cmsContent CmsContent @relation(fields: [cmsContentId], references: [id], onDelete: Cascade)
+
+  @@index([cmsContentId])
+}
+
+model UploadedAsset {
+  id        String   @id @default(cuid())
+  filename  String
+  mimeType  String
+  sizeBytes Int
+  dataBase64 String  @db.Text
+  createdAt DateTime @default(now())
 }

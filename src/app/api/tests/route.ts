@@ -12,7 +12,7 @@ const createTestSchema = z.object({
   totalMarks: z.number().min(0).default(100),
   passingMarks: z.number().optional(),
   testType: z
-    .enum(['CHAPTER_TEST', 'UNIT_TEST', 'SUBJECT_TEST', 'MOCK_TEST', 'DIAGNOSTIC', 'PRACTICE', 'BOARD_EXAM_PRACTICE'])
+    .enum(['CHAPTER_TEST', 'UNIT_TEST', 'SUBJECT_TEST', 'MOCK_TEST', 'DIAGNOSTIC', 'PRACTICE'])
     .default('CHAPTER_TEST'),
   courseId: z.string().optional(),
   negativeMarking: z.boolean().default(false),

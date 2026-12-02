@@ -44,7 +44,7 @@ export async function GET() {
 
     // Recent enquiries
     const recentEnquiries = await prisma.enquiry.findMany({
-      select: { id: true, name: true, studentClass: true, board: true, status: true, createdAt: true },
+      select: { id: true, name: true, status: true, createdAt: true },
       orderBy: { createdAt: 'desc' },
       take: 10,
     });

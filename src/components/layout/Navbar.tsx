@@ -1,13 +1,12 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
   Menu, X, ChevronDown, BookOpen, FlaskConical, Award,
-  GraduationCap, Trophy, Users, Globe, Clock, Target,
-  FileText as FileIcon, Landmark, Atom,
+  GraduationCap, Trophy, Users, Globe, Target, Search,
+  FileText as FileIcon, Atom, Zap, ClipboardCheck, Calendar,
 } from 'lucide-react';
 
 const navigation = [
@@ -27,29 +26,30 @@ const navigation = [
   {
     label: 'Courses',
     children: [
-      { label: 'Course Catalog', href: '/courses', icon: BookOpen, desc: 'Browse available courses' },
-      { label: 'Subjects', href: '/subjects', icon: FileIcon, desc: 'Explore by subject' },
-      { label: 'Practice Hub', href: '/practice', icon: Target, desc: 'Practice and check understanding' },
+      { label: 'All Academy Courses', href: '/courses', icon: BookOpen, desc: 'Browse published courses & syllabus' },
+      { label: 'Batches & Timings', href: '/batches', icon: Calendar, desc: 'Schedules, fees & intake dates' },
+      { label: 'Online Learning', href: '/online-learning', icon: Globe, desc: 'Live & recorded interactive LMS' },
+      { label: 'Offline Classes', href: '/offline-classes', icon: Users, desc: 'Perumbakkam classroom batches' },
     ],
   },
   {
     label: 'Curricular Activities',
     badge: 'New',
     children: [
-      { label: 'Olympiads', href: '/olympiads', icon: Trophy, desc: 'Explore academic competitions' },
-      { label: 'Scholarships', href: '/scholarships', icon: Award, desc: 'Scholarship guidance' },
-      { label: 'Study Planner', href: '/study-planner', icon: Clock, desc: 'Plan a study routine' },
+      { label: 'Activities & Clubs', href: '/activities', icon: Target, desc: 'Exhibitions, robotics, coding & debates' },
+      { label: 'Olympiads', href: '/olympiads', icon: Trophy, desc: 'IMO, NSO, IEO & HBCSE competitions' },
     ],
   },
   {
     label: 'Language',
     badge: 'New',
     children: [
-      { label: 'Japanese', href: '/subjects/japanese', icon: Globe, desc: 'Explore Japanese language learning' },
-      { label: 'Tamil', href: '/subjects/tamil', icon: Globe, desc: 'Explore Tamil language learning' },
-      { label: 'English', href: '/subjects/english', icon: Globe, desc: 'Explore English language learning' },
-      { label: 'German', href: '/subjects/german', icon: Globe, desc: 'Explore German language learning' },
-      { label: 'French', href: '/subjects/french', icon: Globe, desc: 'Explore French language learning' },
+      { label: 'Language Learning Hub', href: '/languages', icon: Globe, desc: 'Levels, audio & conversation practice' },
+      { label: 'Japanese', href: '/languages/japanese', icon: Globe, desc: 'Hiragana, Katakana, Kanji & JLPT N5–N1' },
+      { label: 'Tamil', href: '/languages/tamil', icon: Globe, desc: 'Samacheer & CBSE Tamil grammar & literature' },
+      { label: 'English', href: '/languages/english', icon: Globe, desc: 'Grammar, comprehension, spoken & academic' },
+      { label: 'German', href: '/languages/german', icon: Globe, desc: 'CEFR A1–C2 & Goethe exam pathway' },
+      { label: 'French', href: '/languages/french', icon: Globe, desc: 'CEFR A1–C2 & DELF exam pathway' },
     ],
   },
   {
@@ -62,17 +62,20 @@ const navigation = [
       { label: 'NEET UG', href: '/neet', icon: Award, desc: 'MBBS / Medical entrance' },
       { label: 'NEET PG', href: '/neet-pg', icon: Award, desc: 'MD / MS postgraduate medical' },
       { label: 'CUET UG', href: '/entrance-exams/cuet-ug', icon: BookOpen, desc: 'Central university admissions' },
-      { label: 'More Exams', href: '/entrance-exams', icon: GraduationCap, desc: 'All competitive exams' },
+      { label: 'Practice Hub', href: '/practice', icon: Zap, desc: 'Drills, speed tests & mock exams' },
+      { label: 'Diagnostic Test', href: '/diagnostic-test', icon: ClipboardCheck, desc: 'Find your learning level' },
+      { label: 'All Entrance Exams', href: '/entrance-exams', icon: GraduationCap, desc: '25+ competitive exams' },
     ],
   },
   {
     label: 'More',
     children: [
-      { label: 'About the Academy', href: '/about', icon: Users, desc: 'Get to know the academy' },
-      { label: 'Admissions', href: '/admissions', icon: GraduationCap, desc: 'Explore admissions' },
+      { label: 'About the Academy', href: '/about', icon: Users, desc: 'Get to know Global Minds Academy' },
+      { label: 'Admissions', href: '/admissions', icon: GraduationCap, desc: 'Enrolment process & dates' },
+      { label: 'Study Planner', href: '/study-planner', icon: Calendar, desc: 'Organise daily & weekly goals' },
+      { label: 'College Guide', href: '/college-guide', icon: GraduationCap, desc: 'Compare IITs, NITs, AIIMS & TN colleges' },
+      { label: 'Career Paths', href: '/career-paths', icon: Target, desc: 'Career assessment & guidance' },
       { label: 'Contact Us', href: '/contact', icon: Globe, desc: 'Talk to our team' },
-      { label: 'College Guide', href: '/college-guide', icon: GraduationCap, desc: 'Explore college options' },
-      { label: 'Career Paths', href: '/career-paths', icon: Target, desc: 'Explore career options' },
     ],
   },
 ];
@@ -81,10 +84,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const pathname = usePathname();
-  const isHome = pathname === '/';
-  // Always use crisp premium light navigation across the entire website
-  const isLightNav = true;
+  const [portalUser, setPortalUser] = useState<{ firstName: string; role: string } | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -92,18 +92,35 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    fetch('/api/auth/me')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.user) setPortalUser(data.user);
+      })
+      .catch(() => {});
+  }, []);
+
+  const portalHref = !portalUser
+    ? '/login'
+    : portalUser.role === 'STUDENT'
+    ? '/student/dashboard'
+    : portalUser.role === 'PARENT'
+    ? '/parent/dashboard'
+    : portalUser.role === 'TEACHER' || portalUser.role === 'MENTOR'
+    ? '/teacher/dashboard'
+    : '/admin';
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isLightNav
+        scrolled
           ? 'bg-white/95 backdrop-blur-xl shadow-sm shadow-slate-900/5 border-b border-slate-200/80'
-          : 'bg-transparent'
+          : 'bg-white/95 backdrop-blur-xl border-b border-slate-200/80'
       }`}
     >
       <nav className="container-wide" aria-label="Main navigation">
         <div className="flex items-center justify-between h-16 lg:h-20">
-
-          {/* ── Logo ─────────────────────────────────────────────── */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             <Image
               src="/logo-new.png"
@@ -115,7 +132,6 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* ── Desktop nav ──────────────────────────────────────── */}
           <div className="hidden lg:flex items-center gap-1.5">
             {navigation.map((item) =>
               item.children ? (
@@ -148,12 +164,13 @@ export default function Navbar() {
 
                   {activeDropdown === item.label && (
                     <div className="absolute top-full left-0 pt-2 animate-fade-in z-50">
-                      <div className="bg-white rounded-2xl shadow-xl shadow-black/10 border border-gray-100 p-3 min-w-[260px]">
+                      <div className="bg-white rounded-2xl shadow-xl shadow-black/10 border border-gray-100 p-3 min-w-[270px] max-h-[75vh] overflow-y-auto">
                         {item.children.map((child) => (
                           <Link
                             key={child.href}
                             href={child.href}
-                            className="flex items-start gap-3 px-4 py-3 rounded-xl hover:bg-brand-50 transition-colors group/item"
+                            onClick={() => setActiveDropdown(null)}
+                            className="flex items-start gap-3 px-4 py-2.5 rounded-xl hover:bg-brand-50 transition-colors group/item"
                           >
                             {'icon' in child && child.icon && (
                               <child.icon className="w-4 h-4 text-brand-500 mt-0.5 shrink-0 group-hover/item:text-brand-600" />
@@ -184,13 +201,41 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* ── Right actions ────────────────────────────────────── */}
           <div className="flex items-center gap-2">
+            <Link
+              href="/search"
+              aria-label="Search site"
+              className="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-brand-700 transition-colors"
+              title="Search courses, boards, languages & exams"
+            >
+              <Search className="w-4 h-4" />
+            </Link>
+            {portalUser ? (
+              <Link
+                href={portalHref}
+                className="hidden lg:inline-flex items-center justify-center rounded-lg bg-brand-600 px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-brand-700"
+              >
+                {portalUser.firstName} · Portal
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="hidden lg:inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-2 text-[13px] font-semibold text-[#233b63] transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  className="hidden xl:inline-flex items-center justify-center rounded-lg bg-brand-600 px-3 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-brand-700"
+                >
+                  Register
+                </Link>
+              </>
+            )}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className={`lg:hidden p-2 rounded-lg transition-colors ${
-                isLightNav ? 'text-slate-700 hover:bg-slate-100' : 'text-white hover:bg-white/10'
-              }`}
+              className="lg:hidden p-2 rounded-lg transition-colors text-slate-700 hover:bg-slate-100"
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isOpen}
             >
@@ -199,10 +244,8 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* ── Mobile menu ──────────────────────────────────────────── */}
         {isOpen && (
-          <div className="lg:hidden bg-white rounded-2xl shadow-xl mt-2 mb-4 p-4 animate-fade-in border border-gray-100">
-            {/* Mobile logo row */}
+          <div className="lg:hidden bg-white rounded-2xl shadow-xl mt-2 mb-4 p-4 animate-fade-in border border-gray-100 max-h-[80vh] overflow-y-auto">
             <div className="flex items-center gap-2.5 px-2 pb-4 border-b border-gray-100 mb-2">
               <Image src="/logo-new.png" alt="Global Minds Academy" width={152} height={38} priority />
             </div>
@@ -253,12 +296,21 @@ export default function Navbar() {
             </div>
             <div className="mt-4 pt-4 border-t border-gray-100 space-y-2">
               <Link
-                href="/login"
+                href={portalHref}
                 onClick={() => setIsOpen(false)}
-                className="block w-full text-center btn-secondary"
+                className="block w-full text-center btn-primary"
               >
-                Login
+                {portalUser ? `Go to Portal (${portalUser.firstName})` : 'Login'}
               </Link>
+              {!portalUser && (
+                <Link
+                  href="/register"
+                  onClick={() => setIsOpen(false)}
+                  className="block w-full text-center btn-secondary"
+                >
+                  Register
+                </Link>
+              )}
             </div>
           </div>
         )}

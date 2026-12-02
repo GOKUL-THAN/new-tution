@@ -13,11 +13,9 @@ const STATIC_ASSETS = [
   '/login',
   '/register',
   '/courses',
-  '/boards',
   '/entrance-exams',
   '/jee',
   '/neet',
-  '/faq',
   '/about',
   '/contact',
 ];

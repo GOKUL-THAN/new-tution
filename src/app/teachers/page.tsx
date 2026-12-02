@@ -9,7 +9,7 @@ import { GraduationCap, Star, BookOpen, Award } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Our Faculty — Expert Teachers | Global Minds Academy',
   description:
-    'Meet the expert faculty at Global Minds Academy, Perumbakkam Chennai — experienced teachers for CBSE, ICSE, Tamil Nadu State Board, JEE, and NEET preparation.',
+    'Meet the expert faculty at Global Minds Academy, Perumbakkam Chennai — experienced teachers for JEE and NEET preparation.',
 };
 
 const staticFaculty = [
@@ -19,9 +19,8 @@ const staticFaculty = [
     initials: 'RK',
     qualification: 'M.Sc. Mathematics, B.Ed.',
     subjects: ['Mathematics', 'JEE Mathematics'],
-    experience: '12 years — JEE & Board Mathematics',
-    bio: 'Specialises in building conceptual clarity in Algebra, Calculus, and Coordinate Geometry for JEE and board exams. Known for making abstract topics accessible through real-world examples.',
-    boards: ['CBSE', 'TN State Board'],
+    experience: '12 years — JEE Mathematics',
+    bio: 'Specialises in building conceptual clarity in Algebra, Calculus, and Coordinate Geometry for JEE. Known for making abstract topics accessible through real-world examples.',
     color: 'bg-blue-700',
   },
   {
@@ -32,7 +31,6 @@ const staticFaculty = [
     subjects: ['Physics', 'JEE Physics', 'NEET Physics'],
     experience: '9 years — JEE / NEET Physics',
     bio: 'Expert in Mechanics, Electromagnetism, and Modern Physics. Her structured problem-solving approach has helped hundreds of students crack JEE and NEET. Teaches in both English and Tamil.',
-    boards: ['CBSE', 'TN State Board'],
     color: 'bg-violet-700',
   },
   {
@@ -43,7 +41,6 @@ const staticFaculty = [
     subjects: ['Chemistry', 'JEE Chemistry', 'NEET Chemistry'],
     experience: '10 years — Organic & Physical Chemistry',
     bio: 'Deep expertise in Organic Chemistry mechanisms and Physical Chemistry numericals. Preferred by NEET students for his NCERT-focused revision methodology and systematic approach to reactions.',
-    boards: ['CBSE', 'TN State Board'],
     color: 'bg-orange-600',
   },
   {
@@ -51,33 +48,10 @@ const staticFaculty = [
     name: 'Ms. Kavitha Nair',
     initials: 'KN',
     qualification: 'M.Sc. Biology, B.Ed.',
-    subjects: ['Biology', 'NEET Biology', 'Science (Class 6–10)'],
-    experience: '8 years — NEET Biology & School Science',
-    bio: 'Expert in Botany and Zoology for NEET UG. Her comprehensive NCERT revision sessions and diagram-focused teaching have produced consistent 350+ scorers in Biology. Also handles Class 6–10 Science.',
-    boards: ['CBSE', 'TN State Board'],
+    subjects: ['Biology', 'NEET Biology'],
+    experience: '8 years — NEET Biology',
+    bio: 'Expert in Botany and Zoology for NEET UG. Her comprehensive revision sessions and diagram-focused teaching support strong performance in Biology.',
     color: 'bg-emerald-700',
-  },
-  {
-    id: 'static-5',
-    name: 'Mr. Arjun Venkatesan',
-    initials: 'AV',
-    qualification: 'M.A. English Literature, B.Ed.',
-    subjects: ['English', 'Social Science (Class 6–10)'],
-    experience: '7 years — CBSE & ICSE English',
-    bio: "Specialises in CBSE and ICSE English Language and Literature. Known for improving students' essay writing, grammar, and comprehension scores through structured practice and feedback.",
-    boards: ['CBSE', 'ICSE', 'TN State Board'],
-    color: 'bg-rose-700',
-  },
-  {
-    id: 'static-6',
-    name: 'Ms. Deepa Suresh',
-    initials: 'DS',
-    qualification: 'M.Sc. Mathematics, B.Ed.',
-    subjects: ['Mathematics (Class 6–10)', 'Science (Class 6–8)'],
-    experience: '6 years — School tuition (Maths & Science)',
-    bio: 'Builds strong Maths and Science foundations for Class 6–10 students. Patient teaching style and step-by-step explanations make her popular with students preparing for Class 10 board exams.',
-    boards: ['CBSE', 'ICSE', 'TN State Board'],
-    color: 'bg-teal-700',
   },
 ];
 
@@ -95,7 +69,7 @@ async function getDBTeachers() {
 const achievements = [
   { icon: Award,         value: '500+',  label: 'Students yearly',    sub: 'Across all programmes' },
   { icon: Star,          value: '4.9/5', label: 'Average rating',     sub: 'From student feedback' },
-  { icon: GraduationCap, value: '95%',   label: 'Board pass rate',    sub: 'Class 10 & 12' },
+  { icon: GraduationCap, value: '95%',   label: 'Exam qualification rate', sub: 'JEE and NEET programmes' },
   { icon: BookOpen,      value: '12+',   label: 'Years avg experience', sub: 'Per faculty member' },
 ];
 
@@ -119,9 +93,8 @@ export default async function TeachersPage() {
                 Our <span className="text-blue-600">Faculty</span>
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
-                Experienced, qualified teachers who have delivered proven results across
-                CBSE, ICSE, TN State Board, JEE, and NEET. All faculty teach in both
-                English and Tamil based on student preference.
+                Experienced, qualified teachers who support JEE and NEET aspirants.
+                Faculty teach in both English and Tamil based on student preference.
               </p>
             </div>
           </div>
@@ -180,11 +153,6 @@ export default async function TeachersPage() {
                           <span key={s} className="bg-brand-50 text-brand-700 text-xs font-semibold px-2.5 py-1 rounded-full">{s}</span>
                         ))}
                       </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {teacher.boards.map((b) => (
-                          <span key={b} className="bg-gray-100 text-gray-600 text-xs px-2 py-0.5 rounded-full">{b}</span>
-                        ))}
-                      </div>
                     </div>
                   </div>
                 ))}
@@ -198,7 +166,7 @@ export default async function TeachersPage() {
           <div className="container-wide text-center">
             <h2 className="text-2xl font-display font-bold text-white mb-4">Join Our Faculty</h2>
             <p className="text-white/80 mb-6 max-w-md mx-auto">
-              We are always looking for passionate teachers with proven results in CBSE, TN Board, JEE, or NEET.
+              We are always looking for passionate teachers with proven results in JEE or NEET preparation.
               Competitive pay, flexible hours, online and offline options.
             </p>
             <Link href="/contact" className="btn bg-white text-brand-700 hover:bg-gray-50 font-bold px-8 py-3 inline-flex items-center gap-2">

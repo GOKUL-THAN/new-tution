@@ -1,14 +1,11 @@
 import Link from 'next/link';
 import { ArrowRight, Clock, BookOpen } from 'lucide-react';
 
-// All courses are for Classes 6–12 only. Slugs match seed data in DB.
-// Course cards link to /courses (catalogue) instead of direct slugs to avoid 404.
 const sampleCourses = [
   {
     title: 'JEE Main Physics — Complete Course',
     slug: 'jee-main-physics-complete',
-    board: 'JEE Main',
-    classRange: 'Class 11–12',
+    exam: 'JEE Main',
     subject: 'Physics',
     level: 'Advanced',
     lessons: 52,
@@ -19,8 +16,7 @@ const sampleCourses = [
   {
     title: 'NEET Biology — Cell Biology & Genetics',
     slug: 'neet-biology-cell-genetics',
-    board: 'NEET UG',
-    classRange: 'Class 11–12',
+    exam: 'NEET UG',
     subject: 'Biology',
     level: 'Advanced',
     lessons: 65,
@@ -29,52 +25,15 @@ const sampleCourses = [
     color: 'from-emerald-600 to-green-500',
   },
   {
-    title: 'Class 10 Mathematics — Course Preview',
-    slug: 'class-10-mathematics-full',
-    board: 'School Tuition',
-    classRange: 'Class 10',
+    title: 'JEE Advanced Mathematics — Problem Solving',
+    slug: 'jee-advanced-mathematics-problem-solving',
+    exam: 'JEE Advanced',
     subject: 'Mathematics',
-    level: 'Intermediate',
-    lessons: 48,
-    duration: '60+ hours',
-    isFree: false,
-    color: 'from-brand-600 to-brand-400',
-  },
-  {
-    title: 'Free Chemistry Basics — Classes 9–10',
-    slug: 'free-chemistry-basics-9-10',
-    board: 'School Tuition',
-    classRange: 'Class 9–10',
-    subject: 'Chemistry',
-    level: 'Beginner',
-    lessons: 30,
-    duration: '35+ hours',
-    isFree: true,
-    color: 'from-accent-600 to-accent-400',
-  },
-  {
-    title: 'Class 12 Physics — Advanced Concepts',
-    slug: 'class-12-physics-advanced',
-    board: 'School Tuition',
-    classRange: 'Class 12',
-    subject: 'Physics',
     level: 'Advanced',
-    lessons: 44,
-    duration: '58+ hours',
+    lessons: 48,
+    duration: '62+ hours',
     isFree: false,
     color: 'from-violet-600 to-purple-500',
-  },
-  {
-    title: 'Class 9 English — Language Skills',
-    slug: 'class-9-english-language',
-    board: 'School Tuition',
-    classRange: 'Class 9',
-    subject: 'English',
-    level: 'Intermediate',
-    lessons: 28,
-    duration: '30+ hours',
-    isFree: false,
-    color: 'from-rose-500 to-pink-500',
   },
 ];
 
@@ -88,7 +47,7 @@ export default function CoursesSection() {
               Popular <span className="gradient-text">Courses</span>
             </h2>
             <p className="section-subtitle">
-              Explore courses for Classes 6–12 and competitive exams.
+              Explore courses for JEE and NEET preparation.
             </p>
           </div>
           <Link href="/courses" className="btn-secondary shrink-0">
@@ -109,7 +68,7 @@ export default function CoursesSection() {
               <div className={`h-44 bg-gradient-to-br ${course.color} relative p-6 flex flex-col justify-between overflow-hidden`}>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-xs px-3 py-1 rounded-full bg-white/20 text-white font-semibold backdrop-blur-sm">
-                    {course.board}
+                    {course.exam}
                   </span>
                   {course.isFree && (
                     <span className="text-xs px-3 py-1 rounded-full bg-emerald-400 text-white font-semibold">
@@ -143,9 +102,6 @@ export default function CoursesSection() {
                 </div>
 
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="bg-brand-50 text-brand-700 px-2 py-0.5 rounded-full font-medium">
-                    {course.classRange}
-                  </span>
                   <span className="bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
                     {course.level}
                   </span>

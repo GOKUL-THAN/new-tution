@@ -10,14 +10,14 @@ import {
 export const metadata: Metadata = {
   title: 'JEE Preparation — Main & Advanced | Global Minds Academy',
   description:
-    'Comprehensive JEE Main & Advanced preparation at Global Minds Academy, Perumbakkam Chennai. Full syllabus, chapter-wise DPPs, mock tests, small batches. Classes 11–12 & Dropper batches from ₹5,000/month.',
+    'Comprehensive JEE Main & Advanced preparation at Global Minds Academy, Perumbakkam Chennai. Full syllabus, chapter-wise DPPs, mock tests, small batches, and dropper batches from ₹5,000/month.',
 };
 
 const syllabus = [
   {
     subject: 'Physics',
     color: 'from-blue-500 to-indigo-600',
-    class11: [
+    partOne: [
       'Kinematics & Vectors',
       'Laws of Motion',
       'Work, Energy & Power',
@@ -29,7 +29,7 @@ const syllabus = [
       'Thermodynamics',
       'Oscillations & Waves',
     ],
-    class12: [
+    partTwo: [
       'Electrostatics',
       'Current Electricity',
       'Moving Charges & Magnetism',
@@ -45,7 +45,7 @@ const syllabus = [
   {
     subject: 'Chemistry',
     color: 'from-emerald-500 to-cyan-600',
-    class11: [
+    partOne: [
       'Some Basic Concepts of Chemistry (Mole Concept)',
       'Atomic Structure',
       'Chemical Bonding & Molecular Structure',
@@ -57,7 +57,7 @@ const syllabus = [
       'p-Block Elements (Group 13–14)',
       'Basic Organic Chemistry (GOC)',
     ],
-    class12: [
+    partTwo: [
       'Solutions',
       'Electrochemistry',
       'Chemical Kinetics',
@@ -73,7 +73,7 @@ const syllabus = [
   {
     subject: 'Mathematics',
     color: 'from-violet-500 to-purple-600',
-    class11: [
+    partOne: [
       'Sets, Relations & Functions',
       'Trigonometric Functions',
       'Complex Numbers & Quadratic Equations',
@@ -85,7 +85,7 @@ const syllabus = [
       'Mathematical Reasoning',
       'Statistics & Probability (Basic)',
     ],
-    class12: [
+    partTwo: [
       'Relations & Functions (Advanced)',
       'Inverse Trigonometric Functions',
       'Matrices & Determinants',
@@ -102,8 +102,8 @@ const syllabus = [
 
 const batches = [
   {
-    name: 'Foundation Year 1 (Class 11)',
-    eligibility: 'Students entering Class 11',
+    name: 'Foundation I',
+    eligibility: 'Aspirants beginning JEE preparation',
     duration: '12 months (June – May)',
     format: 'Offline (Perumbakkam) + Online recordings',
     frequency: '5 days/week · 2 hrs/day',
@@ -112,8 +112,8 @@ const batches = [
     badge: 'bg-blue-100 text-blue-800',
   },
   {
-    name: 'Foundation Year 2 (Class 12)',
-    eligibility: 'Students in Class 12 (continuing or new)',
+    name: 'Foundation II',
+    eligibility: 'Aspirants continuing JEE preparation',
     duration: '12 months (June – May)',
     format: 'Offline (Perumbakkam) + Online recordings',
     frequency: '5 days/week · 2.5 hrs/day',
@@ -122,8 +122,8 @@ const batches = [
     badge: 'bg-violet-100 text-violet-800',
   },
   {
-    name: 'Two-Year Integrated (Class 11 + 12)',
-    eligibility: 'Students entering Class 11 (early enrolment)',
+    name: 'Two-Year Integrated',
+    eligibility: 'Aspirants seeking a structured two-year programme',
     duration: '24 months',
     format: 'Offline + Online',
     frequency: '5 days/week',
@@ -133,7 +133,7 @@ const batches = [
   },
   {
     name: 'Dropper Batch',
-    eligibility: 'Class 12 passouts appearing for JEE again',
+    eligibility: 'Repeat JEE aspirants',
     duration: '10 months (Aug – May)',
     format: 'Offline (Perumbakkam) · Intensive',
     frequency: '6 days/week · 3 hrs/day',
@@ -232,7 +232,7 @@ export default function JEEPage() {
                 {
                   title: 'JEE Main',
                   authority: 'National Testing Agency (NTA)',
-                  desc: 'Gateway to NITs, IIITs, and other centrally funded technical institutions. Tests Class 11–12 concepts in PCM.',
+                  desc: 'Gateway to NITs, IIITs, and other centrally funded technical institutions. Tests core PCM concepts.',
                   features: [
                     'Computer-based exam (CBT)',
                     'Two sessions per year (Jan & Apr)',
@@ -288,7 +288,7 @@ export default function JEEPage() {
           <div className="container-wide">
             <h2 className="section-title text-center mb-3">Chapter-Wise Syllabus</h2>
             <p className="section-subtitle text-center mb-10">
-              JEE syllabus spans Class 11 and Class 12 for all three subjects. <br className="hidden sm:block" />
+              The JEE syllabus spans a broad range of concepts across all three subjects. <br className="hidden sm:block" />
               Every chapter listed here is covered systematically in our batches.
             </p>
             <div className="grid md:grid-cols-3 gap-6">
@@ -303,17 +303,17 @@ export default function JEEPage() {
                     </div>
                   </div>
                   <div className="p-5">
-                    <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Class 11</p>
+                    <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Part 1</p>
                     <ul className="space-y-1 mb-4">
-                      {sub.class11.map((ch) => (
+                      {sub.partOne.map((ch) => (
                         <li key={ch} className="flex items-center gap-2 text-xs text-gray-600">
                           <span className="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" /> {ch}
                         </li>
                       ))}
                     </ul>
-                    <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Class 12</p>
+                    <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Part 2</p>
                     <ul className="space-y-1">
-                      {sub.class12.map((ch) => (
+                      {sub.partTwo.map((ch) => (
                         <li key={ch} className="flex items-center gap-2 text-xs text-gray-600">
                           <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0" /> {ch}
                         </li>
@@ -331,7 +331,7 @@ export default function JEEPage() {
           <div className="container-wide">
             <h2 className="section-title text-center mb-3">Our JEE Batches</h2>
             <p className="section-subtitle text-center mb-10">
-              Choose the batch that fits your class and goals. All batches run from our Perumbakkam centre.
+              Choose the batch that fits your goals. All batches run from our Perumbakkam centre.
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               {batches.map((batch) => (
@@ -387,14 +387,14 @@ export default function JEEPage() {
             <h2 className="section-title text-2xl mb-8 text-center">What GMA Offers for JEE</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
               {[
-                { icon: BookOpen, title: 'Complete Courses', desc: 'Physics, Chemistry & Maths for Class 11–12. NCERT + beyond.' },
+                { icon: BookOpen, title: 'Complete Courses', desc: 'Physics, Chemistry & Mathematics aligned to the JEE syllabus.' },
                 { icon: ClipboardCheck, title: 'Mock Tests', desc: 'Full-length & sectional JEE-pattern tests with detailed solutions.' },
                 { icon: FileText, title: 'Study Material', desc: 'Formula sheets, chapter notes, and worked examples for every topic.' },
                 { icon: BarChart3, title: 'Analytics', desc: 'Score trends, accuracy by subject, and weak chapter identification.' },
                 { icon: Users, title: 'Doubt Sessions', desc: 'Dedicated 1:1 doubt-clearing slots, 6 days a week.' },
                 { icon: Zap, title: 'Chapter Tests', desc: 'Weekly chapter tests to reinforce concepts and build speed.' },
-                { icon: Clock, title: 'Flexible Timing', desc: 'Morning, afternoon, and evening batches to suit school schedules.' },
-                { icon: GraduationCap, title: 'Board + JEE', desc: 'Class 12 board exam preparation covered alongside JEE prep.' },
+                { icon: Clock, title: 'Flexible Timing', desc: 'Morning, afternoon, and evening batches to fit your schedule.' },
+                { icon: GraduationCap, title: 'Exam Strategy', desc: 'Structured guidance for each stage of the JEE admission process.' },
               ].map((f, i) => (
                 <div key={i} className="card-hover p-6 text-center">
                   <div className="w-12 h-12 rounded-xl bg-brand-100 flex items-center justify-center mx-auto mb-4">

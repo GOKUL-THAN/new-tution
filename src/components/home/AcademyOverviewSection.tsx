@@ -32,9 +32,8 @@ export default function AcademyOverviewSection() {
             <span className="gradient-text">the right support.</span>
           </h2>
           <p className="mb-7 text-lg leading-relaxed text-slate-600">
-            Global Minds Academy brings school learning, board information, and
-            exam preparation together in one place. Find helpful resources, build
-            strong foundations, and take your next step with confidence.
+            Global Minds Academy provides focused entrance-exam preparation,
+            practice, and study-planning support in one place.
           </p>
 
           <ul className="mb-8 space-y-4">
@@ -53,9 +52,9 @@ export default function AcademyOverviewSection() {
 
           <div className="mt-10 grid grid-cols-3 gap-3 border-t border-slate-200 pt-6">
             {[
-              ['6–12', 'School classes'],
-              ['4', 'Board pathways'],
-              ['2', 'Learning languages'],
+              ['JEE', 'Engineering entrance'],
+              ['NEET', 'Medical entrance'],
+              ['Online', 'Learning support'],
             ].map(([value, label]) => (
               <div key={label}>
                 <p className="text-2xl font-black text-brand-800">{value}</p>

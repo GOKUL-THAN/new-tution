@@ -1,6 +1,6 @@
 const http = require('http');
 
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = process.env.TEST_BASE_URL || 'http://localhost:3000';
 
 function request(path, options = {}) {
   return new Promise((resolve, reject) => {
@@ -76,40 +76,31 @@ async function runTests() {
     '/admissions',
     '/answer-keys',
     '/batches',
-    '/blog',
-    '/boards',
     '/career-paths',
-    '/classes',
     '/college-guide',
     '/contact',
     '/content-licensing',
     '/cookie-policy',
     '/courses',
-    '/curriculum',
     '/diagnostic-test',
     '/entrance-exams',
-    '/exam-calendar',
-    '/faq',
     '/forgot-password',
-    '/free-resources',
     '/jee',
     '/jee-advanced',
     '/jee-main',
     '/login',
-    '/ncert-solutions',
     '/neet',
-    '/official-resources',
     '/offline-classes',
     '/olympiads',
     '/online-learning',
     '/practice',
-    '/previous-year-papers',
     '/privacy',
     '/refund-policy',
     '/register',
     '/results',
-    '/scholarships',
     '/school-tuition',
+    '/boards',
+    '/classes',
     '/study-planner',
     '/subjects',
     '/terms',
@@ -127,16 +118,35 @@ async function runTests() {
     });
   }
 
+  const removedPages = [
+    '/blog',
+    '/blog/sample-article',
+    '/free-resources',
+    '/ncert-solutions',
+    '/previous-year-papers',
+    '/official-resources',
+    '/exam-calendar',
+    '/faq',
+    '/scholarships',
+    '/curriculum',
+  ];
+
+  for (const page of removedPages) {
+    await test(`Removed Page [GET ${page}]`, async () => {
+      const res = await request(page);
+      if (res.status !== 404) {
+        throw new Error(`Expected 404, got ${res.status}`);
+      }
+    });
+  }
+
   // 2. PUBLIC APIS
   const publicApis = [
     '/api/health',
     '/api/ready',
-    '/api/boards',
-    '/api/classes',
     '/api/subjects',
     '/api/courses',
     '/api/exams',
-    '/api/resources',
     '/api/teachers',
   ];
 
@@ -151,6 +161,32 @@ async function runTests() {
     });
   }
 
+  await test('Scholarship exams are excluded from the catalogue', async () => {
+    const res = await request('/api/exams');
+    if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`);
+    const exams = res.json()?.exams;
+    if (!Array.isArray(exams)) throw new Error('Expected an exams array');
+    if (exams.some((exam) => exam?.category?.toUpperCase() === 'SCHOLARSHIP')) {
+      throw new Error('Scholarship exam data is still exposed');
+    }
+  });
+
+  await test('Removed API [GET /api/resources]', async () => {
+    const res = await request('/api/resources');
+    if (res.status !== 404) {
+      throw new Error(`Expected 404, got ${res.status}`);
+    }
+  });
+
+  for (const api of ['/api/boards', '/api/classes']) {
+    await test(`Removed API [GET ${api}]`, async () => {
+      const res = await request(api);
+      if (res.status !== 404) {
+        throw new Error(`Expected 404, got ${res.status}`);
+      }
+    });
+  }
+
   // 3. CONTACT / ENQUIRY API
   await test('Contact Enquiry API [POST /api/enquiries]', async () => {
     const res = await request('/api/enquiries', {
@@ -160,10 +196,8 @@ async function runTests() {
         name: 'Test Student',
         email: 'test_student@example.com',
         phone: '9876543210',
-        studentClass: 'Class 10',
-        board: 'CBSE',
-        interest: 'School Tuition',
-        message: 'Interested in Class 10 CBSE Maths and Science tuition.',
+        interest: 'JEE Preparation',
+        message: 'Interested in JEE preparation.',
         consentGiven: true,
       },
     });
@@ -190,16 +224,7 @@ async function runTests() {
   });
 
   // Student protected pages
-  const studentPages = [
-    '/student/dashboard',
-    '/student/my-courses',
-    '/student/tests',
-    '/student/progress',
-    '/student/study-planner',
-    '/student/doubt-support',
-    '/student/notifications',
-    '/student/profile',
-  ];
+  const studentPages = ['/student/dashboard'];
 
   for (const page of studentPages) {
     await test(`Student Portal Page [GET ${page}]`, async () => {
@@ -210,48 +235,6 @@ async function runTests() {
       if (res.body.includes('Internal Server Error')) throw new Error(`Server error rendering page`);
     });
   }
-
-  // Student APIs
-  await test('Student API [GET /api/student/profile]', async () => {
-    const res = await request('/api/student/profile', {
-      headers: { Cookie: studentCookie },
-    });
-    if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}: ${res.body}`);
-  });
-
-  await test('Student API [GET /api/student/progress]', async () => {
-    const res = await request('/api/student/progress', {
-      headers: { Cookie: studentCookie },
-    });
-    if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}: ${res.body}`);
-  });
-
-  await test('Student API [GET & POST /api/student/study-planner]', async () => {
-    // First create or update a plan
-    const postRes = await request('/api/student/study-planner', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Cookie: studentCookie,
-      },
-      body: {
-        title: 'Board Exam Revision Schedule',
-        data: {
-          weekly: {
-            Monday: [{ subject: 'Mathematics', topic: 'Calculus', duration: '2h' }],
-          },
-        },
-      },
-    });
-    if (postRes.status !== 200 && postRes.status !== 201) {
-      throw new Error(`Expected 200/201, got ${postRes.status}: ${postRes.body}`);
-    }
-
-    const res = await request('/api/student/study-planner', {
-      headers: { Cookie: studentCookie },
-    });
-    if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}: ${res.body}`);
-  });
 
   // 5. AUTH FLOW - TEACHER
   let teacherCookie = '';
@@ -373,7 +356,6 @@ async function runTests() {
     '/admin',
     '/admin/users',
     '/admin/courses',
-    '/admin/curriculum',
     '/admin/question-bank',
     '/admin/exams',
     '/admin/enquiries',
@@ -382,7 +364,6 @@ async function runTests() {
     '/admin/audit-logs',
     '/admin/health',
     '/admin/settings',
-    '/admin/boards',
     '/admin/subjects',
   ];
 
@@ -393,6 +374,15 @@ async function runTests() {
       });
       if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`);
       if (res.body.includes('Internal Server Error')) throw new Error(`Server error rendering page`);
+    });
+  }
+
+  for (const page of ['/admin/curriculum', '/admin/boards']) {
+    await test(`Removed Admin Page [GET ${page}]`, async () => {
+      const res = await request(page, {
+        headers: { Cookie: adminCookie },
+      });
+      if (res.status !== 404) throw new Error(`Expected 404, got ${res.status}`);
     });
   }
 

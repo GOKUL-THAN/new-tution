@@ -5,9 +5,9 @@ const pathways = [
   {
     icon: BookOpen,
     title: 'Start with a subject',
-    description: 'Browse class and subject pages to find topics to explore.',
+    description: 'Browse subject areas to find topics to explore.',
     href: '/subjects',
-    label: 'Subjects and classes',
+    label: 'Subjects',
   },
   {
     icon: ClipboardCheck,

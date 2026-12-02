@@ -12,7 +12,7 @@ All educational content published on the platform — questions, explanations, l
 
 **Prohibited without explicit licensing:**
 
-- Copying questions or passages from NCERT textbooks or any other official textbook.
+- Copying questions or passages from official textbooks.
 - Reproducing copyrighted practice questions from JEE, NEET, BITSAT, or any examination authority's question papers.
 - Copying text, diagrams, or images from competitor platforms (BYJU'S, Vedantu, Physics Wallah, etc.).
 - Reproducing copyrighted content from international platforms (Khan Academy, BBC Bitesize, etc.) without their specific license.
@@ -29,9 +29,6 @@ Information about examinations (JEE Main, JEE Advanced, NEET UG, BITSAT, CUET, e
 | JEE Advanced official | https://jeeadv.ac.in | Exam dates, eligibility, pattern |
 | NEET UG official | https://neet.nta.ac.in | Exam dates, eligibility, pattern |
 | NTA (National Testing Agency) | https://nta.ac.in | Official notifications |
-| CBSE official | https://cbse.gov.in | Syllabus references |
-| International Baccalaureate | https://www.ibo.org | IB curriculum references |
-| Cambridge IGCSE | https://www.cambridgeinternational.org | IGCSE curriculum references |
 
 **Verification rule**: All examination dates, cut-offs, eligibility criteria, and syllabus information must cite the official source URL and the date it was verified. Never publish unverified figures.
 
@@ -52,8 +49,8 @@ When using openly licensed third-party material (e.g., Creative Commons):
 
 Global Minds Academy is an **independent** educational platform. Do not:
 
-- Imply official affiliation with CBSE, NTA, IITs, AIIMS, or any examination authority.
-- Use official logos or trademarks of any examination board.
+- Imply official affiliation with NTA, IITs, AIIMS, or any examination authority.
+- Use official logos or trademarks of any examination authority.
 - Represent that results, ranks, or cut-offs are guaranteed.
 - Fabricate college rankings, placement statistics, or admission data.
 

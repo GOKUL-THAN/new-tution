@@ -15,8 +15,7 @@ const olympiads = [
     name: 'IMO',
     fullName: 'International Mathematics Olympiad',
     org: 'SOF',
-    desc: 'The most popular school-level Maths Olympiad. Conducted by Science Olympiad Foundation across 60,000+ schools.',
-    classes: 'Classes 6–12',
+    desc: 'A widely participated mathematics competition conducted by the Science Olympiad Foundation.',
     color: 'from-blue-500 to-indigo-600',
     subjects: ['Mathematics'],
   },
@@ -25,7 +24,6 @@ const olympiads = [
     fullName: 'National Science Olympiad',
     org: 'SOF',
     desc: 'Encourages scientific thinking and concept application in Physics, Chemistry, and Biology.',
-    classes: 'Classes 6–12',
     color: 'from-emerald-500 to-cyan-600',
     subjects: ['Science'],
   },
@@ -33,8 +31,7 @@ const olympiads = [
     name: 'IEO',
     fullName: 'International English Olympiad',
     org: 'SOF',
-    desc: 'Builds English language proficiency and communication skills at the school level.',
-    classes: 'Classes 6–12',
+    desc: 'Builds English language proficiency and communication skills through competition.',
     color: 'from-sky-500 to-blue-600',
     subjects: ['English'],
   },
@@ -43,34 +40,15 @@ const olympiads = [
     fullName: 'Homi Bhabha Centre for Science Education',
     org: 'HBCSE / DAE',
     desc: 'India\'s national Olympiad programme covering Mathematics, Physics, Chemistry, Biology, Astronomy, and Junior Science. Qualifying students represent India internationally.',
-    classes: 'Classes 9–12',
     color: 'from-violet-500 to-purple-600',
     subjects: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Astronomy', 'Junior Science'],
-  },
-  {
-    name: 'NTSE',
-    fullName: 'National Talent Search Examination',
-    org: 'NCERT',
-    desc: 'Scholarship examination for Class 10 students identifying high academic talent across India.',
-    classes: 'Class 10',
-    color: 'from-amber-500 to-orange-600',
-    subjects: ['Mental Ability', 'Scholastic Aptitude'],
-  },
-  {
-    name: 'KVPY',
-    fullName: 'Kishore Vaigyanik Protsahan Yojana',
-    org: 'DST / IISc',
-    desc: 'Fellowship programme for students interested in research careers in basic sciences.',
-    classes: 'Classes 11–12 & First-year UG',
-    color: 'from-rose-500 to-pink-600',
-    subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
   },
 ];
 
 const features = [
   { icon: Star, title: 'Concept Depth', desc: 'Go beyond textbooks with advanced problem sets and worked examples.' },
   { icon: Trophy, title: 'Mock Olympiad Tests', desc: 'Timed practice tests mirroring the actual Olympiad format.' },
-  { icon: BookOpen, title: 'Curated Study Material', desc: 'Topic-wise notes, formula sheets, and previous year questions.' },
+  { icon: BookOpen, title: 'Curated Study Material', desc: 'Topic-wise notes and formula sheets for each competition.' },
   { icon: CheckCircle2, title: 'Weakness Analysis', desc: 'Identify gaps and focus on the topics that need the most attention.' },
 ];
 
@@ -92,8 +70,8 @@ export default function OlympiadsPage() {
                 Olympiad <span className="text-blue-600">Preparation</span>
               </h1>
               <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
-                Build deep problem-solving skills that go beyond the school curriculum.
-                Prepare for IMO, NSO, IEO, HBCSE, NTSE, KVPY and more.
+                Build deep problem-solving skills through mathematics, science, and language competitions.
+                Prepare for IMO, NSO, IEO, and HBCSE Olympiads.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/register" className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/25 transition-colors">
@@ -139,7 +117,7 @@ export default function OlympiadsPage() {
                   </div>
                   <h3 className="text-lg font-display font-bold text-gray-900 mb-1">{o.name}</h3>
                   <p className="text-xs text-gray-500 mb-1">{o.fullName}</p>
-                  <p className="text-xs text-brand-600 font-medium mb-3">{o.org} · {o.classes}</p>
+                  <p className="text-xs text-brand-600 font-medium mb-3">{o.org}</p>
                   <p className="text-sm text-gray-600 mb-4">{o.desc}</p>
                   <div className="flex flex-wrap gap-2">
                     {o.subjects.map((s) => (

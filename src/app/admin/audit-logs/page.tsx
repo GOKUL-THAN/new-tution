@@ -1,13 +1,16 @@
 import { Shield } from 'lucide-react';
+import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import prisma from '@/lib/db';
 import EmptyState from '@/components/ui/EmptyState';
 
+export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Audit Logs — Admin', robots: { index: false } };
 
 export default async function AdminAuditLogsPage() {
   const user = await getCurrentUser();
   if (!user) return null;
+  if (user.role !== 'SUPER_ADMIN') redirect('/admin');
 
   let logs: {
     id: string; action: string; entity: string; entityId: string | null;

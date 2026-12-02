@@ -1,5 +1,8 @@
+import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import { CheckCircle2, AlertTriangle, XCircle, Database, Globe, Mail, CreditCard } from 'lucide-react';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'System Health — Admin',
@@ -69,6 +72,7 @@ async function getSystemHealth(): Promise<HealthCheck[]> {
 export default async function AdminHealthPage() {
   const user = await getCurrentUser();
   if (!user) return null;
+  if (user.role !== 'SUPER_ADMIN') redirect('/admin');
 
   const checks = await getSystemHealth();
 

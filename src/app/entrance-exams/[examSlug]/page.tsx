@@ -1,9 +1,9 @@
 import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, GraduationCap, AlertCircle, CheckCircle2, BookOpen, FileText, BarChart3, ClipboardCheck, Phone } from 'lucide-react';
-import EmptyState from '@/components/ui/EmptyState';
 
 interface ExamDetail {
   id: string; name: string; shortName: string; slug: string; category: string;
@@ -78,17 +78,7 @@ export default async function ExamDetailPage({ params }: PageProps) {
   const exam = await getExam(examSlug);
 
   if (!exam) {
-    return (
-      <>
-        <Navbar />
-        <main className="pt-32 min-h-screen">
-          <div className="container-wide">
-            <EmptyState icon={GraduationCap} title="Exam Not Found" description="The examination you are looking for is not yet in our catalogue." actionLabel="View All Entrance Exams" actionHref="/entrance-exams" />
-          </div>
-        </main>
-        <Footer />
-      </>
-    );
+    notFound();
   }
 
   const gradient = CATEGORY_COLOR[exam.category] ?? 'from-blue-600 to-indigo-700';

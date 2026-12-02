@@ -9,8 +9,6 @@ const optionalText = (max: number) =>
 export const testimonialFieldsSchema = z.object({
   studentName: z.string().trim().min(2).max(120),
   studentImageUrl: z.string().regex(managedImagePath).nullable().optional(),
-  curriculum: z.enum(['CBSE', 'ICSE', 'IB', 'IGCSE', 'Other']),
-  className: optionalText(40),
   location: optionalText(120),
   content: z.string().trim().min(20).max(1200),
   rating: z.number().int().min(1).max(5),
@@ -32,8 +30,6 @@ export const testimonialAdminRecordSchema = z.object({
   id: z.string(),
   studentName: z.string(),
   studentImageUrl: z.string().nullable(),
-  curriculum: z.string(),
-  className: z.string().nullable(),
   location: z.string().nullable(),
   content: z.string(),
   rating: z.number(),
@@ -53,6 +49,13 @@ export const TESTIMONIAL_ADMIN_ROLES = [
   'SUPER_ADMIN',
   'ACADEMIC_ADMIN',
   'CONTENT_EDITOR',
+] as const;
+
+export const LEGACY_TESTIMONIAL_CATEGORIES = [
+  'CBSE',
+  'ICSE',
+  'TN State Board',
+  'Classes 6-12',
 ] as const;
 
 export function isManagedTestimonialImage(value: string | null | undefined): value is string {

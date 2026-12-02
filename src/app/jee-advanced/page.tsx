@@ -20,7 +20,7 @@ const keyDifferences = [
   'Integer-type and matching questions',
   'Questions test deep conceptual understanding, not formula recall',
   'Higher time pressure per question',
-  'No fixed syllabus document — based on Class 11 and 12 NCERT and beyond',
+  'No fixed syllabus document — questions cover a broad range of concepts and applications',
 ];
 
 export default function JEEAdvancedPage() {
@@ -66,7 +66,7 @@ export default function JEEAdvancedPage() {
         <div className="container-wide py-4">
           <p className="text-sm text-amber-800">
             <strong>Eligibility:</strong> Only candidates who qualify JEE Main (top ~2.5 lakh) can appear for JEE Advanced.
-            Additionally, candidates must be among the top 20 percentile in their Class 12 board exam.
+            Additionally, candidates must meet the qualifying-examination criteria published for the current year.
             Always verify current eligibility criteria from{' '}
             <a href="https://jeeadv.ac.in/" target="_blank" rel="noopener noreferrer" className="text-amber-900 underline">jeeadv.ac.in</a>.
           </p>

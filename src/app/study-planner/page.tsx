@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  { icon: Calendar, title: 'Daily & Weekly Schedules', desc: 'Build a personalised timetable that fits around your school and activities.' },
+  { icon: Calendar, title: 'Daily & Weekly Schedules', desc: 'Build a personalised timetable that fits your routine and activities.' },
   { icon: Target, title: 'Goal Setting', desc: 'Set chapter completion goals and track how close you are to meeting them.' },
   { icon: Clock, title: 'Session Timers', desc: 'Stay focused with built-in session timers and regular reminder alerts.' },
   { icon: BarChart3, title: 'Progress Analytics', desc: 'Visual charts showing completed topics, time spent, and study streaks.' },
@@ -21,7 +21,7 @@ const features = [
 
 const steps = [
   { step: '1', title: 'Create an Account', desc: 'Sign up free to access the full Study Planner.' },
-  { step: '2', title: 'Set Your Exam', desc: 'Select your board, class, and upcoming exam dates.' },
+  { step: '2', title: 'Set Your Exam', desc: 'Choose your entrance exam and upcoming exam dates.' },
   { step: '3', title: 'Build Your Plan', desc: 'Choose subjects and the planner generates a suggested schedule.' },
   { step: '4', title: 'Study & Track', desc: 'Follow the plan, mark tasks done, and watch your progress grow.' },
 ];
@@ -48,11 +48,11 @@ export default function StudyPlannerPage() {
                 Track every chapter, session, and revision cycle — all in one place.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/register" className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/25 transition-colors">
-                  Create My Plan <ArrowRight className="w-4 h-4" />
+                <Link href="/student/planner" className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/25 transition-colors">
+                  Open Study Planner <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link href="/login" className="inline-flex items-center gap-2 border border-slate-300 bg-white text-slate-700 px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-slate-50 shadow-xs transition-colors">
-                  Login to Continue
+                <Link href="/register" className="inline-flex items-center gap-2 border border-slate-300 bg-white text-slate-700 px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-slate-50 shadow-xs transition-colors">
+                  Create Free Account
                 </Link>
               </div>
             </div>
@@ -106,8 +106,8 @@ export default function StudyPlannerPage() {
             <p className="text-blue-100/80 mb-8 max-w-lg mx-auto">
               Students who plan their study schedule perform better. Start yours today — it&apos;s free.
             </p>
-            <Link href="/register" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
-              Create My Plan <ArrowRight className="w-4 h-4" />
+            <Link href="/student/planner" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
+              Open Study Planner <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </section>

@@ -7,7 +7,7 @@ import { ArrowRight, Clock, BookOpen, Target, Zap, CheckCircle2 } from 'lucide-r
 export const metadata: Metadata = {
   title: 'Practice Hub — Chapter Drills, Subject Tests, Speed Tests',
   description:
-    'Quick daily practice for JEE, NEET, and board exam students. Chapter-wise drills, subject tests, reasoning practice, and speed tests — inspired by Testbook, IndiaBIX, and NTA Abhyas.',
+    'Quick daily practice for JEE and NEET aspirants. Chapter-wise drills, subject tests, reasoning practice, and speed tests.',
 };
 
 const practiceTypes = [
@@ -18,7 +18,7 @@ const practiceTypes = [
     tag: 'Daily',
     tagColor: 'bg-blue-100 text-blue-700',
     color: 'bg-blue-600',
-    link: '/student/tests',
+    link: '/student/practice',
     time: '10–15 min',
     features: ['Single chapter focus', 'Instant feedback', 'Error notebook auto-saves misses', 'All difficulty levels'],
   },
@@ -29,7 +29,7 @@ const practiceTypes = [
     tag: 'Weekly',
     tagColor: 'bg-violet-100 text-violet-700',
     color: 'bg-violet-600',
-    link: '/student/tests',
+    link: '/student/practice',
     time: '45–60 min',
     features: ['All chapters in subject', 'Difficulty: Easy → Hard', 'Performance breakdown by chapter', 'Marks and negative marking'],
   },
@@ -40,53 +40,40 @@ const practiceTypes = [
     tag: 'Speed',
     tagColor: 'bg-orange-100 text-orange-700',
     color: 'bg-orange-500',
-    link: '/student/tests',
+    link: '/student/practice',
     time: '60 min',
     features: ['60 Qs in 60 min', 'Mixed subjects', 'Timer pressure training', 'Time-per-question analysis'],
   },
   {
     icon: Clock,
     title: 'Full Mock Test',
-    desc: 'Full-length JEE Main / NEET / Board pattern mock. Complete exam experience with NTA-style interface.',
+    desc: 'Full-length JEE Main or NEET mock with an exam-style interface.',
     tag: 'Full Exam',
     tagColor: 'bg-rose-100 text-rose-700',
     color: 'bg-rose-600',
-    link: '/student/tests',
+    link: '/student/practice',
     time: '3 hrs',
     features: ['Exam-pattern questions', 'Countdown timer', 'Auto-submit on time end', 'Rank predictor on result'],
   },
   {
     icon: BookOpen,
     title: 'Reasoning Practice',
-    desc: 'Logical reasoning, analytical ability, and mental aptitude — for CUET, NDA, NTSE, and scholarship exams.',
+    desc: 'Logical reasoning, analytical ability, and mental aptitude practice for entrance exams.',
     tag: 'Aptitude',
     tagColor: 'bg-blue-100 text-blue-600',
     color: 'bg-blue-600',
-    link: '/student/tests',
+    link: '/student/practice',
     time: '20–30 min',
     features: ['Logical reasoning', 'Data interpretation', 'Verbal ability', 'Quantitative aptitude'],
-  },
-  {
-    icon: CheckCircle2,
-    title: 'PYQ Practice',
-    desc: 'Previous year questions from JEE Main, NEET, CBSE boards, and IB — practised in timed mode.',
-    tag: 'PYQ',
-    tagColor: 'bg-emerald-100 text-emerald-700',
-    color: 'bg-emerald-600',
-    link: '/previous-year-papers',
-    time: 'Varies',
-    features: ['Year-filtered practice', 'Board-wise selection', 'Answer with explanation', 'Difficulty labelled'],
   },
 ];
 
 const subjects = [
   { name: 'Physics',          chapters: 14, slug: 'physics',          color: 'bg-violet-600', for: 'JEE + NEET' },
   { name: 'Chemistry',        chapters: 14, slug: 'chemistry',        color: 'bg-orange-500', for: 'JEE + NEET' },
-  { name: 'Mathematics',      chapters: 13, slug: 'mathematics',      color: 'bg-blue-600',   for: 'JEE + Board' },
+  { name: 'Mathematics',      chapters: 13, slug: 'mathematics',      color: 'bg-blue-600',   for: 'JEE' },
   { name: 'Biology',          chapters: 14, slug: 'biology',          color: 'bg-emerald-600',for: 'NEET' },
-  { name: 'Science (6–10)',   chapters: 13, slug: 'science',          color: 'bg-blue-600',   for: 'Board' },
-  { name: 'Social Science',   chapters: 12, slug: 'social-science',   color: 'bg-amber-600',  for: 'Board' },
-  { name: 'English',          chapters: 10, slug: 'english',          color: 'bg-rose-600',   for: 'Board + CUET' },
+  { name: 'English',          chapters: 10, slug: 'english',          color: 'bg-rose-600',   for: 'CUET' },
   { name: 'Logical Reasoning',chapters: 8,  slug: 'mathematics',      color: 'bg-indigo-600', for: 'CUET + NDA' },
 ];
 
@@ -115,16 +102,16 @@ export default function PracticePage() {
                 Practice <span className="text-blue-600">Hub</span>
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
-                Quick daily practice for JEE, NEET, and board exam preparation.
-                Chapter drills, subject tests, speed tests, reasoning practice, and PYQ modes —
+                Quick daily practice for JEE and NEET preparation.
+                Chapter drills, subject tests, speed tests, and reasoning practice —
                 all with instant scoring, error notebooks, and performance analysis.
               </p>
               <div className="flex flex-wrap gap-4 mt-6">
-                <Link href="/register" className="btn bg-blue-600 text-white hover:bg-blue-700 font-bold px-8 py-3.5 shadow-md shadow-blue-500/25 transition-colors">
-                  Start Practising Free
+                <Link href="/student/practice" className="btn bg-blue-600 text-white hover:bg-blue-700 font-bold px-8 py-3.5 shadow-md shadow-blue-500/25 transition-colors">
+                  Start Practising Now
                 </Link>
                 <Link href="/student/tests" className="btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 px-8 py-3.5 font-semibold shadow-xs transition-colors">
-                  Go to Test Dashboard
+                  Go to Exam Dashboard
                 </Link>
               </div>
             </div>

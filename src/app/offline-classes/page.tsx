@@ -7,7 +7,7 @@ import { ArrowRight, MapPin, Users, Clock, BookOpen, CheckCircle2, Phone } from 
 export const metadata: Metadata = {
   title: 'Offline Classes — In-Person Tuition',
   description:
-    'Join Global Minds Academy\'s in-person offline classes in Chennai. Small batch sizes, experienced teachers, and personalised support for Classes 6–12.',
+    'Join Global Minds Academy\'s in-person JEE and NEET coaching in Chennai. Small batch sizes, experienced teachers, and personalised support.',
 };
 
 const benefits = [
@@ -21,28 +21,16 @@ const benefits = [
 
 const formats = [
   {
-    label: 'Morning Batch',
-    timing: '7:00 AM – 9:00 AM',
-    bestFor: 'School students (before school)',
-    desc: 'Ideal for students who prefer learning before the school day starts.',
-  },
-  {
-    label: 'Evening Batch',
-    timing: '4:30 PM – 7:00 PM',
-    bestFor: 'School students (after school)',
-    desc: 'Most popular slot — reinforces school lessons the same day.',
+    label: 'JEE / NEET Intensive',
+    timing: 'Daily 3–4 hour sessions',
+    bestFor: 'JEE and NEET aspirants',
+    desc: 'Full-length daily coaching for serious entrance exam aspirants.',
   },
   {
     label: 'Weekend Batch',
     timing: 'Saturday & Sunday',
-    bestFor: 'All students',
-    desc: 'Comprehensive coverage over weekends for students with busy weekday schedules.',
-  },
-  {
-    label: 'JEE / NEET Intensive',
-    timing: 'Daily 3–4 hour sessions',
-    bestFor: 'Class 11, 12 & Repeaters',
-    desc: 'Full-length daily coaching for serious entrance exam aspirants.',
+    bestFor: 'JEE and NEET aspirants',
+    desc: 'Focused entrance exam preparation over weekends.',
   },
 ];
 

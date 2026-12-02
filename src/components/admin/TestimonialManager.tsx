@@ -14,8 +14,6 @@ type TestimonialStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 interface FormState {
   studentName: string;
   studentImageUrl: string | null;
-  curriculum: string;
-  className: string;
   location: string;
   content: string;
   rating: number;
@@ -31,8 +29,6 @@ interface FormState {
 const emptyForm: FormState = {
   studentName: '',
   studentImageUrl: null,
-  curriculum: 'CBSE',
-  className: '',
   location: '',
   content: '',
   rating: 5,
@@ -49,8 +45,6 @@ function toFormState(record: TestimonialAdminRecord): FormState {
   return {
     studentName: record.studentName,
     studentImageUrl: record.studentImageUrl,
-    curriculum: record.curriculum,
-    className: record.className ?? '',
     location: record.location ?? '',
     content: record.content,
     rating: record.rating,
@@ -126,7 +120,6 @@ export default function TestimonialManager() {
 
     const body = {
       ...form,
-      className: form.className.trim() || null,
       location: form.location.trim() || null,
       achievement: form.achievement.trim() || null,
       aspiration: form.aspiration.trim() || null,
@@ -290,28 +283,6 @@ export default function TestimonialManager() {
               maxLength={120}
               value={form.studentName}
               onChange={(event) => updateField('studentName', event.target.value)}
-              className="mt-1.5 min-h-11 w-full rounded-lg border border-gray-300 px-3 font-normal"
-            />
-          </label>
-          <label className="text-sm font-medium text-gray-700">
-            Curriculum
-            <select
-              value={form.curriculum}
-              onChange={(event) => updateField('curriculum', event.target.value)}
-              className="mt-1.5 min-h-11 w-full rounded-lg border border-gray-300 bg-white px-3 font-normal"
-            >
-              {['CBSE', 'ICSE', 'IB', 'IGCSE', 'Other'].map((curriculum) => (
-                <option key={curriculum} value={curriculum}>{curriculum}</option>
-              ))}
-            </select>
-          </label>
-          <label className="text-sm font-medium text-gray-700">
-            Class
-            <input
-              maxLength={40}
-              value={form.className}
-              onChange={(event) => updateField('className', event.target.value)}
-              placeholder="e.g. Class 10"
               className="mt-1.5 min-h-11 w-full rounded-lg border border-gray-300 px-3 font-normal"
             />
           </label>
@@ -528,7 +499,7 @@ export default function TestimonialManager() {
                     )}
                   </div>
                   <p className="mt-1 text-sm text-gray-600">
-                    {[record.curriculum, record.className, record.location].filter(Boolean).join(' · ')}
+                    {record.location}
                   </p>
                   <p className="mt-2 line-clamp-2 text-sm text-gray-700">{record.content}</p>
                   <p className="mt-2 text-xs text-gray-500">

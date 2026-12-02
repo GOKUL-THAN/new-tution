@@ -11,12 +11,12 @@ import {
 export const metadata: Metadata = {
   title: 'About Us — Global Minds Academy',
   description:
-    'Global Minds Academy — education platform for Classes 6–12 and JEE and NEET preparation. Based in Perumbakkam, Chennai. Build Skills | Own the Future.',
+    'Global Minds Academy supports JEE and NEET preparation in Perumbakkam, Chennai. Build Skills | Own the Future.',
 };
 
 const values = [
-  { icon: GraduationCap, title: 'Academic Focus', desc: 'Study resources and practice for school and entrance preparation.' },
-  { icon: Heart,         title: 'Student-Centred', desc: 'Learning information organised around classes, boards, and goals.' },
+  { icon: GraduationCap, title: 'Academic Focus', desc: 'Study resources and practice for entrance-exam preparation.' },
+  { icon: Heart,         title: 'Student-Centred', desc: 'Learning support organised around individual goals.' },
   { icon: Shield,        title: 'Trust & Safety', desc: 'We respect learner privacy and handle account information responsibly.' },
   { icon: Globe,         title: 'Accessible Education', desc: 'Based in Chennai, with information about online and offline learning.' },
   { icon: Lightbulb,     title: 'Useful Learning Tools', desc: 'Course information, study planning, and practice resources in one place.' },
@@ -25,18 +25,14 @@ const values = [
 
 const overview = [
   { value: 'Since 2016', label: 'Serving Chennai students',      sub: 'Perumbakkam, OMR corridor' },
-  { value: '500+',       label: 'Students enrolled yearly',       sub: 'Classes 6–12, JEE, NEET' },
-  { value: 'CBSE · ICSE · TN Board', label: 'Boards covered',    sub: 'IB, IGCSE, Matriculation too' },
+  { value: '500+',       label: 'Students enrolled yearly',       sub: 'Across our programmes' },
+  { value: 'Online · In-person', label: 'Learning formats',       sub: 'Flexible access to coaching' },
   { value: 'JEE · NEET', label: 'Entrance exam coaching',        sub: 'Main, Advanced, UG Medical' },
 ];
 
 const offerings = [
-  'Tuition information for Classes 6–12',
-  'Course discovery by class, board, and subject',
   'JEE Main and JEE Advanced exam preparation',
   'NEET UG exam preparation',
-  'Olympiad and scholarship information',
-  'Free learning resources and NCERT solutions',
   'Practice and study-planning tools',
   'Online and offline learning information',
   'Admissions and enquiry support',
@@ -67,9 +63,8 @@ export default function AboutPage() {
                 <p className="text-lg text-slate-600 leading-relaxed mb-6">
                   Founded in 2016 in Perumbakkam, Chennai, Global Minds Academy was built with one
                   purpose: to give every student in the OMR corridor access to quality coaching that
-                  was previously only available in distant coaching hubs. We offer school tuition for
-                  Classes 6–12 across CBSE, ICSE, Tamil Nadu State Board, IB, and IGCSE, alongside
-                  dedicated JEE and NEET preparation — taught in both English and Tamil.
+                  was previously only available in distant coaching hubs. We focus on dedicated JEE
+                  and NEET preparation, with learning support in both English and Tamil.
                 </p>
                 <div className="flex items-center gap-2 text-slate-600 text-sm font-medium">
                   <MapPin className="w-4 h-4 text-blue-600 shrink-0" />
@@ -109,9 +104,8 @@ export default function AboutPage() {
               </span>
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto">
-              Global Minds Academy brings information about school tuition, entrance preparation,
-              courses, and study resources together, so learners and families can explore options
-              and contact the academy from one place.
+              Global Minds Academy brings entrance preparation, courses, and study tools together,
+              so learners and families can explore options and contact the academy from one place.
             </p>
           </div>
         </section>
@@ -158,7 +152,7 @@ export default function AboutPage() {
           <div className="container-wide max-w-3xl text-center">
             <h2 className="text-xl font-display font-bold text-gray-900 mb-4">Find a Learning Path</h2>
             <p className="text-gray-500 text-sm leading-relaxed mb-6">
-              Explore the available tuition, course, and exam-preparation information, or contact
+              Explore the available course and exam-preparation information, or contact
               the academy to ask about current programme details and availability.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
@@ -172,7 +166,7 @@ export default function AboutPage() {
         <section className="section-padding bg-white">
           <div className="container-wide">
             <h2 className="section-title text-center mb-3">Our Teaching Methodology</h2>
-            <p className="section-subtitle text-center mb-12">Five pillars that every GMA student experiences — from the first class to the final board exam.</p>
+            <p className="section-subtitle text-center mb-12">Five pillars that support every GMA learner from first concepts to exam day.</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
               {[
                 { step: '1', title: 'Conceptual Clarity First', desc: 'Every topic starts with deep concept explanation — not shortcuts. We make sure students understand why, not just how.', color: 'bg-blue-600' },
@@ -198,7 +192,6 @@ export default function AboutPage() {
             <p className="section-subtitle text-center mb-12">Numbers and facts that reflect what happens inside our classrooms every year.</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
-                { stat: '95%+', label: 'Board Exam Pass Rate', desc: 'Our students consistently clear CBSE, ICSE, and TN Board examinations with strong scores.', color: 'from-emerald-500 to-teal-500' },
                 { stat: 'JEE & NEET', label: 'Selections Every Year', desc: 'GMA students secure seats at NITs, IIITs, and medical colleges through JEE and NEET every year.', color: 'from-blue-500 to-indigo-600' },
                 { stat: 'English & Tamil', label: 'Bilingual Teaching', desc: 'All subjects taught in both English and Tamil — no student is left behind due to language.', color: 'from-violet-500 to-purple-600' },
                 { stat: '1:1', label: 'Doubt Sessions Available', desc: 'Personalised doubt-clearing with subject experts — scheduled 6 days a week at the Perumbakkam centre.', color: 'from-rose-500 to-orange-500' },

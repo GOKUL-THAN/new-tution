@@ -1,0 +1,135 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { requirePermission } from '@/lib/auth';
+import prisma from '@/lib/db';
+import { createNotification } from '@/lib/notifications';
+import { z } from 'zod';
+
+export const dynamic = 'force-dynamic';
+
+const createAssignmentSchema = z.object({
+  title: z.string().trim().min(3).max(200),
+  instructions: z.string().max(10000).optional(),
+  courseId: z.string().optional().nullable(),
+  subjectName: z.string().max(100).optional(),
+  chapterName: z.string().max(150).optional(),
+  totalMarks: z.number().min(1).max(1000).default(20),
+  dueDate: z.string().optional().nullable(),
+  isPublished: z.boolean().default(true),
+  allowLate: z.boolean().default(true),
+});
+
+const gradeSchema = z.object({
+  submissionId: z.string().min(1),
+  marks: z.number().min(0),
+  feedback: z.string().max(2000).optional(),
+});
+
+export async function GET() {
+  try {
+    const user = await requirePermission('teacher:portal');
+    const teacher = await prisma.teacherProfile.upsert({
+      where: { userId: user.id },
+      create: { userId: user.id },
+      update: {},
+    });
+
+    const isAdmin = ['ACADEMIC_ADMIN', 'SUPER_ADMIN'].includes(user.role);
+
+    const assignments = await prisma.assignment.findMany({
+      where: isAdmin ? {} : { teacherId: teacher.id },
+      include: {
+        submissions: {
+          include: {
+            user: { select: { id: true, firstName: true, lastName: true, email: true } },
+          },
+          orderBy: { submittedAt: 'desc' },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    return NextResponse.json({ assignments });
+  } catch (err) {
+    if (err instanceof Error && (err.message === 'UNAUTHORIZED' || err.message === 'FORBIDDEN')) {
+      return NextResponse.json({ error: err.message }, { status: err.message === 'UNAUTHORIZED' ? 401 : 403 });
+    }
+    return NextResponse.json({ error: 'Failed to load assignments' }, { status: 500 });
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const user = await requirePermission('teacher:portal');
+    const teacher = await prisma.teacherProfile.upsert({
+      where: { userId: user.id },
+      create: { userId: user.id },
+      update: {},
+    });
+
+    const body = await request.json();
+    const parsed = createAssignmentSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ error: 'Validation failed' }, { status: 400 });
+    }
+
+    const assignment = await prisma.assignment.create({
+      data: {
+        title: parsed.data.title,
+        instructions: parsed.data.instructions || null,
+        courseId: parsed.data.courseId || null,
+        subjectName: parsed.data.subjectName || null,
+        chapterName: parsed.data.chapterName || null,
+        totalMarks: parsed.data.totalMarks,
+        dueDate: parsed.data.dueDate ? new Date(parsed.data.dueDate) : null,
+        isPublished: parsed.data.isPublished,
+        allowLate: parsed.data.allowLate,
+        teacherId: teacher.id,
+      },
+    });
+
+    return NextResponse.json({ assignment }, { status: 201 });
+  } catch (err) {
+    if (err instanceof Error && (err.message === 'UNAUTHORIZED' || err.message === 'FORBIDDEN')) {
+      return NextResponse.json({ error: err.message }, { status: err.message === 'UNAUTHORIZED' ? 401 : 403 });
+    }
+    return NextResponse.json({ error: 'Failed to create assignment' }, { status: 500 });
+  }
+}
+
+export async function PATCH(request: NextRequest) {
+  try {
+    await requirePermission('teacher:portal');
+    const body = await request.json();
+    const parsed = gradeSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json({ error: 'Validation failed' }, { status: 400 });
+    }
+
+    const updated = await prisma.assignmentSubmission.update({
+      where: { id: parsed.data.submissionId },
+      data: {
+        marks: parsed.data.marks,
+        feedback: parsed.data.feedback ?? null,
+        gradedAt: new Date(),
+        status: 'GRADED',
+      },
+      include: { assignment: { select: { title: true, totalMarks: true } } },
+    });
+
+    await createNotification({
+      userId: updated.userId,
+      title: `Assignment Graded: ${updated.assignment.title}`,
+      message: `You scored ${updated.marks}/${updated.assignment.totalMarks ?? 100}.`,
+      type: 'ASSIGNMENT',
+      category: 'ACADEMIC',
+      link: '/student/assignments',
+    });
+
+    return NextResponse.json({ submission: updated });
+  } catch (err) {
+    if (err instanceof Error && (err.message === 'UNAUTHORIZED' || err.message === 'FORBIDDEN')) {
+      return NextResponse.json({ error: err.message }, { status: err.message === 'UNAUTHORIZED' ? 401 : 403 });
+    }
+    return NextResponse.json({ error: 'Failed to grade submission' }, { status: 500 });
+  }
+}

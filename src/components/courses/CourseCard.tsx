@@ -4,9 +4,7 @@ import { BookOpen, Clock } from 'lucide-react';
 interface CourseCardProps {
   title: string;
   slug: string;
-  board?: string;
   subject?: string;
-  cls?: string;
   lessons?: number;
   duration?: string;
   isFree?: boolean;
@@ -17,9 +15,7 @@ interface CourseCardProps {
 export default function CourseCard({
   title,
   slug,
-  board,
   subject,
-  cls,
   lessons,
   duration,
   isFree = false,
@@ -31,11 +27,6 @@ export default function CourseCard({
       {/* Thumbnail */}
       <div className={`h-44 bg-gradient-to-br ${color} relative p-6 flex flex-col justify-between`}>
         <div className="flex items-center gap-2 flex-wrap">
-          {board && (
-            <span className="text-xs px-3 py-1 rounded-full bg-white/20 text-white font-medium">
-              {board}
-            </span>
-          )}
           {isFree && (
             <span className="text-xs px-3 py-1 rounded-full bg-emerald-400 text-white font-medium">
               Free
@@ -73,10 +64,9 @@ export default function CourseCard({
           </div>
         )}
 
-        {(cls || level) && (
+        {level && (
           <div className="flex items-center gap-2 text-xs text-gray-400 flex-wrap">
-            {cls && <span className="badge bg-gray-100 text-gray-600">{cls}</span>}
-            {level && <span className="badge bg-gray-100 text-gray-600">{level}</span>}
+            <span className="badge bg-gray-100 text-gray-600">{level}</span>
           </div>
         )}
       </div>

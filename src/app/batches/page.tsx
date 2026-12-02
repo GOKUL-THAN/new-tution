@@ -2,44 +2,21 @@
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { ArrowRight, BookOpen, FlaskConical, GraduationCap, Stethoscope, Clock, Users, Phone, Calendar, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, FlaskConical, Stethoscope, Clock, Users, Phone, Calendar, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Batches & Programmes — Timings, Fees & Schedule | Global Minds Academy',
-  description: 'View batch schedules, timings, fees, and intake dates for all programmes at Global Minds Academy, Perumbakkam Chennai — CBSE, ICSE, TN Board, JEE, NEET.',
+  description: 'View JEE and NEET batch schedules, timings, fees, and intake dates at Global Minds Academy, Perumbakkam Chennai.',
 };
 
 const batchSchedule = [
-  {
-    programme: 'School Tuition — Classes 6–10 (All Boards)',
-    icon: BookOpen,
-    color: 'from-blue-600 to-indigo-600',
-    batches: [
-      { name: 'Morning Batch', timing: '7:00 AM – 9:00 AM', days: 'Mon–Sat', format: 'Offline', fee: 'From Rs 2,000–Rs 2,800/month', seats: '15 max' },
-      { name: 'Evening Batch', timing: '4:30 PM – 7:00 PM', days: 'Mon–Sat', format: 'Offline', fee: 'From Rs 2,000–Rs 2,800/month', seats: '15 max' },
-      { name: 'Weekend Batch', timing: 'Sat & Sun (3 hrs/day)', days: 'Sat–Sun', format: 'Offline', fee: 'From Rs 1,800/month', seats: '20 max' },
-      { name: 'Online Live Batch', timing: 'Flexible slots', days: 'Mon–Sat', format: 'Online', fee: 'From Rs 1,500/month', seats: 'Open' },
-    ],
-    link: '/school-tuition',
-  },
-  {
-    programme: 'Senior School — Classes 11–12 (All Boards)',
-    icon: GraduationCap,
-    color: 'from-violet-600 to-purple-700',
-    batches: [
-      { name: 'Regular Batch (Class 11)', timing: '4:30 PM – 7:30 PM', days: 'Mon–Sat', format: 'Offline', fee: 'From Rs 2,500–Rs 3,000/month', seats: '15 max' },
-      { name: 'Regular Batch (Class 12)', timing: '4:30 PM – 7:30 PM', days: 'Mon–Sat', format: 'Offline', fee: 'From Rs 2,500–Rs 3,000/month', seats: '15 max' },
-      { name: 'Crash Course (Pre-Board)', timing: '8:00 AM – 12:00 PM', days: 'Mon–Sat', format: 'Offline', fee: 'Rs 5,000 one-time', seats: '20 max' },
-    ],
-    link: '/school-tuition',
-  },
   {
     programme: 'JEE Main & Advanced',
     icon: FlaskConical,
     color: 'from-blue-600 to-sky-600',
     batches: [
-      { name: 'Foundation Year 1 (Class 11)', timing: '5 days/week · 2 hrs/day', days: 'Mon–Fri', format: 'Offline + Online', fee: 'Rs 5,000/month', seats: '15 max' },
-      { name: 'Foundation Year 2 (Class 12)', timing: '5 days/week · 2.5 hrs/day', days: 'Mon–Fri', format: 'Offline + Online', fee: 'Rs 5,500/month', seats: '15 max' },
+      { name: 'Foundation Programme', timing: '5 days/week · 2 hrs/day', days: 'Mon–Fri', format: 'Offline + Online', fee: 'Rs 5,000/month', seats: '15 max' },
+      { name: 'Advanced Programme', timing: '5 days/week · 2.5 hrs/day', days: 'Mon–Fri', format: 'Offline + Online', fee: 'Rs 5,500/month', seats: '15 max' },
       { name: '2-Year Integrated', timing: '5 days/week', days: 'Mon–Fri', format: 'Offline + Online', fee: 'Rs 4,800/month', seats: '12 max' },
       { name: 'Dropper Batch', timing: '6 days/week · 3 hrs/day', days: 'Mon–Sat', format: 'Offline · Intensive', fee: 'Rs 6,000/month', seats: '10 max' },
     ],
@@ -50,8 +27,8 @@ const batchSchedule = [
     icon: Stethoscope,
     color: 'from-emerald-600 to-cyan-600',
     batches: [
-      { name: 'Foundation Year 1 (Class 11)', timing: '5 days/week · 2 hrs/day', days: 'Mon–Fri', format: 'Offline + Online', fee: 'Rs 5,000/month', seats: '15 max' },
-      { name: 'Foundation Year 2 (Class 12)', timing: '5 days/week · 2.5 hrs/day', days: 'Mon–Fri', format: 'Offline + Online', fee: 'Rs 5,500/month', seats: '15 max' },
+      { name: 'Foundation Programme', timing: '5 days/week · 2 hrs/day', days: 'Mon–Fri', format: 'Offline + Online', fee: 'Rs 5,000/month', seats: '15 max' },
+      { name: 'Advanced Programme', timing: '5 days/week · 2.5 hrs/day', days: 'Mon–Fri', format: 'Offline + Online', fee: 'Rs 5,500/month', seats: '15 max' },
       { name: '2-Year Integrated', timing: '5 days/week', days: 'Mon–Fri', format: 'Offline + Online', fee: 'Rs 4,800/month', seats: '12 max' },
       { name: 'Dropper Batch', timing: '6 days/week · 3 hrs/day', days: 'Mon–Sat', format: 'Offline · Intensive', fee: 'Rs 6,000/month', seats: '10 max' },
     ],
@@ -60,11 +37,10 @@ const batchSchedule = [
 ];
 
 const intakeDates = [
-  { batch: 'Academic Year Regular Batch', start: 'June / July', enquiry: 'May – June', who: 'All new students for the academic year' },
-  { batch: 'January Mid-Year Batch', start: 'January / February', enquiry: 'Nov – Dec', who: 'Students joining mid-year or after transfer' },
-  { batch: 'Summer Intensive', start: 'April / May', enquiry: 'March – April', who: 'All classes — advance preparation' },
-  { batch: 'Crash Course (Board Exam)', start: 'March (pre-exam)', enquiry: 'Jan – Feb', who: 'Class 10 & 12 — final revision' },
-  { batch: 'Dropper Batch (JEE / NEET)', start: 'August', enquiry: 'June – July', who: 'Class 12 passouts re-appearing' },
+  { batch: 'JEE Preparation', start: 'June / July', enquiry: 'May – June', who: 'JEE Main and Advanced aspirants' },
+  { batch: 'NEET UG Preparation', start: 'June / July', enquiry: 'May – June', who: 'NEET UG aspirants' },
+  { batch: 'Focused Revision Batch', start: 'January / February', enquiry: 'Nov – Dec', who: 'Candidates preparing for an upcoming attempt' },
+  { batch: 'Repeat Candidate Batch', start: 'August', enquiry: 'June – July', who: 'Candidates preparing for another attempt' },
 ];
 
 const inclusions = [
@@ -76,8 +52,7 @@ const inclusions = [
   'Recorded class access (online batches)',
   '1:1 doubt sessions (6 days/week)',
   'Chapter notes and formula sheets',
-  'Mock tests (full-length, board/exam pattern)',
-  'Scholarships and sibling concessions available',
+  'Full-length entrance-exam mock tests',
 ];
 
 export default function BatchesPage() {
@@ -164,8 +139,7 @@ export default function BatchesPage() {
               ))}
             </div>
             <p className="text-xs text-gray-400 text-center mt-6">
-              * All fees are indicative. Final fees confirmed at the counselling session.{' '}
-              <Link href="/scholarships" className="text-brand-600 hover:underline">Merit scholarships and sibling concessions available.</Link>
+              * All fees are indicative. Final fees confirmed at the counselling session.
             </p>
           </div>
         </section>

@@ -1,19 +1,41 @@
-export type BoardSlug = 'cbse' | 'icse' | 'ib' | 'igcse' | 'isc' | 'tn-state-board' | 'tn-matriculation';
+export type BoardSlug =
+  | 'cbse'
+  | 'icse'
+  | 'tn-state-board'
+  | 'tn-matriculation'
+  | 'ib'
+  | 'igcse';
+
+export type CurriculumLevel = 'middle' | 'secondary' | 'senior';
+
+export interface CurriculumStream {
+  name: string;
+  subjects: string[];
+}
+
+export interface CurriculumStage {
+  label: string;
+  description: string;
+  subjects: string[];
+  streams?: CurriculumStream[];
+}
 
 export interface BoardInfo {
-  id: string;
   slug: BoardSlug;
   name: string;
+  menuName: string;
   fullName: string;
-  authority: string;
-  officialWebsite: string;
+  curriculum: string;
   description: string;
-  color: {
-    primary: string;
-    gradient: string;
-    accent: string;
-    light: string;
-    border: string;
-  };
+  classNote: string;
+  officialWebsite: string;
   classes: number[];
+  stages: Record<CurriculumLevel, CurriculumStage>;
+}
+
+export interface ClassInfo {
+  number: number;
+  stage: string;
+  description: string;
+  subjects: string[];
 }

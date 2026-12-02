@@ -7,7 +7,7 @@ import { ArrowRight, ClipboardCheck, BarChart3, Lightbulb, Target, CheckCircle2 
 export const metadata: Metadata = {
   title: 'Diagnostic Test — Discover Your Learning Level',
   description:
-    'Take the Global Minds Academy Diagnostic Test to identify your strengths, weaknesses, and the best learning path for your board or entrance exam preparation.',
+    'Take the Global Minds Academy Diagnostic Test to identify your strengths, weaknesses, and the best learning path for JEE or NEET preparation.',
 };
 
 const benefits = [
@@ -18,7 +18,7 @@ const benefits = [
 ];
 
 const steps = [
-  { step: '1', title: 'Register & Log In', desc: 'Create a free account and choose your board, class, and subjects.' },
+  { step: '1', title: 'Register & Log In', desc: 'Create an account and choose your entrance exam and subjects.' },
   { step: '2', title: 'Take the Test', desc: 'Answer a short set of questions covering key concepts in your chosen subjects.' },
   { step: '3', title: 'Get Your Report', desc: 'View your detailed performance report instantly — chapter and topic level.' },
   { step: '4', title: 'Follow Your Path', desc: 'Use the recommendations to focus your study plan where it matters most.' },
@@ -45,11 +45,11 @@ export default function DiagnosticTestPage() {
                 Not sure where to begin? Our Diagnostic Test analyses your current knowledge level and creates a personalised learning roadmap so you study what actually matters.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/register" className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/25 transition-colors">
-                  Take the Test <ArrowRight className="w-4 h-4" />
+                <Link href="/student/diagnostic" className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/25 transition-colors">
+                  Take the Diagnostic Test <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link href="/login" className="inline-flex items-center gap-2 border border-slate-300 bg-white text-slate-700 px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-slate-50 shadow-xs transition-colors">
-                  Already have an account?
+                <Link href="/register" className="inline-flex items-center gap-2 border border-slate-300 bg-white text-slate-700 px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-slate-50 shadow-xs transition-colors">
+                  Create Free Student Account
                 </Link>
               </div>
             </div>
@@ -107,8 +107,8 @@ export default function DiagnosticTestPage() {
             <p className="text-blue-100/80 mb-8 max-w-lg mx-auto">
               The Diagnostic Test is free, takes less than 20 minutes, and gives you a clear picture of where to focus.
             </p>
-            <Link href="/register" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
-              Take the Free Test <ArrowRight className="w-4 h-4" />
+            <Link href="/student/diagnostic" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
+              Start Free Diagnostic Test <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </section>

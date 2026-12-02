@@ -25,7 +25,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">2. Data We Collect</h2>
-              <p>We collect information you provide during registration (name, email, phone, role), profile information (board, class, school), learning data (course progress, test results, assignments), and usage data (pages visited, features used).</p>
+              <p>We collect information you provide during registration (name, email, phone, role), profile information, learning data (course progress, test results, assignments), and usage data (pages visited, features used).</p>
             </section>
 
             <section>

@@ -47,9 +47,9 @@ export default function RefundPolicyPage() {
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">2. Free Courses and Free Resources</h2>
+              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">2. Free Courses</h2>
               <p>
-                No payment is required for free courses or free resources. No refund is applicable.
+                No payment is required for free courses. No refund is applicable.
               </p>
             </section>
 
@@ -104,10 +104,10 @@ export default function RefundPolicyPage() {
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">6. Scholarships and Discounts</h2>
+              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">6. Discounts</h2>
               <p>
-                Refunds for enrolments made under scholarship or discount schemes are calculated on the actual
-                amount paid, not the original course price.
+                Refunds for discounted enrolments are calculated on the actual amount paid, not the original
+                course price.
               </p>
             </section>
 

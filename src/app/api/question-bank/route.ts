@@ -8,8 +8,6 @@ export const dynamic = 'force-dynamic';
 const createQuestionSchema = z.object({
   text: z.string().min(1).max(5000),
   type: z.enum(['SINGLE_MCQ', 'MULTI_MCQ', 'NUMERICAL', 'INTEGER', 'TRUE_FALSE', 'MATCH', 'ASSERTION_REASON', 'SHORT_ANSWER', 'LONG_ANSWER']).default('SINGLE_MCQ'),
-  boardId: z.string().optional(),
-  classId: z.string().optional(),
   subjectId: z.string().optional(),
   chapterId: z.string().optional(),
   topicId: z.string().optional(),

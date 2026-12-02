@@ -10,8 +10,8 @@ export async function GET(
   try {
     const { slug } = await params;
 
-    const exam = await prisma.examCatalogue.findUnique({
-      where: { slug },
+    const exam = await prisma.examCatalogue.findFirst({
+      where: { slug, category: { not: 'SCHOLARSHIP', mode: 'insensitive' } },
     });
 
     if (!exam) {

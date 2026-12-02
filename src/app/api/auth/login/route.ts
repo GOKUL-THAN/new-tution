@@ -1,12 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/db';
-import { verifyPassword, generateToken } from '@/lib/auth';
+import { createSessionRecord, generateToken, verifyPassword } from '@/lib/auth';
 import { loginSchema } from '@/lib/validations';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
+import { getPortalHome } from '@/lib/rbac';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: NextRequest) {
   try {
+    const ip = getClientIp(request.headers);
+    const rate = checkRateLimit(`login:${ip}`, 20, 15 * 60 * 1000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: 'Too many login attempts. Please try again in a few minutes.' },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSec) } }
+      );
+    }
+
     const body = await request.json();
     const parsed = loginSchema.safeParse(body);
 
@@ -34,10 +45,7 @@ export async function POST(request: NextRequest) {
     });
 
     if (!user) {
-      return NextResponse.json(
-        { error: 'Invalid email or password' },
-        { status: 401 }
-      );
+      return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
     }
 
     if (user.status === 'SUSPENDED') {
@@ -54,31 +62,58 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!['CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'FINANCE_ADMIN', 'SUPER_ADMIN'].includes(user.role)) {
+    if (user.status !== 'ACTIVE') {
       return NextResponse.json(
-        { error: 'This account does not have administration access.' },
+        { error: 'Please complete account activation via your setup link before signing in.' },
         { status: 403 }
       );
     }
 
     const isValid = await verifyPassword(password, user.passwordHash);
     if (!isValid) {
-      return NextResponse.json(
-        { error: 'Invalid email or password' },
-        { status: 401 }
-      );
+      await prisma.auditLog
+        .create({
+          data: {
+            userId: user.id,
+            action: 'LOGIN_FAILED',
+            entity: 'User',
+            entityId: user.id,
+            ipAddress: ip,
+          },
+        })
+        .catch(() => {});
+      return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
     }
 
-    // Update last login
     await prisma.user.update({
       where: { id: user.id },
       data: { lastLoginAt: new Date() },
     });
 
     const token = generateToken({ userId: user.id, role: user.role });
+    await createSessionRecord({
+      userId: user.id,
+      token,
+      userAgent: request.headers.get('user-agent'),
+      ipAddress: ip,
+    });
+
+    await prisma.auditLog
+      .create({
+        data: {
+          userId: user.id,
+          action: 'LOGIN_SUCCESS',
+          entity: 'User',
+          entityId: user.id,
+          ipAddress: ip,
+          metadata: { role: user.role },
+        },
+      })
+      .catch(() => {});
 
     const response = NextResponse.json({
       message: 'Login successful',
+      redirectTo: getPortalHome(user.role),
       user: {
         id: user.id,
         email: user.email,

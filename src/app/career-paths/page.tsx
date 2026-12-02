@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import CareerAssessmentClient from '@/components/career/CareerAssessmentClient';
 import { ArrowRight, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Career Paths — Engineering, Medicine, Commerce, Arts & More',
   description:
-    'Explore career pathways from Class 12 — Engineering (IIT/NIT via JEE), Medicine (MBBS via NEET), Commerce, Science, Arts, Law, and Defence. Official exam links and guidance.',
+    'Explore career pathways in Engineering (IIT/NIT via JEE), Medicine (MBBS via NEET), Commerce, Science, Arts, Law, and Defence. Official exam links and guidance.',
 };
 
 const streams = [
@@ -21,28 +22,28 @@ const streams = [
     paths: [
       {
         title: 'IIT Route (JEE Advanced)',
-        steps: ['Class 11–12 PCM strong foundation', 'JEE Main — qualify top ~2.5L', 'JEE Advanced — appear and qualify', 'JoSAA counselling for IIT seat', 'B.Tech (4 years) at IIT'],
+        steps: ['Build a strong PCM foundation', 'JEE Main — qualify top ~2.5L', 'JEE Advanced — appear and qualify', 'JoSAA counselling for IIT seat', 'B.Tech (4 years) at IIT'],
         outcome: 'B.Tech from IIT → Research, IIM, FAANG, startups, PSU',
         examUrl: 'https://jeeadv.ac.in/',
         counsellingUrl: 'https://josaa.admissions.nic.in/',
       },
       {
         title: 'NIT / IIIT Route (JEE Main)',
-        steps: ['Class 11–12 PCM with board focus', 'JEE Main — rank below 1L preferred', 'JoSAA counselling for NIT/IIIT seat', 'B.Tech (4 years) at NIT/IIIT'],
+        steps: ['Build a strong PCM foundation', 'JEE Main — rank below 1L preferred', 'JoSAA counselling for NIT/IIIT seat', 'B.Tech (4 years) at NIT/IIIT'],
         outcome: 'B.Tech from NIT → Core engineering, IT, PSU, higher education',
         examUrl: 'https://jeemain.nta.nic.in/',
         counsellingUrl: 'https://josaa.admissions.nic.in/',
       },
       {
         title: 'Private Universities (VITEEE / SRMJEEE)',
-        steps: ['Class 12 PCM', 'VITEEE or SRMJEEE', 'Direct admission to VIT / SRM', 'B.Tech (4 years)'],
+        steps: ['Meet the required PCM subject prerequisites', 'VITEEE or SRMJEEE', 'Direct admission to VIT / SRM', 'B.Tech (4 years)'],
         outcome: 'B.Tech from private university → IT, Product, Core engineering',
         examUrl: 'https://viteee.vit.ac.in/',
         counsellingUrl: 'https://www.srmist.edu.in/admissions/',
       },
       {
         title: 'TN Engineering (TNEA)',
-        steps: ['Class 12 PCM minimum 45%', 'No separate entrance exam (marks-based)', 'TNEA web counselling', 'B.E./B.Tech at TN colleges'],
+        steps: ['Meet current TNEA eligibility criteria', 'No separate entrance exam (marks-based)', 'TNEA web counselling', 'B.E./B.Tech at TN colleges'],
         outcome: 'B.E./B.Tech from TN college → Core engineering, IT, government sector',
         examUrl: 'https://www.tneaonline.org/',
         counsellingUrl: 'https://www.tneaonline.org/',
@@ -59,28 +60,28 @@ const streams = [
     paths: [
       {
         title: 'MBBS Route (NEET UG)',
-        steps: ['Class 11–12 PCB — strong Biology focus', 'NEET UG — national level exam', 'MCC counselling (AIQ) or TN Medical Selection', 'MBBS (5.5 years including internship)'],
+        steps: ['Build a strong PCB foundation with Biology focus', 'NEET UG — national level exam', 'MCC counselling (AIQ) or TN Medical Selection', 'MBBS (5.5 years including internship)'],
         outcome: 'MBBS → MD/MS specialisation, General Practice, Research, UPSC Medical services',
         examUrl: 'https://neet.nta.nic.in/',
         counsellingUrl: 'https://mcc.nic.in/',
       },
       {
         title: 'BDS — Dental Surgery',
-        steps: ['Class 11–12 PCB', 'NEET UG qualification', 'MCC / State counselling for BDS seats', 'BDS (5 years including internship)'],
+        steps: ['Meet the required PCB subject prerequisites', 'NEET UG qualification', 'MCC / State counselling for BDS seats', 'BDS (5 years including internship)'],
         outcome: 'BDS → MDS specialisation, Private practice, Research',
         examUrl: 'https://neet.nta.nic.in/',
         counsellingUrl: 'https://mcc.nic.in/',
       },
       {
         title: 'Allied Health Sciences',
-        steps: ['Class 11–12 PCB (or PCM for Pharmacy)', 'NEET UG or state-level exam', 'B.Pharm, B.Sc Nursing, BPT, BASLP, etc.', '3–4 year undergraduate programme'],
+        steps: ['Meet the subject prerequisites for the selected programme', 'NEET UG or state-level exam, where applicable', 'B.Pharm, B.Sc Nursing, BPT, BASLP, etc.', '3–4 year undergraduate programme'],
         outcome: 'Allied health professional → Hospital, Research, Industry, Government',
         examUrl: 'https://neet.nta.nic.in/',
         counsellingUrl: 'https://mcc.nic.in/',
       },
       {
         title: 'AYUSH (Ayurveda / Homoeopathy)',
-        steps: ['Class 11–12 PCB', 'NEET UG qualification', 'AYUSH counselling', 'BAMS / BHMS / BUMS (5.5 years)'],
+        steps: ['Meet the required PCB subject prerequisites', 'NEET UG qualification', 'AYUSH counselling', 'BAMS / BHMS / BUMS (5.5 years)'],
         outcome: 'AYUSH practitioner → Clinical practice, Wellness sector, Government service',
         examUrl: 'https://neet.nta.nic.in/',
         counsellingUrl: 'https://aaccc.gov.in/',
@@ -97,14 +98,14 @@ const streams = [
     paths: [
       {
         title: 'Chartered Accountancy (CA)',
-        steps: ['Class 12 Commerce with Accountancy', 'CA Foundation exam (ICAI)', 'CA Intermediate → CA Final', '3-year articleship (practical training)', 'CA Qualified'],
+        steps: ['Complete the entry qualification for CA Foundation', 'CA Foundation exam (ICAI)', 'CA Intermediate → CA Final', '3-year articleship (practical training)', 'CA Qualified'],
         outcome: 'CA → Big 4 firms, CFO roles, Entrepreneurship, Tax, Audit',
         examUrl: 'https://www.icai.org/',
         counsellingUrl: 'https://www.icai.org/',
       },
       {
         title: 'B.Com / BBA → MBA',
-        steps: ['Class 12 Commerce', 'CUET UG for central universities or TNEA equivalent', 'B.Com or BBA (3 years)', 'MBA entrance — CAT/XAT/SNAP', 'MBA from IIM or top B-school'],
+        steps: ['Meet the selected institution’s entry requirements', 'CUET UG for central universities', 'B.Com or BBA (3 years)', 'MBA entrance — CAT/XAT/SNAP', 'MBA from IIM or top B-school'],
         outcome: 'MBA → Management, Consulting, Finance, Marketing, Entrepreneurship',
         examUrl: 'https://cuet.samarth.ac.in/',
         counsellingUrl: 'https://cuet.samarth.ac.in/',
@@ -121,14 +122,14 @@ const streams = [
     paths: [
       {
         title: 'IISER Route (Pure Science Research)',
-        steps: ['Class 12 PCM with 60%+', 'IISER Aptitude Test (IAT) or JEE Main merit', 'BS-MS Dual Degree at IISER (5 years)', 'Research internships throughout'],
+        steps: ['Meet current IISER admission eligibility criteria', 'IISER Aptitude Test (IAT) or JEE Main merit', 'BS-MS Dual Degree at IISER (5 years)', 'Research internships throughout'],
         outcome: 'BS-MS from IISER → PhD abroad/India, Research scientist, Academics',
         examUrl: 'https://iiseradmission.in/',
         counsellingUrl: 'https://iiseradmission.in/',
       },
       {
         title: 'B.Sc → M.Sc Route',
-        steps: ['Class 12 PCM or PCB', 'CUET UG for central universities', 'B.Sc (3 years)', 'IIT JAM / CUET PG for M.Sc', 'M.Sc at IIT or central university'],
+        steps: ['Meet the selected programme’s subject prerequisites', 'CUET UG for central universities', 'B.Sc (3 years)', 'IIT JAM / CUET PG for M.Sc', 'M.Sc at IIT or central university'],
         outcome: 'M.Sc → PhD, Research, Data Science, Government research labs (ISRO, DRDO, BARC)',
         examUrl: 'https://cuet.samarth.ac.in/',
         counsellingUrl: 'https://cuet.samarth.ac.in/',
@@ -145,7 +146,7 @@ const streams = [
     paths: [
       {
         title: '5-Year Integrated Law (BA LLB / BBA LLB)',
-        steps: ['Class 12 any stream (minimum 45% marks)', 'CLAT — Common Law Admission Test', 'National Law University (NLU) admission', 'BA LLB or BBA LLB (5 years)'],
+        steps: ['Meet current CLAT eligibility criteria', 'CLAT — Common Law Admission Test', 'National Law University (NLU) admission', 'BA LLB or BBA LLB (5 years)'],
         outcome: 'LLB → Litigation, Corporate Law, Government Legal Services, Judiciary',
         examUrl: 'https://consortiumofnlus.ac.in/',
         counsellingUrl: 'https://consortiumofnlus.ac.in/',
@@ -161,8 +162,8 @@ const streams = [
     topExam: 'NDA / CDS',
     paths: [
       {
-        title: 'NDA Route (After Class 12)',
-        steps: ['Class 12 PCM (for Army / Air Force / Navy)', 'NDA written exam — UPSC', 'SSB Interview', 'NDA training (3 years at Pune)', 'Commissioned as Officer in Indian Armed Forces'],
+        title: 'NDA Route',
+        steps: ['Meet current NDA eligibility criteria', 'NDA written exam — UPSC', 'SSB Interview', 'NDA training (3 years at Pune)', 'Commissioned as Officer in Indian Armed Forces'],
         outcome: 'Army / Navy / Air Force Officer → Full career, PG options, Admin services',
         examUrl: 'https://www.upsc.gov.in/',
         counsellingUrl: 'https://www.upsc.gov.in/',
@@ -183,7 +184,7 @@ export default function CareerPathsPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-5 shadow-xs">
                 <span>🎓</span>
-                After Class 12 — Your Path Forward
+                Plan Your Next Step
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5 tracking-tight">
                 Career <span className="text-blue-600">Pathways &amp; Guidance</span>
@@ -210,6 +211,9 @@ export default function CareerPathsPage() {
             </div>
           </div>
         </section>
+
+        {/* Interactive Career Assessment & Counselling */}
+        <CareerAssessmentClient />
 
         {/* Stream cards */}
         <section className="section-padding bg-gray-50">

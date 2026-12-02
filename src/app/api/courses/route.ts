@@ -6,8 +6,6 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = request.nextUrl;
-    const boardId = searchParams.get('boardId');
-    const classId = searchParams.get('classId');
     const subjectId = searchParams.get('subjectId');
     const status = searchParams.get('status') || 'PUBLISHED';
     const page = parseInt(searchParams.get('page') || '1', 10);
@@ -15,19 +13,20 @@ export async function GET(request: NextRequest) {
 
     const where: Record<string, unknown> = {};
     if (status) where.status = status;
-    if (boardId) where.boardId = boardId;
-    if (classId) where.classId = classId;
     if (subjectId) where.subjectId = subjectId;
 
-    const [courses, total] = await Promise.all([
+    const [rawCourses, total] = await Promise.all([
       prisma.course.findMany({
         where,
         include: {
-          board: { select: { shortName: true, name: true } },
-          class: { select: { name: true, number: true } },
           subject: { select: { name: true, slug: true } },
           instructor: {
             include: { user: { select: { firstName: true, lastName: true } } },
+          },
+          modules: {
+            select: {
+              lessons: { select: { id: true } },
+            },
           },
           _count: { select: { enrolments: true, reviews: true } },
         },
@@ -37,6 +36,12 @@ export async function GET(request: NextRequest) {
       }),
       prisma.course.count({ where }),
     ]);
+
+    const courses = rawCourses.map(({ modules, ...course }) => ({
+      ...course,
+      totalModules: modules.length,
+      totalLessons: modules.reduce((acc, m) => acc + m.lessons.length, 0),
+    }));
 
     return NextResponse.json({
       courses,

@@ -1,5 +1,6 @@
-import { NextResponse } from 'next/server';
-import { getCurrentUser } from '@/lib/auth';
+import { NextRequest, NextResponse } from 'next/server';
+import { getCurrentUser, revokeSessionByToken } from '@/lib/auth';
+import { getPermissionsForRole } from '@/lib/rbac';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,9 +17,11 @@ export async function GET() {
         email: user.email,
         firstName: user.firstName,
         lastName: user.lastName,
+        phone: user.phone,
         role: user.role,
         status: user.status,
         avatarUrl: user.avatarUrl,
+        permissions: getPermissionsForRole(user.role),
       },
     });
   } catch {
@@ -26,7 +29,10 @@ export async function GET() {
   }
 }
 
-export async function DELETE() {
+export async function DELETE(request: NextRequest) {
+  const token = request.cookies.get('auth_token')?.value;
+  await revokeSessionByToken(token);
+
   const response = NextResponse.json({ message: 'Logged out' });
   response.cookies.set('auth_token', '', {
     httpOnly: true,

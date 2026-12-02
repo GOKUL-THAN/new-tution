@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/layout/Navbar';
@@ -291,8 +291,15 @@ export default async function BoardDetailPage({ params }: PageProps) {
           <div className="container-wide max-w-5xl">
             <h2 className="text-2xl font-display font-bold text-slate-900 mb-3">About {board.fullName}</h2>
             <p className="text-slate-600 leading-relaxed max-w-3xl mb-6">{board.description}</p>
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 max-w-3xl">
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 max-w-3xl space-y-1.5">
               <p className="text-sm text-amber-800"><strong>Important:</strong> {board.classNote}</p>
+              <p className="text-xs text-amber-700">
+                <strong>Source Verification (Academic Year 2026-27 · Verified 2026-12-02):</strong> Curriculum outline cross-checked with{' '}
+                <a href={board.officialWebsite} target="_blank" rel="noopener noreferrer" className="underline font-semibold">
+                  {board.fullName}
+                </a>
+                . Primary Classes 1–5 support or school-specific electives are subject to confirmation during admission counselling.
+              </p>
             </div>
           </div>
         </section>

@@ -1,7 +1,7 @@
 {
   "name": "Global Minds Academy",
   "short_name": "GMA",
-  "description": "Comprehensive education platform for Indian students — CBSE, ICSE, IB, IGCSE, JEE & NEET preparation.",
+  "description": "JEE and NEET preparation courses and study tools from Global Minds Academy.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

@@ -7,7 +7,7 @@ import { ArrowRight, CheckCircle2, Phone, Mail, GraduationCap, ClipboardList, Us
 export const metadata: Metadata = {
   title: 'Admissions — Enrol at Global Minds Academy, Perumbakkam Chennai',
   description:
-    'Enrol at Global Minds Academy, Perumbakkam Chennai. Classes 6-12 for CBSE, ICSE, TN State Board. JEE and NEET preparation. Call +91 91500 01234.',
+    'Enrol for JEE Main, JEE Advanced, and NEET UG preparation at Global Minds Academy, Perumbakkam Chennai.',
 };
 
 const steps = [
@@ -19,12 +19,12 @@ const steps = [
   {
     icon: Users,
     title: 'Free Counselling Session',
-    desc: "Discuss your child's current level, board, goals, and the best programme. No obligation.",
+    desc: 'Discuss your target exam, goals, and the right preparation programme. No obligation.',
   },
   {
     icon: GraduationCap,
     title: 'Choose Your Programme',
-    desc: 'Select board, class, subjects, and learning format (online / offline / hybrid).',
+    desc: 'Choose a preparation programme and learning format (online / offline / hybrid).',
   },
   {
     icon: CheckCircle2,
@@ -34,14 +34,8 @@ const steps = [
 ];
 
 const programmes = [
-  { name: 'CBSE School Tuition',          classes: 'Classes 6–12',         format: 'Online & Offline', fees: 'From ₹2,500/month' },
-  { name: 'ICSE / ISC Tuition',           classes: 'Classes 6–12',         format: 'Online & Offline', fees: 'From ₹2,800/month' },
-  { name: 'TN State Board (Samacheer)',   classes: 'Classes 6–12',         format: 'Online & Offline', fees: 'From ₹2,000/month' },
-  { name: 'TN Matriculation Board',       classes: 'Classes 6–10',         format: 'Online & Offline', fees: 'From ₹2,000/month' },
-  { name: 'IB / IGCSE Tuition',           classes: 'Classes 6–12',         format: 'Online',           fees: 'Contact for pricing' },
-  { name: 'JEE Main & Advanced',          classes: 'Classes 11–12 & Drop', format: 'Online & Offline', fees: 'From ₹5,000/month' },
-  { name: 'NEET UG Preparation',          classes: 'Classes 11–12 & Drop', format: 'Online & Offline', fees: 'From ₹5,000/month' },
-  { name: 'Olympiad / Scholarship Prep',  classes: 'Classes 6–12',         format: 'Online',           fees: 'Contact for pricing' },
+  { name: 'JEE Main & Advanced', format: 'Online & Offline', fees: 'From ₹5,000/month' },
+  { name: 'NEET UG Preparation', format: 'Online & Offline', fees: 'From ₹5,000/month' },
 ];
 
 export default function AdmissionsPage() {
@@ -60,8 +54,7 @@ export default function AdmissionsPage() {
               Admissions &amp; <span className="text-blue-600">Enrolment</span>
             </h1>
             <p className="text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-              Simple, transparent, and student-first. Perumbakkam, Chennai — serving CBSE, ICSE,
-              TN State Board, JEE, and NEET students since 2016.
+              Simple, transparent, and student-first. JEE and NEET preparation in Perumbakkam, Chennai, since 2016.
             </p>
           </div>
         </section>
@@ -100,14 +93,13 @@ export default function AdmissionsPage() {
           <div className="container-wide">
             <h2 className="section-title text-center mb-3">Programmes &amp; Fees</h2>
             <p className="section-subtitle text-center mb-12">
-              Indicative fees — contact us for exact pricing based on your class and batch type.
+              Indicative fees — contact us for exact pricing based on your programme and batch type.
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {programmes.map((prog, i) => (
                 <div key={i} className="card p-5 hover:border-brand-200 transition-colors">
                   <h3 className="font-semibold text-gray-900 text-sm mb-2">{prog.name}</h3>
                   <div className="flex flex-col gap-1">
-                    <span className="badge bg-brand-50 text-brand-700 text-xs w-fit">{prog.classes}</span>
                     <span className="badge bg-gray-100 text-gray-600 text-xs w-fit">{prog.format}</span>
                     <span className="text-xs font-bold text-emerald-600 mt-1">{prog.fees}</span>
                   </div>
@@ -116,8 +108,6 @@ export default function AdmissionsPage() {
             </div>
             <p className="text-xs text-gray-400 text-center mt-5">
               * Fees are per student per month and vary by batch size and format. All prices include study material.
-              Merit scholarships and sibling concessions available — see{' '}
-              <a href="/scholarships" className="text-brand-600 hover:underline font-medium">Scholarships</a>.
             </p>
           </div>
         </section>
@@ -156,7 +146,7 @@ export default function AdmissionsPage() {
                   Send an Enquiry <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/register" className="btn-secondary inline-flex">
-                  Register Online
+                  Student Account Information
                 </Link>
               </div>
             </div>
@@ -171,9 +161,7 @@ export default function AdmissionsPage() {
             <div className="card p-6">
               <ul className="space-y-3">
                 {[
-                  { doc: 'Previous class mark sheet', note: 'Latest available results (Class 9, 10, 11 as applicable)' },
-                  { doc: 'School Identity Card or Transfer Certificate (TC)', note: 'TC required only if moving from another school or coaching centre' },
-                  { doc: 'Aadhaar card or Date of Birth proof', note: 'Any government-issued document acceptable' },
+                  { doc: 'Government-issued identity document', note: 'Any valid identity document is acceptable' },
                   { doc: '2 passport-size photographs', note: 'Recent, white background preferred' },
                   { doc: 'Parent / Guardian contact details', note: 'Mobile number and WhatsApp number for progress reports' },
                 ].map((item, i) => (
@@ -212,11 +200,10 @@ export default function AdmissionsPage() {
                 </thead>
                 <tbody>
                   {[
-                    { batch: 'Academic Year Regular Batch', start: 'June / July', who: 'Class 6–12 (all boards), JEE Year 1, NEET Year 1', enquiry: 'May – June' },
-                    { batch: 'January Mid-Year Batch', start: 'January / February', who: 'Students joining mid-year after transfer or gap', enquiry: 'November – December' },
-                    { batch: 'Crash Course (Board Exam)', start: 'March (pre-exam)', who: 'Class 10 & 12 students for final board exam revision', enquiry: 'January – February' },
-                    { batch: 'Dropper Batch (JEE / NEET)', start: 'August', who: 'Class 12 passouts re-appearing for JEE or NEET', enquiry: 'June – July' },
-                    { batch: 'Summer Intensive', start: 'April / May', who: 'All classes — advance preparation for next academic year', enquiry: 'March – April' },
+                    { batch: 'JEE Preparation', start: 'June / July', who: 'JEE Main and Advanced aspirants', enquiry: 'May – June' },
+                    { batch: 'NEET UG Preparation', start: 'June / July', who: 'NEET UG aspirants', enquiry: 'May – June' },
+                    { batch: 'Focused Revision Batch', start: 'January / February', who: 'Candidates preparing for an upcoming attempt', enquiry: 'November – December' },
+                    { batch: 'Repeat Candidate Batch', start: 'August', who: 'Candidates preparing for another attempt', enquiry: 'June – July' },
                   ].map((row, i) => (
                     <tr key={row.batch} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
                       <td className="px-5 py-3 font-semibold text-gray-900 text-sm">{row.batch}</td>
@@ -234,45 +221,6 @@ export default function AdmissionsPage() {
           </div>
         </section>
 
-        {/* FAQ Strip */}
-        <section className="section-padding bg-gray-50">
-          <div className="container-wide max-w-3xl mx-auto">
-            <h2 className="section-title text-center mb-8">Admissions FAQ</h2>
-            <div className="space-y-4">
-              {[
-                {
-                  q: 'Can my child join mid-year?',
-                  a: 'Yes. We accept students throughout the academic year for most classes and boards. Mid-year students receive additional catch-up support in the first two weeks to ensure they are aligned with the batch.',
-                },
-                {
-                  q: 'Is there a sibling discount?',
-                  a: 'Yes — siblings of currently enrolled students receive a 10% fee concession on the second child\'s monthly fee. Please mention this during your counselling session.',
-                },
-                {
-                  q: 'What happens if my child misses classes?',
-                  a: 'All classroom sessions are recorded and uploaded to the student portal within 24 hours. Students who miss class can watch the recording and ask questions in the next session or in a dedicated doubt period.',
-                },
-                {
-                  q: 'Is there a free trial class before I decide?',
-                  a: 'Yes — we offer one free demo class for any subject or programme. Contact us to book a slot. There is no commitment required after the demo class.',
-                },
-              ].map((faq, i) => (
-                <details key={i} className="card p-5 group">
-                  <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-gray-900 text-sm">
-                    {faq.q}
-                    <span className="ml-4 text-brand-500 shrink-0 group-open:rotate-45 transition-transform text-xl leading-none">+</span>
-                  </summary>
-                  <p className="mt-3 text-sm text-gray-600 leading-relaxed">{faq.a}</p>
-                </details>
-              ))}
-            </div>
-            <div className="text-center mt-8">
-              <Link href="/faq" className="text-sm text-brand-600 hover:underline font-semibold">
-                See all FAQs →
-              </Link>
-            </div>
-          </div>
-        </section>
       </main>
       <Footer />
     </>

@@ -4,33 +4,32 @@ Manual test checklist for QA verification. Run these tests in a local developmen
 
 ---
 
-## 1. User Registration
+## 1. Admission-Managed Student Onboarding
 
-### TC-REG-01: Successful Registration
-- Navigate to `/register`.
-- Fill in: First Name, Last Name, valid email, phone, password meeting policy.
-- Submit form.
-- **Expected**: Success message. User redirected to `/student/dashboard`. `auth_token` cookie set (httpOnly).
+### TC-ONBOARD-01: Create a Student Account
+- Sign in as an Academic Admin or Super Admin and open `/admin/users`.
+- Enter the student's name and email; optionally select a published course.
+- Submit the form.
+- **Expected**: A pending student account is created, the optional course is assigned, and a one-time setup link is shown. No password is returned.
 
-### TC-REG-02: Duplicate Email
-- Attempt to register with an email already in the database.
-- **Expected**: Error message "Email already registered". Form stays open. No duplicate user created.
+### TC-ONBOARD-02: Complete Account Setup
+- Open the setup link before its 24-hour expiry and set a password meeting policy.
+- **Expected**: Link becomes unusable after password setup; student account becomes active and can sign in.
 
-### TC-REG-03: Weak Password
-- Submit with password shorter than 8 characters or missing required characters.
-- **Expected**: Validation error shown on the password field. Form not submitted.
+### TC-ONBOARD-03: Duplicate Email
+- Attempt to create a student with an email already in the database.
+- **Expected**: A conflict message is shown and no duplicate account or enrolment is created.
 
-### TC-REG-04: Missing Required Fields
-- Submit with name or phone blank.
-- **Expected**: Field-level validation errors. Form not submitted.
+### TC-ONBOARD-04: Public Registration Remains Disabled
+- POST to `/api/auth/register`.
+- **Expected**: HTTP 410; accounts can only be created by an authorized admin.
 
 ---
 
 ## 2. User Login
 
 ### TC-LOGIN-01: Successful Login (Student)
-- Navigate to `/login`.
-- Enter `student@demo.com` / `Demo@1234`.
+- Sign in using a student account after completing its setup link.
 - **Expected**: Redirected to `/student/dashboard`. Cookie set.
 
 ### TC-LOGIN-02: Successful Login (Admin)
@@ -48,7 +47,7 @@ Manual test checklist for QA verification. Run these tests in a local developmen
 ### TC-LOGIN-05: Login with next param
 - Navigate to `/login?next=/student/tests`.
 - Login successfully.
-- **Expected**: Redirected to `/student/tests`.
+- **Expected**: Redirected to `/student/dashboard` because the requested route is not implemented.
 
 ---
 

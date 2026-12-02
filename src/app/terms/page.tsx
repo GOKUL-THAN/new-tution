@@ -45,7 +45,7 @@ export default function TermsPage() {
 
             <section>
               <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">6. Disclaimer</h2>
-              <p>We are not affiliated with any examination authority, government body, or educational board. Exam dates, patterns, and eligibility information are provided for reference and must be verified from official sources. We do not guarantee admission, scores, or results.</p>
+              <p>We are not affiliated with any examination authority, government body, or educational institution. Exam dates, patterns, and eligibility information are provided for reference and must be verified from official sources. We do not guarantee admission, scores, or results.</p>
             </section>
 
 

@@ -1,18 +1,6 @@
-import { BookOpen, GraduationCap, FlaskConical, Stethoscope } from 'lucide-react';
+import { FlaskConical, Stethoscope } from 'lucide-react';
 
 const pathways = [
-  {
-    icon: BookOpen,
-    label: 'School tuition',
-    desc: 'Classes 6–12',
-    color: 'bg-brand-100 text-brand-600',
-  },
-  {
-    icon: GraduationCap,
-    label: 'Board learning',
-    desc: 'CBSE, ICSE, IB and IGCSE',
-    color: 'bg-amber-100 text-amber-700',
-  },
   {
     icon: FlaskConical,
     label: 'JEE preparation',
@@ -37,7 +25,7 @@ export default function StatsSection() {
           Learning pathways at Global Minds Academy
         </p>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 max-w-3xl mx-auto">
           {pathways.map((pathway) => (
             <div
               key={pathway.label}

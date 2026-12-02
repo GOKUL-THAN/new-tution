@@ -1,26 +1,30 @@
 import { z } from 'zod';
 
 export const registerSchema = z.object({
-  firstName: z.string().min(1, 'First name is required').max(100),
-  lastName: z.string().min(1, 'Last name is required').max(100),
-  email: z.string().email('Valid email is required'),
+  firstName: z.string().trim().min(1, 'First name is required').max(100),
+  lastName: z.string().trim().min(1, 'Last name is required').max(100),
+  email: z.string().trim().email('Valid email is required').toLowerCase(),
   password: z
     .string()
     .min(8, 'Password must be at least 8 characters')
     .regex(/[A-Z]/, 'Must contain an uppercase letter')
     .regex(/[a-z]/, 'Must contain a lowercase letter')
     .regex(/[0-9]/, 'Must contain a number'),
-  phone: z.string().optional(),
-  role: z.enum(['STUDENT', 'PARENT', 'TEACHER']).default('STUDENT'),
+  phone: z.string().trim().max(20).optional().or(z.literal('')),
+  role: z.enum(['STUDENT', 'PARENT']).default('STUDENT'),
+  stream: z.string().trim().max(100).optional(),
+  school: z.string().trim().max(200).optional(),
+  boardId: z.string().optional(),
+  classId: z.string().optional(),
 });
 
 export const loginSchema = z.object({
-  email: z.string().email('Valid email is required'),
+  email: z.string().trim().email('Valid email is required').toLowerCase(),
   password: z.string().min(1, 'Password is required'),
 });
 
 export const forgotPasswordSchema = z.object({
-  email: z.string().email('Valid email is required'),
+  email: z.string().trim().email('Valid email is required').toLowerCase(),
 });
 
 export const resetPasswordSchema = z.object({
@@ -34,17 +38,17 @@ export const resetPasswordSchema = z.object({
 });
 
 export const enquirySchema = z.object({
-  name: z.string().min(1, 'Name is required').max(200),
+  name: z.string().trim().min(1, 'Name is required').max(200),
   email: z
     .string()
+    .trim()
     .email('Valid email is required')
     .optional()
     .or(z.literal('')),
-  phone: z.string().min(10, 'Valid phone number is required').max(15),
-  studentClass: z.string().optional(),
-  board: z.string().optional(),
-  interest: z.string().optional(),
-  learningFormat: z.string().optional(),
+  phone: z.string().trim().min(10, 'Valid phone number is required').max(15),
+  interest: z.string().trim().max(200).optional(),
+  learningFormat: z.string().trim().max(100).optional(),
+  source: z.string().trim().max(100).optional(),
   message: z.string().max(2000).optional(),
   consentGiven: z
     .boolean()
@@ -52,11 +56,12 @@ export const enquirySchema = z.object({
 });
 
 export const contactSchema = z.object({
-  name: z.string().min(1, 'Name is required').max(200),
-  email: z.string().email('Valid email is required'),
-  subject: z.string().min(1, 'Subject is required').max(200),
+  name: z.string().trim().min(1, 'Name is required').max(200),
+  email: z.string().trim().email('Valid email is required'),
+  subject: z.string().trim().min(1, 'Subject is required').max(200),
   message: z
     .string()
+    .trim()
     .min(10, 'Message must be at least 10 characters')
     .max(5000),
 });

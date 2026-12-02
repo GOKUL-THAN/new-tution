@@ -32,13 +32,11 @@ export default function CTASection() {
         </h2>
 
         <p className="text-lg sm:text-xl text-slate-700 font-medium max-w-2xl mx-auto mb-6 leading-relaxed">
-          Join Global Minds Academy — expert-guided learning for Classes 6–12, JEE, and NEET.
+          Join Global Minds Academy for expert-guided JEE and NEET preparation.
           Perumbakkam, Chennai.
         </p>
 
         <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 px-6 py-2.5 rounded-2xl bg-white border border-brand-200 text-slate-800 font-bold text-sm mb-10 shadow-sm">
-          <span>Classes 6–12</span>
-          <span className="text-brand-600">·</span>
           <span>JEE Main &amp; Advanced</span>
           <span className="text-brand-600">·</span>
           <span>NEET UG</span>
@@ -47,11 +45,11 @@ export default function CTASection() {
         {/* CTA buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
           <Link
-            href="/register"
+            href="/admissions"
             className="btn bg-accent-500 text-slate-950 hover:bg-accent-600 shadow-lg shadow-accent-500/25 px-8 py-4 text-base font-black rounded-2xl w-full sm:w-auto group transition-all"
           >
             <BookOpen className="w-5 h-5" />
-            Start Learning Free
+            Apply for Admission
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Link>
 
@@ -66,8 +64,6 @@ export default function CTASection() {
         {/* Trust badges */}
         <div className="flex flex-wrap items-center justify-center gap-6 text-slate-600 text-xs sm:text-sm font-semibold">
           {[
-            'Classes 6–12',
-            'CBSE, ICSE, IB & IGCSE',
             'JEE Main & Advanced',
             'NEET UG',
           ].map((badge) => (

@@ -7,7 +7,7 @@ import { CheckCircle2, ArrowRight, BookOpen, FileText, BarChart3, ExternalLink, 
 export const metadata: Metadata = {
   title: 'NEET PG Preparation — Postgraduate Medical Entrance | Global Minds Academy',
   description:
-    'NEET PG preparation at Global Minds Academy. Targeted coaching for MD/MS/Diploma seats — subject-wise preparation, previous year paper analysis, and mock tests for MBBS graduates.',
+    'NEET PG preparation at Global Minds Academy. Targeted coaching for MD/MS/Diploma seats — subject-wise preparation and mock tests for MBBS graduates.',
 };
 
 const examHighlights = [
@@ -62,8 +62,8 @@ const gmaOffering = [
   },
   {
     icon: FileText,
-    title: 'Previous Year Paper Analysis',
-    desc: 'Systematic analysis of past 10 years of NEET PG papers, chapter-wise, with pattern recognition and frequently repeated question types highlighted.',
+    title: 'Question Pattern Analysis',
+    desc: 'Chapter-wise practice builds familiarity with NEET PG question patterns and frequently tested concepts.',
   },
   {
     icon: BarChart3,
@@ -83,8 +83,8 @@ const preparationTips = [
     detail: 'Pathology, Pharmacology, Medicine, and Surgery collectively contribute around 40–45% of the paper. Begin here.',
   },
   {
-    tip: 'Solve previous year questions daily',
-    detail: 'NEET PG has a strong pattern of repeated concepts. 10–15 PYQs per subject per day builds both knowledge and speed.',
+    tip: 'Practise questions daily',
+    detail: 'Focused daily practice builds subject knowledge, recall, and speed.',
   },
   {
     tip: 'Use standard reference books',

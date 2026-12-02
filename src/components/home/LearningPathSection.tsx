@@ -44,7 +44,7 @@ const steps = [
     title: 'Mock Tests & Analysis',
     desc: 'Full-length and sectional mocks in exam pattern. Get detailed analytics and rank estimate.',
     status: 'active',
-    tools: ['NTA/board pattern mocks', 'Rank predictor', 'Time analysis'],
+    tools: ['NTA-pattern mocks', 'Rank predictor', 'Time analysis'],
     color: 'bg-rose-500',
     border: 'border-rose-500',
   },
@@ -152,7 +152,7 @@ export default function LearningPathSection() {
             {/* Mock chapter grid */}
             <div>
               <p className="text-xs text-slate-600 font-bold uppercase tracking-wider mb-4">
-                Physics — Class 12 (Sample)
+                Physics — Chapter Progress (Sample)
               </p>
               <div className="grid grid-cols-5 gap-2">
                 {[

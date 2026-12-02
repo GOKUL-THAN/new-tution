@@ -1,6 +1,6 @@
 const http = require('http');
 
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = process.env.TEST_BASE_URL || 'http://localhost:3000';
 
 function request(path, options = {}) {
   return new Promise((resolve, reject) => {
@@ -78,22 +78,15 @@ async function runComplexWorkflows() {
 
   // 2. Student Auth & Test Taking Workflow
   let studentCookie = '';
-  const testStudentEmail = `test_taker_${Date.now()}@example.com`;
-  await test('Auth: Register Fresh Student for Test Taking', async () => {
-    const res = await request('/api/auth/register', {
+  await test('Auth: Login Seeded Student for Test Taking', async () => {
+    const res = await request('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: {
-        firstName: 'Exam',
-        lastName: 'Taker',
-        email: testStudentEmail,
-        password: 'Password@123',
-        role: 'STUDENT',
-        phone: '9876543212',
-      },
+      body: { email: 'student@demo.com', password: 'Demo@1234' },
     });
-    if (res.status !== 200 && res.status !== 201) throw new Error(`Expected 200/201, got ${res.status}`);
+    if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}: ${res.body}`);
     const token = extractCookie(res.cookies, 'auth_token');
+    if (!token) throw new Error('Missing auth_token cookie in student login response');
     studentCookie = `auth_token=${token}`;
   });
 

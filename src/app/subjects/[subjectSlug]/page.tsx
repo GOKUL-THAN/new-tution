@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import EmptyState from '@/components/ui/EmptyState';
 import { ArrowRight, BookOpen, CheckCircle2, GraduationCap, ExternalLink } from 'lucide-react';
 
 interface PageProps {
@@ -126,7 +126,7 @@ export default async function SubjectDetailPage({ params }: PageProps) {
   const subject = SUBJECTS[subjectSlug];
 
   if (!subject) {
-    return (<><Navbar /><main className="pt-32 min-h-screen"><div className="container-wide"><EmptyState icon={BookOpen} title="Subject Not Found" description="The subject you are looking for is not available yet." actionLabel="Browse All Subjects" actionHref="/subjects" /></div></main><Footer /></>);
+    notFound();
   }
 
   const courseHref = getCourseHref(subjectSlug);

@@ -1,7 +1,7 @@
 import {
   Video, FileText, ClipboardCheck, BarChart3,
   Users, MessageCircle, Clock, Shield,
-  BookOpen, Lightbulb, Zap, Globe,
+  Zap, Globe,
   Target, Brain, Trophy, BookMarked,
   Repeat, Star,
 } from 'lucide-react';
@@ -108,14 +108,6 @@ const features = [
     tagColor: 'bg-brand-50 text-brand-700',
   },
   {
-    icon: BookOpen,
-    title: 'Board Information',
-    desc: 'Find information and official links for CBSE, ICSE, IB, and IGCSE.',
-    tag: 'Education',
-    color: 'bg-brand-700',
-    tagColor: 'bg-brand-50 text-brand-700',
-  },
-  {
     icon: Repeat,
     title: 'Spaced Revision System',
     desc: 'Topics flagged for revision are scheduled at optimal intervals using spaced-repetition principles.',
@@ -130,14 +122,6 @@ const features = [
     tag: 'Assessment',
     color: 'bg-amber-600',
     tagColor: 'bg-amber-50 text-amber-700',
-  },
-  {
-    icon: Lightbulb,
-    title: 'Learning Resources',
-    desc: 'Study resources and practice materials for available courses.',
-    tag: 'Resources',
-    color: 'bg-lime-600',
-    tagColor: 'bg-lime-50 text-lime-700',
   },
   {
     icon: Shield,

@@ -27,8 +27,6 @@ function isTestimonial(value: unknown): value is Omit<TestimonialCard, 'isDemo'>
     (entry.studentImageUrl === null ||
       (typeof entry.studentImageUrl === 'string' &&
         /^\/uploads\/testimonials\/[0-9a-f-]{36}\.(png|jpe?g|webp)$/i.test(entry.studentImageUrl))) &&
-    typeof entry.curriculum === 'string' &&
-    (typeof entry.className === 'string' || entry.className === null) &&
     (typeof entry.location === 'string' || entry.location === null) &&
     typeof entry.content === 'string' &&
     typeof entry.rating === 'number' &&
@@ -115,7 +113,7 @@ export default function TestimonialsSection() {
             What Students <span className="gradient-text">Are Saying</span>
           </h2>
           <p className="section-subtitle mx-auto">
-            Real results from students across CBSE, ICSE, IB, and IGCSE.
+            Experiences from learners preparing for competitive entrance exams.
           </p>
         </div>
 
@@ -123,7 +121,7 @@ export default function TestimonialsSection() {
           {[
             { source: 'Google Reviews', rating: '4.9', count: '120+ reviews' },
             { source: 'Parent Feedback', rating: '4.8', count: 'Monthly surveys' },
-            { source: 'Student Results', rating: '95%', count: 'Board pass rate' },
+            { source: 'Exam Preparation', rating: 'Focused', count: 'JEE & NEET support' },
           ].map((item) => (
             <div
               key={item.source}
@@ -240,9 +238,6 @@ export default function TestimonialsSection() {
                   )}
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold text-slate-900">{story.studentName}</p>
-                    <p className="text-xs text-slate-600">
-                      {[story.className, story.curriculum].filter(Boolean).join(' · ')}
-                    </p>
                     {story.location && (
                       <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
                         <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -262,7 +257,7 @@ export default function TestimonialsSection() {
             <ShieldCheck className="mx-auto mb-3 h-9 w-9 text-slate-400" aria-hidden="true" />
             <h3 className="font-semibold text-slate-900">No stories in this category yet</h3>
             <p className="mt-2 text-sm text-slate-600">
-              Choose another curriculum or check back as verified stories are added.
+              Choose another category or check back as verified stories are added.
             </p>
           </div>
         )}

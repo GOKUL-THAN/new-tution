@@ -14,7 +14,7 @@
 | Setting | Value |
 |---|---|
 | Algorithm | HS256 (default `jsonwebtoken`) |
-| Secret | `JWT_SECRET` env var (min 32 chars in production) |
+| Secret | Required `JWT_SECRET` env var (at least 32 characters); the app fails if missing or too short |
 | Expiry | `JWT_EXPIRY` env var, default `7d` |
 | Payload | `{ userId, role }` — minimal claims only |
 
@@ -24,6 +24,8 @@
 - Rounds: **12** (configurable via `BCRYPT_ROUNDS` env var)
 - bcrypt automatically embeds salt in the hash string.
 - Passwords are never stored in plain text, never logged, and never returned in API responses.
+- Student accounts created by an Academic Admin or Super Admin receive a random unusable initial password and a 24-hour, one-time password setup link. The setup token is returned to the authenticated admin as part of that link; its SHA-256 hash is stored in the database. The admin must share the link privately; automated email delivery is not configured.
+- Password reset tokens are stored as SHA-256 hashes and expire. Do not log or publicly share a setup/reset link.
 
 ## No Secrets in Responses — Strict Rule
 
@@ -44,6 +46,8 @@ This is enforced in every API route that returns user data.
 **Layout server components**: call `getCurrentUser()` and check the returned user's `role`. If insufficient, call `redirect('/login')`.
 
 **API routes**: call `getCurrentUser()` or `requireAuth(allowedRoles)` from `src/lib/auth.ts`. Return `401` or `403` JSON responses — never throw unhandled errors.
+
+Only a `SUPER_ADMIN` may change user roles. Other administrators cannot change the role or status of a `SUPER_ADMIN` account.
 
 ## HTTP Security Headers
 

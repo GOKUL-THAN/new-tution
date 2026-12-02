@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth';
 import prisma from '@/lib/db';
-import { TESTIMONIAL_ADMIN_ROLES, testimonialCreateSchema } from '@/lib/testimonials';
+import {
+  LEGACY_TESTIMONIAL_CATEGORIES,
+  TESTIMONIAL_ADMIN_ROLES,
+  testimonialCreateSchema,
+} from '@/lib/testimonials';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +23,7 @@ export async function GET() {
   try {
     await requireAuth([...TESTIMONIAL_ADMIN_ROLES]);
     const testimonials = await prisma.testimonial.findMany({
+      where: { NOT: { categories: { hasSome: [...LEGACY_TESTIMONIAL_CATEGORIES] } } },
       orderBy: { createdAt: 'desc' },
       take: 200,
     });

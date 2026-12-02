@@ -10,8 +10,6 @@ const courseSchema = z.object({
   slug: z.string().min(2).max(200),
   description: z.string().min(1).default(""),
   shortDescription: z.string().optional(),
-  boardId: z.string().optional().nullable(),
-  classId: z.string().optional().nullable(),
   subjectId: z.string().optional().nullable(),
   price: z.number().min(0).default(0),
   status: z.enum(["DRAFT", "REVIEW", "PUBLISHED", "ARCHIVED"]).default("DRAFT"),
@@ -33,8 +31,6 @@ export async function GET(req: NextRequest) {
         take: limit,
         orderBy: { createdAt: "desc" },
         include: {
-          board:   { select: { shortName: true } },
-          class:   { select: { name: true } },
           subject: { select: { name: true } },
           creator: { select: { firstName: true, lastName: true } },
         },
@@ -64,13 +60,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { boardId, classId, subjectId, ...rest } = parsed.data;
+    const { subjectId, ...rest } = parsed.data;
     const course = await prisma.course.create({
       data: {
         ...rest,
         creatorId: user.id,
-        boardId:   boardId   ?? null,
-        classId:   classId   ?? null,
         subjectId: subjectId ?? null,
       },
     });

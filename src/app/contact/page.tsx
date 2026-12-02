@@ -13,7 +13,7 @@ const PHONE_DISPLAY   = '+91 91500 01234'; // Replace with real phone
 
 export default function ContactPage() {
   const [form, setForm] = useState({
-    name: '', email: '', phone: '', studentClass: '', board: '',
+    name: '', email: '', phone: '',
     interest: '', message: '', consentGiven: false,
   });
   const [loading, setLoading] = useState(false);
@@ -34,7 +34,7 @@ export default function ContactPage() {
       const data = await res.json() as { error?: string; referenceNo?: string };
       if (!res.ok) { setError(data.error ?? 'Failed to submit. Please try again.'); return; }
       setSuccess(`Thank you! Your enquiry has been submitted. Reference: ${data.referenceNo ?? ''}`);
-      setForm({ name: '', email: '', phone: '', studentClass: '', board: '', interest: '', message: '', consentGiven: false });
+      setForm({ name: '', email: '', phone: '', interest: '', message: '', consentGiven: false });
     } catch {
       setError('Network error. Please check your connection.');
     } finally {
@@ -206,40 +206,14 @@ export default function ContactPage() {
                       <label htmlFor="cemail" className="block text-sm font-medium text-gray-700 mb-1">Email (optional)</label>
                       <input id="cemail" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="input-field" placeholder="For appointment confirmation" />
                     </div>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div>
-                        <label htmlFor="sclass" className="block text-sm font-medium text-gray-700 mb-1">Student Class</label>
-                        <select id="sclass" value={form.studentClass} onChange={(e) => setForm({ ...form, studentClass: e.target.value })} className="input-field">
-                          <option value="">Select class</option>
-                          {Array.from({ length: 7 }, (_, i) => i + 6).map((n) => (
-                            <option key={n} value={`Class ${n}`}>Class {n}</option>
-                          ))}
-                        </select>
-                      </div>
-                      <div>
-                        <label htmlFor="board" className="block text-sm font-medium text-gray-700 mb-1">Board</label>
-                        <select id="board" value={form.board} onChange={(e) => setForm({ ...form, board: e.target.value })} className="input-field">
-                          <option value="">Select board</option>
-                          <option value="CBSE">CBSE</option>
-                          <option value="ICSE">ICSE</option>
-                          <option value="ISC">ISC (Class 11–12)</option>
-                          <option value="TN State Board">TN State Board (Samacheer Kalvi)</option>
-                          <option value="TN Matriculation">TN Matriculation</option>
-                          <option value="IB">IB</option>
-                          <option value="IGCSE">IGCSE</option>
-                        </select>
-                      </div>
-                    </div>
                     <div>
                       <label htmlFor="interest" className="block text-sm font-medium text-gray-700 mb-1">I am interested in</label>
                       <select id="interest" value={form.interest} onChange={(e) => setForm({ ...form, interest: e.target.value })} className="input-field">
                         <option value="">Select programme</option>
-                        <option value="School Tuition (Class 6–12)">School Tuition (Class 6–12)</option>
                         <option value="JEE Main Preparation">JEE Main Preparation</option>
                         <option value="JEE Advanced Preparation">JEE Advanced Preparation</option>
                         <option value="NEET UG Preparation">NEET UG Preparation</option>
-                        <option value="Board Exam Preparation">Board Exam Preparation</option>
-                        <option value="Olympiad Preparation">Olympiad / Scholarship</option>
+                        <option value="Olympiad Preparation">Olympiad Preparation</option>
                         <option value="Offline Batch">Offline Batch (Perumbakkam Centre)</option>
                         <option value="Online Classes">Online Live Classes</option>
                         <option value="Demo Class">Book a Free Demo Class</option>
@@ -248,7 +222,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Message</label>
-                      <textarea id="message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="input-field min-h-[90px]" rows={3} placeholder="Tell us about your child's current class, board, and any specific help needed." />
+                      <textarea id="message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="input-field min-h-[90px]" rows={3} placeholder="Tell us about your question or the programme you're interested in." />
                     </div>
                     <div className="flex items-start gap-3">
                       <input id="consent" type="checkbox" checked={form.consentGiven} onChange={(e) => setForm({ ...form, consentGiven: e.target.checked })} className="mt-1 rounded border-gray-300" required />

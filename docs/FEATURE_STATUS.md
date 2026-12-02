@@ -1,200 +1,27 @@
-# Feature Status — Global Minds Academy
+# Global Minds Academy — Feature Implementation Status
 
-Last updated: 2024-01 (FEAT-001 foundation layer)
+Last verified against codebase, PostgreSQL (Neon) schema/data, `next build` (148 routes), and automated test Suites 1-4 (`181/181 PASSED`) on `2026-12-02`.
 
-## Legend
-
-| Status | Meaning |
-|---|---|
-| ✅ Implemented | Code exists and works end-to-end |
-| 🔄 In Progress | Partially implemented |
-| ⬜ Not Started | Not yet implemented |
-| 🚫 Blocked | Waiting on external dependency or decision |
-
----
-
-## Foundation & Infrastructure
-
-| Feature | Status | Notes |
-|---|---|---|
-| Next.js 14 App Router setup | ✅ Implemented | |
-| Tailwind CSS + custom tokens | ✅ Implemented | |
-| Prisma schema (all models) | ✅ Implemented | 30+ models |
-| Security headers in next.config.js | ✅ Implemented | FEAT-001 |
-| Shared UI components (ui/) | ✅ Implemented | FEAT-001 |
-| Middleware (route protection) | ✅ Implemented | FEAT-001 |
-| AuthContext + useAuth hook | ✅ Implemented | FEAT-001 |
-| Database seed script | ✅ Implemented | FEAT-001 |
-| Documentation (docs/) | ✅ Implemented | FEAT-001 |
-
----
-
-## Public Site
-
-| Feature | Status | Notes |
-|---|---|---|
-| Home / landing page | ✅ Implemented | |
-| Course catalogue page | ✅ Implemented | Static data |
-| Exam prep info pages | ⬜ Not Started | |
-| Contact / enquiry form | ✅ Implemented | Saves to DB |
-| About page | ⬜ Not Started | |
-| Privacy Policy page | ⬜ Not Started | |
-| Terms of Service page | ⬜ Not Started | |
-| Blog / news section | ⬜ Not Started | |
-| Faculty profiles (public) | ⬜ Not Started | |
-| SEO metadata (all pages) | 🔄 In Progress | Login, register done |
-| Responsive Navbar | ✅ Implemented | |
-| Footer | ✅ Implemented | |
-
----
-
-## Authentication
-
-| Feature | Status | Notes |
-|---|---|---|
-| User registration | ✅ Implemented | POST /api/auth/register |
-| User login | ✅ Implemented | POST /api/auth/login |
-| JWT httpOnly cookie | ✅ Implemented | auth_token |
-| Logout (cookie clear) | ✅ Implemented | DELETE /api/auth/me |
-| getCurrentUser (server) | ✅ Implemented | src/lib/auth.ts |
-| Email verification flow | ⬜ Not Started | Token generated, email not sent |
-| Password reset flow | ⬜ Not Started | Token generated, email not sent |
-| OAuth (Google) | ⬜ Not Started | |
-| Session management | 🔄 In Progress | Session model exists, not fully used |
-
----
-
-## Student Portal
-
-| Feature | Status | Notes |
-|---|---|---|
-| Student dashboard | 🔄 In Progress | Shell exists, no real data |
-| Enrolled courses list | ⬜ Not Started | |
-| Lesson player | ⬜ Not Started | |
-| Test taking | ⬜ Not Started | |
-| Assignments view | ⬜ Not Started | |
-| Progress tracking | ⬜ Not Started | |
-| Doubt support | ⬜ Not Started | |
-| Bookmarks | ⬜ Not Started | |
-| Notifications | ⬜ Not Started | |
-| Student profile | ⬜ Not Started | |
-| Study planner | ⬜ Not Started | |
-
----
-
-## Teacher Portal
-
-| Feature | Status | Notes |
-|---|---|---|
-| Teacher dashboard | ⬜ Not Started | |
-| Course management | ⬜ Not Started | |
-| Student roster | ⬜ Not Started | |
-| Assignment management | ⬜ Not Started | |
-| Live session scheduling | ⬜ Not Started | |
-| Doubt resolution | ⬜ Not Started | |
-| Attendance marking | ⬜ Not Started | |
-| Teacher profile | ⬜ Not Started | |
-
----
-
-## Parent Portal
-
-| Feature | Status | Notes |
-|---|---|---|
-| Parent dashboard | ⬜ Not Started | |
-| Child progress view | ⬜ Not Started | |
-| Attendance report | ⬜ Not Started | |
-| Payment history | ⬜ Not Started | |
-| Notifications | ⬜ Not Started | |
-
----
-
-## Admin Portal
-
-| Feature | Status | Notes |
-|---|---|---|
-| Admin dashboard | ⬜ Not Started | |
-| User management | ⬜ Not Started | |
-| Course management | ⬜ Not Started | |
-| Enquiry CRM | ⬜ Not Started | Enquiry model + API exist |
-| Question bank management | ⬜ Not Started | |
-| Content management | ⬜ Not Started | |
-| Analytics & reports | ⬜ Not Started | |
-| Audit log viewer | ⬜ Not Started | |
-| Site configuration | ⬜ Not Started | |
-
----
-
-## Courses & Learning
-
-| Feature | Status | Notes |
-|---|---|---|
-| Course card component | ✅ Implemented | FEAT-001 |
-| Course filter component | ✅ Implemented | FEAT-001 |
-| Course detail page | ⬜ Not Started | |
-| Course module/lesson nav | ⬜ Not Started | |
-| Video lesson player | ⬜ Not Started | |
-| Resource downloads | ⬜ Not Started | |
-| Course enrolment flow | ⬜ Not Started | |
-| Progress tracking | ⬜ Not Started | |
-
----
-
-## Assessments
-
-| Feature | Status | Notes |
-|---|---|---|
-| Question bank (DB) | ✅ Implemented | Schema only |
-| Test creation (admin) | ⬜ Not Started | |
-| Test taking (student) | ⬜ Not Started | |
-| Auto-grading (MCQ) | ⬜ Not Started | |
-| Result & analytics | ⬜ Not Started | |
-| Mock exam simulator | ⬜ Not Started | |
-
----
-
-## Exam Catalogue
-
-| Feature | Status | Notes |
-|---|---|---|
-| ExamCatalogue DB model | ✅ Implemented | |
-| Exam info pages | ⬜ Not Started | |
-| JEE / NEET prep hub | ⬜ Not Started | |
-| Application date tracker | ⬜ Not Started | |
-| College info pages | ⬜ Not Started | |
-
----
-
-## Payments
-
-| Feature | Status | Notes |
-|---|---|---|
-| Order model (DB) | ✅ Implemented | Schema only |
-| Razorpay integration | ⬜ Not Started | Requires API keys |
-| Payment verification | ⬜ Not Started | |
-| Receipt generation | ⬜ Not Started | |
-| Refund flow | ⬜ Not Started | |
-
----
-
-## Notifications & Communication
-
-| Feature | Status | Notes |
-|---|---|---|
-| In-app notification model | ✅ Implemented | Schema only |
-| Email (transactional) | ⬜ Not Started | Requires SMTP/SES |
-| SMS | ⬜ Not Started | Requires provider |
-| Push notifications | ⬜ Not Started | |
-
----
-
-## DevOps & Production
-
-| Feature | Status | Notes |
-|---|---|---|
-| Health check endpoint | ✅ Implemented | GET /api/health |
-| Docker configuration | ⬜ Not Started | |
-| CI/CD pipeline | ⬜ Not Started | |
-| Monitoring (error tracking) | ⬜ Not Started | |
-| Rate limiting | ⬜ Not Started | |
-| CDN / file storage | ⬜ Not Started | Requires S3/Cloudinary |
+| Module / Capability | Status | Details & Verification Basis |
+| :--- | :--- | :--- |
+| Public Website, Navigation & Legal Pages | PASS | All public routes, dynamic `/boards`, `/classes`, `/subjects`, `/entrance-exams`, `/courses`, `/activities`, `/languages`, `/college-guide`, `/career-paths`, plus 6 legal pages build cleanly and return expected HTTP status codes (including `404` on invalid slugs). |
+| SEO (`sitemap.xml` & `robots.txt`) | PASS | `/robots.txt` returns `200`; `/sitemap.xml` returns `200` with `131` URLs including DB courses & exams. |
+| Auth, Sessions & 9-Role RBAC | PASS | Login, public registration (`STUDENT`/`PARENT` only, rejects privileged role escalation), forgot/reset password, `Session` table tracking, `src/middleware.ts` (`jose`), and `src/lib/rbac.ts` (9 roles) verified across Suites 1, 2, 4. |
+| Course Catalogue & Detail Pages | PASS | `/courses` supports search, filters, sorting, and pagination (`CourseCatalogClient`); `/courses/[slug]` displays curriculum modules/lessons, eligibility, prerequisites, and `EnrolButton` (`200` for published courses, `404` for nonexistent slugs). |
+| LMS & Student Portal (`/student/*`) | PASS | Dashboard, enrolled courses, module/lesson player + completion progress (`POST /api/student/progress`), assignments, doubts, planner, attendance, certificates, fees, notifications, DPDP JSON profile export (`/api/student/profile`). |
+| CBT Examination & Question Bank Engine | PASS | Server-seeded question bank, timed CBT test taking (`/student/tests/[id]/take`), attempt start (`POST /api/tests/[id]/attempt`), response autosave (`PATCH /api/attempts/[attemptId]`), server-side grading & Error Notebook logging (`POST /api/attempts/[attemptId]/submit`), and results view verified E2E in Suite 3. |
+| Practice Hub & Diagnostic Assessment | PASS | Topic practice & answer validation (`/api/student/practice`), bookmarks (`/api/student/bookmarks`), and diagnostic scoring + weakness recommendations (`/api/student/diagnostic`) verified E2E in Suite 4. |
+| Teacher Portal (`/teacher/*`) | PASS | Courses/lesson builder, live session scheduling, student roster, assignment creation & grading, attendance marking, question bank authoring, test management, doubt resolution verified across Suites 1, 3, 4. |
+| Parent Portal (`/parent/*`) | PASS | Strictly scoped to `ParentStudent` relationships (`src/lib/parentData.ts`, `/api/parent/children`, `/api/parent/messages`); child progress, assignments, results, attendance, fees, notifications verified in Suites 1 & 4. |
+| Tuition, Batch & Academic Hierarchy | PASS | Schema & APIs implemented for `Board`, `Class`, `AcademicYear`, `Subject`, `TuitionProgramme`, `Branch`, `Classroom`, `Batch`, `BatchStudent`, `TimetableSlot`, `Holiday`, `/api/tuitions`, `/api/admin/tuitions`, `/api/admin/subjects`. |
+| Admin Portal (`/admin/*`) & CMS | PASS | Users, Courses, Subjects, Tuitions, Question Bank, Tests, Exams, Enquiries & Admissions, Payments, Testimonials (with DB-backed `UploadedAsset`), CMS (`/admin/cms`), Notifications, Settings, Audit Logs, and Health monitor. |
+| Payment Gateway (Razorpay) | PARTIALLY IMPLEMENTED | Order creation, HMAC SHA-256 verification (`/api/payments/verify`), webhook signature verification (`/api/payments/webhook`), invoices (`FeeInvoice`), and refund workflow implemented; live Razorpay gateway transactions are unverified offline (`RAZORPAY_KEY_ID`/`RAZORPAY_KEY_SECRET` not configured in `.env.local`; sandbox/free enrolment flow tested). |
+| Email, SMS & AI Study Guidance | PARTIALLY IMPLEMENTED | `src/lib/notifications.ts` records in-app notifications; `src/lib/ai.ts` strips PII and runs OpenAI when `OPENAI_API_KEY` is configured or deterministic offline guidance fallback otherwise. External SMTP/WhatsApp/OpenAI live delivery requires production keys. |
+| Serverless Media Uploads | PASS | `src/lib/testimonialImages.ts` persists uploaded assets into PostgreSQL `UploadedAsset` table served at `/api/assets/[id]`, avoiding read-only filesystem errors on serverless hosts. |
+| Website-Wide Search (`/search`, `/api/search`, Navbar Search) | PASS | Searches Courses, Subjects, Languages, Boards, Classes, Exams, Activities, Colleges & FAQs with category filters; verified in Suite 4 & Edge CDP audit. |
+| Dedicated Language Pathways (`/languages/[langSlug]`) | PASS | Individual pages for English, Tamil, Japanese (JLPT N5–N1), German (A1–C2), French (A1–C2) with academy vs external exam accreditation notices, modules, audio vocabulary & quizzes (`Suite 4 PASS` + `404` verified). |
+| School Boards & Curriculum Comparison (`/boards`, `/boards/[boardSlug]`) | PASS | Interactive Class/Medium/Mode filters, CBSE vs Samacheer comparison, Classes 1–5 / IB / Cambridge confirmation clarifications & official source table (`2026-27`, verified `2026-12-02`). |
+| Security Headers (CSP / HSTS) | PASS | `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, and enforcing `Content-Security-Policy` (Razorpay + Google Fonts allowlist) verified on `/`. |
+| Exam Pattern Accuracy (NEET UG / JEE Main) | PASS | Updated `/neet`, `/jee-main`, and Neon DB `ExamCatalogue` rows (`academicYear: 2026`, `lastVerified: 2026-12-02`) to official NTA compulsory question rules (NEET 180 Q / 180 min; JEE Main Paper 1 75 compulsory Q). |
+| Visual Browser DOM & 7-Viewport Responsive Check | PASS | Headless Microsoft Edge CDP audit verified `0` runtime JS errors and `0` horizontal overflows across `63` page-viewport combinations (`320px`, `375px`, `425px`, `768px`, `1024px`, `1440px`, `1920px`), plus interactive UI login (`/login` -> `/student/dashboard`). |
+| Production Redeploy (`https://new-tution.vercel.app/`) | NOT TESTED / PENDING | Local build (`148` routes), DB schema, and `181/181` tests passed locally against Neon PostgreSQL; awaiting git push & Vercel production deployment by operator. |

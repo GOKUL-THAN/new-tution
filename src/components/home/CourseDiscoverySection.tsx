@@ -2,28 +2,11 @@ import Link from 'next/link';
 import {
   ArrowUpRight,
   Atom,
-  BookOpenCheck,
   GraduationCap,
   Stethoscope,
 } from 'lucide-react';
 
 const learningAreas = [
-  {
-    title: 'School tuition',
-    description: 'Build subject confidence with class-wise learning support.',
-    detail: 'Classes 6–12',
-    href: '/school-tuition',
-    icon: GraduationCap,
-    tone: 'from-teal-700 to-cyan-600',
-  },
-  {
-    title: 'Board learning',
-    description: 'Explore curricula, class pages, and official board resources.',
-    detail: 'CBSE · ICSE · IB · IGCSE',
-    href: '/boards',
-    icon: BookOpenCheck,
-    tone: 'from-indigo-700 to-blue-600',
-  },
   {
     title: 'JEE preparation',
     description: 'Review exam information and practise key concepts.',
@@ -64,7 +47,7 @@ export default function CourseDiscoverySection() {
           </Link>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2">
           {learningAreas.map(({ title, description, detail, href, icon: Icon, tone }) => (
             <Link
               key={title}

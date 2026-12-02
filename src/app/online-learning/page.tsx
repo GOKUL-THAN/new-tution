@@ -7,7 +7,7 @@ import { ArrowRight, Video, MessageCircle, BarChart3, BookOpen, Clock, Globe, Ch
 export const metadata: Metadata = {
   title: 'Online Learning — Live Classes & Recorded Lessons',
   description:
-    'Learn from anywhere with Global Minds Academy\'s online learning platform. Live classes, recorded video lessons, doubt sessions, and progress tracking for Classes 6–12, JEE, and NEET.',
+    'Learn from anywhere with Global Minds Academy\'s online platform for JEE and NEET preparation. Live lessons, doubt sessions, and progress tracking.',
 };
 
 const features = [
@@ -20,7 +20,7 @@ const features = [
 ];
 
 const highlights = [
-  'HD video streaming for all classes',
+  'HD video streaming for lessons',
   'Interactive whiteboards in live sessions',
   'Class notes and PDF downloads',
   'Chapter-wise and topic-wise filtering',

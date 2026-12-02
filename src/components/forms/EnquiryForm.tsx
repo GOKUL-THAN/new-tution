@@ -11,8 +11,6 @@ interface FormState {
   name: string;
   email: string;
   phone: string;
-  studentClass: string;
-  board: string;
   interest: string;
   message: string;
   consentGiven: boolean;
@@ -22,8 +20,6 @@ const initialForm: FormState = {
   name: '',
   email: '',
   phone: '',
-  studentClass: '',
-  board: '',
   interest: '',
   message: '',
   consentGiven: false,
@@ -128,43 +124,6 @@ export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
           />
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label htmlFor="enq-class" className="block text-sm font-medium text-gray-700 mb-1">
-              Student Class
-            </label>
-            <select
-              id="enq-class"
-              value={form.studentClass}
-              onChange={(e) => setForm({ ...form, studentClass: e.target.value })}
-              className="input-field"
-            >
-              <option value="">Select class</option>
-              {Array.from({ length: 12 }, (_, i) => (
-                <option key={i + 1} value={`Class ${i + 1}`}>Class {i + 1}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="enq-board" className="block text-sm font-medium text-gray-700 mb-1">
-              Board
-            </label>
-            <select
-              id="enq-board"
-              value={form.board}
-              onChange={(e) => setForm({ ...form, board: e.target.value })}
-              className="input-field"
-            >
-              <option value="">Select board</option>
-              <option value="CBSE">CBSE</option>
-              <option value="ICSE">ICSE</option>
-              <option value="ISC">ISC</option>
-              <option value="IB">IB</option>
-              <option value="IGCSE">IGCSE</option>
-            </select>
-          </div>
-        </div>
-
         <div>
           <label htmlFor="enq-interest" className="block text-sm font-medium text-gray-700 mb-1">
             Area of Interest
@@ -176,10 +135,8 @@ export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
             className="input-field"
           >
             <option value="">Select interest</option>
-            <option value="School Tuition">School Tuition</option>
             <option value="JEE Preparation">JEE Preparation</option>
             <option value="NEET Preparation">NEET Preparation</option>
-            <option value="Board Exam Prep">Board Exam Preparation</option>
             <option value="Olympiads">Olympiads</option>
             <option value="Other">Other</option>
           </select>

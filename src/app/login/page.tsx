@@ -37,11 +37,19 @@ function LoginForm() {
         return;
       }
 
-      if (['CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'FINANCE_ADMIN', 'SUPER_ADMIN'].includes(data.user.role)) {
-        router.push('/admin');
+      const next = searchParams.get('next');
+      if (data.user.role === 'STUDENT') {
+        router.push(next?.startsWith('/student/') ? next : '/student/dashboard');
+      } else if (data.user.role === 'PARENT') {
+        router.push(next?.startsWith('/parent/') ? next : '/parent/dashboard');
+      } else if (['TEACHER', 'MENTOR'].includes(data.user.role)) {
+        router.push(next?.startsWith('/teacher/') ? next : '/teacher/dashboard');
+      } else if (data.redirectTo) {
+        router.push(next?.startsWith('/admin') ? next : data.redirectTo);
       } else {
-        setError('This account does not have administration access.');
+        router.push('/admin');
       }
+      router.refresh();
     } catch {
       setError('Network error. Please check your connection.');
     } finally {
@@ -66,7 +74,7 @@ function LoginForm() {
             Welcome Back
           </h1>
           <p className="text-slate-600 font-medium leading-relaxed">
-            Sign in to manage content, users, courses, enquiries, and academy operations.
+            Sign in to access your Student Portal, Parent Dashboard, Faculty Workspace, or Administration Panel.
           </p>
         </div>
       </div>
@@ -83,7 +91,7 @@ function LoginForm() {
           </Link>
 
           <h2 className="text-2xl font-display font-bold text-gray-900 mb-2">Sign in to your account</h2>
-          <p className="text-gray-500 mb-8">Access the administration dashboard.</p>
+          <p className="text-gray-500 mb-8">Access your student, parent, instructor, or admin portal.</p>
 
           {verified === '1' && (
             <div className="flex items-center gap-2 bg-success-50 text-success-700 px-4 py-3 rounded-xl text-sm mb-6">
@@ -100,7 +108,7 @@ function LoginForm() {
           )}
 
           {error && (
-            <div className="bg-danger-50 text-danger-600 px-4 py-3 rounded-xl text-sm mb-6">
+            <div role="alert" className="bg-danger-50 text-danger-600 px-4 py-3 rounded-xl text-sm mb-6">
               {error}
             </div>
           )}
@@ -169,6 +177,12 @@ function LoginForm() {
             </button>
           </form>
 
+          <p className="mt-6 text-center text-sm text-gray-600">
+            New student or parent?{' '}
+            <Link href="/register" className="font-semibold text-brand-600 hover:text-brand-700">
+              Create a free account
+            </Link>
+          </p>
         </div>
       </div>
     </div>

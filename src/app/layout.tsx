@@ -17,21 +17,20 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Global Minds Academy — Premier Education for Classes 6–12, JEE & NEET',
+    default: 'Global Minds Academy — JEE & NEET Preparation',
     template: '%s | Global Minds Academy',
   },
   description:
-    'Education and exam-preparation platform for Indian students — classes 6–12, JEE Main, JEE Advanced, and NEET UG, with live classes and personalised support.',
+    'Entrance-exam preparation for JEE Main, JEE Advanced, and NEET UG, with live classes and personalised support.',
   keywords: [
-    'education', 'tuition', 'coaching', 'JEE preparation', 'NEET preparation',
-    'CBSE', 'ICSE', 'IB', 'International Baccalaureate', 'IGCSE', 'Cambridge IGCSE',
-    'online learning', 'classes 6-12', 'mock tests', 'entrance exam',
+    'education', 'coaching', 'JEE preparation', 'NEET preparation',
+    'online learning', 'mock tests', 'entrance exam',
   ],
   openGraph: {
     type: 'website',
     locale: 'en_IN',
     siteName: 'Global Minds Academy',
-    title: 'Global Minds Academy — Premier Education for Classes 6–12, JEE & NEET',
+    title: 'Global Minds Academy — JEE & NEET Preparation',
     description: 'Comprehensive education platform for Indian students.',
   },
   robots: {

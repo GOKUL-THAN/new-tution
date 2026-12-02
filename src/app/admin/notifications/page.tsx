@@ -1,126 +1,57 @@
-import { Bell, Send, CheckCheck, AlertCircle, Info, Tag } from 'lucide-react';
-import prisma from '@/lib/db';
-import StatsCard from '@/components/ui/StatsCard';
-import Badge from '@/components/ui/Badge';
-import EmptyState from '@/components/ui/EmptyState';
+'use client';
 
-export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Notifications & Announcements | Admin Panel' };
+import { useState } from 'react';
+import { Send, CheckCircle2 } from 'lucide-react';
 
-export default async function AdminNotificationsPage() {
-  let notifications: any[] = [];
-  let totalCount = 0;
-  let unreadCount = 0;
+export default function AdminNotificationsPage() {
+  const [role, setRole] = useState('ALL');
+  const [title, setTitle] = useState('');
+  const [message, setMessage] = useState('');
+  const [resultMsg, setResultMsg] = useState('');
 
-  try {
-    const [rawNotifications, total, unread] = await Promise.all([
-      prisma.notification.findMany({
-        take: 50,
-        orderBy: { createdAt: 'desc' },
-        include: {
-          user: {
-            select: {
-              firstName: true,
-              lastName: true,
-              email: true,
-              role: true,
-            },
-          },
-        },
-      }),
-      prisma.notification.count(),
-      prisma.notification.count({ where: { isRead: false } }),
-    ]);
-
-    notifications = rawNotifications;
-    totalCount = total;
-    unreadCount = unread;
-  } catch (err) {
-    console.error('Failed to load admin notifications:', err);
-  }
+  const broadcast = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setResultMsg('');
+    const res = await fetch('/api/admin/cms', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'BROADCAST_NOTIFICATION', role, title, message, type: 'INFO' }),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      setResultMsg(`Delivered in-app notification to ${data.count} user(s).`);
+      setTitle('');
+      setMessage('');
+    }
+  };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-display font-bold text-gray-900">Notifications & Announcements</h1>
-          <p className="text-sm text-gray-500">Track system notifications and student/teacher communications.</p>
-        </div>
+    <div className="max-w-4xl space-y-6">
+      <div>
+        <h1 className="text-2xl font-display font-bold text-gray-900">Notifications &amp; Announcements</h1>
+        <p className="text-sm text-gray-500 mt-1">Broadcast announcements to students, parents, faculty, or all active users.</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatsCard
-          icon={Bell}
-          label="Total Notifications"
-          value={totalCount}
-          colorClass="bg-brand-100 text-brand-600"
-        />
-        <StatsCard
-          icon={AlertCircle}
-          label="Unread by Recipients"
-          value={unreadCount}
-          colorClass="bg-amber-100 text-amber-600"
-        />
-        <StatsCard
-          icon={CheckCheck}
-          label="Delivered & Read"
-          value={totalCount - unreadCount}
-          colorClass="bg-emerald-100 text-emerald-600"
-        />
-      </div>
-
-      <div className="card overflow-hidden">
-        <div className="p-5 border-b border-gray-100 flex items-center justify-between">
-          <h2 className="font-semibold text-gray-900">Notification Feed</h2>
-          <span className="text-xs text-gray-400">Showing latest {notifications.length} events</span>
-        </div>
-
-        {notifications.length === 0 ? (
-          <EmptyState
-            icon={Bell}
-            title="No Notifications Logged"
-            description="System notifications, test alerts, and assignments will appear here."
-          />
-        ) : (
-          <div className="divide-y divide-gray-100">
-            {notifications.map((n) => {
-              const recipient = n.user ? `${n.user.firstName} ${n.user.lastName}` : 'System Broadcaster';
-              const role = n.user?.role || 'ALL';
-
-              return (
-                <div key={n.id} className="p-5 hover:bg-gray-50/70 transition-colors flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600 shrink-0">
-                    <Bell className="w-5 h-5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <h3 className="font-semibold text-gray-900 text-sm">{n.title}</h3>
-                      <Badge variant="default">{n.type}</Badge>
-                      <span className="text-xs text-gray-400">to</span>
-                      <span className="text-xs font-medium text-gray-700 bg-gray-100 px-2 py-0.5 rounded">
-                        {recipient} ({role})
-                      </span>
-                    </div>
-                    <p className="text-sm text-gray-600">{n.message}</p>
-                    <div className="flex items-center gap-4 mt-2 text-xs text-gray-400">
-                      <span>
-                        {new Date(n.createdAt).toLocaleDateString('en-IN', {
-                          day: 'numeric',
-                          month: 'short',
-                          year: 'numeric',
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })}
-                      </span>
-                      <span>Status: {n.isRead ? 'Read' : 'Unread'}</span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+      <form onSubmit={broadcast} className="card p-6 space-y-4">
+        {resultMsg && (
+          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4" /> {resultMsg}
           </div>
         )}
-      </div>
+        <div className="grid sm:grid-cols-3 gap-3">
+          <select value={role} onChange={(e) => setRole(e.target.value)} className="input-field py-2 text-sm">
+            <option value="ALL">All Active Users</option>
+            <option value="STUDENT">Students Only</option>
+            <option value="PARENT">Parents Only</option>
+            <option value="TEACHER">Faculty Only</option>
+          </select>
+          <input required value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Notification title" className="input-field py-2 text-sm sm:col-span-2" />
+        </div>
+        <textarea required rows={3} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Announcement message..." className="input-field text-sm" />
+        <button type="submit" className="btn-primary px-6 py-2.5 text-sm">
+          <Send className="w-4 h-4" /> Broadcast Notification
+        </button>
+      </form>
     </div>
   );
 }

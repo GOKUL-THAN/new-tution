@@ -13,8 +13,6 @@ export const metadata: Metadata = {
 const officialLinks = [
   { label: 'JEE Main', url: 'https://jeemain.nta.nic.in/', source: 'National Testing Agency' },
   { label: 'NEET UG', url: 'https://neet.nta.nic.in/', source: 'National Testing Agency' },
-  { label: 'CBSE Results', url: 'https://cbseresults.nic.in/', source: 'Central Board of Secondary Education' },
-  { label: 'Cambridge International', url: 'https://www.cambridgeinternational.org/', source: 'Exam and results information' },
 ];
 
 export default function ResultsPage() {

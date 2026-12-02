@@ -31,8 +31,6 @@ User
 
 StudentProfile
   ├── User (1:1)
-  ├── Board? (many:1)
-  ├── Class? (many:1)
   ├── ParentStudent[]        (join with ParentProfile)
   └── AttendanceRecord[]
 
@@ -47,22 +45,10 @@ ParentProfile
   └── ParentStudent[]        (join with StudentProfile)
 ```
 
-### Curriculum Structure
+### Subject Structure
 
 ```
-Board (CBSE, ICSE, ISC, IB, IGCSE)
-  ├── BoardClass[]           (many:many with Class)
-  ├── BoardSubject[]         (many:many with Subject)
-  └── StudentProfile[]
-
-Class (1–12)
-  ├── BoardClass[]
-  ├── ClassSubject[]         (many:many with Subject)
-  └── StudentProfile[]
-
 Subject
-  ├── BoardSubject[]
-  ├── ClassSubject[]
   ├── Chapter[]
   ├── Course[]
   ├── Question[]
@@ -75,8 +61,6 @@ Chapter → Topic (hierarchy)
 
 ```
 Course
-  ├── Board? (many:1)
-  ├── Class? (many:1)
   ├── Subject? (many:1)
   ├── TeacherProfile? (instructor)
   ├── User (creator)
@@ -93,7 +77,7 @@ Enrolment → Order? (payment link)
 ### Student Testimonials
 
 `Testimonial` is separate from course reviews and includes the student profile,
-curriculum, class, location, quote, rating, achievement, aspiration, categories,
+location, quote, rating, achievement, aspiration, categories,
 consent, and moderation state. New records are pending, unverified, and
 unpublished by default. The public API returns only records that are approved,
 verified, consented to, and published.
@@ -151,7 +135,7 @@ TestAttempt → AttemptResponse[]
 | Session | `token` | Cookie verification |
 | Course | `slug` | URL routing |
 | Course | `status` | Filtering published |
-| Course | `boardId, classId, subjectId` | Catalogue filtering |
+| Course | `subjectId` | Catalogue filtering |
 | Question | `subjectId, chapterId` | Question bank filtering |
 | Question | `type`, `difficulty`, `isPublished` | Filter & search |
 | TestAttempt | `testId, userId` | Student result lookup |

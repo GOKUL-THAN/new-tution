@@ -2,15 +2,18 @@ import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
+import prisma from '@/lib/db';
 import {
   ArrowRight, Stethoscope, BookOpen, CheckCircle2, BarChart3,
   FileText, ClipboardCheck, Users, Zap, Phone, AlertCircle,
 } from 'lucide-react';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'NEET UG Preparation — Biology, Physics & Chemistry | Global Minds Academy',
   description:
-    'Comprehensive NEET UG preparation at Global Minds Academy, Perumbakkam Chennai. Full Biology, Physics & Chemistry syllabus, NCERT-first strategy, mock tests, small batches. Classes 11–12 & Dropper batches from ₹5,000/month.',
+    'Comprehensive NEET UG preparation at Global Minds Academy, Perumbakkam Chennai. Full Biology, Physics & Chemistry syllabus (180 compulsory questions, 720 marks, 3 hours), mock tests, and dropper batches.',
 };
 
 const questionPattern = [
@@ -19,38 +22,34 @@ const questionPattern = [
     color: 'bg-emerald-600',
     light: 'bg-emerald-50 border-emerald-200',
     sections: [
-      { section: 'Section A — Botany', total: '35 Q', attempt: '35 Q', marks: '35 × 4 = 140' },
-      { section: 'Section B — Botany (optional)', total: '15 Q', attempt: '10 Q max', marks: '10 × 4 = 40' },
-      { section: 'Section A — Zoology', total: '35 Q', attempt: '35 Q', marks: '35 × 4 = 140' },
-      { section: 'Section B — Zoology (optional)', total: '15 Q', attempt: '10 Q max', marks: '10 × 4 = 40' },
+      { section: 'Botany (Compulsory)', total: '45 Q', attempt: '45 Q', marks: '45 × 4 = 180' },
+      { section: 'Zoology (Compulsory)', total: '45 Q', attempt: '45 Q', marks: '45 × 4 = 180' },
     ],
-    totalQ: '100 (attempt 90)',
+    totalQ: '90 (All compulsory)',
     totalMarks: '360',
-    note: 'Biology carries 50% of the total marks — the single most important subject in NEET.',
+    note: 'Biology carries 50% of total marks — purely NCERT-aligned across Botany & Zoology.',
   },
   {
     subject: 'Physics',
     color: 'bg-blue-600',
     light: 'bg-blue-50 border-blue-200',
     sections: [
-      { section: 'Section A', total: '35 Q', attempt: '35 Q', marks: '35 × 4 = 140' },
-      { section: 'Section B (optional)', total: '15 Q', attempt: '10 Q max', marks: '10 × 4 = 40' },
+      { section: 'All Questions Compulsory', total: '45 Q', attempt: '45 Q', marks: '45 × 4 = 180' },
     ],
-    totalQ: '50 (attempt 45)',
+    totalQ: '45 (All compulsory)',
     totalMarks: '180',
-    note: 'Physics often differentiates high scorers — application-based Mechanics and Optics are high weightage.',
+    note: 'Physics often differentiates high scorers — Mechanics, Electrostatics, and Optics are key.',
   },
   {
     subject: 'Chemistry',
     color: 'bg-violet-600',
     light: 'bg-violet-50 border-violet-200',
     sections: [
-      { section: 'Section A', total: '35 Q', attempt: '35 Q', marks: '35 × 4 = 140' },
-      { section: 'Section B (optional)', total: '15 Q', attempt: '10 Q max', marks: '10 × 4 = 40' },
+      { section: 'Physical, Organic & Inorganic', total: '45 Q', attempt: '45 Q', marks: '45 × 4 = 180' },
     ],
-    totalQ: '50 (attempt 45)',
+    totalQ: '45 (All compulsory)',
     totalMarks: '180',
-    note: 'Organic Chemistry (Class 12) and Physical Chemistry calculations are the most scoring sections.',
+    note: 'Organic mechanisms, NCERT Inorganic tables, and Physical Chemistry numericals drive top ranks.',
   },
 ];
 
@@ -101,8 +100,8 @@ const importantChapters = [
 
 const batches = [
   {
-    name: 'Foundation Year 1 (Class 11)',
-    eligibility: 'Students entering Class 11 (PCB stream)',
+    name: 'Foundation I',
+    eligibility: 'Aspirants beginning NEET preparation',
     duration: '12 months (June – May)',
     format: 'Offline (Perumbakkam) + Online recordings',
     frequency: '5 days/week · 2 hrs/day',
@@ -111,8 +110,8 @@ const batches = [
     badge: 'bg-emerald-100 text-emerald-800',
   },
   {
-    name: 'Foundation Year 2 (Class 12)',
-    eligibility: 'Students in Class 12 (continuing or new)',
+    name: 'Foundation II',
+    eligibility: 'Aspirants continuing NEET preparation',
     duration: '12 months (June – May)',
     format: 'Offline (Perumbakkam) + Online recordings',
     frequency: '5 days/week · 2.5 hrs/day',
@@ -122,7 +121,7 @@ const batches = [
   },
   {
     name: 'Two-Year Integrated',
-    eligibility: 'Students entering Class 11 (early enrolment)',
+    eligibility: 'Aspirants seeking a structured two-year programme',
     duration: '24 months',
     format: 'Offline + Online',
     frequency: '5 days/week',
@@ -132,7 +131,7 @@ const batches = [
   },
   {
     name: 'Dropper Batch',
-    eligibility: 'Class 12 passouts appearing for NEET again',
+    eligibility: 'Repeat NEET aspirants',
     duration: '10 months (Aug – May)',
     format: 'Offline (Perumbakkam) · Intensive',
     frequency: '6 days/week · 3 hrs/day',
@@ -159,13 +158,19 @@ const ncertStrategy = [
     point: 'Beyond NCERT (Physics & Chemistry)',
     detail: 'Physics and Chemistry require numerical practice beyond NCERT. Our DPPs cover H.C. Verma level for Physics and JD Lee level for Inorganic Chemistry.',
   },
-  {
-    point: 'PYQ Analysis',
-    detail: 'Last 10 years of NEET papers are covered chapter-by-chapter. High-repeat chapters get extra DPP time.',
-  },
 ];
 
-export default function NEETPage() {
+export default async function NEETPage() {
+  let dbExam: { academicYear: string | null; examPattern: string | null; lastVerified: Date | null } | null = null;
+  try {
+    dbExam = await prisma.examCatalogue.findUnique({
+      where: { slug: 'neet-ug' },
+      select: { academicYear: true, examPattern: true, lastVerified: true },
+    });
+  } catch {
+    // Non-fatal fallback
+  }
+
   return (
     <>
       <Navbar />
@@ -224,19 +229,19 @@ export default function NEETPage() {
                   <p className="text-sm text-gray-500 mb-4">Conducted by: National Testing Agency (NTA)</p>
                   <p className="text-gray-600 leading-relaxed mb-4 text-sm">
                     NEET UG is the single national entrance examination for admission to MBBS, BDS, AYUSH, nursing,
-                    and all allied health programmes across India. It tests Class 11–12 concepts in Biology, Physics,
+                    and all allied health programmes across India. It tests core concepts in Biology, Physics,
                     and Chemistry. Conducted once per year, it determines your college seat via MCC (All India Quota)
                     or state-level counselling (Tamil Nadu Medical Selection for TN students).
                   </p>
                   <ul className="grid sm:grid-cols-2 gap-2">
                     {[
-                      'Total marks: 720 (attempt 180 of 200)',
-                      'Duration: 3 hours 20 minutes',
+                      'Total marks: 720 (180 compulsory questions)',
+                      'Duration: 3 hours (180 minutes)',
                       'Mode: Pen-and-paper (OMR sheet)',
-                      'Marking: +4 correct, −1 wrong',
-                      'Biology: 100 Q (attempt 90)',
-                      'Physics + Chemistry: 50 Q each (attempt 45)',
-                      'Conducted once per year',
+                      'Marking: +4 correct, −1 wrong, 0 unanswered',
+                      'Biology: 90 Q compulsory (45 Botany + 45 Zoology)',
+                      'Physics + Chemistry: 45 Q each compulsory',
+                      'Conducted once per year (no optional Section B)',
                       'Age: 17+ years on 31 Dec of admission year',
                     ].map((f) => (
                       <li key={f} className="flex items-center gap-2 text-sm text-gray-600">
@@ -255,7 +260,7 @@ export default function NEETPage() {
           <div className="container-wide">
             <h2 className="section-title text-center mb-3">Detailed Question Pattern</h2>
             <p className="section-subtitle text-center mb-10">
-              720 marks total. Each subject has Section A (compulsory) and Section B (attempt any 10 of 15).
+              720 marks total across 180 compulsory questions (no optional Section B) in 180 minutes.
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               {questionPattern.map((sub) => (
@@ -286,9 +291,10 @@ export default function NEETPage() {
             <div className="mt-6 card p-4 bg-amber-50 border-amber-200 max-w-2xl mx-auto">
               <div className="flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                <p className="text-xs text-amber-800">
-                  Exam pattern is subject to change. Always verify the latest pattern from the official NEET website at <a href="https://neet.nta.nic.in/" target="_blank" rel="noopener noreferrer" className="underline">neet.nta.nic.in</a>.
-                </p>
+                  <p className="text-xs text-amber-800">
+                    {dbExam?.examPattern && <span className="block font-semibold mb-1">Latest Published Pattern ({dbExam.academicYear || 'Current Cycle'}): {dbExam.examPattern}</span>}
+                    Exam pattern is subject to change. Always verify the latest pattern from the official NEET website at <a href="https://neet.nta.nic.in/" target="_blank" rel="noopener noreferrer" className="underline">neet.nta.nic.in</a>.
+                  </p>
               </div>
             </div>
           </div>
@@ -384,10 +390,9 @@ export default function NEETPage() {
               {[
                 { icon: BookOpen, title: 'Complete Courses', desc: 'Biology, Physics & Chemistry — NCERT + beyond, chapter by chapter.' },
                 { icon: ClipboardCheck, title: 'NEET Mock Tests', desc: '3-hour 20-min full simulations with OMR-pattern scoring.' },
-                { icon: FileText, title: 'Study Material', desc: 'Chapter notes, diagrams, NCERT summaries, PYQ analysis.' },
+                { icon: FileText, title: 'Study Material', desc: 'Chapter notes, diagrams, and NCERT summaries.' },
                 { icon: BarChart3, title: 'Performance Analytics', desc: 'Track accuracy, speed, and topic mastery across all subjects.' },
                 { icon: Users, title: 'Doubt Sessions', desc: 'Regular 1:1 doubt-clearing with subject experts.' },
-                { icon: Zap, title: 'PYQ Focus', desc: 'Last 10 years of NEET previous year questions, chapter-wise.' },
                 { icon: Stethoscope, title: 'Medical Guidance', desc: 'MBBS college counselling guidance via MCC and TN Medical Selection.' },
                 { icon: BookOpen, title: 'Biology Diagram Bank', desc: '200+ NCERT Biology diagrams drilled for exam readiness.' },
               ].map((f, i) => (

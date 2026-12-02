@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/db';
+import { TESTIMONIAL_CATEGORIES } from '@/data/testimonials';
+import { LEGACY_TESTIMONIAL_CATEGORIES } from '@/lib/testimonials';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -12,13 +14,13 @@ export async function GET() {
         isVerified: true,
         hasConsent: true,
         isPublished: true,
+        categories: { hasSome: [...TESTIMONIAL_CATEGORIES] },
+        NOT: { categories: { hasSome: [...LEGACY_TESTIMONIAL_CATEGORIES] } },
       },
       select: {
         id: true,
         studentName: true,
         studentImageUrl: true,
-        curriculum: true,
-        className: true,
         location: true,
         content: true,
         rating: true,

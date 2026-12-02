@@ -24,11 +24,10 @@ The repository includes public information pages, course and exam discovery, rol
 
 ### Public site
 
-- Home, about, contact, admissions, FAQ, and legal pages
-- Board, class, subject, curriculum, course, and entrance-exam pages
-- JEE, JEE Main, JEE Advanced, NEET, and general entrance-exam resources
-- Free resources, study planning, practice, answer keys, and previous papers
-- Blog, teacher profiles, scholarships, college guide, and offline-learning pages
+- Home, about, contact, admissions, and legal pages
+- Subject, course, JEE, NEET, and entrance-exam pages
+- Study planning, practice, and answer-key guidance
+- Teacher profiles, college guide, and online/offline learning pages
 - Enquiry forms, testimonials, sitemap, robots, PWA manifest, and offline fallback
 
 ### Role-based applications
@@ -36,13 +35,13 @@ The repository includes public information pages, course and exam discovery, rol
 - **Student:** dashboard, courses, lessons, assignments, tests, results, progress, planner, bookmarks, doubts, notifications, and profile
 - **Teacher:** dashboard, classes, students, courses, assignments, attendance, tests, results, profile, and communication areas
 - **Parent:** dashboard, children, progress, attendance, assignments, test results, fees, messages, notifications, and settings
-- **Admin:** dashboard, users, courses, batches, enrolments, curriculum, assessments, enquiries, payments, notifications, audit logs, settings, and health
+- **Admin:** dashboard, users, courses, subjects, assessments, enquiries, payments, notifications, audit logs, settings, and health
 
 ### Platform foundations
 
 - HTTP-only JWT sessions and server-side route guards
 - bcrypt password hashing
-- Prisma schema covering users, roles, courses, curriculum, tests, attempts, payments, notifications, enquiries, and more
+- Prisma schema covering users, roles, courses, subjects, tests, attempts, payments, notifications, enquiries, and more
 - Database-backed API routes and admin operations
 - Security headers and middleware-based access control
 - PWA metadata and service-worker assets
@@ -136,7 +135,7 @@ The repository currently has no `prisma/migrations` directory. Use `prisma db pu
 npm run db:seed
 ```
 
-The seed script creates demo boards, classes, subjects, courses, exam records, enrolments, questions, tests, enquiries, and demo accounts. It is intended for development and testing, not production.
+The seed script creates demo subjects, courses, exam records, enrolments, questions, tests, enquiries, and demo accounts. It is intended for development and testing, not production.
 
 | Role | Email | Password |
 |---|---|---|
@@ -195,7 +194,7 @@ src/
   app/                # App Router pages and API routes
   components/         # Shared and role-specific UI
   context/            # Authentication React context
-  data/               # Static education/blog/testimonial content
+  data/               # Static testimonial content
   hooks/              # Reusable React hooks
   lib/                # Auth, Prisma, validation, and content helpers
 public/               # Logos, PWA assets, and offline page

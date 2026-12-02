@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import {
   ArrowRight,
-  BookOpen,
   GraduationCap,
   Languages,
   Sparkles,
@@ -12,25 +11,11 @@ import {
 
 const pathways = [
   {
-    icon: BookOpen,
-    title: 'Multi-board curriculum',
-    description: 'CBSE, ICSE, IB, and IGCSE information.',
-    href: '/boards',
-    color: 'bg-teal-100 text-teal-700',
-  },
-  {
     icon: GraduationCap,
     title: 'Entrance exam prep',
     description: 'JEE Main, JEE Advanced, and NEET UG.',
     href: '/entrance-exams',
     color: 'bg-amber-100 text-amber-700',
-  },
-  {
-    icon: Target,
-    title: 'Classes and subjects',
-    description: 'Explore school learning for Classes 6–12.',
-    href: '/classes',
-    color: 'bg-rose-100 text-rose-700',
   },
   {
     icon: Languages,
@@ -41,7 +26,7 @@ const pathways = [
   },
 ];
 
-const highlights = ['Classes 6–12', 'JEE & NEET', 'Board learning'];
+const highlights = ['JEE & NEET preparation', 'Online & offline learning'];
 
 export default function HeroSection() {
   return (
@@ -65,8 +50,7 @@ export default function HeroSection() {
             </h1>
 
             <p className="mx-auto mb-7 max-w-xl text-lg leading-relaxed text-slate-600 lg:mx-0">
-              Explore school subjects, board information, and preparation resources for
-              JEE Main, JEE Advanced, and NEET UG.
+              Explore learning pathways and preparation for JEE Main, JEE Advanced, and NEET UG.
             </p>
 
             <div className="mb-8 flex flex-wrap justify-center gap-2.5 lg:justify-start">
@@ -87,12 +71,6 @@ export default function HeroSection() {
               >
                 Explore Courses
                 <ArrowRight className="h-5 w-5" />
-              </Link>
-              <Link
-                href="/boards"
-                className="btn rounded-xl border border-slate-300 bg-white px-7 py-3.5 font-semibold text-slate-800 shadow-sm transition hover:border-brand-500 hover:text-brand-700"
-              >
-                Browse Boards
               </Link>
             </div>
           </div>

@@ -3,12 +3,6 @@ import StudyIllustration from '@/components/illustrations/StudyIllustration';
 
 const reasons = [
   {
-    emoji: '🎓',
-    title: 'Education Board Information',
-    desc: 'View basic board information and official links on our Education Boards page.',
-    detail: 'Chapter-wise coverage with revision schedules, mock tests, and exam-ready material.',
-  },
-  {
     emoji: '📺',
     title: 'Live + Recorded Classes',
     desc: 'Attend live classes or watch recordings anytime — never miss a session.',
@@ -63,7 +57,6 @@ const comparisons = [
   { feature: 'DPP Practice Sheets',        us: true,  byju: false, pw: true,  aakash: true  },
   { feature: 'Error Notebook',             us: true,  byju: false, pw: false, aakash: false },
   { feature: 'Parent Dashboard',           us: true,  byju: true,  pw: false, aakash: false },
-  { feature: 'Education Board Information', us: true,  byju: false, pw: false, aakash: false },
   { feature: 'Rank Predictor',             us: true,  byju: false, pw: true,  aakash: false },
   { feature: 'Privacy-first (no ads)',     us: true,  byju: false, pw: false, aakash: false },
   { feature: 'Self-hosted / no cloud',     us: true,  byju: false, pw: false, aakash: false },
@@ -93,7 +86,7 @@ export default function WhyUsSection() {
               of all of them into one place, designed specifically for Tamil Nadu students.
             </p>
             <div className="flex flex-wrap gap-3">
-              {['Classes 6–12', 'JEE + NEET', 'IB', 'CBSE + ICSE'].map((tag) => (
+              {['JEE Main + Advanced', 'NEET UG'].map((tag) => (
                 <span key={tag} className="bg-brand-50 text-brand-800 text-xs font-semibold px-4 py-1.5 rounded-full border border-brand-200 shadow-sm">
                   {tag}
                 </span>
@@ -106,7 +99,7 @@ export default function WhyUsSection() {
           </div>
         </div>
 
-        {/* ── 9 reasons grid ──────────────────────────────────────── */}
+        {/* ── Reasons grid ────────────────────────────────────────── */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
           {reasons.map((r, i) => (
             <div

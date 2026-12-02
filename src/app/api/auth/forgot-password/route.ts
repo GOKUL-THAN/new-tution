@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
-import { generateResetToken } from "@/lib/auth";
+import { generateResetToken, hashResetToken } from "@/lib/auth";
 import { forgotPasswordSchema } from "@/lib/validations";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
 
         await prisma.user.update({
           where: { id: user.id },
-          data: { resetToken, resetExpiry },
+          data: { resetToken: hashResetToken(resetToken), resetExpiry },
         });
 
         const appUrl =

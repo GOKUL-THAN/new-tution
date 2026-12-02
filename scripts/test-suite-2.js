@@ -1,6 +1,6 @@
 const http = require('http');
 
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = process.env.TEST_BASE_URL || 'http://localhost:3000';
 
 function request(path, options = {}) {
   return new Promise((resolve, reject) => {
@@ -66,27 +66,30 @@ async function runDynamicTests() {
 
   console.log('\n--- TESTING DYNAMIC ROUTES & CRITICAL WORKFLOWS ---\n');
 
-  // 1. Dynamic Board Pages
-  const boards = ['cbse', 'icse', 'isc', 'ib', 'igcse'];
-  for (const b of boards) {
-    await test(`Dynamic Board Page [GET /boards/${b}]`, async () => {
-      const res = await request(`/boards/${b}`);
+  // 1. Board and class tuition pages
+  for (const path of [
+    '/school-tuition',
+    '/boards',
+    '/boards/cbse',
+    '/boards/icse',
+    '/boards/tn-state-board',
+    '/boards/tn-matriculation',
+    '/boards/ib',
+    '/boards/igcse',
+    '/boards/cbse/class-10',
+    '/classes',
+    '/classes/class-6',
+    '/classes/class-10',
+    '/classes/class-12',
+  ]) {
+    await test(`Education Page [GET ${path}]`, async () => {
+      const res = await request(path);
       if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`);
-      if (res.body.includes('Internal Server Error')) throw new Error('Server error rendering board page');
+      if (res.body.includes('Internal Server Error')) throw new Error('Server error rendering education page');
     });
   }
 
-  // 2. Dynamic Class Pages
-  const classes = ['class-6', 'class-9', 'class-10', 'class-11', 'class-12'];
-  for (const c of classes) {
-    await test(`Dynamic Class Page [GET /classes/${c}]`, async () => {
-      const res = await request(`/classes/${c}`);
-      if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`);
-      if (res.body.includes('Internal Server Error')) throw new Error('Server error rendering class page');
-    });
-  }
-
-  // 3. Dynamic Subject Pages
+  // 2. Dynamic Subject Pages
   const subjects = ['mathematics', 'physics', 'chemistry', 'biology', 'english'];
   for (const s of subjects) {
     await test(`Dynamic Subject Page [GET /subjects/${s}]`, async () => {
@@ -96,19 +99,31 @@ async function runDynamicTests() {
     });
   }
 
-  // 4. Dynamic Course Pages
+  // 3. Dynamic Course Pages
   const courses = [
     'jee-main-physics-complete',
     'neet-biology-cell-genetics',
-    'class-10-mathematics-full',
-    'free-chemistry-basics-9-10',
-    'tn-class-12-physics',
   ];
   for (const c of courses) {
     await test(`Dynamic Course Page [GET /courses/${c}]`, async () => {
       const res = await request(`/courses/${c}`);
       if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`);
       if (res.body.includes('Internal Server Error')) throw new Error('Server error rendering course page');
+    });
+  }
+
+  for (const course of ['class-10-mathematics-full', 'free-chemistry-basics-9-10']) {
+    await test(`Published Course Page [GET /courses/${course}]`, async () => {
+      const res = await request(`/courses/${course}`);
+      if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`);
+      if (res.body.includes('Internal Server Error')) throw new Error('Server error rendering course page');
+    });
+  }
+
+  for (const course of ['tn-class-12-physics', 'non-existent-course-slug-check']) {
+    await test(`Non-Existent Course Page [GET /courses/${course}]`, async () => {
+      const res = await request(`/courses/${course}`);
+      if (res.status !== 404) throw new Error(`Expected 404, got ${res.status}`);
     });
   }
 
@@ -122,34 +137,112 @@ async function runDynamicTests() {
     });
   }
 
-  // 6. User Registration & Auth Lifecycle
+  // 6. Admission-Managed Student Onboarding & Auth Lifecycle
   const testEmail = `newstudent_${Date.now()}@test.com`;
-  let newStudentCookie = '';
-  await test(`User Registration [POST /api/auth/register]`, async () => {
+  let adminCookie = '';
+  await test('Admin Login for Student Provisioning', async () => {
+    const res = await request('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: { email: 'admin@demo.com', password: 'Demo@1234' },
+    });
+    if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}: ${res.body}`);
+    const token = extractCookie(res.cookies, 'auth_token');
+    if (!token) throw new Error('Admin login did not return auth_token');
+    adminCookie = `auth_token=${token}`;
+  });
+
+  await test('Public Student Registration Works & Rejects Privileged Role [POST /api/auth/register]', async () => {
+    const privRes = await request('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: {
+        firstName: 'Bad',
+        lastName: 'Actor',
+        email: `bad_${Date.now()}@test.com`,
+        password: 'Password@123',
+        role: 'SUPER_ADMIN',
+      },
+    });
+    if (privRes.status !== 400) throw new Error(`Expected 400 for privileged role registration, got ${privRes.status}`);
+
+    const regEmail = `selfreg_${Date.now()}@test.com`;
     const res = await request('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: {
-        firstName: 'Aarav',
-        lastName: 'Sharma',
-        email: testEmail,
+        firstName: 'Self',
+        lastName: 'Student',
+        email: regEmail,
         password: 'Password@123',
         role: 'STUDENT',
         phone: '9876543211',
       },
     });
-    if (res.status !== 200 && res.status !== 201) {
-      throw new Error(`Expected 200/201, got ${res.status}: ${res.body}`);
-    }
-    const token = extractCookie(res.cookies, 'auth_token');
-    if (!token) throw new Error('Did not receive auth_token cookie on registration');
-    newStudentCookie = `auth_token=${token}`;
+    if (res.status !== 201) throw new Error(`Expected 201, got ${res.status}: ${res.body}`);
+    if (!extractCookie(res.cookies, 'auth_token')) throw new Error('Student registration should issue auth_token');
   });
 
-  // Verify newly registered user can access dashboard
+  let setupToken = '';
+  await test('Admin Creates Pending Student [POST /api/admin/users]', async () => {
+    const res = await request('/api/admin/users', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Cookie: adminCookie,
+      },
+      body: {
+        firstName: 'Aarav',
+        lastName: 'Sharma',
+        email: testEmail,
+        phone: '9876543211',
+      },
+    });
+    if (res.status !== 201) throw new Error(`Expected 201, got ${res.status}: ${res.body}`);
+    const json = res.json();
+    if (json.student?.status !== 'PENDING_VERIFICATION') {
+      throw new Error(`Expected pending student status, got ${json.student?.status}`);
+    }
+    if (!json.setupUrl) throw new Error('Student setup URL was not returned');
+    if (json.passwordHash || json.resetToken) throw new Error('Sensitive account data was returned');
+    setupToken = new URL(json.setupUrl).searchParams.get('token') || '';
+    if (!setupToken) throw new Error('Setup link is missing its token');
+  });
+
+  await test('Student Completes One-Time Setup [POST /api/auth/reset-password]', async () => {
+    const res = await request('/api/auth/reset-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: { token: setupToken, password: 'Password@123' },
+    });
+    if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}: ${res.body}`);
+  });
+
+  await test('Student Setup Link Cannot Be Reused', async () => {
+    const res = await request('/api/auth/reset-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: { token: setupToken, password: 'AnotherPassword@123' },
+    });
+    if (res.status !== 400) throw new Error(`Expected 400 for a reused token, got ${res.status}`);
+  });
+
+  let studentCookie = '';
+  await test('New Student Login [POST /api/auth/login]', async () => {
+    const res = await request('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: { email: testEmail, password: 'Password@123' },
+    });
+    if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}: ${res.body}`);
+    const token = extractCookie(res.cookies, 'auth_token');
+    if (!token) throw new Error('Student login did not return auth_token');
+    studentCookie = `auth_token=${token}`;
+  });
+
   await test('New Student Access [GET /student/dashboard]', async () => {
     const res = await request('/student/dashboard', {
-      headers: { Cookie: newStudentCookie },
+      headers: { Cookie: studentCookie },
     });
     if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`);
   });
@@ -157,7 +250,7 @@ async function runDynamicTests() {
   // Verify /api/auth/me returns the registered user
   await test('New Student Auth Me [GET /api/auth/me]', async () => {
     const res = await request('/api/auth/me', {
-      headers: { Cookie: newStudentCookie },
+      headers: { Cookie: studentCookie },
     });
     if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`);
     const json = res.json();
@@ -170,6 +263,7 @@ async function runDynamicTests() {
   await test('User Logout [POST /api/auth/logout]', async () => {
     const res = await request('/api/auth/logout', {
       method: 'POST',
+      headers: { Cookie: studentCookie },
     });
     if (res.status !== 200) throw new Error(`Expected 200, got ${res.status}`);
     const hasClearedCookie = res.cookies.some(c => c.includes('auth_token=') && (c.includes('Max-Age=0') || c.includes('Expires=')));

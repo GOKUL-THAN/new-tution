@@ -1,123 +1,52 @@
-# Architecture — Global Minds Academy
+# System Architecture — Global Minds Academy
 
-## Framework
+## 1. Layered Architecture
 
-**Next.js 14 App Router** with React 18 server components. Pages are server components by default; client components use `'use client'` only when they need `useState`, `useEffect`, or browser event handlers.
-
-## Directory Layout
-
-```
-d:\new tution website\
-├── src/
-│   ├── app/                     # App Router — pages and API routes
-│   │   ├── layout.tsx           # Root layout (fonts, metadata, AuthProvider)
-│   │   ├── page.tsx             # Home / landing page
-│   │   ├── login/               # Login page
-│   │   ├── register/            # Registration page
-│   │   ├── courses/             # Public course catalogue
-│   │   ├── exams/               # Exam prep info pages
-│   │   ├── contact/             # Contact / enquiry form
-│   │   ├── student/             # Student portal (protected)
-│   │   ├── teacher/             # Teacher portal (protected)
-│   │   ├── parent/              # Parent portal (protected)
-│   │   ├── admin/               # Admin portal (protected, admin roles only)
-│   │   └── api/                 # API route handlers
-│   │       ├── auth/            # login, register, me, logout
-│   │       ├── enquiries/       # Enquiry CRM
-│   │       └── health/          # Health check
-│   ├── components/
-│   │   ├── layout/              # Navbar, Footer
-│   │   ├── home/                # Landing page sections
-│   │   ├── ui/                  # Shared primitives (LoadingSpinner, Modal, etc.)
-│   │   ├── dashboard/           # Sidebar component
-│   │   ├── courses/             # CourseCard, CourseFilters
-│   │   └── forms/               # EnquiryForm and other reusable forms
-│   ├── lib/
-│   │   ├── auth.ts              # hashPassword, verifyPassword, generateToken, verifyToken, getCurrentUser
-│   │   ├── db.ts                # Prisma client singleton
-│   │   └── validations.ts       # Zod schemas shared across API routes
-│   ├── context/
-│   │   └── AuthContext.tsx      # React context: user, loading, logout
-│   ├── hooks/
-│   │   └── useAuth.ts           # useContext(AuthContext) wrapper
-│   └── middleware.ts            # Next.js middleware — cookie-based route protection
-├── prisma/
-│   ├── schema.prisma            # Prisma data model
-│   └── seed.ts                  # Idempotent seed script
-├── docs/                        # This documentation
-└── public/                      # Static assets
+```text
++----------------------------------------------------------------------+
+|                         PRESENTATION LAYER                           |
+|  Public Website  |  Student LMS  |  Teacher  |  Parent  |  Admin     |
+|  (/, /courses,   |  (/student/*) | (/teacher | (/parent | (/admin/*) |
+|   /activities,   |               |  /*)      |  /*)     |            |
+|   /languages...) |               |           |          |            |
++----------------------------------------------------------------------+
+                                   |
+                                   v
++----------------------------------------------------------------------+
+|                      APPLICATION & SECURITY LAYER                    |
+|  Edge Middleware (src/middleware.ts - JWT verification via jose)     |
+|  Auth & Sessions (src/lib/auth.ts - bcryptjs, JWT + Session table)   |
+|  RBAC Matrix (src/lib/rbac.ts - 9 roles, fine-grained permissions)   |
+|  Rate Limiter (src/lib/rateLimit.ts) | Validation (zod)              |
+|  Services: Notifications | Razorpay Payments | AI Study Guidance     |
++----------------------------------------------------------------------+
+                                   |
+                                   v
++----------------------------------------------------------------------+
+|                             DATA LAYER                               |
+|  Prisma ORM -> PostgreSQL (Neon Serverless / PostgreSQL 14+)         |
+|  Users, Sessions, RBAC, Boards/Classes/Subjects/Chapters/Topics,     |
+|  Courses/Modules/Lessons, QuestionBank/Tests/Attempts,               |
+|  TuitionProgrammes/Branches/Classrooms/Batches/Timetables,           |
+|  Enquiries/FollowUps/Admissions, FeeInvoices/Orders/Refunds,         |
+|  Activities, Institutions, DiagnosticReports, CMS & AuditLogs        |
++----------------------------------------------------------------------+
 ```
 
-## Data Layer
+## 2. Role-Based Access Control (RBAC)
 
-**Prisma 5** ORM with **PostgreSQL**. The Prisma client is a singleton in `src/lib/db.ts` to prevent connection pool exhaustion in development hot-reload cycles.
+- **STUDENT**: Courses, Lesson Player, CBT Tests, Practice Hub, Error Notebook, Diagnostic Assessment, Assignments, Doubts, Study Planner, Attendance, Certificates, Fees, Profile (DPDP export).
+- **PARENT**: Strictly scoped to verified `ParentStudent` links — view child progress, attendance, assignments, test results, fees, notifications, and message faculty.
+- **TEACHER / MENTOR**: Assigned courses & lesson builder, live sessions, student roster, assignment creation & grading, attendance marking, question bank authoring, test creation, doubt resolution.
+- **ADMISSION_COUNSELLOR**: Enquiries, follow-up logs, admission applications.
+- **CONTENT_EDITOR**: Courses (draft/review), subjects, question bank, exams, activities, institutions, testimonials, CMS.
+- **FINANCE_ADMIN**: Orders, fee invoices, scholarships/discounts, refund review & approvals, financial reporting.
+- **ACADEMIC_ADMIN**: Users, courses, subjects, tuitions/batches/timetables, question bank, tests, exams, admissions, activities, colleges, notifications.
+- **SUPER_ADMIN**: Full platform access including role changes, audit logs, system health, and `SiteConfig` management.
 
-All DB calls in API routes and server components are wrapped in `try/catch`. On failure they return empty-state UI or a structured JSON error — never a crash or an unhandled 500.
+## 3. Security Controls
 
-### Key Entity Groups
-
-| Group | Models |
-|---|---|
-| Users & Auth | User, Session, StudentProfile, TeacherProfile, ParentProfile |
-| Curriculum | Board, Class, Subject, Chapter, Topic, BoardClass, BoardSubject, ClassSubject |
-| Courses | Course, CourseModule, Lesson, LessonProgress, Enrolment |
-| Assessments | Question, QuestionOption, Test, TestSection, TestQuestion, TestAttempt, AttemptResponse |
-| Assignments | Assignment, AssignmentSubmission, AttendanceRecord |
-| Communication | LiveSession, Doubt, DoubtReply, Notification, NotificationPreference |
-| Content | Resource, LessonResource, Bookmark, Review, StudyPlan |
-| Exams | ExamCatalogue, Institution |
-| CRM | Enquiry |
-| Payments | Order |
-| Admin | AuditLog, SiteConfig |
-
-## Auth Flow
-
-1. User submits email + password to `POST /api/auth/login`.
-2. Server verifies password with bcrypt (12 rounds), generates a JWT signed with `JWT_SECRET`.
-3. JWT is set as an **httpOnly, Secure, SameSite=Lax** cookie named `auth_token`.
-4. Subsequent requests carry the cookie automatically.
-5. Server components call `getCurrentUser()` from `src/lib/auth.ts`; this reads the cookie, verifies the JWT, and fetches the user from the database.
-6. On logout, `DELETE /api/auth/me` clears the cookie.
-
-## Middleware (Route Protection)
-
-`src/middleware.ts` runs on the Next.js edge runtime and checks for the presence of the `auth_token` cookie on these protected prefixes:
-
-- `/student/*`
-- `/teacher/*`
-- `/parent/*`
-- `/admin/*`
-
-If the cookie is absent, the request is redirected to `/login?next=<original-path>`.
-
-Full role-level checks (e.g., admin-only pages) are enforced inside each portal's layout server component using `getCurrentUser()` followed by `redirect('/login')` if the role is insufficient.
-
-## Role Hierarchy
-
-| Role | Access |
-|---|---|
-| `STUDENT` | `/student/*` |
-| `PARENT` | `/parent/*` |
-| `TEACHER` | `/teacher/*`, limited `/admin/*` APIs |
-| `MENTOR` | `/teacher/*` subset |
-| `CONTENT_EDITOR` | Content management APIs |
-| `ACADEMIC_ADMIN` | `/admin/*` |
-| `FINANCE_ADMIN` | `/admin/*` (finance section) |
-| `SUPER_ADMIN` | All `/admin/*`, all APIs |
-
-## Security Headers
-
-Configured in `next.config.js` via the `headers()` function:
-
-- `X-Frame-Options: DENY`
-- `X-Content-Type-Options: nosniff`
-- `Referrer-Policy: strict-origin-when-cross-origin`
-- `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`
-- `Content-Security-Policy-Report-Only` (report-only during development; tighten before production)
-
-## Key Patterns
-
-- **Server components by default** — no `'use client'` unless hooks or event handlers are needed.
-- **API routes** use `NextRequest`/`NextResponse`, validate with Zod `safeParse`, never throw — return structured JSON errors.
-- **Prices in paise** (INR minor units); divide by 100 for display.
-- **Secrets never in responses** — `passwordHash`, `resetToken`, `verifyToken` are always excluded via Prisma `select`.
+- **Edge + Server Authorization**: `src/middleware.ts` enforces JWT presence & signature on `/student/*`, `/teacher/*`, `/parent/*`, `/admin/*`; every server layout and API handler enforces `getCurrentUser()` + `requirePermission()` against active DB user status.
+- **Server-Side Grading & Payments**: CBT exam scores (`POST /api/attempts/[attemptId]/submit`) and payment confirmations (`POST /api/payments/verify` + webhook) are always computed and verified server-side.
+- **Rate Limiting & Audit Logging**: Auth, enquiry, and AI endpoints enforce sliding-window rate limits (`src/lib/rateLimit.ts`), and privileged mutations write immutable `AuditLog` entries.
+- **Serverless-Safe Uploads**: `src/lib/testimonialImages.ts` stores uploaded images in `UploadedAsset` served via `/api/assets/[id]` on serverless platforms like Vercel.

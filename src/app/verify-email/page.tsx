@@ -118,8 +118,8 @@ export default async function VerifyEmailPage({ searchParams }: PageProps) {
             <h1 className="text-2xl font-display font-bold text-gray-900 mb-3">Verification Failed</h1>
             <p className="text-gray-500 mb-8">{errorMessage}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link href="/register" className="btn-primary btn-lg inline-flex">
-                Create Account
+              <Link href="/contact" className="btn-primary btn-lg inline-flex">
+                Contact Admissions
               </Link>
               <Link href="/login" className="btn-secondary btn-lg inline-flex">
                 Sign In

@@ -5,9 +5,9 @@ import Footer from '@/components/layout/Footer';
 import { Key, ExternalLink, AlertCircle, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Answer Keys & Solutions — JEE Main, NEET, CBSE, IB, IGCSE | Global Minds Academy',
+  title: 'Answer Keys & Solutions — JEE Main, NEET, CUET | Global Minds Academy',
   description:
-    'Download official answer keys and detailed solutions for JEE Main, JEE Advanced, NEET UG, CBSE board exams, and IGCSE exams.',
+    'Find official answer-key guidance for JEE Main, JEE Advanced, NEET UG, CUET UG, and BITSAT.',
 };
 
 const answerKeyExams = [
@@ -56,51 +56,6 @@ const answerKeyExams = [
       'Select your paper code',
       'Match your answers to calculate provisional score',
       'Raise objections if needed before final key release',
-    ],
-  },
-  {
-    exam: 'CBSE Class 10 Board 2025',
-    sessions: ['All subjects — Marking Scheme PDFs'],
-    officialUrl: 'https://cbseacademic.nic.in/marking-scheme.html',
-    pdfNote: 'CBSE releases official marking schemes (answer keys) after the examination at cbseacademic.nic.in. Available for all subjects.',
-    color: 'bg-orange-500',
-    bg: 'bg-orange-50 border-orange-200',
-    icon: '📚',
-    keySteps: [
-      'Go to cbseacademic.nic.in',
-      'Click "Examination Material" → "Marking Scheme"',
-      'Select the year and class',
-      'Download the PDF marking scheme for each subject',
-    ],
-  },
-  {
-    exam: 'CBSE Class 12 Board 2025',
-    sessions: ['Science', 'Commerce', 'Humanities — All subjects'],
-    officialUrl: 'https://cbseacademic.nic.in/marking-scheme.html',
-    pdfNote: 'CBSE marking schemes available for all Class 12 subjects at cbseacademic.nic.in after examination.',
-    color: 'bg-red-600',
-    bg: 'bg-red-50 border-red-200',
-    icon: '🎯',
-    keySteps: [
-      'Go to cbseacademic.nic.in',
-      'Navigate to "Marking Scheme"',
-      'Select Class 12 and the academic year',
-      'Download subject-wise marking schemes',
-    ],
-  },
-  {
-    exam: 'IGCSE 2025',
-    sessions: ['Class 10', 'Class 11', 'Class 12'],
-    officialUrl: 'https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/',
-    pdfNote: 'Cambridge IGCSE resources, specimen papers, and subject information are available from Cambridge International.',
-    color: 'bg-cyan-600',
-    bg: 'bg-cyan-50 border-cyan-200',
-    icon: 'IG',
-    keySteps: [
-      'Visit the Cambridge IGCSE subject page',
-      'Open the "Past papers and resources" section',
-      'Select the syllabus and examination series',
-      'Download the official papers and marking materials',
     ],
   },
   {
@@ -154,7 +109,7 @@ export default function AnswerKeysPage() {
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
                 Step-by-step guides to download official answer keys for JEE Main,
-                JEE Advanced, NEET UG, CBSE, IB, IGCSE, and more.
+                JEE Advanced, NEET UG, CUET UG, and BITSAT.
                 All links go directly to official government and institutional portals.
               </p>
             </div>
@@ -168,7 +123,7 @@ export default function AnswerKeysPage() {
               <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
               <p className="text-sm text-amber-800">
                 <strong>Official Sources:</strong> Global Minds Academy does not host answer key PDFs.
-                All keys are available directly from official portals (NTA, CBSE, Cambridge, BITS Pilani).
+                All keys are available directly from official portals (NTA and BITS Pilani).
                 We provide step-by-step navigation guides. Check official sites for the latest availability.
               </p>
             </div>
@@ -240,7 +195,7 @@ export default function AnswerKeysPage() {
                 { step: '01', title: 'Calculate Provisional Score', desc: 'Match your answers before the official result. Use the marking scheme carefully — negative marking rules differ by exam.' },
                 { step: '02', title: 'Analyse Section-wise', desc: 'Break down accuracy by subject and topic. Which chapters cost you the most marks? Feed these into your error notebook.' },
                 { step: '03', title: 'Challenge Wrong Keys', desc: 'If you believe an answer key is wrong, submit an official challenge within the given window with a valid reference. NTA accepts challenges for JEE/NEET.' },
-                { step: '04', title: 'Use for Next Attempt', desc: 'Reviewing previous year answer keys before your next attempt reveals question patterns, common traps, and high-yield topics.' },
+                { step: '04', title: 'Use for Next Attempt', desc: 'Reviewing answer keys after practice reveals question patterns, common traps, and high-yield topics.' },
               ].map((item) => (
                 <div key={item.step} className="bg-gray-50 rounded-2xl border border-gray-100 p-5">
                   <div className="flex items-start gap-3">
@@ -269,8 +224,8 @@ export default function AnswerKeysPage() {
               <Link href="/practice" className="btn bg-blue-600 text-white hover:bg-blue-700 font-bold px-8 py-3 shadow-md shadow-blue-500/25">
                 Go to Practice Hub
               </Link>
-              <Link href="/previous-year-papers" className="btn bg-white border-2 border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 shadow-sm px-8 py-3">
-                Previous Year Papers <ArrowRight className="w-4 h-4 ml-1" />
+              <Link href="/diagnostic-test" className="btn bg-white border-2 border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 shadow-sm px-8 py-3">
+                Take a Diagnostic Test <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
             </div>
           </div>

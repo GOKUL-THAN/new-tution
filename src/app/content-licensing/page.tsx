@@ -33,12 +33,9 @@ export default function ContentLicensingPage() {
 
             <section>
               <h2 className="text-lg font-display font-bold text-gray-900 mb-3">2. Official Government and Educational Resources</h2>
-              <p className="mb-3">We link to official resources published by government bodies and educational authorities. We do not redistribute protected content without permission. Where we reference or link to official documents, we comply with the applicable terms of each source:</p>
+              <p className="mb-3">Examination information is checked against the relevant authority. We do not redistribute protected content without permission and follow the applicable terms when referring to external sources:</p>
               <ul className="space-y-2 ml-4">
                 {[
-                  { name: 'NCERT Textbooks and Resources', url: 'https://ncert.nic.in/', note: 'Linked to, not redistributed. NCERT permits non-commercial educational use under specified conditions.' },
-                  { name: 'DIKSHA Platform Resources', url: 'https://diksha.gov.in/', note: 'Each resource carries its own licence. We use only resources licensed for reuse.' },
-                  { name: 'CBSE Official Content', url: 'https://www.cbse.gov.in/', note: 'Linked to official CBSE resources. Not redistributed.' },
                   { name: 'NTA Official Notifications', url: 'https://www.nta.ac.in/', note: 'Exam information is sourced from official NTA notifications and linked to official sources.' },
                 ].map((r) => (
                   <li key={r.name} className="border-l-2 border-gray-200 pl-4">

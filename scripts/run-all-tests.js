@@ -10,10 +10,8 @@ const suites = [
   { name: 'Suite 1: Pages, APIs, Roles & Portals', file: 'test-suite.js' },
   { name: 'Suite 2: Dynamic Routes & Auth Lifecycle', file: 'test-suite-2.js' },
   { name: 'Suite 3: E2E CBT Exam, Submissions & Admin Operations', file: 'test-suite-3.js' },
+  { name: 'Suite 4: New Modules, LMS, Diagnostic, RBAC & Security', file: 'test-suite-4.js' },
 ];
-
-let totalPassed = 0;
-let totalFailed = 0;
 
 for (const suite of suites) {
   console.log(`\n▶ Running ${suite.name}...`);
@@ -30,5 +28,5 @@ for (const suite of suites) {
 }
 
 console.log('\n====================================================');
-console.log('   🎉 ALL 151 AUTOMATED TESTS PASSED SUCCESSFULLY!');
+console.log('   🎉 ALL AUTOMATED TEST SUITES PASSED SUCCESSFULLY!');
 console.log('====================================================\n');

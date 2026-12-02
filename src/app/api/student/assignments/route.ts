@@ -1,0 +1,100 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { getCurrentUser } from '@/lib/auth';
+import prisma from '@/lib/db';
+import { z } from 'zod';
+
+export const dynamic = 'force-dynamic';
+
+const submitAssignmentSchema = z.object({
+  assignmentId: z.string().min(1),
+  content: z.string().trim().min(1, 'Submission content is required').max(10000),
+  fileUrl: z.string().url('Must be a valid URL').optional().or(z.literal('')),
+});
+
+export async function GET() {
+  try {
+    const user = await getCurrentUser();
+    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const enrolments = await prisma.enrolment.findMany({
+      where: { userId: user.id },
+      select: { courseId: true },
+    });
+    const courseIds = enrolments.map((e) => e.courseId);
+
+    const assignments = await prisma.assignment.findMany({
+      where: {
+        isPublished: true,
+        OR: [
+          ...(courseIds.length > 0 ? [{ courseId: { in: courseIds } }] : []),
+          { courseId: null },
+        ],
+      },
+      include: {
+        teacher: {
+          include: { user: { select: { firstName: true, lastName: true } } },
+        },
+        submissions: {
+          where: { userId: user.id },
+        },
+      },
+      orderBy: [{ dueDate: 'asc' }, { createdAt: 'desc' }],
+    });
+
+    return NextResponse.json({ assignments });
+  } catch (error) {
+    console.error('Student assignments GET error:', error);
+    return NextResponse.json({ error: 'Failed to load assignments' }, { status: 500 });
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const user = await getCurrentUser();
+    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const body = await request.json();
+    const parsed = submitAssignmentSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: 'Validation failed', details: parsed.error.flatten().fieldErrors },
+        { status: 400 }
+      );
+    }
+
+    const assignment = await prisma.assignment.findUnique({
+      where: { id: parsed.data.assignmentId },
+    });
+    if (!assignment || !assignment.isPublished) {
+      return NextResponse.json({ error: 'Assignment not found' }, { status: 404 });
+    }
+
+    if (assignment.dueDate && !assignment.allowLate && new Date() > assignment.dueDate) {
+      return NextResponse.json({ error: 'Submission deadline has passed' }, { status: 400 });
+    }
+
+    const submission = await prisma.assignmentSubmission.upsert({
+      where: {
+        assignmentId_userId: { assignmentId: assignment.id, userId: user.id },
+      },
+      create: {
+        assignmentId: assignment.id,
+        userId: user.id,
+        content: parsed.data.content,
+        fileUrl: parsed.data.fileUrl || null,
+        status: 'SUBMITTED',
+      },
+      update: {
+        content: parsed.data.content,
+        fileUrl: parsed.data.fileUrl || null,
+        submittedAt: new Date(),
+        status: 'SUBMITTED',
+      },
+    });
+
+    return NextResponse.json({ submission }, { status: 201 });
+  } catch (error) {
+    console.error('Assignment submit error:', error);
+    return NextResponse.json({ error: 'Failed to submit assignment' }, { status: 500 });
+  }
+}
