@@ -874,6 +874,7 @@ model Enquiry {
   studentClass   String?
   board          String?
   interest       String?
+  classification String?
   learningFormat String?
   message        String?
   status         String   @default("NEW") // NEW, CONTACTED, COUNSELLING, FOLLOW_UP, ENROLLED, CLOSED

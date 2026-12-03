@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/db';
 import { enquirySchema } from '@/lib/validations';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
+import { classifyEnquiry } from '@/lib/enquiry-classification';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,6 +46,7 @@ export async function POST(request: NextRequest) {
         email: data.email || null,
         phone: data.phone,
         interest: data.interest || null,
+        classification: classifyEnquiry(data),
         learningFormat: data.learningFormat || null,
         message: data.message || null,
         consentGiven: data.consentGiven,

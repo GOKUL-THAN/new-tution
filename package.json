@@ -9,6 +9,7 @@
     "lint": "next lint",
     "postinstall": "prisma generate",
     "test": "node scripts/run-all-tests.js",
+    "test:enquiry-classification": "tsx --test scripts/enquiry-classification.test.ts",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",

@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    await requirePermission('enquiries:read');
+    const admin = await requirePermission('enquiries:read');
 
     const [enquiries, applications, counsellors, courses, batches] = await Promise.all([
       prisma.enquiry.findMany({
@@ -45,7 +45,7 @@ export async function GET() {
       }),
     ]);
 
-    return NextResponse.json({ enquiries, applications, counsellors, courses, batches });
+    return NextResponse.json({ enquiries, applications, counsellors, courses, batches, userRole: admin.role });
   } catch (err) {
     if (err instanceof Error && (err.message === 'UNAUTHORIZED' || err.message === 'FORBIDDEN')) {
       return NextResponse.json({ error: err.message }, { status: err.message === 'UNAUTHORIZED' ? 401 : 403 });

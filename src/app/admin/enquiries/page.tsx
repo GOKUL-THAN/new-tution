@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Phone, Mail, CheckCircle2, Plus } from 'lucide-react';
+import { classifyEnquiry, ENQUIRY_CLASSIFICATIONS, type EnquiryClassification } from '@/lib/enquiry-classification';
 
 interface EnquiryItem {
   id: string;
@@ -10,6 +11,7 @@ interface EnquiryItem {
   email: string | null;
   phone: string | null;
   interest: string | null;
+  classification: EnquiryClassification | null;
   source: string | null;
   message: string | null;
   status: string;
@@ -37,6 +39,8 @@ export default function AdminEnquiriesPage() {
   const [batches, setBatches] = useState<{ id: string; name: string; code: string }[]>([]);
   const [selectedBatch, setSelectedBatch] = useState<Record<string, string>>({});
   const [noteMap, setNoteMap] = useState<Record<string, string>>({});
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false);
+  const [classificationError, setClassificationError] = useState('');
 
   const load = async () => {
     const res = await fetch('/api/admin/admissions');
@@ -45,6 +49,7 @@ export default function AdminEnquiriesPage() {
       setEnquiries(data.enquiries || []);
       setApplications(data.applications || []);
       setBatches(data.batches || []);
+      setIsSuperAdmin(data.userRole === 'SUPER_ADMIN');
     }
   };
 
@@ -59,6 +64,25 @@ export default function AdminEnquiriesPage() {
       body: JSON.stringify({ status }),
     });
     load();
+  };
+
+  const updateClassification = async (id: string, classification: EnquiryClassification) => {
+    setClassificationError('');
+    try {
+      const response = await fetch(`/api/admin/enquiries/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ classification }),
+      });
+      if (!response.ok) {
+        const data = await response.json();
+        setClassificationError(data.error || 'Could not update enquiry classification.');
+        return;
+      }
+      await load();
+    } catch {
+      setClassificationError('Could not update enquiry classification. Check your connection and try again.');
+    }
   };
 
   const addFollowUp = async (enq: EnquiryItem) => {
@@ -125,6 +149,7 @@ export default function AdminEnquiriesPage() {
 
       <div className="space-y-4">
         <h2 className="font-display font-bold text-lg text-gray-900">Enquiries ({enquiries.length})</h2>
+        {classificationError && <p role="alert" className="text-sm text-red-600">{classificationError}</p>}
         {enquiries.map((enq) => (
           <div key={enq.id} className="card p-5 space-y-3">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -135,6 +160,26 @@ export default function AdminEnquiriesPage() {
                   {enq.email && <span className="flex items-center gap-1"><Mail className="w-3 h-3" /> {enq.email}</span>}
                   <span>Interest: {enq.interest || 'General'}</span>
                   <span>Source: {enq.source || 'WEBSITE'}</span>
+                  {isSuperAdmin ? (
+                    <label className="flex items-center gap-1">
+                      Category:
+                      <select
+                        aria-label={`Classify enquiry from ${enq.name}`}
+                        value={enq.classification || classifyEnquiry(enq)}
+                        onChange={(event) => {
+                          const selected = ENQUIRY_CLASSIFICATIONS.find(({ value }) => value === event.target.value);
+                          if (selected) updateClassification(enq.id, selected.value);
+                        }}
+                        className="rounded border border-gray-200 px-1.5 py-0.5 text-xs"
+                      >
+                        {ENQUIRY_CLASSIFICATIONS.map(({ value, label }) => (
+                          <option key={value} value={value}>{label}</option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : (
+                    <span>Category: {ENQUIRY_CLASSIFICATIONS.find(({ value }) => value === (enq.classification || classifyEnquiry(enq)))?.label}</span>
+                  )}
                 </div>
                 {enq.message && <p className="text-xs text-gray-600 mt-2">{enq.message}</p>}
               </div>

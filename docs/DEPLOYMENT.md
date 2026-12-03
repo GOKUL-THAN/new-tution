@@ -37,6 +37,8 @@ This repository currently has no `prisma/migrations` directory. Do not use
 `prisma migrate deploy` until migrations have been created and committed.
 Review the `Testimonial` schema changes, then run `npx prisma db push` against
 the intended database before enabling the testimonial API.
+For enquiry classification, run `npx prisma db push` against the intended
+database before deploying the updated application.
 
 The current testimonial image upload stores files under
 `public/uploads/testimonials` on the application server. This requires a
