@@ -222,12 +222,6 @@ export default function Navbar() {
                 >
                   Login
                 </Link>
-                <Link
-                  href="/register"
-                  className="hidden xl:inline-flex items-center justify-center rounded-lg bg-brand-600 px-3 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-brand-700"
-                >
-                  Register
-                </Link>
               </>
             )}
             <button
@@ -299,15 +293,6 @@ export default function Navbar() {
               >
                 {portalUser ? `Go to Portal (${portalUser.firstName})` : 'Login'}
               </Link>
-              {!portalUser && (
-                <Link
-                  href="/register"
-                  onClick={() => setIsOpen(false)}
-                  className="block w-full text-center btn-secondary"
-                >
-                  Register
-                </Link>
-              )}
             </div>
           </div>
         )}
