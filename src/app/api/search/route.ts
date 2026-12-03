@@ -62,10 +62,12 @@ const SITE_FAQS: { id: string; question: string; answer: string; href: string }[
   },
 ];
 
-function matchesTokens(haystack: string, tokens: string[]): boolean {
+function matchesTokens(haystack: string, tokens: string[], matchAny: boolean): boolean {
   if (tokens.length === 0) return true;
   const lower = haystack.toLowerCase();
-  return tokens.every((t) => lower.includes(t));
+  return matchAny
+    ? tokens.some((token) => lower.includes(token))
+    : tokens.every((token) => lower.includes(token));
 }
 
 export async function GET(request: NextRequest) {
@@ -73,11 +75,13 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const rawQuery = (searchParams.get('q') || '').trim();
     const category = (searchParams.get('category') || 'all').toLowerCase();
+    const matchAny = searchParams.get('match') === 'any';
     const tokens = rawQuery
       .toLowerCase()
       .split(/\s+/)
       .map((s) => s.trim())
       .filter((s) => s.length > 0);
+    const matches = (text: string) => matchesTokens(text, tokens, matchAny);
 
     const results: SearchResultItem[] = [];
 
@@ -100,7 +104,7 @@ export async function GET(request: NextRequest) {
       });
       for (const c of courses) {
         const text = `${c.title} ${c.shortDescription || ''} ${c.description} ${c.examCategory || ''} ${c.subject?.name || ''}`;
-        if (matchesTokens(text, tokens)) {
+        if (matches(text)) {
           const lessonCount = c.modules.reduce((acc, m) => acc + m.lessons.length, 0);
           results.push({
             id: `course-${c.id}`,
@@ -123,7 +127,7 @@ export async function GET(request: NextRequest) {
       });
       for (const s of subjects) {
         const text = `${s.name} ${s.description || ''}`;
-        if (matchesTokens(text, tokens)) {
+        if (matches(text)) {
           results.push({
             id: `subject-${s.id}`,
             category: 'subjects',
@@ -141,7 +145,7 @@ export async function GET(request: NextRequest) {
       for (const l of LANGUAGE_PROFILES) {
         const trackText = l.tracks.map((t) => `${t.code} ${t.title}`).join(' ');
         const text = `${l.name} ${l.nativeLabel} ${l.tagline} ${l.intro} ${trackText} ${l.officialExamBody?.examName || ''}`;
-        if (matchesTokens(text, tokens)) {
+        if (matches(text)) {
           results.push({
             id: `lang-${l.slug}`,
             category: 'languages',
@@ -158,7 +162,7 @@ export async function GET(request: NextRequest) {
     if (want('boards')) {
       for (const b of EDUCATION_BOARDS) {
         const text = `${b.name} ${b.menuName} ${b.fullName} ${b.curriculum} ${b.description}`;
-        if (matchesTokens(text, tokens)) {
+        if (matches(text)) {
           results.push({
             id: `board-${b.slug}`,
             category: 'boards',
@@ -175,7 +179,7 @@ export async function GET(request: NextRequest) {
     if (want('classes')) {
       for (const cls of CLASS_INFO) {
         const text = `Class ${cls.number} ${cls.stage} ${cls.description} ${cls.subjects.join(' ')}`;
-        if (matchesTokens(text, tokens)) {
+        if (matches(text)) {
           results.push({
             id: `class-${cls.number}`,
             category: 'classes',
@@ -197,7 +201,7 @@ export async function GET(request: NextRequest) {
       });
       for (const e of exams) {
         const text = `${e.name} ${e.shortName} ${e.category} ${e.conductingAuth || ''} ${e.description || ''}`;
-        if (matchesTokens(text, tokens)) {
+        if (matches(text)) {
           results.push({
             id: `exam-${e.id}`,
             category: 'exams',
@@ -218,7 +222,7 @@ export async function GET(request: NextRequest) {
       });
       for (const a of activities) {
         const text = `${a.title} ${a.category} ${a.description}`;
-        if (matchesTokens(text, tokens)) {
+        if (matches(text)) {
           results.push({
             id: `activity-${a.id}`,
             category: 'activities',
@@ -239,7 +243,7 @@ export async function GET(request: NextRequest) {
       });
       for (const inst of colleges) {
         const text = `${inst.name} ${inst.type} ${inst.location || ''} ${inst.state || ''} ${inst.description || ''}`;
-        if (matchesTokens(text, tokens)) {
+        if (matches(text)) {
           results.push({
             id: `college-${inst.id}`,
             category: 'colleges',
@@ -255,7 +259,7 @@ export async function GET(request: NextRequest) {
 
     if (want('faqs')) {
       for (const f of SITE_FAQS) {
-        if (matchesTokens(`${f.question} ${f.answer}`, tokens)) {
+        if (matches(`${f.question} ${f.answer}`)) {
           results.push({
             id: f.id,
             category: 'faqs',
@@ -267,6 +271,21 @@ export async function GET(request: NextRequest) {
           });
         }
       }
+    }
+
+    if (matchAny && tokens.length > 0) {
+      const score = (result: SearchResultItem) => {
+        const title = result.title.toLowerCase();
+        const subtitle = result.subtitle.toLowerCase();
+        const description = result.description.toLowerCase();
+        return tokens.reduce(
+          (total, token) => total + (title.includes(token) ? 5 : 0)
+            + (subtitle.includes(token) ? 3 : 0)
+            + (description.includes(token) ? 1 : 0),
+          0,
+        );
+      };
+      results.sort((left, right) => score(right) - score(left));
     }
 
     return NextResponse.json({

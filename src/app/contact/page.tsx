@@ -165,8 +165,9 @@ export default function ContactPage() {
                     <p className="text-xs font-medium text-gray-600">Perumbakkam, Chennai</p>
                     <p className="text-xs text-gray-400 mt-1">Near Bus Terminus</p>
                     <a
-                      href="https://maps.google.com/?q=Perumbakkam+Chennai+Tamil+Nadu"
+                      href="https://maps.google.com/?q=Global+Minds+Academy,+Perumbakkam+Main+Road,+Near+Perumbakkam+Bus+Terminus,+Perumbakkam,+Chennai,+Tamil+Nadu+600100"
                       target="_blank" rel="noopener noreferrer"
+                      aria-label="Open Global Minds Academy location in Google Maps"
                       className="text-xs text-brand-600 hover:underline mt-2 inline-block font-medium"
                     >
                       Open in Google Maps →

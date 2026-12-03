@@ -64,9 +64,9 @@ const programmes = [
     desc: 'Tamil, English, Japanese (JLPT N5–N4), German (A1–B1), and French (A1–B1). CBSE board + certification pathways.',
     color: 'bg-amber-600',
     gradient: 'from-amber-500 to-orange-600',
-    href: '/subjects',
+    href: '/languages',
     links: ['Tamil', 'Japanese', 'German', 'French'],
-    linkHrefs: ['/subjects/tamil', '/subjects/japanese', '/subjects/german', '/subjects/french'],
+    linkHrefs: ['/languages/tamil', '/languages/japanese', '/languages/german', '/languages/french'],
     fee: 'Contact for pricing',
   },
 ];

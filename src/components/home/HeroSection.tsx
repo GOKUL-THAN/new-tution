@@ -26,7 +26,7 @@ const pathways = [
     icon: Languages,
     title: 'Language subjects',
     description: 'Japanese, Tamil, English, German, and French.',
-    href: '/subjects',
+    href: '/languages',
     color: 'bg-orange-100 text-orange-700',
   },
   {
