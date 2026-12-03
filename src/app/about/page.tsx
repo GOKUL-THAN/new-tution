@@ -26,7 +26,7 @@ const values = [
 const overview = [
   { value: 'Since 2016', label: 'Serving Chennai students',      sub: 'Perumbakkam, OMR corridor' },
   { value: '500+',       label: 'Students enrolled yearly',       sub: 'Across our programmes' },
-  { value: 'Online · In-person', label: 'Learning formats',       sub: 'Flexible access to coaching' },
+  { value: 'Online · In‑person', label: 'Learning formats',       sub: 'Flexible access to coaching' },
   { value: 'JEE · NEET', label: 'Entrance exam coaching',        sub: 'Main, Advanced, UG Medical' },
 ];
 
@@ -81,7 +81,7 @@ export default function AboutPage() {
               <div className="grid grid-cols-2 gap-4">
                 {overview.map((s) => (
                   <div key={s.value} className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm shadow-slate-100/50 hover:shadow-md hover:border-teal-300 transition-all text-center">
-                    <p className="text-2xl sm:text-3xl font-display font-black text-blue-600 mb-1">{s.value}</p>
+                    <p className={`${s.label === 'Learning formats' ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'} font-display font-black text-blue-600 mb-1`}>{s.value}</p>
                     <p className="font-bold text-slate-800 text-sm">{s.label}</p>
                     <p className="text-slate-500 text-xs mt-0.5">{s.sub}</p>
                   </div>
