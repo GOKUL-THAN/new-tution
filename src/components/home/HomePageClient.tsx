@@ -1,0 +1,386 @@
+﻿'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import {
+  ArrowRight, Search, GraduationCap, BookOpen, Stethoscope,
+  Globe, FlaskConical, CheckCircle2, Phone, Users, Star, Trophy,
+  Clock, Atom, Languages, Target, Zap, Shield, ChevronRight,
+} from 'lucide-react';
+
+// ── Stats strip ────────────────────────────────────────────────────────────
+const stats = [
+  { value: '2016', label: 'Est. Perumbakkam' },
+  { value: '500+', label: 'Students yearly' },
+  { value: '7', label: 'Boards covered' },
+  { value: '95%+', label: 'Board pass rate' },
+  { value: 'JEE & NEET', label: 'Selections every year' },
+  { value: 'English & Tamil', label: 'Bilingual teaching' },
+];
+
+// ── Main programmes ────────────────────────────────────────────────────────
+const programmes = [
+  {
+    icon: BookOpen,
+    badge: 'Classes 6–12',
+    title: 'School Tuition',
+    desc: 'Expert tuition for CBSE, ICSE, TN State Board, IB, and IGCSE. Small batches, board-exam focus, bilingual teaching.',
+    color: 'bg-teal-600',
+    gradient: 'from-teal-600 to-cyan-700',
+    href: '/school-tuition',
+    links: ['CBSE', 'ICSE', 'TN State Board', 'IB', 'IGCSE'],
+    linkHrefs: ['/boards/cbse', '/boards/icse', '/boards/tn-state-board', '/boards/ib', '/boards/igcse'],
+    fee: 'From ₹2,000/month',
+  },
+  {
+    icon: Atom,
+    badge: 'Engineering Entrance',
+    title: 'JEE Main & Advanced',
+    desc: 'Chapter-wise DPPs, weekly tests, full-length mocks with rank prediction. Classes 11–12 and Dropper batches.',
+    color: 'bg-blue-600',
+    gradient: 'from-blue-600 to-indigo-700',
+    href: '/jee',
+    links: ['JEE Main', 'JEE Advanced', 'Syllabus', 'Batches'],
+    linkHrefs: ['/jee-main', '/jee-advanced', '/jee', '/batches'],
+    fee: 'From ₹5,000/month',
+  },
+  {
+    icon: Stethoscope,
+    badge: 'Medical Entrance',
+    title: 'NEET UG',
+    desc: 'NCERT-first strategy, Biology diagram bank, PYQ analysis. Classes 11–12 and Dropper batches at Perumbakkam.',
+    color: 'bg-emerald-600',
+    gradient: 'from-emerald-600 to-teal-700',
+    href: '/neet',
+    links: ['NEET UG', 'NEET PG', 'Batches', 'Syllabus'],
+    linkHrefs: ['/neet', '/neet-pg', '/batches', '/neet'],
+    fee: 'From ₹5,000/month',
+  },
+  {
+    icon: Languages,
+    badge: 'Language Subjects',
+    title: 'Languages',
+    desc: 'Tamil, English, Japanese (JLPT N5–N4), German (A1–B1), and French (A1–B1). CBSE board + certification pathways.',
+    color: 'bg-amber-600',
+    gradient: 'from-amber-500 to-orange-600',
+    href: '/subjects',
+    links: ['Tamil', 'Japanese', 'German', 'French'],
+    linkHrefs: ['/subjects/tamil', '/subjects/japanese', '/subjects/german', '/subjects/french'],
+    fee: 'Contact for pricing',
+  },
+];
+
+// ── Exam quick cards ────────────────────────────────────────────────────────
+const examCards = [
+  { name: 'JEE Main', auth: 'NTA', desc: 'Gateway to NITs, IIITs. 300 marks, 90Q (75 to attempt). PCM.', href: '/jee-main', color: 'border-blue-200 bg-blue-50' },
+  { name: 'JEE Advanced', auth: 'IIT (rotational)', desc: 'IIT entrance. Paper 1 & 2. Only top 2.5L JEE Main qualifiers eligible.', href: '/jee-advanced', color: 'border-violet-200 bg-violet-50' },
+  { name: 'NEET UG', auth: 'NTA', desc: 'MBBS/BDS/AYUSH. 720 marks, 180Q (attempt). Biology 90, Physics 45, Chemistry 45.', href: '/neet', color: 'border-emerald-200 bg-emerald-50' },
+  { name: 'BITSAT', auth: 'BITS Pilani', desc: 'BITS campuses. 390 marks, 130 questions. PCM + English + Logical Reasoning.', href: '/entrance-exams/bitsat', color: 'border-orange-200 bg-orange-50' },
+  { name: 'CUET UG', auth: 'NTA', desc: 'Central university admissions. Domain subjects + General Test. Computer-based.', href: '/entrance-exams/cuet-ug', color: 'border-sky-200 bg-sky-50' },
+  { name: '25+ More Exams', auth: 'Various', desc: 'CLAT, NDA, GATE, SSC, UPSC, IELTS, TOEFL, SAT, IBPS, UGC NET and more.', href: '/entrance-exams', color: 'border-slate-200 bg-slate-50' },
+];
+
+// ── Why GMA pillars ────────────────────────────────────────────────────────
+const pillars = [
+  { icon: Target, title: 'Concept Clarity First', desc: 'Every chapter taught from first principles — not shortcuts. Deep understanding, not formula memorisation.' },
+  { icon: Zap, title: 'Daily Practice Problems', desc: 'DPPs at three difficulty levels after every class. Builds speed and accuracy through consistent practice.' },
+  { icon: CheckCircle2, title: 'Weekly Chapter Tests', desc: 'Timed tests every week in board/exam format. Builds exam confidence and reveals weak areas early.' },
+  { icon: Trophy, title: 'Error Analysis Sessions', desc: 'Every wrong answer reviewed after each test. Targeted improvement driven by data, not guesswork.' },
+  { icon: Users, title: 'Small Batches (Max 15)', desc: 'Never more than 15 students per batch. Every student gets individual attention and 1:1 doubt sessions.' },
+];
+
+// ── Boards strip ────────────────────────────────────────────────────────────
+const boards = [
+  { name: 'CBSE', href: '/boards/cbse', desc: 'National curriculum', color: 'bg-blue-100 text-blue-800 border-blue-200' },
+  { name: 'ICSE / ISC', href: '/boards/icse', desc: 'CISCE curriculum', color: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+  { name: 'TN State Board', href: '/boards/tn-state-board', desc: 'Samacheer Kalvi', color: 'bg-teal-100 text-teal-800 border-teal-200' },
+  { name: 'TN Matriculation', href: '/boards/tn-matriculation', desc: 'Tamil Nadu Matric', color: 'bg-amber-100 text-amber-800 border-amber-200' },
+  { name: 'IB', href: '/boards/ib', desc: 'International Baccalaureate', color: 'bg-violet-100 text-violet-800 border-violet-200' },
+  { name: 'IGCSE', href: '/boards/igcse', desc: 'Cambridge curriculum', color: 'bg-sky-100 text-sky-800 border-sky-200' },
+];
+
+export default function HomePageClient() {
+  const router = useRouter();
+  const [q, setQ] = useState('');
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    router.push(q.trim() ? `/search?q=${encodeURIComponent(q.trim())}` : '/search');
+  };
+
+  return (
+    <>
+      {/* ── HERO ─────────────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0E3B43] via-[#0F4C5C] to-[#0E3B43] pt-24 pb-16 sm:pt-28 lg:pt-32 lg:pb-20">
+        {/* Background blobs */}
+        <div className="pointer-events-none absolute -right-24 top-0 h-[500px] w-[500px] rounded-full bg-teal-400/10 blur-3xl" />
+        <div className="pointer-events-none absolute -left-16 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl" />
+        <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
+
+        <div className="container-wide relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left — text */}
+            <div className="text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-white/10 px-4 py-2 text-xs font-semibold text-teal-100 mb-6 backdrop-blur-sm">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                Perumbakkam, Chennai — Est. 2016
+              </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-white leading-[1.06] tracking-tight mb-5">
+                Build Skills.<br />
+                <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent">
+                  Own the Future.
+                </span>
+              </h1>
+              <p className="text-lg text-teal-100/80 max-w-xl mb-6 leading-relaxed">
+                Expert tuition for Classes 6–12 (CBSE, ICSE, TN Board, IB, IGCSE) and dedicated
+                JEE & NEET preparation — taught in English and Tamil from our Perumbakkam centre.
+              </p>
+
+              {/* Search bar */}
+              <form onSubmit={handleSearch} className="mb-7 flex max-w-xl items-center gap-2 rounded-2xl border border-white/20 bg-white/10 p-1.5 backdrop-blur-sm">
+                <Search className="ml-3 h-4 w-4 shrink-0 text-white/50" />
+                <input
+                  type="search"
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  placeholder="Search JEE, NEET, CBSE, Tamil, Japanese..."
+                  className="w-full bg-transparent px-2 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none"
+                />
+                <button type="submit" className="shrink-0 rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-slate-900 hover:bg-amber-300 transition">
+                  Search
+                </button>
+              </form>
+
+              {/* CTAs */}
+              <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
+                <Link href="/admissions" className="inline-flex items-center gap-2 bg-amber-400 text-slate-900 px-7 py-3.5 rounded-xl font-black text-sm hover:bg-amber-300 shadow-lg shadow-amber-400/25 transition">
+                  Enrol Now <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link href="/contact" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10 transition">
+                  Free Counselling
+                </Link>
+                <a href="tel:+919150001234" className="inline-flex items-center gap-2 border border-white/20 text-white/80 px-5 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10 transition">
+                  <Phone className="w-4 h-4" /> +91 91500 01234
+                </a>
+              </div>
+            </div>
+
+            {/* Right — 4 programme mini-cards */}
+            <div className="grid grid-cols-2 gap-4">
+              {programmes.map((p) => (
+                <Link key={p.title} href={p.href} className="group rounded-2xl bg-white/10 border border-white/15 p-5 hover:bg-white/20 hover:border-white/30 transition backdrop-blur-sm">
+                  <div className={`w-10 h-10 rounded-xl ${p.color} flex items-center justify-center mb-3 shadow-lg`}>
+                    <p.icon className="w-5 h-5 text-white" />
+                  </div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-teal-300 mb-1">{p.badge}</p>
+                  <h3 className="font-display font-bold text-white text-base mb-1 group-hover:text-amber-200 transition">{p.title}</h3>
+                  <p className="text-xs text-white/60 font-semibold">{p.fee}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── STATS STRIP ──────────────────────────────────────────────── */}
+      <section className="bg-white border-b border-slate-100">
+        <div className="container-wide py-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-slate-100">
+            {stats.map((s, i) => (
+              <div key={i} className="text-center px-4 py-2">
+                <p className="font-display font-black text-brand-700 text-xl sm:text-2xl">{s.value}</p>
+                <p className="text-xs text-slate-500 font-medium mt-0.5">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── PROGRAMMES ───────────────────────────────────────────────── */}
+      <section className="section-padding bg-gray-50" id="programmes">
+        <div className="container-wide">
+          <div className="text-center mb-12">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold uppercase tracking-wider mb-4">What We Offer</span>
+            <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-900 mb-3">
+              Every Programme You Need,<br className="hidden sm:block" />{' '}
+              <span className="gradient-text">Under One Roof</span>
+            </h2>
+            <p className="text-slate-500 max-w-2xl mx-auto">From school tuition to JEE Advanced and NEET UG — taught by subject specialists in small batches at Perumbakkam, Chennai.</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {programmes.map((p, i) => (
+              <div key={p.title} className="bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-lg transition group">
+                {/* Coloured header */}
+                <div className={`bg-gradient-to-r ${p.gradient} px-7 py-6 flex items-start justify-between`}>
+                  <div>
+                    <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold mb-3">{p.badge}</span>
+                    <h3 className="font-display font-black text-white text-2xl mb-1">{p.title}</h3>
+                    <p className="text-white/70 text-xs font-bold">{p.fee}</p>
+                  </div>
+                  <div className={`w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center`}>
+                    <p.icon className="w-7 h-7 text-white" />
+                  </div>
+                </div>
+                {/* Body */}
+                <div className="px-7 py-5">
+                  <p className="text-slate-600 text-sm leading-relaxed mb-5">{p.desc}</p>
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {p.links.map((l, li) => (
+                      <Link key={l} href={p.linkHrefs[li]} className="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-brand-100 hover:text-brand-700 transition">
+                        {l}
+                      </Link>
+                    ))}
+                  </div>
+                  <Link href={p.href} className="inline-flex items-center gap-2 text-sm font-bold text-brand-600 hover:text-brand-700 group-hover:gap-3 transition-all">
+                    View full programme <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── BOARDS STRIP ─────────────────────────────────────────────── */}
+      <section className="bg-white border-y border-slate-100 py-10">
+        <div className="container-wide">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-7">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-brand-700">Education Boards</span>
+              <h2 className="text-xl font-display font-black text-slate-900 mt-1">All 6 Major Boards Covered</h2>
+            </div>
+            <Link href="/school-tuition" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">
+              View all board details <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {boards.map((b) => (
+              <Link key={b.name} href={b.href} className={`rounded-2xl border p-4 text-center hover:shadow-md transition group ${b.color}`}>
+                <p className="font-display font-black text-base group-hover:scale-105 transition-transform">{b.name}</p>
+                <p className="text-xs mt-1 opacity-70">{b.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── EXAM PREP ────────────────────────────────────────────────── */}
+      <section className="section-padding bg-gray-50" id="exams">
+        <div className="container-wide">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
+            <div>
+              <span className="inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">Crack Exams</span>
+              <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-900 mb-2">
+                Entrance Exam <span className="gradient-text">Preparation</span>
+              </h2>
+              <p className="text-slate-500 max-w-xl">Expert coaching for every major national entrance exam — with verified patterns, full-length mocks, and GMA batch support.</p>
+            </div>
+            <Link href="/entrance-exams" className="inline-flex items-center gap-2 border-2 border-slate-300 bg-white text-slate-700 px-5 py-2.5 rounded-xl font-semibold text-sm hover:border-brand-400 hover:text-brand-700 shrink-0 transition">
+              All 25+ Exams <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {examCards.map((ex) => (
+              <Link key={ex.name} href={ex.href} className={`rounded-2xl border p-5 hover:shadow-md hover:-translate-y-0.5 transition group ${ex.color}`}>
+                <div className="flex items-start justify-between gap-2 mb-3">
+                  <div>
+                    <h3 className="font-display font-bold text-slate-900 text-lg group-hover:text-brand-700 transition">{ex.name}</h3>
+                    <p className="text-xs text-slate-500 font-medium">Conducted by: {ex.auth}</p>
+                  </div>
+                  <ChevronRight className="w-5 h-5 text-slate-300 group-hover:text-brand-500 shrink-0 mt-0.5 transition" />
+                </div>
+                <p className="text-sm text-slate-600 leading-relaxed">{ex.desc}</p>
+                <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-600">
+                  Start Preparing <ArrowRight className="w-3 h-3" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── WHY GMA ──────────────────────────────────────────────────── */}
+      <section className="section-padding bg-white" id="why-gma">
+        <div className="container-wide">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left */}
+            <div>
+              <span className="inline-block px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold uppercase tracking-wider mb-4">Why Choose GMA</span>
+              <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-900 mb-5">
+                Our 5-Step Teaching<br /><span className="gradient-text">Methodology</span>
+              </h2>
+              <p className="text-slate-500 mb-8 leading-relaxed">Every GMA student follows this structured cycle — repeated for each chapter throughout the year. It is what separates coaching that works from coaching that just covers content.</p>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {[
+                  { icon: GraduationCap, label: 'Expert Teachers', val: '8–12 yrs avg exp' },
+                  { icon: Users, label: 'Small Batches', val: 'Max 15 students' },
+                  { icon: Clock, label: 'Flexible Timing', val: 'Morning, Evening, Weekend' },
+                  { icon: Globe, label: 'Bilingual', val: 'English & Tamil' },
+                ].map((item) => (
+                  <div key={item.label} className="flex items-center gap-3 bg-gray-50 rounded-xl p-4 border border-gray-100">
+                    <div className="w-9 h-9 rounded-lg bg-brand-100 flex items-center justify-center shrink-0">
+                      <item.icon className="w-4 h-4 text-brand-600" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-500">{item.label}</p>
+                      <p className="font-bold text-slate-900 text-sm">{item.val}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-3 mt-8">
+                <Link href="/about" className="inline-flex items-center gap-2 bg-brand-600 text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-brand-700 transition shadow-md">
+                  About the Academy <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link href="/teachers" className="inline-flex items-center gap-2 border border-slate-300 bg-white text-slate-700 px-6 py-3 rounded-xl font-semibold text-sm hover:border-brand-400 transition">
+                  Meet Our Teachers
+                </Link>
+              </div>
+            </div>
+
+            {/* Right — methodology steps */}
+            <div className="space-y-4">
+              {pillars.map((p, i) => (
+                <div key={p.title} className="flex items-start gap-4 bg-white rounded-2xl border border-slate-100 p-5 shadow-xs hover:shadow-md hover:border-brand-200 transition">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-700 flex items-center justify-center shrink-0 shadow-md">
+                    <span className="text-white font-black text-sm">{i + 1}</span>
+                  </div>
+                  <div>
+                    <h3 className="font-display font-bold text-slate-900 mb-1">{p.title}</h3>
+                    <p className="text-sm text-slate-500 leading-relaxed">{p.desc}</p>
+                  </div>
+                  <div className="ml-auto shrink-0 opacity-20">
+                    <p.icon className="w-6 h-6 text-brand-600" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── QUICK CONTACT STRIP ──────────────────────────────────────── */}
+      <section className="bg-gradient-to-r from-brand-700 to-brand-800 py-10">
+        <div className="container-wide">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="text-center sm:text-left">
+              <h3 className="font-display font-black text-white text-xl mb-1">Ready to Book a Free Demo Class?</h3>
+              <p className="text-teal-100/80 text-sm">Call us or fill the enquiry form — we respond within 2 hours on working days.</p>
+            </div>
+            <div className="flex flex-wrap gap-3 justify-center">
+              <a href="tel:+919150001234" className="inline-flex items-center gap-2 bg-white text-brand-800 px-6 py-3 rounded-xl font-bold text-sm hover:bg-amber-50 transition shadow-lg">
+                <Phone className="w-4 h-4" /> +91 91500 01234
+              </a>
+              <Link href="/contact" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-white/10 transition">
+                Send Enquiry <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
