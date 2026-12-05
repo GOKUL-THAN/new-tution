@@ -5,6 +5,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import LanguageDetailClient from '@/components/languages/LanguageDetailClient';
 import { LANGUAGE_PROFILES, getLanguageProfile } from '@/data/languages';
+import { getLanguageRegion } from '@/data/language-regions';
 import { Globe } from 'lucide-react';
 
 interface PageProps {
@@ -29,6 +30,7 @@ export default async function LanguageDetailPage({ params }: PageProps) {
   const { langSlug } = await params;
   const profile = getLanguageProfile(langSlug);
   if (!profile) notFound();
+  const spokenIn = getLanguageRegion(profile.slug);
 
   return (
     <>
@@ -51,6 +53,11 @@ export default async function LanguageDetailPage({ params }: PageProps) {
               {profile.name} <span className="text-brand-700">Programme</span>
             </h1>
             <p className="text-lg text-slate-600 max-w-3xl leading-relaxed">{profile.intro}</p>
+            {spokenIn && (
+              <p className="mt-3 text-sm text-slate-500">
+                Commonly spoken in: {spokenIn}.
+              </p>
+            )}
           </div>
         </section>
 

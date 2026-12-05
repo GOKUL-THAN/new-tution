@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { getLanguageRegion } from '@/data/language-regions';
 import {
   ArrowRight, Search, GraduationCap, BookOpen, Stethoscope,
   Globe, FlaskConical, CheckCircle2, Phone, Users, Star, Trophy,
@@ -61,7 +62,7 @@ const programmes = [
     icon: Languages,
     badge: 'Language Subjects',
     title: 'Languages',
-    desc: 'Japanese (JLPT N5–N4), German (A1–B1), and French (A1–B1) with certification pathways.',
+    desc: 'Study Japanese (Japan), French (France, Belgium, Switzerland, Canada & more), and German (Germany, Austria & Switzerland), with certification pathways.',
     color: 'bg-amber-600',
     gradient: 'from-amber-500 to-orange-600',
     href: '/languages',
@@ -220,6 +221,11 @@ export default function HomePageClient() {
                     <p.icon className="w-7 h-7 text-white" />
                   </div>
                 </div>
+                {p.title === 'Languages' && (
+                  <p className="px-7 pt-4 text-xs leading-relaxed text-slate-500">
+                    Japanese — {getLanguageRegion('japanese')} · French — France, Canada &amp; more · German — Germany, Austria &amp; Switzerland
+                  </p>
+                )}
                 {/* Body */}
                 <div className="px-7 py-5">
                   <p className="text-slate-600 text-sm leading-relaxed mb-5">{p.desc}</p>

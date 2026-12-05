@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { getLanguageRegion } from '@/data/language-regions';
 import { Volume2, CheckCircle2, BookOpen, MessageCircle, Award, ArrowRight } from 'lucide-react';
 
 interface VocabItem {
@@ -193,6 +194,7 @@ export default function LanguageHubClient() {
   const [selectedQuiz, setSelectedQuiz] = useState<number | null>(null);
 
   const lang = LANGUAGES.find((l) => l.slug === activeSlug) ?? LANGUAGES[0];
+  const spokenIn = getLanguageRegion(lang.slug);
   const quiz = lang.quiz[0];
 
   const speak = (text: string, speechLang: string) => {
@@ -235,6 +237,11 @@ export default function LanguageHubClient() {
           <p className="text-sm text-slate-600 mt-1">
             Structured across Vocabulary, Grammar, Reading, Writing, Listening &amp; Speaking.
           </p>
+          {spokenIn && (
+            <p className="text-xs text-slate-500 mt-2">
+              Commonly spoken in: {spokenIn}.
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <Link href={`/languages/${lang.slug}`} className="btn-secondary text-xs px-4 py-2.5">
