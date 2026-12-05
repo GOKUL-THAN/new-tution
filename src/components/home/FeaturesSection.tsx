@@ -1,7 +1,7 @@
 import {
   Video, FileText, ClipboardCheck, BarChart3,
   Users, MessageCircle, Clock, Shield,
-  Zap, Globe,
+  Zap,
   Target, Brain, Trophy, BookMarked,
   Repeat, Star,
 } from 'lucide-react';
@@ -98,14 +98,6 @@ const features = [
     tag: 'Insights',
     color: 'bg-yellow-600',
     tagColor: 'bg-yellow-50 text-yellow-700',
-  },
-  {
-    icon: Globe,
-    title: 'Tamil & English Support',
-    desc: 'Content available in both English and Tamil for clear, accessible learning.',
-    tag: 'Language',
-    color: 'bg-brand-600',
-    tagColor: 'bg-brand-50 text-brand-700',
   },
   {
     icon: Repeat,

@@ -192,11 +192,10 @@ export default async function NEETPage() {
                 Master Biology, Physics, and Chemistry with NCERT-first strategy, expert guidance, and
                 NEET-pattern mock tests — at our Perumbakkam centre or online.
               </p>
-              <div className="grid sm:grid-cols-3 gap-4 mb-8 text-sm">
+              <div className="grid sm:grid-cols-2 gap-4 mb-8 text-sm">
                 {[
                   { label: 'Starting Fee', value: '₹5,000/month' },
                   { label: 'Batch Size', value: 'Max 15 students' },
-                  { label: 'Medium', value: 'English & Tamil' },
                 ].map((stat) => (
                   <div key={stat.label} className="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-xs">
                     <p className="text-xs text-gray-500">{stat.label}</p>

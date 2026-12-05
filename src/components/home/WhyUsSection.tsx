@@ -39,12 +39,6 @@ const reasons = [
     detail: 'Parental access is verified and role-controlled — child privacy is protected.',
   },
   {
-    emoji: '🌐',
-    title: 'Tamil & English Support',
-    desc: 'Learning support is available in both Tamil and English.',
-    detail: 'More language support than most national platforms — designed for Tamil Nadu.',
-  },
-  {
     emoji: '🔒',
     title: 'Privacy-First Design',
     desc: 'Your data stays on your server. No advertising trackers, no data selling.',

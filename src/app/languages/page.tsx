@@ -5,9 +5,9 @@ import LanguageHubClient from '@/components/languages/LanguageHubClient';
 import { Globe } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Language Learning Hub — English, Tamil, Japanese, German & French',
+  title: 'Language Learning Hub — Japanese, German & French',
   description:
-    'Interactive language learning across Beginner, Intermediate, and Advanced levels for English, Tamil, Japanese, German, and French at Global Minds Academy.',
+    'Interactive Japanese, German, and French learning across Beginner, Intermediate, and Advanced levels at Global Minds Academy.',
 };
 
 export default function LanguagesPage() {
@@ -20,7 +20,7 @@ export default function LanguagesPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs font-semibold mb-4">
                 <Globe className="w-4 h-4 text-teal-600" />
-                English · தமிழ் · 日本語 · Deutsch · Français
+                日本語 · Deutsch · Français
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 tracking-tight">
                 Language <span className="text-brand-700">Learning Hub</span>

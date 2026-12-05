@@ -6,7 +6,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Subjects',
   description:
-    'Browse subjects at Global Minds Academy, including Japanese, Tamil, English, German, and French language learning.',
+    'Browse academic subjects and language learning at Global Minds Academy.',
 };
 
 const subjects = [

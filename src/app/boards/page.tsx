@@ -74,11 +74,6 @@ export default function BoardsPage() {
                     <td className="px-4 py-3">TN DGE / SCERT Tamil Nadu (State)</td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-3 font-semibold text-slate-900">Instruction Medium</td>
-                    <td className="px-4 py-3">Primarily English (bilingual explanation in GMA batches)</td>
-                    <td className="px-4 py-3">Both Tamil Medium and English Medium batches available</td>
-                  </tr>
-                  <tr>
                     <td className="px-4 py-3 font-semibold text-slate-900">Board Exams</td>
                     <td className="px-4 py-3">Class 10 AISSE &amp; Class 12 AISSCE</td>
                     <td className="px-4 py-3">Class 10 SSLC &amp; Class 11/12 HSC</td>

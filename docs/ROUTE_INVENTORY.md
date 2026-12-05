@@ -22,7 +22,7 @@ Generated from verified `npx next build` route table (148 build routes) and auto
 | PUB-ONLINE | Online Learning | `/online-learning` | Tuition | Public | Static / Programme info | Implemented | PASS (Suite 1) |
 | PUB-OFFLINE | Offline Classes | `/offline-classes` | Tuition | Public | Branch & batch info | Implemented | PASS (Suite 1) |
 | PUB-ACTIVITIES | Curricular Activities | `/activities` | Activities | Public | Prisma `Activity`, `/api/activities` | Implemented | PASS (Suite 4) |
-| PUB-LANG | Language Learning Hub | `/languages` | Languages | Public | `LanguageHubClient` (`English`, `Tamil`, `Japanese`, `German`, `French`) | Implemented | PASS (Suite 4) |
+| PUB-LANG | Language Learning Hub | `/languages` | Languages | Public | `LanguageHubClient` (`Japanese`, `German`, `French`) | Implemented | PASS |
 | PUB-LANG-DET | Individual Language Pathway | `/languages/[langSlug]` | Languages | Public | `src/data/languages.ts`, `LanguageDetailClient`, `notFound()` | Implemented | PASS (Suite 4 + 404 check) |
 | PUB-SEARCH | Website-Wide Search | `/search` | Discovery | Public | `GET /api/search`, `GlobalSearchClient` | Implemented | PASS (Suite 4) |
 | PUB-COURSES | Course Catalogue | `/courses` | Courses | Public | `Course` + `CourseCatalogClient` (search, filters, sort, pagination) | Implemented | PASS (Suite 1) |

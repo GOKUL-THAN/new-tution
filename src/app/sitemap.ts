@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import prisma from '@/lib/db';
 import { CLASS_NUMBERS, EDUCATION_BOARDS } from '@/data/education';
+import { LANGUAGE_PROFILES } from '@/data/languages';
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
@@ -40,8 +41,8 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/olympiads`, changeFrequency: 'monthly', priority: 0.7 },
   { url: `${BASE_URL}/activities`, changeFrequency: 'weekly', priority: 0.8 },
   { url: `${BASE_URL}/languages`, changeFrequency: 'monthly', priority: 0.8 },
-  ...['english', 'tamil', 'japanese', 'german', 'french'].map((langSlug) => ({
-    url: `${BASE_URL}/languages/${langSlug}`,
+  ...LANGUAGE_PROFILES.map((language) => ({
+    url: `${BASE_URL}/languages/${language.slug}`,
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   })),

@@ -46,9 +46,8 @@ const BOARD_DETAILS: Record<string, {
       'Class 10 CBSE board exam preparation (Feb–Mar)',
       'Class 12 CBSE board exam preparation + JEE/NEET synergy',
       'Previous year papers (last 5 years) with full solutions',
-      'Bilingual teaching — English and Tamil',
     ],
-    highlights: ['NCERT strictly followed', 'JEE/NEET exam synergy', 'Class 10 & 12 board focus', 'Bilingual English & Tamil'],
+    highlights: ['NCERT strictly followed', 'JEE/NEET exam synergy', 'Class 10 & 12 board focus'],
     feeRange: 'From ₹2,500/month',
     keyExams: ['CBSE Class 10 Board', 'CBSE Class 12 Board', 'JEE Main', 'JEE Advanced', 'NEET UG'],
     whyChoose: [
@@ -81,28 +80,25 @@ const BOARD_DETAILS: Record<string, {
       'Internal assessment and project guidance',
       'Small batches — maximum 15 students',
       'Detailed feedback on writing and analytical questions',
-      'Bilingual teaching — English and Tamil',
     ],
     color: 'bg-emerald-700',
     gradient: 'from-emerald-600 to-teal-700',
   },
   'tn-state-board': {
-    tagline: 'Tamil Nadu Samacheer Kalvi — expert tuition in Tamil and English from Perumbakkam',
-    who: 'Students at Tamil Nadu government and aided schools following the Samacheer Kalvi syllabus. Available in both Tamil and English medium. Most affordable programme at GMA.',
+    tagline: 'Tamil Nadu Samacheer Kalvi — expert tuition from Perumbakkam',
+    who: 'Students at Tamil Nadu government and aided schools following the Samacheer Kalvi syllabus. Most affordable programme at GMA.',
     gmaOffer: [
       'Complete Samacheer Kalvi tuition for Classes 6–12 — all subjects',
-      'Tamil medium and English medium teaching available',
       'Class 10 SSLC board exam preparation (Mar–Apr)',
       'Class 12 HSC board exam preparation (Mar–Apr)',
       'Group-based subject coaching for Classes 11–12 (Maths, Biology, Commerce groups)',
       'Previous year SSLC and HSC papers with full solutions',
       'NEET UG preparation integrated with Class 11–12 Biology group students',
     ],
-    highlights: ['Tamil & English medium', 'SSLC and HSC board focus', 'Most affordable fees', 'NEET integration for Bio group'],
+    highlights: ['SSLC and HSC board focus', 'Most affordable fees', 'NEET integration for Bio group'],
     feeRange: 'From ₹2,000/month',
     keyExams: ['TN SSLC (Class 10)', 'TN HSC (Class 12)', 'NEET UG', 'TNEA Engineering Counselling'],
     whyChoose: [
-      'Teachers fluent in Tamil — full Tamil-medium classes available',
       'Samacheer Kalvi specialist teachers with 7+ years of experience',
       'Most affordable fee structure — from ₹2,000/month',
       'Located in Perumbakkam — accessible to OMR, Medavakkam, Sholinganallur students',
@@ -112,21 +108,19 @@ const BOARD_DETAILS: Record<string, {
     gradient: 'from-teal-600 to-cyan-700',
   },
   'tn-matriculation': {
-    tagline: 'Tamil Nadu Matriculation Board — Classes 6 to 10, bilingual tuition',
+    tagline: 'Tamil Nadu Matriculation Board — Classes 6 to 10',
     who: 'Students at private matriculation schools in Tamil Nadu following the Matriculation Board syllabus for Classes 6–10.',
     gmaOffer: [
       'Full Matriculation syllabus tuition for Classes 6–10',
-      'Tamil and English medium teaching available',
       'Class 10 Matriculation board exam preparation',
       'Mathematics and Science intensive batches for Classes 9–10',
       'Previous year Matriculation papers with full solutions',
       'Weekly chapter tests aligned to the Matriculation exam pattern',
     ],
-    highlights: ['Classes 6–10 coverage', 'Tamil & English medium', 'Class 10 board focus', 'Affordable fees'],
+    highlights: ['Classes 6–10 coverage', 'Class 10 board focus', 'Affordable fees'],
     feeRange: 'From ₹2,000/month',
     keyExams: ['TN Matriculation Class 10 Board', 'TN SSLC (for students continuing to State Board)'],
     whyChoose: [
-      'Tamil-medium classes available for all subjects',
       'Experienced teachers with Matriculation syllabus expertise',
       'Most affordable fee structure — from ₹2,000/month',
       'Smooth transition guidance to Class 11 State Board programmes',
@@ -367,11 +361,10 @@ export default async function BoardDetailPage({ params }: PageProps) {
         {/* Batch Info strip */}
         <section className="bg-gray-50 border-y border-gray-100 py-8">
           <div className="container-wide max-w-5xl">
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {[
                 { icon: Users, label: 'Batch Size', value: 'Max 15 students' },
                 { icon: Clock, label: 'Timings', value: 'Morning, Evening & Weekend' },
-                { icon: GraduationCap, label: 'Medium', value: 'English & Tamil' },
                 { icon: Zap, label: 'Format', value: 'Offline + Online' },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3">

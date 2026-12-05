@@ -16,7 +16,7 @@ const stats = [
   { value: '7', label: 'Boards covered' },
   { value: '95%+', label: 'Board pass rate' },
   { value: 'JEE & NEET', label: 'Selections every year' },
-  { value: 'English & Tamil', label: 'Bilingual teaching' },
+  { value: '3', label: 'Language programmes' },
 ];
 
 // ── Main programmes ────────────────────────────────────────────────────────
@@ -25,7 +25,7 @@ const programmes = [
     icon: BookOpen,
     badge: 'Classes 6–12',
     title: 'School Tuition',
-    desc: 'Expert tuition for CBSE, ICSE, TN State Board, IB, and IGCSE. Small batches, board-exam focus, bilingual teaching.',
+    desc: 'Expert tuition for CBSE, ICSE, TN State Board, IB, and IGCSE. Small batches and board-exam focus.',
     color: 'bg-teal-600',
     gradient: 'from-teal-600 to-cyan-700',
     href: '/school-tuition',
@@ -61,12 +61,12 @@ const programmes = [
     icon: Languages,
     badge: 'Language Subjects',
     title: 'Languages',
-    desc: 'Tamil, English, Japanese (JLPT N5–N4), German (A1–B1), and French (A1–B1). CBSE board + certification pathways.',
+    desc: 'Japanese (JLPT N5–N4), German (A1–B1), and French (A1–B1) with certification pathways.',
     color: 'bg-amber-600',
     gradient: 'from-amber-500 to-orange-600',
     href: '/languages',
-    links: ['Tamil', 'Japanese', 'German', 'French'],
-    linkHrefs: ['/languages/tamil', '/languages/japanese', '/languages/german', '/languages/french'],
+    links: ['Japanese', 'German', 'French'],
+    linkHrefs: ['/languages/japanese', '/languages/german', '/languages/french'],
     fee: 'Contact for pricing',
   },
 ];
@@ -134,7 +134,7 @@ export default function HomePageClient() {
               </h1>
               <p className="text-lg text-teal-100/80 max-w-xl mb-6 leading-relaxed">
                 Expert tuition for Classes 6–12 (CBSE, ICSE, TN Board, IB, IGCSE) and dedicated
-                JEE & NEET preparation — taught in English and Tamil from our Perumbakkam centre.
+                JEE & NEET preparation with expert faculty at our Perumbakkam centre.
               </p>
 
               {/* Search bar */}
@@ -144,7 +144,7 @@ export default function HomePageClient() {
                   type="search"
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  placeholder="Search JEE, NEET, CBSE, Tamil, Japanese..."
+                  placeholder="Search JEE, NEET, CBSE, Japanese..."
                   className="w-full bg-transparent px-2 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none"
                 />
                 <button type="submit" className="shrink-0 rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-slate-900 hover:bg-amber-300 transition">
@@ -318,7 +318,7 @@ export default function HomePageClient() {
                   { icon: GraduationCap, label: 'Expert Teachers', val: '8–12 yrs avg exp' },
                   { icon: Users, label: 'Small Batches', val: 'Max 15 students' },
                   { icon: Clock, label: 'Flexible Timing', val: 'Morning, Evening, Weekend' },
-                  { icon: Globe, label: 'Bilingual', val: 'English & Tamil' },
+                  { icon: Globe, label: 'Learning Support', val: 'Student-focused' },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center gap-3 bg-gray-50 rounded-xl p-4 border border-gray-100">
                     <div className="w-9 h-9 rounded-lg bg-brand-100 flex items-center justify-center shrink-0">

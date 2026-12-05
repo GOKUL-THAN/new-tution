@@ -43,8 +43,6 @@ const navigation = [
     children: [
       { label: 'Language Learning Hub', href: '/languages', icon: Globe, desc: 'Levels, audio & conversation practice' },
       { label: 'Japanese', href: '/languages/japanese', icon: Globe, desc: 'Hiragana, Katakana, Kanji & JLPT N5–N1' },
-      { label: 'Tamil', href: '/languages/tamil', icon: Globe, desc: 'Samacheer & CBSE Tamil grammar & literature' },
-      { label: 'English', href: '/languages/english', icon: Globe, desc: 'Grammar, comprehension, spoken & academic' },
       { label: 'German', href: '/languages/german', icon: Globe, desc: 'CEFR A1–C2 & Goethe exam pathway' },
       { label: 'French', href: '/languages/french', icon: Globe, desc: 'CEFR A1–C2 & DELF exam pathway' },
     ],

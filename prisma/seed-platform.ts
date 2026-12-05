@@ -374,7 +374,7 @@ async function main() {
       slug: 'inter-batch-debate-public-speaking',
       title: 'Debate & Public Speaking Forum',
       category: 'PUBLIC_SPEAKING',
-      description: 'Build structured argumentation, stage confidence, and analytical communication in English and Tamil.',
+      description: 'Build structured argumentation, stage confidence, and analytical communication through regular practice.',
       eligibility: 'Classes 6–12',
       scheduleText: 'Alternate Fridays · 5:30 PM',
       location: 'Online + Perumbakkam Hall',

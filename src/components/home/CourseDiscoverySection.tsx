@@ -34,7 +34,7 @@ const learningAreas = [
   },
   {
     title: 'Language learning',
-    description: 'English, Tamil, Japanese (JLPT), German & French.',
+    description: 'Japanese (JLPT), German, and French.',
     detail: 'Beginner to Advanced',
     href: '/languages',
     icon: Languages,

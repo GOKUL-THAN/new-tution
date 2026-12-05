@@ -30,7 +30,7 @@ const staticFaculty = [
     qualification: 'M.Sc. Physics, B.Ed.',
     subjects: ['Physics', 'JEE Physics', 'NEET Physics'],
     experience: '9 years — JEE / NEET Physics',
-    bio: 'Expert in Mechanics, Electromagnetism, and Modern Physics. Her structured problem-solving approach has helped hundreds of students crack JEE and NEET. Teaches in both English and Tamil.',
+    bio: 'Expert in Mechanics, Electromagnetism, and Modern Physics. Her structured problem-solving approach has helped hundreds of students crack JEE and NEET.',
     color: 'bg-violet-700',
   },
   {
@@ -93,8 +93,7 @@ export default async function TeachersPage() {
                 Our <span className="text-blue-600">Faculty</span>
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
-                Experienced, qualified teachers who support JEE and NEET aspirants.
-                Faculty teach in both English and Tamil based on student preference.
+                Experienced, qualified teachers who support JEE and NEET aspirants with subject-focused instruction.
               </p>
             </div>
           </div>

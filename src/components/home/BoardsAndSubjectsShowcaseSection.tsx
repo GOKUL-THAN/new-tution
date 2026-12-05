@@ -38,8 +38,6 @@ const coreSubjects = [
   { name: 'Physics', href: '/subjects/physics' },
   { name: 'Chemistry', href: '/subjects/chemistry' },
   { name: 'Biology', href: '/subjects/biology' },
-  { name: 'English', href: '/languages/english' },
-  { name: 'Tamil', href: '/languages/tamil' },
   { name: 'Computer Science', href: '/subjects/computer-science' },
   { name: 'Accountancy', href: '/subjects/accountancy' },
   { name: 'Economics', href: '/subjects/economics' },

@@ -30,7 +30,7 @@ interface LanguageData {
   quiz: QuizQuestion[];
 }
 
-const LANGUAGES: LanguageData[] = [
+const allLanguages: LanguageData[] = [
   {
     slug: 'english',
     name: 'English',
@@ -183,8 +183,12 @@ const LANGUAGES: LanguageData[] = [
   },
 ];
 
+const LANGUAGES = allLanguages.filter(
+  (language) => language.slug !== 'english' && language.slug !== 'tamil',
+);
+
 export default function LanguageHubClient() {
-  const [activeSlug, setActiveSlug] = useState('english');
+  const [activeSlug, setActiveSlug] = useState('japanese');
   const [level, setLevel] = useState<'Beginner' | 'Intermediate' | 'Advanced'>('Beginner');
   const [selectedQuiz, setSelectedQuiz] = useState<number | null>(null);
 

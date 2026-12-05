@@ -53,7 +53,7 @@ export const demoTestimonials: TestimonialCard[] = [
     studentImageUrl: null,
     location: 'Sholinganallur, Chennai',
     content:
-      'After joining Global Minds Academy, my daughter became more confident in Science and Maths. The teachers are patient and explain concepts clearly in both Tamil and English.',
+      'After joining Global Minds Academy, my daughter became more confident in Science and Maths. The teachers are patient and explain concepts clearly.',
     rating: 5,
     achievement: 'Built confidence in Science and Maths',
     aspiration: null,

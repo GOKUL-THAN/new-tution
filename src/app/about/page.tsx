@@ -64,7 +64,7 @@ export default function AboutPage() {
                   Founded in 2016 in Perumbakkam, Chennai, Global Minds Academy was built with one
                   purpose: to give every student in the OMR corridor access to quality coaching that
                   was previously only available in distant coaching hubs. We focus on dedicated JEE
-                  and NEET preparation, with learning support in both English and Tamil.
+                  and NEET preparation, with structured lessons, practice, and student support.
                 </p>
                 <div className="flex items-center gap-2 text-slate-600 text-sm font-medium">
                   <MapPin className="w-4 h-4 text-blue-600 shrink-0" />
@@ -190,10 +190,9 @@ export default function AboutPage() {
           <div className="container-wide">
             <h2 className="section-title text-center mb-3">Why Students Choose GMA</h2>
             <p className="section-subtitle text-center mb-12">Numbers and facts that reflect what happens inside our classrooms every year.</p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
                 { stat: 'JEE & NEET', label: 'Selections Every Year', desc: 'GMA students secure seats at NITs, IIITs, and medical colleges through JEE and NEET every year.', color: 'from-blue-500 to-indigo-600' },
-                { stat: 'English & Tamil', label: 'Bilingual Teaching', desc: 'All subjects taught in both English and Tamil — no student is left behind due to language.', color: 'from-violet-500 to-purple-600' },
                 { stat: '1:1', label: 'Doubt Sessions Available', desc: 'Personalised doubt-clearing with subject experts — scheduled 6 days a week at the Perumbakkam centre.', color: 'from-rose-500 to-orange-500' },
               ].map((item, i) => (
                 <div key={i} className="card p-6 text-center hover:shadow-md transition-shadow">

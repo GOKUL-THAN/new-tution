@@ -29,7 +29,7 @@ const SITE_FAQS: { id: string; question: string; answer: string; href: string }[
     id: 'faq-boards',
     question: 'Which school boards does Global Minds Academy support?',
     answer:
-      'CBSE, ICSE / ISC, Tamil Nadu State Board (Samacheer Kalvi in English & Tamil medium), TN Matriculation, plus bespoke online IB MYP/DP and Cambridge IGCSE/A Level guidance.',
+      'CBSE, ICSE / ISC, Tamil Nadu State Board (Samacheer Kalvi), TN Matriculation, plus bespoke online IB MYP/DP and Cambridge IGCSE/A Level guidance.',
     href: '/boards',
   },
   {
@@ -48,9 +48,9 @@ const SITE_FAQS: { id: string; question: string; answer: string; href: string }[
   },
   {
     id: 'faq-languages',
-    question: 'Which languages are taught and do you offer JLPT / Goethe / DELF prep?',
+    question: 'Do you offer Japanese, German, and French language classes?',
     answer:
-      'English, Tamil, Japanese (incl. JLPT N5/N4 focus), German (A1–B1 Goethe prep), and French (A1–B1 DELF prep). Official certification exams are conducted by their respective external bodies.',
+      'The academy offers Japanese, German, and French language learning, with preparation for JLPT, Goethe, and DELF exams. Official certification exams are conducted by their respective external bodies.',
     href: '/languages',
   },
   {

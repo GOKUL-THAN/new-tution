@@ -45,9 +45,9 @@ const pillars = [
   {
     icon: Globe,
     badge: 'Languages',
-    title: 'English, Tamil & Global Pathways',
+    title: 'International Language Pathways',
     description:
-      'Structured modules, audio pronunciation, and exam-prep tracks for English, Tamil, Japanese (JLPT N5–N1), German (A1–C2), and French (A1–C2).',
+      'Structured modules, audio pronunciation, and exam-prep tracks for Japanese (JLPT N5–N1), German (A1–C2), and French (A1–C2).',
     links: [
       { label: 'Language Hub', href: '/languages' },
       { label: 'Japanese', href: '/languages/japanese' },

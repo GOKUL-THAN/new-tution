@@ -229,7 +229,6 @@ export default async function ExamDetailPage({ params }: PageProps) {
                 <dl className="space-y-2 text-sm">
                   {[
                     { label: 'Batch size', value: 'Max 15 students' },
-                    { label: 'Medium', value: 'English & Tamil' },
                     { label: 'Format', value: 'Offline (Perumbakkam) + Online' },
                     { label: 'Doubt sessions', value: '1:1 available, 6 days/week' },
                   ].map((item) => (

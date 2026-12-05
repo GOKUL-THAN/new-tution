@@ -7,7 +7,6 @@ import { ArrowRight, Filter } from 'lucide-react';
 
 interface BoardMeta {
   slug: string;
-  mediums: ('English' | 'Tamil')[];
   modes: ('Offline' | 'Online' | 'Hybrid')[];
   availability: string;
 }
@@ -15,37 +14,31 @@ interface BoardMeta {
 const BOARD_META: Record<string, BoardMeta> = {
   cbse: {
     slug: 'cbse',
-    mediums: ['English', 'Tamil'],
     modes: ['Offline', 'Online', 'Hybrid'],
     availability: 'Active Batches (Classes 6–12 · Classes 1–5 on Confirmation)',
   },
   icse: {
     slug: 'icse',
-    mediums: ['English'],
     modes: ['Offline', 'Online', 'Hybrid'],
     availability: 'Active Batches (ICSE 6–10 · ISC 11–12 Streams)',
   },
   'tn-state-board': {
     slug: 'tn-state-board',
-    mediums: ['English', 'Tamil'],
     modes: ['Offline', 'Online', 'Hybrid'],
-    availability: 'Active Batches (Samacheer Classes 6–12 · Tamil & English Medium)',
+    availability: 'Active Batches (Samacheer Classes 6–12)',
   },
   'tn-matriculation': {
     slug: 'tn-matriculation',
-    mediums: ['English', 'Tamil'],
     modes: ['Offline', 'Online', 'Hybrid'],
     availability: 'Active Batches (Classes 6–10)',
   },
   ib: {
     slug: 'ib',
-    mediums: ['English'],
     modes: ['Online'],
     availability: 'Bespoke Online 1:1 / Small-Group (Subject Coverage on Confirmation)',
   },
   igcse: {
     slug: 'igcse',
-    mediums: ['English'],
     modes: ['Online', 'Hybrid'],
     availability: 'Bespoke Online / Hybrid (Subject Series on Confirmation)',
   },
@@ -53,7 +46,6 @@ const BOARD_META: Record<string, BoardMeta> = {
 
 export default function BoardsExplorerClient({ boards }: { boards: BoardInfo[] }) {
   const [selectedClass, setSelectedClass] = useState<string>('ALL');
-  const [selectedMedium, setSelectedMedium] = useState<string>('ALL');
   const [selectedMode, setSelectedMode] = useState<string>('ALL');
 
   const filtered = boards.filter((b) => {
@@ -61,9 +53,6 @@ export default function BoardsExplorerClient({ boards }: { boards: BoardInfo[] }
     if (selectedClass !== 'ALL') {
       const clsNum = Number(selectedClass);
       if (!b.classes.includes(clsNum)) return false;
-    }
-    if (selectedMedium !== 'ALL' && meta && !meta.mediums.includes(selectedMedium as 'English' | 'Tamil')) {
-      return false;
     }
     if (selectedMode !== 'ALL' && meta && !meta.modes.includes(selectedMode as 'Offline' | 'Online' | 'Hybrid')) {
       return false;
@@ -76,9 +65,9 @@ export default function BoardsExplorerClient({ boards }: { boards: BoardInfo[] }
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
         <div className="flex items-center gap-2 text-xs font-bold uppercase text-slate-600">
           <Filter className="w-4 h-4 text-brand-600" />
-          Filter Programmes by Class, Medium &amp; Learning Mode
+          Filter Programmes by Class &amp; Learning Mode
         </div>
-        <div className="grid sm:grid-cols-3 gap-3 text-sm">
+        <div className="grid sm:grid-cols-2 gap-3 text-sm">
           <div>
             <label htmlFor="board-class-filter" className="block text-xs font-semibold text-slate-500 mb-1">
               Class / Grade
@@ -95,21 +84,6 @@ export default function BoardsExplorerClient({ boards }: { boards: BoardInfo[] }
                   Class {c}
                 </option>
               ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="board-medium-filter" className="block text-xs font-semibold text-slate-500 mb-1">
-              Instruction Medium
-            </label>
-            <select
-              id="board-medium-filter"
-              value={selectedMedium}
-              onChange={(e) => setSelectedMedium(e.target.value)}
-              className="input-field py-2 text-sm"
-            >
-              <option value="ALL">All Mediums</option>
-              <option value="English">English Medium</option>
-              <option value="Tamil">Tamil Medium / Bilingual</option>
             </select>
           </div>
           <div>

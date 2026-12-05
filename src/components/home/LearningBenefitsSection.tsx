@@ -1,7 +1,6 @@
 import {
   BookOpen,
   ClipboardCheck,
-  Languages,
   LineChart,
   MessageCircleQuestion,
   Video,
@@ -27,11 +26,6 @@ const benefits = [
     icon: MessageCircleQuestion,
     title: 'Help when you need it',
     description: 'Families can reach our team to ask questions about classes and learning pathways.',
-  },
-  {
-    icon: Languages,
-    title: 'English and Tamil',
-    description: 'Choose learning support in English or Tamil for a more comfortable experience.',
   },
   {
     icon: LineChart,

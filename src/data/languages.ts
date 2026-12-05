@@ -42,7 +42,7 @@ export interface LanguageProfile {
   quiz: { prompt: string; options: string[]; correctIndex: number; explanation: string }[];
 }
 
-export const LANGUAGE_PROFILES: LanguageProfile[] = [
+const allLanguageProfiles: LanguageProfile[] = [
   {
     slug: 'english',
     name: 'English',
@@ -633,6 +633,10 @@ export const LANGUAGE_PROFILES: LanguageProfile[] = [
     ],
   },
 ];
+
+export const LANGUAGE_PROFILES = allLanguageProfiles.filter(
+  (profile) => profile.slug !== 'english' && profile.slug !== 'tamil',
+);
 
 export function getLanguageProfile(slug: string): LanguageProfile | undefined {
   return LANGUAGE_PROFILES.find((l) => l.slug === slug);
