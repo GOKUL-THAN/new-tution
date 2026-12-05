@@ -17,7 +17,7 @@ export default function ClassesPage() {
       <Navbar />
       <main className="min-h-screen bg-white pt-32">
         <section className="container-wide pb-12">
-          <p className="mb-3 text-sm font-semibold text-brand-700">School tuition · All boards</p>
+          <p className="mb-3 text-sm font-semibold text-brand-700">School tuition · CBSE, IB, IGCSE</p>
           <h1 className="mb-4 text-4xl font-black text-slate-900 sm:text-5xl">Classes 6-12</h1>
           <p className="max-w-3xl text-lg leading-relaxed text-slate-600">
             Choose a class to see its learning stage, common subject areas, and the boards with

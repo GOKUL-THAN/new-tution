@@ -17,21 +17,6 @@ const BOARD_META: Record<string, BoardMeta> = {
     modes: ['Offline', 'Online', 'Hybrid'],
     availability: 'Active Batches (Classes 6–12 · Classes 1–5 on Confirmation)',
   },
-  icse: {
-    slug: 'icse',
-    modes: ['Offline', 'Online', 'Hybrid'],
-    availability: 'Active Batches (ICSE 6–10 · ISC 11–12 Streams)',
-  },
-  'tn-state-board': {
-    slug: 'tn-state-board',
-    modes: ['Offline', 'Online', 'Hybrid'],
-    availability: 'Active Batches (Samacheer Classes 6–12)',
-  },
-  'tn-matriculation': {
-    slug: 'tn-matriculation',
-    modes: ['Offline', 'Online', 'Hybrid'],
-    availability: 'Active Batches (Classes 6–10)',
-  },
   ib: {
     slug: 'ib',
     modes: ['Online'],
@@ -140,11 +125,6 @@ export default function BoardsExplorerClient({ boards }: { boards: BoardInfo[] }
                     {selectedClass !== 'ALL' ? `Open Class ${selectedClass}` : 'View Board Details'}{' '}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  {board.slug === 'icse' && (
-                    <Link href="/boards/isc" className="text-xs font-semibold text-slate-500 hover:text-brand-700">
-                      ISC 11–12 →
-                    </Link>
-                  )}
                 </div>
               </article>
             );

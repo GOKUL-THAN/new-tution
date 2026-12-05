@@ -11,7 +11,7 @@ interface PageProps {
 }
 
 export function generateStaticParams() {
-  return [...EDUCATION_BOARDS.map(({ slug }) => ({ boardSlug: slug })), { boardSlug: 'isc' }];
+  return EDUCATION_BOARDS.map(({ slug }) => ({ boardSlug: slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

@@ -219,7 +219,7 @@ export default function RegisterPage() {
                       >
                         <option value="JEE Preparation">JEE Main &amp; Advanced</option>
                         <option value="NEET UG">NEET UG Medical</option>
-                        <option value="School Tuition (CBSE/ICSE/State)">School Tuition (Classes 6–12)</option>
+                        <option value="School Tuition">School Tuition (Classes 6–12)</option>
                         <option value="CUET / University">CUET UG / University</option>
                         <option value="Olympiads">Olympiads</option>
                         <option value="Languages">Language Learning</option>

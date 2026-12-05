@@ -8,7 +8,7 @@ import { ArrowRight, BookOpen, GraduationCap } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'School Tuition for Classes 6-12',
   description:
-    'Explore school tuition pathways, class information, and curriculum overviews for CBSE, ICSE/ISC, Tamil Nadu State Board, Matriculation, IB, and Cambridge.',
+    'Explore school tuition pathways and class information for CBSE, IB, and Cambridge IGCSE.',
 };
 
 export default function SchoolTuitionPage() {
@@ -21,14 +21,14 @@ export default function SchoolTuitionPage() {
             <div className="max-w-3xl">
               <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm">
                 <BookOpen className="h-4 w-4" />
-                All boards · Classes 6-12
+                Three supported boards · Classes 6-12
               </p>
               <h1 className="mb-5 text-4xl font-black text-slate-900 sm:text-5xl">
                 School tuition, by board and class
               </h1>
               <p className="max-w-2xl text-lg leading-relaxed text-slate-600">
-                Explore curriculum information and class-level subject guidance. Choose a board
-                first, or start with a class to compare the available pathways.
+                Explore curriculum information and class-level subject guidance for CBSE, IB,
+                and IGCSE. Choose a board or start with a class.
               </p>
               <Link
                 href="/classes"

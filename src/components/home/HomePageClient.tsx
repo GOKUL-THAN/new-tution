@@ -13,7 +13,7 @@ import {
 const stats = [
   { value: '2016', label: 'Est. Perumbakkam' },
   { value: '500+', label: 'Students yearly' },
-  { value: '7', label: 'Boards covered' },
+  { value: '3', label: 'Boards covered' },
   { value: '95%+', label: 'Board pass rate' },
   { value: 'JEE & NEET', label: 'Selections every year' },
   { value: '3', label: 'Language programmes' },
@@ -25,12 +25,12 @@ const programmes = [
     icon: BookOpen,
     badge: 'Classes 6–12',
     title: 'School Tuition',
-    desc: 'Expert tuition for CBSE, ICSE, TN State Board, IB, and IGCSE. Small batches and board-exam focus.',
+    desc: 'Expert tuition for CBSE, IB, and IGCSE. Small batches and board-exam focus.',
     color: 'bg-teal-600',
     gradient: 'from-teal-600 to-cyan-700',
     href: '/school-tuition',
-    links: ['CBSE', 'ICSE', 'TN State Board', 'IB', 'IGCSE'],
-    linkHrefs: ['/boards/cbse', '/boards/icse', '/boards/tn-state-board', '/boards/ib', '/boards/igcse'],
+    links: ['CBSE', 'IB', 'IGCSE'],
+    linkHrefs: ['/boards/cbse', '/boards/ib', '/boards/igcse'],
     fee: 'From ₹2,000/month',
   },
   {
@@ -93,9 +93,6 @@ const pillars = [
 // ── Boards strip ────────────────────────────────────────────────────────────
 const boards = [
   { name: 'CBSE', href: '/boards/cbse', desc: 'National curriculum', color: 'bg-blue-100 text-blue-800 border-blue-200' },
-  { name: 'ICSE / ISC', href: '/boards/icse', desc: 'CISCE curriculum', color: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
-  { name: 'TN State Board', href: '/boards/tn-state-board', desc: 'Samacheer Kalvi', color: 'bg-teal-100 text-teal-800 border-teal-200' },
-  { name: 'TN Matriculation', href: '/boards/tn-matriculation', desc: 'Tamil Nadu Matric', color: 'bg-amber-100 text-amber-800 border-amber-200' },
   { name: 'IB', href: '/boards/ib', desc: 'International Baccalaureate', color: 'bg-violet-100 text-violet-800 border-violet-200' },
   { name: 'IGCSE', href: '/boards/igcse', desc: 'Cambridge curriculum', color: 'bg-sky-100 text-sky-800 border-sky-200' },
 ];
@@ -133,7 +130,7 @@ export default function HomePageClient() {
                 </span>
               </h1>
               <p className="text-lg text-teal-100/80 max-w-xl mb-6 leading-relaxed">
-                Expert tuition for Classes 6–12 (CBSE, ICSE, TN Board, IB, IGCSE) and dedicated
+                Expert tuition for Classes 6–12 (CBSE, IB, and IGCSE) and dedicated
                 JEE & NEET preparation with expert faculty at our Perumbakkam centre.
               </p>
 
@@ -249,13 +246,13 @@ export default function HomePageClient() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-7">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-brand-700">Education Boards</span>
-              <h2 className="text-xl font-display font-black text-slate-900 mt-1">All 6 Major Boards Covered</h2>
+              <h2 className="text-xl font-display font-black text-slate-900 mt-1">Our 3 Education Boards</h2>
             </div>
             <Link href="/school-tuition" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">
-              View all board details <ChevronRight className="w-4 h-4" />
+              View board details <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {boards.map((b) => (
               <Link key={b.name} href={b.href} className={`rounded-2xl border p-4 text-center hover:shadow-md transition group ${b.color}`}>
                 <p className="font-display font-black text-base group-hover:scale-105 transition-transform">{b.name}</p>

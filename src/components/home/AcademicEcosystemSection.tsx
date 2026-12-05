@@ -19,7 +19,7 @@ const pillars = [
     badge: 'School Tuitions',
     title: 'Board-Aligned Classes 6–12',
     description:
-      'Dedicated batches for CBSE, ICSE / ISC, Tamil Nadu Samacheer Kalvi, plus bespoke online support for IB and Cambridge IGCSE.',
+      'School tuition pathways for CBSE, IB, and Cambridge IGCSE.',
     links: [
       { label: 'All Boards', href: '/boards' },
       { label: 'CBSE', href: '/boards/cbse' },

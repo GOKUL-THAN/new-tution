@@ -18,7 +18,7 @@ const secondarySubjects = [
   'Skill or elective subject (school-dependent)',
 ];
 
-export const EDUCATION_BOARDS: BoardInfo[] = [
+const ALL_EDUCATION_BOARDS: BoardInfo[] = [
   {
     slug: 'cbse',
     name: 'CBSE',
@@ -222,6 +222,12 @@ export const EDUCATION_BOARDS: BoardInfo[] = [
   },
 ];
 
+export const PUBLIC_BOARD_SLUGS: BoardSlug[] = ['cbse', 'ib', 'igcse'];
+export const PUBLIC_BOARD_SHORT_NAMES = ['CBSE', 'IB', 'IGCSE'] as const;
+export const EDUCATION_BOARDS = ALL_EDUCATION_BOARDS.filter(({ slug }) =>
+  PUBLIC_BOARD_SLUGS.includes(slug),
+);
+
 export const CLASS_INFO: ClassInfo[] = [
   { number: 6, stage: 'Middle school', description: 'Build steady foundations in core subjects, study routines, and independent learning.', subjects: middleSchoolSubjects },
   { number: 7, stage: 'Middle school', description: 'Strengthen core concepts and practise applying ideas across subjects.', subjects: middleSchoolSubjects },
@@ -235,8 +241,7 @@ export const CLASS_INFO: ClassInfo[] = [
 export const CLASS_NUMBERS = CLASS_INFO.map(({ number }) => number);
 
 export function getBoardBySlug(slug: string): BoardInfo | undefined {
-  const normalizedSlug = slug === 'isc' ? 'icse' : slug;
-  return EDUCATION_BOARDS.find((board) => board.slug === normalizedSlug);
+  return EDUCATION_BOARDS.find((board) => board.slug === slug);
 }
 
 export function getCurriculumLevel(classNumber: number): CurriculumLevel {

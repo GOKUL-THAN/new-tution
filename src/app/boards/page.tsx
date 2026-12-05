@@ -9,15 +9,13 @@ import { BookOpen, CheckCircle2, AlertCircle } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Education Boards and Classes 6–12 | Global Minds Academy',
   description:
-    'Browse CBSE, ICSE/ISC, Tamil Nadu State Board (Samacheer Kalvi), Matriculation, IB, and Cambridge IGCSE curriculum details, board comparisons, and class pathways.',
+    'Browse CBSE, IB, and Cambridge IGCSE curriculum details and class pathways at Global Minds Academy.',
 };
 
 const OFFICIAL_BOARD_SOURCES = [
   { board: 'CBSE (Classes 6–12; 1–5 on request)', body: 'Central Board of Secondary Education / NCERT', url: 'https://cbseacademic.nic.in/', year: '2026-27', verified: '2026-12-02', status: 'Verified Active' },
-  { board: 'TN State Board (Samacheer Kalvi)', body: 'Tamil Nadu Directorate of Government Examinations', url: 'https://dge.tn.gov.in/', year: '2026-27', verified: '2026-12-02', status: 'Verified Active' },
-  { board: 'ICSE (Classes 6–10) & ISC (11–12)', body: 'Council for the Indian School Certificate Examinations', url: 'https://cisce.org/', year: '2026-27', verified: '2026-12-02', status: 'Verified Active' },
   { board: 'IB MYP / Diploma Programme', body: 'International Baccalaureate Organization', url: 'https://www.ibo.org/', year: '2026-27', verified: '2026-12-02', status: 'Confirm Subjects at Enquiry' },
-  { board: 'Cambridge IGCSE / AS & A Level', body: 'Cambridge Assessment International Education', url: 'https://www.cambridgeinternational.org/', year: '2026-27', verified: '2026-12-02', status: 'Confirm Series at Enquiry' },
+  { board: 'Cambridge IGCSE', body: 'Cambridge Assessment International Education', url: 'https://www.cambridgeinternational.org/', year: '2026-27', verified: '2026-12-02', status: 'Confirm Subjects at Enquiry' },
 ];
 
 export default function BoardsPage() {
@@ -32,12 +30,12 @@ export default function BoardsPage() {
           </p>
           <h1 className="mb-4 text-4xl font-black text-slate-900 sm:text-5xl">Education Boards</h1>
           <p className="max-w-3xl text-lg leading-relaxed text-slate-600">
-            Select a board to view its separate curriculum outline, class pathways, and supported subjects. We never mix syllabi across boards — each batch follows the specific textbook and examination structure of that board.
+            Explore the curriculum and class pathways for the boards currently offered: CBSE, IB, and IGCSE.
           </p>
           <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 max-w-3xl flex items-start gap-2">
             <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
             <span>
-              <strong>Availability Clarification:</strong> Structured group batches operate actively for <strong>Classes 6–12</strong> (CBSE, Samacheer Kalvi, Matriculation, ICSE/ISC). Primary classes (1–5) and IB / Cambridge IGCSE / AS-A Level subjects are offered by confirmation and bespoke faculty allocation — please{' '}
+              <strong>Availability:</strong> Subject coverage, class levels, and online or in-person formats vary across CBSE, IB, and IGCSE programmes. Please{' '}
               <Link href="/admissions" className="underline font-semibold">confirm during admission counselling</Link>.
             </span>
           </div>
@@ -46,46 +44,6 @@ export default function BoardsPage() {
         <section className="section-padding bg-slate-50">
           <div className="container-wide">
             <BoardsExplorerClient boards={EDUCATION_BOARDS} />
-          </div>
-        </section>
-
-        {/* CBSE vs TN Samacheer Comparison */}
-        <section className="section-padding bg-white">
-          <div className="container-wide max-w-5xl space-y-6">
-            <div>
-              <h2 className="text-2xl font-display font-bold text-slate-900">CBSE vs Tamil Nadu State Board (Samacheer Kalvi)</h2>
-              <p className="text-sm text-slate-600 mt-1">
-                Parents frequently compare these two curricula before selecting batches or competitive exam tracks.
-              </p>
-            </div>
-            <div className="overflow-x-auto rounded-2xl border border-slate-200">
-              <table className="w-full text-sm">
-                <thead className="bg-slate-50 text-xs uppercase text-slate-500">
-                  <tr>
-                    <th className="text-left px-4 py-3">Dimension</th>
-                    <th className="text-left px-4 py-3">CBSE (NCERT Curriculum)</th>
-                    <th className="text-left px-4 py-3">TN State Board (Samacheer Kalvi)</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-slate-700 text-xs sm:text-sm">
-                  <tr>
-                    <td className="px-4 py-3 font-semibold text-slate-900">Governing Authority</td>
-                    <td className="px-4 py-3">CBSE / NCERT (National)</td>
-                    <td className="px-4 py-3">TN DGE / SCERT Tamil Nadu (State)</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold text-slate-900">Board Exams</td>
-                    <td className="px-4 py-3">Class 10 AISSE &amp; Class 12 AISSCE</td>
-                    <td className="px-4 py-3">Class 10 SSLC &amp; Class 11/12 HSC</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold text-slate-900">JEE / NEET Synergy</td>
-                    <td className="px-4 py-3">NCERT textbooks directly match JEE Main &amp; NEET UG base syllabus</td>
-                    <td className="px-4 py-3">Strong conceptual base; GMA bridges extra NCERT topics for NEET / JEE</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
           </div>
         </section>
 

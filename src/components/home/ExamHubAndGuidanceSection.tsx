@@ -83,7 +83,7 @@ const guidanceTools = [
 const faqs = [
   {
     q: 'Which boards and classes are supported at Global Minds Academy?',
-    a: 'Structured group batches run actively for Classes 6–12 across CBSE, ICSE/ISC, and Tamil Nadu Samacheer Kalvi, alongside bespoke online coaching for IB MYP/DP and Cambridge IGCSE / AS & A Level. Classes 1–5 support is available on confirmation.',
+    a: 'School tuition pathways are available for Classes 6–12 across CBSE, IB MYP/DP, and Cambridge IGCSE / AS & A Level. Subject coverage, format, and availability can vary, so please confirm during admission counselling.',
   },
   {
     q: 'Do JEE Main and NEET UG mock tests follow the latest NTA exam rules?',

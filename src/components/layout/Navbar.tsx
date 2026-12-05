@@ -14,7 +14,7 @@ const navigation = [
   {
     label: 'Tuitions',
     children: [
-      { label: 'School Tuition', href: '/school-tuition', icon: BookOpen, desc: 'All boards · Classes 6–12' },
+      { label: 'School Tuition', href: '/school-tuition', icon: BookOpen, desc: 'CBSE, IB, IGCSE · Classes 6–12' },
       { label: 'CBSE Board', href: '/boards/cbse', icon: FileIcon, desc: 'National curriculum' },
       { label: 'IB Board', href: '/boards/ib', icon: FileIcon, desc: 'International Baccalaureate' },
       { label: 'IGCSE Board', href: '/boards/igcse', icon: FileIcon, desc: 'Cambridge curriculum' },

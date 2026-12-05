@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: { absolute: 'Global Minds Academy — Build Skills | Own the Future | JEE & NEET' },
-  description: 'Global Minds Academy in Perumbakkam, Chennai. Expert tuition for Classes 6-12 (CBSE, ICSE, TN Board, IB, IGCSE) and JEE Main, JEE Advanced, NEET UG preparation.',
+  description: 'Global Minds Academy in Perumbakkam, Chennai. Expert tuition for Classes 6-12 (CBSE, IB, IGCSE) and JEE Main, JEE Advanced, NEET UG preparation.',
   keywords: ['Global Minds Academy', 'tuition Chennai', 'JEE coaching Tamil Nadu', 'NEET preparation Chennai', 'CBSE tuition Perumbakkam', 'IB tuition Chennai', 'IGCSE tuition Chennai', 'entrance exam preparation', 'Perumbakkam tuition'],
   openGraph: {
     type: 'website', locale: 'en_IN', siteName: 'Global Minds Academy',

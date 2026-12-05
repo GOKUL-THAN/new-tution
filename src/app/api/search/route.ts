@@ -29,7 +29,7 @@ const SITE_FAQS: { id: string; question: string; answer: string; href: string }[
     id: 'faq-boards',
     question: 'Which school boards does Global Minds Academy support?',
     answer:
-      'CBSE, ICSE / ISC, Tamil Nadu State Board (Samacheer Kalvi), TN Matriculation, plus bespoke online IB MYP/DP and Cambridge IGCSE/A Level guidance.',
+      'The school tuition pathways shown on the website are CBSE, IB MYP/DP, and Cambridge IGCSE.',
     href: '/boards',
   },
   {

@@ -10,6 +10,7 @@
     "postinstall": "prisma generate",
     "test": "node scripts/run-all-tests.js",
     "test:enquiry-classification": "tsx --test scripts/enquiry-classification.test.ts",
+    "test:board-visibility": "tsx --test scripts/board-visibility.test.ts",
     "test:language-visibility": "tsx --test scripts/language-visibility.test.ts",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",

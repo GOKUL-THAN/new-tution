@@ -8,7 +8,7 @@ import { Search } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Search Courses, Boards, Languages & Exams | Global Minds Academy',
   description:
-    'Search across Global Minds Academy courses, CBSE/ICSE/Samacheer boards, classes, languages, JEE/NEET/CUET entrance exams, curricular activities, and colleges.',
+    'Search Global Minds Academy courses, CBSE/IB/IGCSE boards, classes, languages, entrance exams, activities, and colleges.',
 };
 
 export default function SearchPage() {

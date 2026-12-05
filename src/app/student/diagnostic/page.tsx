@@ -137,9 +137,8 @@ export default function StudentDiagnosticPage() {
                 <label className="block text-xs font-semibold text-gray-600 mb-1">Board</label>
                 <select value={board} onChange={(e) => setBoard(e.target.value)} className="input-field py-2 text-sm">
                   <option>CBSE</option>
-                  <option>ICSE / ISC</option>
-                  <option>TN State Board</option>
-                  <option>IB / IGCSE</option>
+                  <option>IB</option>
+                  <option>IGCSE</option>
                 </select>
               </div>
               <div>
