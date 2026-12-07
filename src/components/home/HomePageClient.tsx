@@ -110,7 +110,14 @@ export default function HomePageClient() {
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0E3B43] via-[#0F4C5C] to-[#0E3B43] pt-24 pb-16 sm:pt-28 lg:pt-32 lg:pb-20">
+      <section
+        className="relative overflow-hidden bg-gradient-to-br from-[#0E3B43] via-[#0F4C5C] to-[#0E3B43] pt-24 pb-16 sm:pt-28 lg:pt-32 lg:pb-20"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(14,59,67,0.84), rgba(15,76,92,0.88)), url("/education-hero-bg.svg")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
         {/* Background blobs */}
         <div className="pointer-events-none absolute -right-24 top-0 h-[500px] w-[500px] rounded-full bg-teal-400/10 blur-3xl" />
         <div className="pointer-events-none absolute -left-16 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl" />
@@ -287,7 +294,16 @@ export default function HomePageClient() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {examCards.map((ex) => (
-              <Link key={ex.name} href={ex.href} className={`rounded-2xl border p-5 hover:shadow-md hover:-translate-y-0.5 transition group ${ex.color}`}>
+              <Link
+                key={ex.name}
+                href={ex.href}
+                className={`relative overflow-hidden rounded-2xl border p-5 hover:shadow-md hover:-translate-y-0.5 transition group ${ex.color}`}
+                style={{
+                  backgroundImage: 'linear-gradient(135deg, rgba(255,255,255,0.94), rgba(255,255,255,0.72)), url("/exam-card-bg.svg")',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'right bottom',
+                }}
+              >
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div>
                     <h3 className="font-display font-bold text-slate-900 text-lg group-hover:text-brand-700 transition">{ex.name}</h3>
