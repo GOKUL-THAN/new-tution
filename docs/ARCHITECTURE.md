@@ -6,8 +6,8 @@
 +----------------------------------------------------------------------+
 |                         PRESENTATION LAYER                           |
 |  Public Website  |  Student LMS  |  Teacher  |  Parent  |  Admin     |
-|  (/, /courses,   |  (/student/*) | (/teacher | (/parent | (/admin/*) |
-|   /activities,   |               |  /*)      |  /*)     |            |
+|  (/, /admissions, |  (/student/*) | (/teacher | (/parent | (/admin/*) |
+|   /languages...)  |               |  /*)      |  /*)     |            |
 |   /languages...) |               |           |          |            |
 +----------------------------------------------------------------------+
                                    |

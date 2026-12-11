@@ -50,18 +50,17 @@ export default function CoursesSection() {
               Explore courses for JEE and NEET preparation.
             </p>
           </div>
-          <Link href="/courses" className="btn-secondary shrink-0">
-            View All Courses
+          <Link href="/admissions" className="btn-secondary shrink-0">
+            View Admissions
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {sampleCourses.map((course) => (
-            /* Link to /courses (catalogue) to avoid "Course Not Found" when DB has no matching slug */
             <Link
               key={course.slug}
-              href="/courses"
+              href="/admissions"
               className="card-hover group overflow-hidden"
             >
               {/* Thumbnail */}

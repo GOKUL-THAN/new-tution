@@ -291,18 +291,18 @@ export default function CareerPathsPage() {
               Start Your Preparation Today
             </h2>
             <p className="text-slate-600 mb-8 max-w-lg mx-auto font-medium">
-              Now that you know your path — begin with a free diagnostic test to understand your current level
-              and get a personalised study plan.
+              Now that you know your path — speak with our admissions team to choose the right programme
+              and create a personalised study plan.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/diagnostic-test" className="btn bg-blue-600 text-white hover:bg-blue-700 font-bold px-8 py-3 shadow-md shadow-blue-500/25">
-                Take Free Diagnostic Test
+              <Link href="/admissions" className="btn bg-blue-600 text-white hover:bg-blue-700 font-bold px-8 py-3 shadow-md shadow-blue-500/25">
+                Explore Admissions
               </Link>
               <Link href="/college-guide" className="btn bg-white border-2 border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 shadow-sm px-8 py-3">
                 College Guide <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
-              <Link href="/batches" className="btn bg-white border-2 border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 shadow-sm px-8 py-3">
-                View Batches
+              <Link href="/contact" className="btn bg-white border-2 border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 shadow-sm px-8 py-3">
+                Talk to Admissions
               </Link>
             </div>
           </div>

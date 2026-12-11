@@ -8,13 +8,11 @@ export const dynamic = 'force-dynamic';
 export interface SearchResultItem {
   id: string;
   category:
-    | 'courses'
     | 'subjects'
     | 'languages'
     | 'boards'
     | 'classes'
     | 'exams'
-    | 'activities'
     | 'colleges'
     | 'faqs';
   title: string;
@@ -86,38 +84,6 @@ export async function GET(request: NextRequest) {
     const results: SearchResultItem[] = [];
 
     const want = (cat: SearchResultItem['category']) => category === 'all' || category === cat;
-
-    if (want('courses')) {
-      const courses = await prisma.course.findMany({
-        where: { status: 'PUBLISHED' },
-        select: {
-          id: true,
-          slug: true,
-          title: true,
-          shortDescription: true,
-          description: true,
-          examCategory: true,
-          subject: { select: { name: true } },
-          modules: { select: { lessons: { select: { id: true } } } },
-        },
-        take: 40,
-      });
-      for (const c of courses) {
-        const text = `${c.title} ${c.shortDescription || ''} ${c.description} ${c.examCategory || ''} ${c.subject?.name || ''}`;
-        if (matches(text)) {
-          const lessonCount = c.modules.reduce((acc, m) => acc + m.lessons.length, 0);
-          results.push({
-            id: `course-${c.id}`,
-            category: 'courses',
-            title: c.title,
-            subtitle: `${c.subject?.name || c.examCategory || 'Academy Course'} · ${lessonCount} lessons`,
-            description: c.shortDescription || c.description.slice(0, 140),
-            href: `/courses/${c.slug}`,
-            badge: 'Course',
-          });
-        }
-      }
-    }
 
     if (want('subjects')) {
       const subjects = await prisma.subject.findMany({
@@ -210,27 +176,6 @@ export async function GET(request: NextRequest) {
             description: e.description || `Eligibility, syllabus, pattern, and preparation roadmap for ${e.shortName}.`,
             href: `/entrance-exams/${e.slug}`,
             badge: 'Exam',
-          });
-        }
-      }
-    }
-
-    if (want('activities')) {
-      const activities = await prisma.activity.findMany({
-        where: { isPublished: true },
-        select: { id: true, title: true, category: true, description: true, scheduleText: true },
-      });
-      for (const a of activities) {
-        const text = `${a.title} ${a.category} ${a.description}`;
-        if (matches(text)) {
-          results.push({
-            id: `activity-${a.id}`,
-            category: 'activities',
-            title: a.title,
-            subtitle: `${a.category}${a.scheduleText ? ` · ${a.scheduleText}` : ''}`,
-            description: a.description,
-            href: '/activities',
-            badge: 'Activity',
           });
         }
       }

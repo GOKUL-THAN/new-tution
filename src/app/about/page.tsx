@@ -157,7 +157,7 @@ export default function AboutPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/contact" className="btn-primary bg-blue-600 hover:bg-blue-700">Get in Touch</Link>
-              <Link href="/courses" className="btn-secondary">Browse Courses</Link>
+              <Link href="/admissions" className="btn-secondary">Explore Admissions</Link>
             </div>
           </div>
         </section>

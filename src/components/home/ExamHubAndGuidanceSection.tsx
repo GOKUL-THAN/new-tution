@@ -11,7 +11,7 @@ import {
   FileCheck2,
   HelpCircle,
   Sparkles,
-  Target,
+  CalendarCheck,
 } from 'lucide-react';
 
 const examQuickCards = [
@@ -55,10 +55,10 @@ const examQuickCards = [
 
 const guidanceTools = [
   {
-    icon: Target,
-    title: 'Practice Hub',
-    desc: 'Topic drills, speed tests, and Error Notebook tracking.',
-    href: '/practice',
+    icon: CalendarCheck,
+    title: 'Study Planner',
+    desc: 'Organise daily and weekly learning goals.',
+    href: '/study-planner',
   },
   {
     icon: FileCheck2,

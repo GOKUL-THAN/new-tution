@@ -23,7 +23,7 @@ const pillars = [
     links: [
       { label: 'All Boards', href: '/boards' },
       { label: 'CBSE', href: '/boards/cbse' },
-      { label: 'Batches & Fees', href: '/batches' },
+      { label: 'Admissions', href: '/admissions' },
     ],
     accent: 'from-teal-50 to-emerald-50 border-teal-200/70',
     iconClass: 'bg-teal-600 text-white',
@@ -37,7 +37,7 @@ const pillars = [
     links: [
       { label: 'JEE Main', href: '/jee-main' },
       { label: 'NEET UG', href: '/neet' },
-      { label: 'Practice Hub', href: '/practice' },
+      { label: 'Study Planner', href: '/study-planner' },
     ],
     accent: 'from-amber-50 to-orange-50 border-amber-200/70',
     iconClass: 'bg-amber-600 text-white',
@@ -63,7 +63,7 @@ const pillars = [
     description:
       'Robotics, coding, public speaking, IMO/NSO/IEO Olympiads, college comparison (IIT/NIT/AIIMS), and career path guidance.',
     links: [
-      { label: 'Activities', href: '/activities' },
+      { label: 'Olympiads', href: '/olympiads' },
       { label: 'Olympiads', href: '/olympiads' },
       { label: 'College Guide', href: '/college-guide' },
     ],
@@ -75,8 +75,8 @@ const pillars = [
 const journeySteps = [
   {
     step: '01',
-    title: 'Diagnostic & Counselling',
-    desc: 'Take an online diagnostic assessment or speak with our Chennai faculty to benchmark current mastery.',
+    title: 'Counselling & Goal Setting',
+    desc: 'Speak with our Chennai faculty to understand the right programme for your goals.',
   },
   {
     step: '02',
@@ -85,8 +85,8 @@ const journeySteps = [
   },
   {
     step: '03',
-    title: 'Lessons, Practice & CBT Mocks',
-    desc: 'Study structured modules, solve chapter drills, and attempt timed CBT tests with instant explanations.',
+    title: 'Lessons, Practice & Review',
+    desc: 'Study structured modules, solve chapter drills, and review progress with faculty guidance.',
   },
   {
     step: '04',

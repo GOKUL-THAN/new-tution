@@ -32,14 +32,12 @@ const staticRoutes: MetadataRoute.Sitemap = [
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   })),
-  { url: `${BASE_URL}/courses`, changeFrequency: 'weekly', priority: 0.9 },
   { url: `${BASE_URL}/entrance-exams`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${BASE_URL}/jee`, changeFrequency: 'monthly', priority: 0.9 },
   { url: `${BASE_URL}/jee-main`, changeFrequency: 'monthly', priority: 0.9 },
   { url: `${BASE_URL}/jee-advanced`, changeFrequency: 'monthly', priority: 0.9 },
   { url: `${BASE_URL}/neet`, changeFrequency: 'monthly', priority: 0.9 },
   { url: `${BASE_URL}/olympiads`, changeFrequency: 'monthly', priority: 0.7 },
-  { url: `${BASE_URL}/activities`, changeFrequency: 'weekly', priority: 0.8 },
   { url: `${BASE_URL}/languages`, changeFrequency: 'monthly', priority: 0.8 },
   ...LANGUAGE_PROFILES.map((language) => ({
     url: `${BASE_URL}/languages/${language.slug}`,
@@ -48,14 +46,9 @@ const staticRoutes: MetadataRoute.Sitemap = [
   })),
   { url: `${BASE_URL}/search`, changeFrequency: 'weekly', priority: 0.7 },
   { url: `${BASE_URL}/study-planner`, changeFrequency: 'monthly', priority: 0.6 },
-  { url: `${BASE_URL}/diagnostic-test`, changeFrequency: 'monthly', priority: 0.7 },
   { url: `${BASE_URL}/admissions`, changeFrequency: 'monthly', priority: 0.7 },
-  { url: `${BASE_URL}/batches`, changeFrequency: 'monthly', priority: 0.8 },
-  { url: `${BASE_URL}/practice`, changeFrequency: 'weekly', priority: 0.8 },
   { url: `${BASE_URL}/college-guide`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${BASE_URL}/career-paths`, changeFrequency: 'monthly', priority: 0.7 },
-  { url: `${BASE_URL}/online-learning`, changeFrequency: 'monthly', priority: 0.7 },
-  { url: `${BASE_URL}/offline-classes`, changeFrequency: 'monthly', priority: 0.7 },
   { url: `${BASE_URL}/login`, changeFrequency: 'yearly', priority: 0.4 },
   { url: `${BASE_URL}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
   { url: `${BASE_URL}/terms`, changeFrequency: 'yearly', priority: 0.3 },
@@ -69,21 +62,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes: MetadataRoute.Sitemap = [...staticRoutes];
 
   try {
-    // Dynamic course routes
-    const courses = await prisma.course.findMany({
-      where: { status: 'PUBLISHED' },
-      select: { slug: true, updatedAt: true },
-    });
-
-    for (const course of courses) {
-      routes.push({
-        url: `${BASE_URL}/courses/${course.slug}`,
-        changeFrequency: 'weekly',
-        priority: 0.8,
-        lastModified: course.updatedAt,
-      });
-    }
-
     // Dynamic exam routes
     const exams = await prisma.examCatalogue.findMany({
       where: {

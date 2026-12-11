@@ -78,8 +78,8 @@ export default function ResultsPage() {
               Browse available study resources or explore preparation information for entrance exams.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/practice" className="btn-primary">
-                Explore Practice Resources <ArrowRight className="h-4 w-4" />
+              <Link href="/student/practice" className="btn-primary">
+                Student Practice <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/entrance-exams" className="btn-secondary">View Entrance Exams</Link>
             </div>

@@ -3,7 +3,7 @@ import EnquiryForm from '@/components/forms/EnquiryForm';
 
 export default function ConnectSection() {
   return (
-    <section className="section-padding bg-gradient-to-br from-slate-50 via-teal-50/50 to-amber-50/40" id="connect">
+    <section className="section-padding scroll-mt-24 bg-gradient-to-br from-slate-50 via-teal-50/50 to-amber-50/40" id="connect">
       <div className="container-wide">
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-brand-700">

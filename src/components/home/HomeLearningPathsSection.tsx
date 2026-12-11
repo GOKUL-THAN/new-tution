@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, BookOpen, ClipboardCheck, Target } from 'lucide-react';
+import { ArrowUpRight, BookOpen, CalendarCheck, Target } from 'lucide-react';
 
 const pathways = [
   {
@@ -10,11 +10,11 @@ const pathways = [
     label: 'Subjects',
   },
   {
-    icon: ClipboardCheck,
-    title: 'Practice with purpose',
-    description: 'Use the Practice Hub to reinforce topics and review your understanding.',
-    href: '/practice',
-    label: 'Practice Hub',
+    icon: CalendarCheck,
+    title: 'Plan your admission',
+    description: 'Review enrolment steps and contact the admissions team.',
+    href: '/admissions',
+    label: 'Admissions',
   },
   {
     icon: Target,
@@ -37,7 +37,7 @@ export default function HomeLearningPathsSection() {
             Good learning starts with <span className="gradient-text">a clear next step</span>
           </h2>
           <p className="section-subtitle mx-auto">
-            Find relevant subjects, practice resources, and guidance for your learning goals.
+            Find relevant subjects, exam pathways, and guidance for your learning goals.
           </p>
         </div>
 

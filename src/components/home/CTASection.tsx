@@ -31,16 +31,9 @@ export default function CTASection() {
           </span>
         </h2>
 
-        <p className="text-lg sm:text-xl text-slate-700 font-medium max-w-2xl mx-auto mb-6 leading-relaxed">
-          Join Global Minds Academy for expert-guided JEE and NEET preparation.
-          Perumbakkam, Chennai.
+        <p className="text-lg sm:text-xl text-slate-700 font-medium max-w-2xl mx-auto mb-10 leading-relaxed">
+          Join Global Minds Academy for expert-guided learning in Perumbakkam, Chennai.
         </p>
-
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 px-6 py-2.5 rounded-2xl bg-white border border-brand-200 text-slate-800 font-bold text-sm mb-10 shadow-sm">
-          <span>JEE Main &amp; Advanced</span>
-          <span className="text-brand-600">·</span>
-          <span>NEET UG</span>
-        </div>
 
         {/* CTA buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
@@ -53,22 +46,12 @@ export default function CTASection() {
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Link>
 
-          <Link
-            href="/contact"
+          <a
+            href="#connect"
             className="btn border-2 border-slate-300 bg-white text-slate-800 hover:border-teal-600 hover:text-teal-700 hover:bg-teal-50/50 shadow-sm px-8 py-4 text-base font-bold rounded-2xl w-full sm:w-auto transition-all"
           >
             Send an Enquiry
-          </Link>
-        </div>
-
-        {/* Trust badges */}
-        <div className="flex flex-wrap items-center justify-center gap-6 text-slate-600 text-xs sm:text-sm font-semibold">
-          {[
-            'JEE Main & Advanced',
-            'NEET UG',
-          ].map((badge) => (
-            <span key={badge}>{badge}</span>
-          ))}
+          </a>
         </div>
       </div>
     </section>

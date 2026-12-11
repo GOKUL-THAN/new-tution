@@ -221,11 +221,11 @@ export default function AnswerKeysPage() {
               Use our mock tests to practise in exam conditions and check your answers with server-side scoring.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/practice" className="btn bg-blue-600 text-white hover:bg-blue-700 font-bold px-8 py-3 shadow-md shadow-blue-500/25">
-                Go to Practice Hub
+              <Link href="/student/practice" className="btn bg-blue-600 text-white hover:bg-blue-700 font-bold px-8 py-3 shadow-md shadow-blue-500/25">
+                Student Practice
               </Link>
-              <Link href="/diagnostic-test" className="btn bg-white border-2 border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 shadow-sm px-8 py-3">
-                Take a Diagnostic Test <ArrowRight className="w-4 h-4 ml-1" />
+              <Link href="/student/diagnostic" className="btn bg-white border-2 border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 shadow-sm px-8 py-3">
+                Student Diagnostic <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
             </div>
           </div>

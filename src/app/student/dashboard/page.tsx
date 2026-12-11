@@ -122,7 +122,7 @@ export default async function StudentDashboardPage() {
                 Explore the Course Catalogue to enrol in a free or paid course, or take a Diagnostic Test first.
               </p>
               <div className="flex flex-wrap justify-center gap-3 mt-4">
-                <Link href="/courses" className="btn-primary text-xs px-4 py-2">Browse Courses</Link>
+                <Link href="/admissions" className="btn-primary text-xs px-4 py-2">Explore Admissions</Link>
                 <Link href="/student/diagnostic" className="btn-secondary text-xs px-4 py-2">Take Diagnostic Test</Link>
               </div>
             </div>

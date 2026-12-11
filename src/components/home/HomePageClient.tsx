@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { getLanguageRegion } from '@/data/language-regions';
 import {
-  ArrowRight, Search, GraduationCap, BookOpen, Stethoscope,
+  ArrowRight, Search, GraduationCap, BookOpen,
   Globe, FlaskConical, CheckCircle2, Phone, Users, Star, Trophy,
   Clock, Atom, Languages, Target, Zap, Shield, ChevronRight,
 } from 'lucide-react';
@@ -26,50 +26,50 @@ const programmes = [
     icon: BookOpen,
     badge: 'Classes 6–12',
     title: 'School Tuition',
-    desc: 'Expert tuition for CBSE, IB, and IGCSE. Small batches and board-exam focus.',
+    desc: 'Build strong academic foundations with board-aligned teaching, personalised attention, and structured exam preparation.',
     color: 'bg-teal-600',
     gradient: 'from-teal-600 to-cyan-700',
     href: '/school-tuition',
-    links: ['CBSE', 'IB', 'IGCSE'],
-    linkHrefs: ['/boards/cbse', '/boards/ib', '/boards/igcse'],
+    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=85',
+    imageAlt: 'Students learning together in a modern classroom',
+    imageOnRight: true,
+    highlights: ['CBSE, IB & IGCSE pathways', 'Small batches with individual support', 'Board-focused revision and assessments', 'Classes 6–12 subject specialists'],
     fee: 'From ₹2,000/month',
   },
   {
     icon: Atom,
-    badge: 'Engineering Entrance',
-    title: 'JEE Main & Advanced',
-    desc: 'Chapter-wise DPPs, weekly tests, full-length mocks with rank prediction. Classes 11–12 and Dropper batches.',
+    badge: 'Engineering & Medical Entrance',
+    title: 'JEE / NEET Preparation',
+    desc: 'A focused preparation pathway combining concept clarity, exam strategy, regular testing, and detailed performance review.',
     color: 'bg-blue-600',
     gradient: 'from-blue-600 to-indigo-700',
-    href: '/jee',
-    links: ['JEE Main', 'JEE Advanced', 'Syllabus', 'Batches'],
-    linkHrefs: ['/jee-main', '/jee-advanced', '/jee', '/batches'],
-    fee: 'From ₹5,000/month',
-  },
-  {
-    icon: Stethoscope,
-    badge: 'Medical Entrance',
-    title: 'NEET UG',
-    desc: 'NCERT-first strategy, Biology diagram bank, PYQ analysis. Classes 11–12 and Dropper batches at Perumbakkam.',
-    color: 'bg-emerald-600',
-    gradient: 'from-emerald-600 to-teal-700',
-    href: '/neet',
-    links: ['NEET UG', 'NEET PG', 'Batches', 'Syllabus'],
-    linkHrefs: ['/neet', '/neet-pg', '/batches', '/neet'],
+    href: '/entrance-exams',
+    image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=85',
+    imageAlt: 'Student preparing for competitive examinations',
+    imageOnRight: false,
+    highlights: ['JEE Main & Advanced preparation', 'NCERT-first NEET UG preparation', 'Chapter drills and full-length mocks', 'Performance analysis and doubt support'],
     fee: 'From ₹5,000/month',
   },
   {
     icon: Languages,
     badge: 'Language Subjects',
     title: 'Languages',
-    desc: 'Study Japanese (Japan), French (France, Belgium, Switzerland, Canada & more), and German (Germany, Austria & Switzerland), with certification pathways.',
+    desc: 'Learn Japanese, French, and German through engaging lessons, speaking practice, and clear pathways to internationally recognised exams.',
     color: 'bg-amber-600',
     gradient: 'from-amber-500 to-orange-600',
     href: '/languages',
-    links: ['Japanese', 'German', 'French'],
-    linkHrefs: ['/languages/japanese', '/languages/german', '/languages/french'],
+    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85',
+    imageAlt: 'Students practising languages together',
+    imageOnRight: false,
+    highlights: ['Japanese, French & German programmes', 'Beginner to advanced levels', 'Speaking and listening practice', 'JLPT, DELF & Goethe exam pathways'],
     fee: 'Contact for pricing',
   },
+];
+
+const programmeCardThemes = [
+  'from-teal-400/20 via-white/[0.06] to-emerald-400/10',
+  'from-blue-400/20 via-white/[0.06] to-violet-400/10',
+  'from-amber-400/20 via-white/[0.06] to-orange-400/10',
 ];
 
 // ── Exam quick cards ────────────────────────────────────────────────────────
@@ -172,15 +172,28 @@ export default function HomePageClient() {
             </div>
 
             {/* Right — 4 programme mini-cards */}
-            <div className="grid grid-cols-2 gap-4">
-              {programmes.map((p) => (
-                <Link key={p.title} href={p.href} className="group rounded-2xl bg-white/10 border border-white/15 p-5 hover:bg-white/20 hover:border-white/30 transition backdrop-blur-sm">
-                  <div className={`w-10 h-10 rounded-xl ${p.color} flex items-center justify-center mb-3 shadow-lg`}>
-                    <p.icon className="w-5 h-5 text-white" />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {programmes.map((p, index) => (
+                <Link
+                  key={p.title}
+                  href={p.href}
+                  className={`group relative min-h-44 overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-br ${programmeCardThemes[index]} p-5 shadow-xl shadow-slate-950/10 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/40 hover:shadow-2xl`}
+                >
+                  <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full border-[20px] border-white/[0.06] transition duration-500 group-hover:scale-110" />
+                  <div className="pointer-events-none absolute bottom-3 right-4 h-16 w-16 opacity-[0.07]">
+                    <p.icon className="h-full w-full text-white" />
                   </div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-teal-300 mb-1">{p.badge}</p>
-                  <h3 className="font-display font-bold text-white text-base mb-1 group-hover:text-amber-200 transition">{p.title}</h3>
-                  <p className="text-xs text-white/60 font-semibold">{p.fee}</p>
+                  <div className="relative">
+                    <div className={`mb-5 flex h-11 w-11 items-center justify-center rounded-2xl ${p.color} shadow-lg ring-1 ring-white/20`}>
+                      <p.icon className="h-5 w-5 text-white" />
+                    </div>
+                    <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-teal-200">{p.badge}</p>
+                    <h3 className="mb-2 font-display text-lg font-bold text-white transition group-hover:text-amber-200">{p.title}</h3>
+                    <p className="text-xs font-semibold text-white/65">{p.fee}</p>
+                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-white/80">
+                      Explore programme <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -214,41 +227,70 @@ export default function HomePageClient() {
             <p className="text-slate-500 max-w-2xl mx-auto">From school tuition to JEE Advanced and NEET UG — taught by subject specialists in small batches at Perumbakkam, Chennai.</p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {programmes.map((p, i) => (
-              <div key={p.title} className="bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-lg transition group">
-                {/* Coloured header */}
-                <div className={`bg-gradient-to-r ${p.gradient} px-7 py-6 flex items-start justify-between`}>
-                  <div>
-                    <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold mb-3">{p.badge}</span>
-                    <h3 className="font-display font-black text-white text-2xl mb-1">{p.title}</h3>
-                    <p className="text-white/70 text-xs font-bold">{p.fee}</p>
+          <div className="space-y-8">
+            {programmes.map((programme) => {
+              const content = (
+                <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+                  <div className="mb-5 flex items-center gap-3">
+                    <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${programme.color} text-white shadow-lg`}>
+                      <programme.icon className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
+                      {programme.badge}
+                    </span>
                   </div>
-                  <div className={`w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center`}>
-                    <p.icon className="w-7 h-7 text-white" />
-                  </div>
-                </div>
-                {p.title === 'Languages' && (
-                  <p className="px-7 pt-4 text-xs leading-relaxed text-slate-500">
-                    Japanese — {getLanguageRegion('japanese')} · French — France, Canada &amp; more · German — Germany, Austria &amp; Switzerland
-                  </p>
-                )}
-                {/* Body */}
-                <div className="px-7 py-5">
-                  <p className="text-slate-600 text-sm leading-relaxed mb-5">{p.desc}</p>
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {p.links.map((l, li) => (
-                      <Link key={l} href={p.linkHrefs[li]} className="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-brand-100 hover:text-brand-700 transition">
-                        {l}
-                      </Link>
+                  <h3 className="mb-3 font-display text-3xl font-black text-slate-900">{programme.title}</h3>
+                  <p className="mb-6 max-w-xl text-base leading-relaxed text-slate-600">{programme.desc}</p>
+                  <div className="mb-7 grid gap-3 sm:grid-cols-2">
+                    {programme.highlights.map((highlight) => (
+                      <p key={highlight} className="flex items-start gap-2.5 text-sm font-medium text-slate-700">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                        {highlight}
+                      </p>
                     ))}
                   </div>
-                  <Link href={p.href} className="inline-flex items-center gap-2 text-sm font-bold text-brand-600 hover:text-brand-700 group-hover:gap-3 transition-all">
-                    View full programme <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Link href={programme.href} className="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-800">
+                      More Details <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <span className="text-sm font-bold text-slate-500">{programme.fee}</span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+
+              const image = (
+                <div className="relative min-h-[330px] overflow-hidden lg:min-h-[430px]">
+                  <Image
+                    src={programme.image}
+                    alt={programme.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-brand-950/20" />
+                  <div className="absolute bottom-5 left-5 rounded-2xl border border-white/30 bg-white/90 px-4 py-3 shadow-xl backdrop-blur-sm">
+                    <p className="text-xs font-bold uppercase tracking-wider text-brand-700">Global Minds Academy</p>
+                    <p className="mt-1 text-sm font-semibold text-slate-800">Learn with clarity. Grow with confidence.</p>
+                  </div>
+                </div>
+              );
+
+              return (
+                <article key={programme.title} className="group grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl lg:grid-cols-2">
+                  {programme.imageOnRight ? (
+                    <>
+                      {content}
+                      {image}
+                    </>
+                  ) : (
+                    <>
+                      {image}
+                      {content}
+                    </>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

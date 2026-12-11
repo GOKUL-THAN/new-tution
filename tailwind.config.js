@@ -84,8 +84,9 @@ module.exports = {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        // Global Minds hero gradient: new premium soft light gradient
-        'hero-pattern': 'linear-gradient(135deg, #f0f9fa 0%, #fafcfb 50%, #fef7da 100%)',
+        'hero-pattern': 'linear-gradient(135deg, #071f2a 0%, #0f4c5c 52%, #087b72 100%)',
+        'premium-gold': 'linear-gradient(135deg, #f8ca62 0%, #e7ad3f 50%, #d98a12 100%)',
+        'premium-teal': 'linear-gradient(135deg, #087b72 0%, #0f4c5c 55%, #071f2a 100%)',
       },
     },
   },

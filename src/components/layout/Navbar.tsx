@@ -6,7 +6,7 @@ import Image from 'next/image';
 import {
   Menu, X, ChevronDown, BookOpen, FlaskConical, Award,
   GraduationCap, Users, Globe, Target, Search,
-  FileText as FileIcon, Atom, Calendar,
+  FileText as FileIcon, Calendar,
 } from 'lucide-react';
 
 const navigation = [
@@ -19,6 +19,11 @@ const navigation = [
       { label: 'IB Board', href: '/boards/ib', icon: FileIcon, desc: 'International Baccalaureate' },
       { label: 'IGCSE Board', href: '/boards/igcse', icon: FileIcon, desc: 'Cambridge curriculum' },
     ],
+  },
+  {
+    label: 'Tech Training',
+    href: 'https://globalmindstechnologies.com/courses',
+    external: true,
   },
   {
     label: 'Language',
@@ -34,13 +39,10 @@ const navigation = [
     label: 'Crack Exam',
     badge: 'New',
     children: [
-      { label: 'JEE (Overview)', href: '/jee', icon: Atom, desc: 'JEE Main + Advanced pathway' },
       { label: 'JEE Main', href: '/jee-main', icon: FlaskConical, desc: 'NITs, IIITs entrance' },
       { label: 'JEE Advanced', href: '/jee-advanced', icon: Target, desc: 'IIT entrance exam' },
       { label: 'NEET UG', href: '/neet', icon: Award, desc: 'MBBS / Medical entrance' },
-      { label: 'NEET PG', href: '/neet-pg', icon: Award, desc: 'MD / MS postgraduate medical' },
-      { label: 'CUET UG', href: '/entrance-exams/cuet-ug', icon: BookOpen, desc: 'Central university admissions' },
-      { label: 'All Entrance Exams', href: '/entrance-exams', icon: GraduationCap, desc: '25+ competitive exams' },
+      { label: 'All Entrance Exams', href: '/entrance-exams', icon: GraduationCap, desc: 'Explore more competitive exams' },
     ],
   },
   {
@@ -51,6 +53,8 @@ const navigation = [
       { label: 'Study Planner', href: '/study-planner', icon: Calendar, desc: 'Organise daily & weekly goals' },
       { label: 'College Guide', href: '/college-guide', icon: GraduationCap, desc: 'Compare IITs, NITs, AIIMS & TN colleges' },
       { label: 'Career Paths', href: '/career-paths', icon: Target, desc: 'Career assessment & guidance' },
+      { label: 'NEET PG', href: '/neet-pg', icon: Award, desc: 'MD / MS postgraduate medical' },
+      { label: 'CUET UG', href: '/entrance-exams/cuet-ug', icon: BookOpen, desc: 'Central university admissions' },
       { label: 'Contact Us', href: '/contact', icon: Globe, desc: 'Talk to our team' },
     ],
   },
@@ -91,8 +95,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-xl shadow-sm shadow-slate-900/5 border-b border-slate-200/80'
-          : 'bg-white/95 backdrop-blur-xl border-b border-slate-200/80'
+          ? 'bg-white/95 backdrop-blur-xl shadow-lg shadow-brand-950/10 border-b border-brand-100'
+          : 'bg-white/90 backdrop-blur-xl border-b border-brand-100'
       }`}
     >
       <nav className="container-wide" aria-label="Main navigation">
@@ -121,7 +125,7 @@ export default function Navbar() {
                     onClick={() =>
                       setActiveDropdown(activeDropdown === item.label ? null : item.label)
                     }
-                    className="relative flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium text-[#233b63] transition-colors hover:bg-[#f3f6fb] hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                    className="relative flex items-center gap-1 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-medium text-[#233b63] transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                     aria-expanded={activeDropdown === item.label}
                     aria-haspopup="true"
                   >
@@ -140,7 +144,7 @@ export default function Navbar() {
 
                   {activeDropdown === item.label && (
                     <div className="absolute top-full left-0 pt-2 animate-fade-in z-50">
-                      <div className="bg-white rounded-2xl shadow-xl shadow-black/10 border border-gray-100 p-3 min-w-[270px] max-h-[75vh] overflow-y-auto">
+                      <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl shadow-brand-950/15 border border-brand-100 p-3 min-w-[270px] max-h-[75vh] overflow-y-auto">
                         {item.children.map((child) => (
                           <Link
                             key={child.href}
@@ -169,7 +173,9 @@ export default function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href!}
-                  className="flex shrink-0 items-center whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium text-[#233b63] transition-colors hover:bg-[#f3f6fb] hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                  target={'external' in item && item.external ? '_blank' : undefined}
+                  rel={'external' in item && item.external ? 'noopener noreferrer' : undefined}
+                  className="flex shrink-0 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-medium text-[#233b63] transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                 >
                   {item.label}
                 </Link>
@@ -181,7 +187,7 @@ export default function Navbar() {
             <Link
               href="/search"
               aria-label="Search site"
-              className="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-brand-700 transition-colors"
+              className="p-2 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition-colors"
               title="Search courses, boards, languages & exams"
             >
               <Search className="w-4 h-4" />
@@ -189,7 +195,7 @@ export default function Navbar() {
             {portalUser ? (
               <Link
                 href={portalHref}
-                className="hidden lg:inline-flex items-center justify-center rounded-lg bg-brand-600 px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-brand-700"
+                className="hidden lg:inline-flex items-center justify-center rounded-xl bg-premium-teal px-3.5 py-2 text-[13px] font-semibold text-white shadow-lg shadow-brand-950/20 transition-all hover:-translate-y-0.5"
               >
                 {portalUser.firstName} · Portal
               </Link>
@@ -197,7 +203,7 @@ export default function Navbar() {
               <>
                 <Link
                   href="/login"
-                  className="hidden lg:inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-2 text-[13px] font-semibold text-[#233b63] transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                  className="hidden lg:inline-flex items-center justify-center rounded-xl border border-brand-200 bg-white px-3 py-2 text-[13px] font-semibold text-[#233b63] shadow-sm transition-all hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
                 >
                   Login
                 </Link>
@@ -256,6 +262,8 @@ export default function Navbar() {
                   <Link
                     key={item.label}
                     href={item.href!}
+                    target={'external' in item && item.external ? '_blank' : undefined}
+                    rel={'external' in item && item.external ? 'noopener noreferrer' : undefined}
                     onClick={() => setIsOpen(false)}
                     className="block px-4 py-3 text-sm font-medium text-gray-700 rounded-xl hover:bg-brand-50"
                   >

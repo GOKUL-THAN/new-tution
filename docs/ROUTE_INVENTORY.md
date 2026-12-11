@@ -10,7 +10,6 @@ Generated from verified `npx next build` route table (148 build routes) and auto
 | PUB-ABOUT | About Us | `/about` | Public | Public | Static + CMS | Implemented | PASS (Suite 1) |
 | PUB-ADMIT | Admissions | `/admissions` | Public | Public | `POST /api/enquiries` | Implemented | PASS (Suite 1) |
 | PUB-ANSKEYS | Answer Keys | `/answer-keys` | Public | Public | Static / Exam Catalogue | Implemented | PASS (Suite 1) |
-| PUB-BATCHES | Batches & Programmes | `/batches` | Public | Public | `GET /api/tuitions` | Implemented | PASS (Suite 1) |
 | PUB-BOARDS | Boards Index | `/boards` | Curriculum | Public | Prisma / Board config | Implemented | PASS (Suite 1) |
 | PUB-BOARD-DET | Board Detail | `/boards/[boardSlug]` | Curriculum | Public | SSG (`generateStaticParams`) | Implemented | PASS (Suite 2) |
 | PUB-BOARD-CLS | Board + Class | `/boards/[boardSlug]/[classSlug]` | Curriculum | Public | SSG (`generateStaticParams`) | Implemented | PASS (Suite 2) |
@@ -19,13 +18,9 @@ Generated from verified `npx next build` route table (148 build routes) and auto
 | PUB-SUBJECTS | Subjects Index | `/subjects` | Curriculum | Public | `GET /api/subjects` | Implemented | PASS (Suite 1) |
 | PUB-SUBJ-DET | Subject Detail | `/subjects/[subjectSlug]` | Curriculum | Public | Static map + `notFound()` on invalid slug | Implemented | PASS (Suite 2 + 404 check) |
 | PUB-TUITION | School Tuition | `/school-tuition` | Tuition | Public | `GET /api/tuitions` | Implemented | PASS (Suite 2) |
-| PUB-ONLINE | Online Learning | `/online-learning` | Tuition | Public | Static / Programme info | Implemented | PASS (Suite 1) |
-| PUB-OFFLINE | Offline Classes | `/offline-classes` | Tuition | Public | Branch & batch info | Implemented | PASS (Suite 1) |
-| PUB-ACTIVITIES | Curricular Activities | `/activities` | Activities | Public | Prisma `Activity`, `/api/activities` | Implemented | PASS (Suite 4) |
 | PUB-LANG | Language Learning Hub | `/languages` | Languages | Public | `LanguageHubClient` (`Japanese`, `German`, `French`) | Implemented | PASS |
 | PUB-LANG-DET | Individual Language Pathway | `/languages/[langSlug]` | Languages | Public | `src/data/languages.ts`, `LanguageDetailClient`, `notFound()` | Implemented | PASS (Suite 4 + 404 check) |
 | PUB-SEARCH | Website-Wide Search | `/search` | Discovery | Public | `GET /api/search`, `GlobalSearchClient` | Implemented | PASS (Suite 4) |
-| PUB-COURSES | Course Catalogue | `/courses` | Courses | Public | `Course` + `CourseCatalogClient` (search, filters, sort, pagination) | Implemented | PASS (Suite 1) |
 | PUB-COURSE-DET | Course Detail | `/courses/[slug]` | Courses | Public | Prisma `Course`, `Module`, `Lesson`, `EnrolButton`, `notFound()` | Implemented | PASS (Suite 2 + 404 check) |
 | PUB-EXAMS | Entrance Exams Index | `/entrance-exams` | Exams | Public | `GET /api/exams` | Implemented | PASS (Suite 1) |
 | PUB-EXAM-DET | Entrance Exam Detail | `/entrance-exams/[examSlug]` | Exams | Public | `ExamCatalogue`, `notFound()` on missing slug | Implemented | PASS (Suite 2 + 404 check) |
@@ -35,8 +30,6 @@ Generated from verified `npx next build` route table (148 build routes) and auto
 | PUB-NEET | NEET UG Hub | `/neet` | Exams | Public | Exam tracks | Implemented | PASS (Suite 1) |
 | PUB-NEET-PG | NEET PG Hub | `/neet-pg` | Exams | Public | Exam tracks | Implemented | PASS (Suite 1) |
 | PUB-OLYMPIADS | Olympiads Hub | `/olympiads` | Exams | Public | IMO/NSO/IEO tracks | Implemented | PASS (Suite 1) |
-| PUB-PRACTICE | Public Practice Hub | `/practice` | Practice | Public | Links to `/student/practice` | Implemented | PASS (Suite 1) |
-| PUB-DIAG | Public Diagnostic Test | `/diagnostic-test` | Diagnostic | Public | Links to `/student/diagnostic` | Implemented | PASS (Suite 1) |
 | PUB-PLANNER | Public Study Planner | `/study-planner` | Planner | Public | Links to `/student/planner` | Implemented | PASS (Suite 1) |
 | PUB-COLLEGE | College Guide | `/college-guide` | Guidance | Public | Prisma `Institution`, `/api/colleges` | Implemented | PASS (Suite 1) |
 | PUB-CAREER | Career Paths | `/career-paths` | Guidance | Public | `CareerAssessmentClient` quiz | Implemented | PASS (Suite 1) |

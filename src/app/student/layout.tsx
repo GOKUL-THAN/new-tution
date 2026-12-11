@@ -37,8 +37,8 @@ export default async function StudentLayout({ children }: { children: React.Reac
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-brand-50/30 to-accent-50/20">
+      <header className="bg-white/90 backdrop-blur-xl border-b border-brand-100 shadow-sm sticky top-0 z-40">
         <div className="flex items-center justify-between px-4 sm:px-6 h-16">
           <Link href="/student/dashboard" className="flex items-center gap-2.5">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={132} height={33} priority className="shrink-0" />
@@ -48,8 +48,8 @@ export default async function StudentLayout({ children }: { children: React.Reac
             </div>
           </Link>
           <div className="flex items-center gap-3">
-            <Link href="/courses" className="hidden md:inline text-xs font-semibold text-gray-500 hover:text-brand-700">
-              Browse Catalogue
+            <Link href="/admissions" className="hidden md:inline text-xs font-semibold text-gray-500 hover:text-brand-700">
+              Admissions
             </Link>
             <div className="flex items-center gap-2 border-l border-gray-200 pl-3">
               <div className="w-8 h-8 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-semibold text-xs">

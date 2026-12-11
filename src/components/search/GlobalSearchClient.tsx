@@ -8,13 +8,11 @@ import type { SearchResultItem } from '@/app/api/search/route';
 
 const CATEGORIES: { key: string; label: string }[] = [
   { key: 'all', label: 'All' },
-  { key: 'courses', label: 'Courses' },
   { key: 'subjects', label: 'Subjects' },
   { key: 'languages', label: 'Languages' },
   { key: 'boards', label: 'Boards' },
   { key: 'classes', label: 'Classes' },
   { key: 'exams', label: 'Exams' },
-  { key: 'activities', label: 'Activities' },
   { key: 'colleges', label: 'Colleges' },
   { key: 'faqs', label: 'FAQs' },
 ];
@@ -77,7 +75,7 @@ export default function GlobalSearchClient() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search courses, boards (CBSE, Samacheer), languages (JLPT, DELF), JEE, NEET, colleges..."
+            placeholder="Search boards, languages, JEE, NEET, colleges..."
             aria-label="Website search"
             className="input-field pl-11 py-3 text-sm w-full"
           />

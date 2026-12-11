@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
   BookOpen,
-  ClipboardCheck,
   GraduationCap,
   Languages,
   Search,
@@ -38,9 +37,9 @@ const pathways = [
   },
   {
     icon: Trophy,
-    title: 'Activities & Olympiads',
-    description: 'Robotics, coding, debates, IMO, NSO & IEO.',
-    href: '/activities',
+    title: 'Olympiad preparation',
+    description: 'IMO, NSO, IEO and structured problem-solving.',
+    href: '/olympiads',
     color: 'bg-blue-100 text-blue-700',
   },
 ];
@@ -120,18 +119,17 @@ export default function HeroSection() {
 
             <div className="flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
               <Link
-                href="/courses"
+                href="/admissions"
                 className="btn rounded-xl bg-accent-500 px-7 py-3.5 font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-accent-600"
               >
-                Explore Courses
+                Explore Admissions
                 <ArrowRight className="h-5 w-5" />
               </Link>
               <Link
-                href="/diagnostic-test"
+                href="/contact"
                 className="btn rounded-xl border border-slate-300 bg-white px-6 py-3.5 font-semibold text-slate-800 shadow-sm transition hover:border-brand-400 hover:bg-teal-50/40"
               >
-                <ClipboardCheck className="h-5 w-5 text-brand-700" />
-                Diagnostic Test
+                Talk to Admissions
               </Link>
             </div>
           </div>

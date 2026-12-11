@@ -108,7 +108,7 @@ const SUBJECTS: Record<string, SubjectInfo> = {
 };
 
 function getCourseHref(subjectSlug: string): string {
-  return `/courses?subject=${encodeURIComponent(subjectSlug)}`;
+  return `/admissions?subject=${encodeURIComponent(subjectSlug)}`;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

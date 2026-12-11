@@ -119,8 +119,8 @@ export default async function CourseDetailPage({ params }: PageProps) {
               icon={BookOpen}
               title="Course Temporarily Unavailable"
               description="Course details are temporarily unavailable. Please try again later."
-              actionLabel="Browse All Courses"
-              actionHref="/courses"
+              actionLabel="Explore Admissions"
+              actionHref="/admissions"
             />
           </div>
         </main>
@@ -173,7 +173,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
-      { '@type': 'ListItem', position: 2, name: 'Courses', item: `${baseUrl}/courses` },
+      { '@type': 'ListItem', position: 2, name: 'Admissions', item: `${baseUrl}/admissions` },
       { '@type': 'ListItem', position: 3, name: course.title, item: `${baseUrl}/courses/${course.slug}` },
     ],
   };
@@ -189,8 +189,8 @@ export default async function CourseDetailPage({ params }: PageProps) {
         <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
           <div className="container-wide relative z-10">
             <div className="max-w-3xl">
-              <Link href="/courses" className="inline-flex items-center gap-1 text-slate-500 text-sm mb-6 hover:text-slate-900 font-medium transition-colors">
-                ← Course Catalogue
+              <Link href="/admissions" className="inline-flex items-center gap-1 text-slate-500 text-sm mb-6 hover:text-slate-900 font-medium transition-colors">
+                ← Admissions
               </Link>
               <div className="flex flex-wrap gap-2 mb-4">
                 {course.subject && (

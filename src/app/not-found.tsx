@@ -20,9 +20,9 @@ export default function NotFound() {
             <Home className="w-4 h-4" />
             Go Home
           </Link>
-          <Link href="/courses" className="btn-secondary w-full sm:w-auto">
+          <Link href="/admissions" className="btn-secondary w-full sm:w-auto">
             <Search className="w-4 h-4" />
-            Browse Courses
+            Explore Admissions
           </Link>
         </div>
       </div>

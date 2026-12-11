@@ -134,10 +134,10 @@ Manual test checklist for QA verification. Run these tests in a local developmen
 
 ## 7. Empty States When DB is Unavailable
 
-### TC-EMPTY-01: Courses Page With DB Error
+### TC-EMPTY-01: Course Detail Page With DB Error
 - Set `DATABASE_URL` to a bad value.
-- Navigate to `/courses`.
-- **Expected**: Page renders with empty course list or a graceful "Courses unavailable" message. Does not show a raw error or crash.
+- Navigate to `/courses/example`.
+- **Expected**: Page renders a graceful unavailable message. Does not show a raw error or crash.
 
 ### TC-EMPTY-02: Student Dashboard With DB Error
 - Same as above but navigate to `/student/dashboard` while logged in (cookie still valid).

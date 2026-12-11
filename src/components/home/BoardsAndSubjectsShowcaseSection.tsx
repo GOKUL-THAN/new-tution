@@ -142,7 +142,7 @@ export default function BoardsAndSubjectsShowcaseSection() {
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-teal-600" /> Bi-weekly parent progress updates</li>
               </ul>
             </div>
-            <Link href="/offline-classes" className="inline-flex items-center gap-1.5 text-sm font-bold text-teal-800 hover:underline">
+            <Link href="/admissions" className="inline-flex items-center gap-1.5 text-sm font-bold text-teal-800 hover:underline">
               Explore Offline Classes <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -163,7 +163,7 @@ export default function BoardsAndSubjectsShowcaseSection() {
                 <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-blue-600" /> Error Notebook &amp; weak-topic analytics</li>
               </ul>
             </div>
-            <Link href="/online-learning" className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-800 hover:underline">
+            <Link href="/admissions" className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-800 hover:underline">
               Explore Online Learning <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

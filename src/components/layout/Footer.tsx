@@ -9,20 +9,13 @@ const footerLinks = {
     { label: 'NEET Preparation',      href: '/neet' },
     { label: 'Entrance Exams',        href: '/entrance-exams' },
     { label: 'Olympiads',             href: '/olympiads' },
-    { label: 'Activities & Clubs',    href: '/activities' },
     { label: 'Language Hub',          href: '/languages' },
-    { label: 'All Courses',           href: '/courses' },
   ],
   'Learning Modes': [
-    { label: 'Batches & Schedule',    href: '/batches' },
-    { label: 'Online Learning',       href: '/online-learning' },
-    { label: 'Offline Classes',       href: '/offline-classes' },
     { label: 'Student Login',         href: '/login' },
     { label: 'Student / Parent Register', href: '/register' },
   ],
   Resources: [
-    { label: 'Practice Hub',          href: '/practice' },
-    { label: 'Diagnostic Test',       href: '/diagnostic-test' },
     { label: 'Study Planner',         href: '/study-planner' },
     { label: 'College Guide',         href: '/college-guide' },
     { label: 'Career Paths',          href: '/career-paths' },
@@ -46,18 +39,20 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-50 border-t border-slate-200/90 text-slate-700">
+    <footer className="relative overflow-hidden border-t border-brand-100 bg-gradient-to-b from-brand-950 via-brand-900 to-[#031013] text-slate-300">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(231,173,63,0.12),transparent_28rem)]" />
+      <div className="relative">
       <div className="container-wide section-padding">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
-              <h3 className="font-bold text-slate-900 mb-4 text-sm tracking-wide">{title}</h3>
+              <h3 className="font-bold text-white mb-4 text-sm tracking-wide">{title}</h3>
               <ul className="space-y-2.5">
                 {links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-slate-600 hover:text-teal-700 font-medium transition-colors"
+                      className="text-sm text-slate-300 hover:text-accent-300 font-medium transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -67,10 +62,11 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} Global Minds Academy, Perumbakkam, Chennai, Tamil Nadu, India. All rights reserved.</p>
           <p>Enquiries: +91 95974 37333 · globalminds.learn@gmail.com</p>
         </div>
+      </div>
       </div>
     </footer>
   );

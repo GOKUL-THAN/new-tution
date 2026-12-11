@@ -5,6 +5,15 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --premium-navy: #071f2a;
+    --premium-teal: #0f4c5c;
+    --premium-emerald: #087b72;
+    --premium-gold: #e7ad3f;
+    --premium-cream: #fbf8ef;
+    --premium-shadow: 0 18px 45px -24px rgba(7, 31, 42, 0.32);
+  }
+
   * {
     margin: 0;
     padding: 0;
@@ -17,7 +26,11 @@
   }
 
   body {
-    @apply font-sans text-slate-800 bg-[#FBFDFD] antialiased;
+    @apply font-sans text-slate-800 antialiased;
+    background:
+      radial-gradient(circle at 8% 4%, rgba(231, 173, 63, 0.11), transparent 24rem),
+      radial-gradient(circle at 92% 18%, rgba(15, 76, 92, 0.10), transparent 28rem),
+      linear-gradient(180deg, #fbfdfd 0%, #f7faf9 55%, #fbf8ef 100%);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -49,25 +62,35 @@
   }
 
   .btn-primary {
-    @apply btn bg-brand-600 text-white hover:bg-brand-700
-           shadow-lg shadow-brand-600/25 hover:shadow-xl hover:shadow-brand-600/30
+    @apply btn text-white
+           shadow-lg shadow-brand-900/20 hover:shadow-xl hover:shadow-brand-900/30
            focus-visible:outline-brand-600
            px-6 py-3 text-sm;
+    background: linear-gradient(135deg, #087b72 0%, #0f4c5c 55%, #071f2a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 12px 24px -10px rgba(7, 31, 42, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #0a8d82 0%, #0f4c5c 55%, #071f2a 100%);
+    transform: translateY(-1px);
   }
 
   .btn-secondary {
-    @apply btn bg-white text-brand-700 border-2 border-brand-200
-           hover:bg-brand-50 hover:border-brand-300
+    @apply btn bg-white text-brand-700 border border-brand-200
+           hover:bg-brand-50 hover:border-brand-300 shadow-sm
            focus-visible:outline-brand-600
            px-6 py-3 text-sm;
   }
 
   .btn-accent {
-    @apply btn bg-gradient-to-r from-brand-600 to-accent-600 text-white
-           hover:from-brand-700 hover:to-accent-700
-           shadow-lg shadow-accent-600/25
+    @apply btn text-slate-950
+           shadow-lg shadow-accent-700/20
            focus-visible:outline-accent-600
            px-6 py-3 text-sm;
+    background: linear-gradient(135deg, #f8ca62 0%, #e7ad3f 48%, #d98a12 100%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 13px 25px -12px rgba(179, 108, 10, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
   }
 
   .btn-ghost {
@@ -84,13 +107,17 @@
   }
 
   .card {
-    @apply bg-white rounded-2xl border border-gray-100
-           shadow-sm hover:shadow-md
+    @apply bg-white/95 rounded-2xl border border-slate-200/80
            transition-all duration-300 ease-out;
+    box-shadow: var(--premium-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .card-hover {
-    @apply card hover:border-brand-200 hover:-translate-y-1 hover:shadow-lg;
+    @apply card hover:border-brand-300 hover:-translate-y-1;
+  }
+
+  .card-hover:hover {
+    box-shadow: 0 24px 55px -25px rgba(7, 31, 42, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
   .glass {
@@ -100,7 +127,7 @@
 
   /* Global Minds Academy — new brand teal-to-gold gradient text */
   .gradient-text {
-    background: linear-gradient(135deg, #0E3B43 0%, #D98A12 100%);
+    background: linear-gradient(135deg, #087b72 0%, #0f4c5c 45%, #d98a12 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -124,7 +151,9 @@
 
   /* Global Minds Academy — badge-primary: new logo teal */
   .badge-primary {
-    @apply badge bg-brand-50 text-brand-700 border border-brand-200 font-semibold;
+    @apply badge text-brand-800 border border-brand-200 font-semibold;
+    background: linear-gradient(135deg, #f0f9fa, #fffdf5);
+    box-shadow: 0 5px 12px -8px rgba(15, 76, 92, 0.45);
   }
 
   .badge-success {
@@ -142,6 +171,45 @@
   .section-subtitle {
     @apply text-lg sm:text-xl text-slate-600 max-w-2xl font-normal leading-relaxed;
   }
+}
+
+/* Shared premium surfaces across public pages and portals. */
+main [class*="rounded-"][class*="border"][class*="bg-white"] {
+  box-shadow: 0 16px 40px -28px rgba(7, 31, 42, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+main [class*="rounded-"][class*="border"][class*="bg-white"][class*="hover\\:"],
+main [class*="rounded-"][class*="border"][class*="bg-white"][class*="transition"] {
+  transition-property: transform, box-shadow, border-color, background-color;
+  transition-duration: 220ms;
+}
+
+main [class*="rounded-"][class*="border"][class*="bg-white"][class*="hover\\:"]:hover {
+  box-shadow: 0 24px 48px -27px rgba(7, 31, 42, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Lucide icons receive consistent dimensional depth across every page. */
+svg.lucide {
+  filter: drop-shadow(0 2px 1.5px rgba(7, 31, 42, 0.16));
+  transform: translateZ(0);
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+a:hover > svg.lucide,
+button:hover > svg.lucide,
+.group:hover > svg.lucide {
+  filter: drop-shadow(0 3px 2px rgba(7, 31, 42, 0.22));
+  transform: translateY(-1px) scale(1.04);
+}
+
+/* Premium focus and selection treatment. */
+::selection {
+  background: rgba(231, 173, 63, 0.28);
+  color: #071f2a;
+}
+
+:focus-visible {
+  outline-color: #087b72;
 }
 
 @layer utilities {

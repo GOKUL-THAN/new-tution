@@ -90,7 +90,7 @@ interface SidebarProps {
 export default function Sidebar({ navItems, portalName }: SidebarProps) {
   const pathname = usePathname();
   return (
-    <aside className="hidden lg:flex flex-col w-64 bg-white border-r border-gray-200 min-h-[calc(100vh-64px)] sticky top-16">
+    <aside className="hidden lg:flex flex-col w-64 bg-white/95 backdrop-blur-xl border-r border-brand-100 shadow-xl shadow-brand-950/5 min-h-[calc(100vh-64px)] sticky top-16">
       {/* Portal label */}
       <div className="px-4 pt-4 pb-2">
         <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3">{portalName}</p>
@@ -108,10 +108,10 @@ export default function Sidebar({ navItems, portalName }: SidebarProps) {
               href={item.href}
               aria-current={isActive ? 'page' : undefined}
               className={clsx(
-                'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors',
+                'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all',
                 isActive
-                  ? 'bg-brand-50 text-brand-700 font-semibold'
-                  : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900',
+                  ? 'bg-gradient-to-r from-brand-100 to-accent-50 text-brand-800 font-semibold shadow-sm shadow-brand-900/10'
+                  : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700 hover:translate-x-0.5',
               )}
             >
               <Icon

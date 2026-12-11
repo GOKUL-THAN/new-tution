@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import type { BoardInfo } from '@/data/education/types';
-import { ArrowRight, Filter } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Filter, GraduationCap } from 'lucide-react';
 
 interface BoardMeta {
   slug: string;
@@ -26,6 +26,32 @@ const BOARD_META: Record<string, BoardMeta> = {
     slug: 'igcse',
     modes: ['Online', 'Hybrid'],
     availability: 'Bespoke Online / Hybrid (Subject Series on Confirmation)',
+  },
+};
+
+const BOARD_PROFILES: Record<string, {
+  eyebrow: string;
+  summary: string;
+  strengths: string[];
+  accent: string;
+}> = {
+  cbse: {
+    eyebrow: 'NCERT-led national pathway',
+    summary: 'A clear, structured route for concept mastery, board preparation, and strong JEE/NEET alignment.',
+    strengths: ['NCERT concept clarity', 'Board exam practice', 'JEE/NEET foundation'],
+    accent: 'from-blue-600 to-indigo-600',
+  },
+  ib: {
+    eyebrow: 'Inquiry-led international pathway',
+    summary: 'A personalised programme for MYP and DP learners, with support for projects, core requirements, and global university preparation.',
+    strengths: ['Inquiry-based learning', 'IA, EE & TOK support', 'Global pathways'],
+    accent: 'from-violet-600 to-purple-600',
+  },
+  igcse: {
+    eyebrow: 'Cambridge subject pathway',
+    summary: 'Flexible subject choices, rigorous concept development, and focused Cambridge past-paper technique from Lower Secondary to A Level.',
+    strengths: ['Cambridge exam technique', 'Subject flexibility', 'International progression'],
+    accent: 'from-sky-600 to-blue-700',
   },
 };
 
@@ -95,36 +121,57 @@ export default function BoardsExplorerClient({ boards }: { boards: BoardInfo[] }
           No board matches this filter combination. Reset filters above or enquire for custom 1:1 support.
         </div>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-6 lg:grid-cols-3">
           {filtered.map((board) => {
             const meta = BOARD_META[board.slug];
+            const profile = BOARD_PROFILES[board.slug] ?? BOARD_PROFILES.cbse;
             const classLink =
               selectedClass !== 'ALL' && board.classes.includes(Number(selectedClass))
                 ? `/boards/${board.slug}/class-${selectedClass}`
                 : `/boards/${board.slug}`;
             return (
-              <article key={board.slug} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between">
-                <div>
-                  <p className="mb-1 text-xs font-bold uppercase tracking-wider text-brand-700">{board.curriculum}</p>
-                  <h2 className="mb-2 text-xl font-bold text-slate-900">{board.menuName}</h2>
-                  <p className="mb-4 text-sm leading-relaxed text-slate-600">{board.description}</p>
+              <article key={board.slug} className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                <div className={`bg-gradient-to-br ${profile.accent} p-6 text-white`}>
+                  <div className="mb-5 flex items-center justify-between">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+                      <GraduationCap className="h-5 w-5" />
+                    </span>
+                    <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+                      Classes 6-12
+                    </span>
+                  </div>
+                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-white/75">{profile.eyebrow}</p>
+                  <h2 className="text-2xl font-display font-bold">{board.menuName}</h2>
+                  <p className="mt-3 text-sm leading-relaxed text-white/85">{profile.summary}</p>
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="mb-5 text-sm leading-relaxed text-slate-600">{board.description}</p>
+                  <div className="mb-5 space-y-2">
+                    {profile.strengths.map((strength) => (
+                      <p key={strength} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                        {strength}
+                      </p>
+                    ))}
+                  </div>
                   {meta && (
-                    <p className="mb-3 rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 border border-slate-100">
+                    <p className="mb-4 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5 text-xs font-medium text-slate-700">
                       {meta.availability}
                     </p>
                   )}
-                  <p className="mb-5 text-xs font-medium text-slate-500">
-                    Classes {board.classes[0]}–{board.classes[board.classes.length - 1]}
+                  <p className="mb-5 flex items-center gap-2 text-xs font-medium text-slate-500">
+                    <BookOpen className="h-4 w-4 text-brand-600" />
+                    Available for Classes {board.classes[0]}–{board.classes[board.classes.length - 1]}
                   </p>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                  <Link
-                    href={classLink}
-                    className="inline-flex items-center gap-2 font-semibold text-sm text-brand-700 hover:text-brand-900"
-                  >
-                    {selectedClass !== 'ALL' ? `Open Class ${selectedClass}` : 'View Board Details'}{' '}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  <div className="mt-auto border-t border-slate-100 pt-4">
+                    <Link
+                      href={classLink}
+                      className="inline-flex items-center gap-2 font-semibold text-sm text-brand-700 hover:text-brand-900"
+                    >
+                      {selectedClass !== 'ALL' ? `Open Class ${selectedClass} Details` : 'Explore Board & Classes'}{' '}
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </div>
                 </div>
               </article>
             );

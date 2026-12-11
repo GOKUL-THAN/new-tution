@@ -26,9 +26,9 @@ const ALL_EDUCATION_BOARDS: BoardInfo[] = [
     fullName: 'Central Board of Secondary Education',
     curriculum: 'National curriculum',
     description:
-      'A national school curriculum followed by CBSE-affiliated schools. The middle and secondary years develop core subject knowledge, followed by subject choices in senior secondary.',
+      'CBSE builds a strong national curriculum foundation through NCERT concepts, structured subject practice, and clear board-exam preparation from Classes 6 to 12.',
     classNote:
-      'Class 10 is the secondary board-exam year. Classes 11-12 offer school-specific subject combinations and streams.',
+      'Classes 6-8 strengthen fundamentals, Classes 9-10 prepare students for the CBSE Board examination, and Classes 11-12 develop stream-specific depth for boards and entrance exams.',
     officialWebsite: 'https://www.cbse.gov.in/',
     classes: [6, 7, 8, 9, 10, 11, 12],
     stages: {
@@ -162,9 +162,9 @@ const ALL_EDUCATION_BOARDS: BoardInfo[] = [
     fullName: 'International Baccalaureate',
     curriculum: 'International Baccalaureate',
     description:
-      'The IB offers the Middle Years Programme (MYP) and Diploma Programme (DP). School grade-to-programme mapping can vary by location.',
+      'IB learning develops inquiry, reflection, and real-world application through the Middle Years Programme and Diploma Programme, with personalised support for assessments and the IB core.',
     classNote:
-      'The class links here are a familiar grade-level guide. Confirm the learner’s MYP or DP year with their school.',
+      'Classes 6-8 align with MYP Years 1-3, Classes 9-10 with MYP Years 4-5, and Classes 11-12 with the Diploma Programme. Confirm the exact programme year with the school.',
     officialWebsite: 'https://www.ibo.org/',
     classes: [6, 7, 8, 9, 10, 11, 12],
     stages: {
@@ -192,9 +192,9 @@ const ALL_EDUCATION_BOARDS: BoardInfo[] = [
     fullName: 'Cambridge International curriculum',
     curriculum: 'Cambridge curriculum',
     description:
-      'Cambridge schools may offer Lower Secondary, IGCSE, and International AS & A Level programmes. Subject availability and year mapping vary between schools.',
+      'Cambridge programmes develop conceptual understanding and independent learning through Lower Secondary, IGCSE, and International AS & A Level pathways with subject-specific exam technique.',
     classNote:
-      'The grade links are a guide to common school progression; confirm the Cambridge stage and examination session with the school.',
+      'Classes 6-8 commonly follow Cambridge Lower Secondary, Classes 9-10 prepare for IGCSE, and Classes 11-12 focus on AS & A Level. Confirm subject choices and exam sessions with the school.',
     officialWebsite: 'https://www.cambridgeinternational.org/',
     classes: [6, 7, 8, 9, 10, 11, 12],
     stages: {

@@ -160,7 +160,7 @@ export default async function JEEMainPage() {
               </div>
               <div className="flex gap-3 mt-8">
                 <Link href="/register" className="btn-primary">Enrol Now</Link>
-                <Link href="/courses" className="btn-secondary">View Courses</Link>
+                <Link href="/admissions" className="btn-secondary">Explore Admissions</Link>
               </div>
             </div>
           </div>

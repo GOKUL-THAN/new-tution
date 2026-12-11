@@ -182,8 +182,8 @@ export default function LearningPathSection() {
           </div>
 
           <div className="mt-8 pt-6 border-t border-gray-100 text-center">
-            <Link href="/diagnostic-test" className="btn-primary inline-flex items-center gap-2">
-              Take Free Diagnostic Test
+            <Link href="/admissions" className="btn-primary inline-flex items-center gap-2">
+              Explore Admissions
               <ArrowRight className="w-4 h-4" />
             </Link>
             <p className="text-xs text-slate-600 font-medium mt-3">Takes 15 minutes · No account needed to start</p>

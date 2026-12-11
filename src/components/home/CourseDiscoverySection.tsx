@@ -58,10 +58,6 @@ export default function CourseDiscoverySection() {
               Choose a subject area or exam goal to find the right resources.
             </p>
           </div>
-          <Link href="/courses" className="btn-secondary shrink-0 self-start sm:self-auto">
-            Browse all courses
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
