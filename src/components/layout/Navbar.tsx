@@ -5,8 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   Menu, X, ChevronDown, BookOpen, FlaskConical, Award,
-  GraduationCap, Trophy, Users, Globe, Target, Search,
-  FileText as FileIcon, Atom, Zap, ClipboardCheck, Calendar,
+  GraduationCap, Users, Globe, Target, Search,
+  FileText as FileIcon, Atom, Calendar,
 } from 'lucide-react';
 
 const navigation = [
@@ -18,23 +18,6 @@ const navigation = [
       { label: 'CBSE Board', href: '/boards/cbse', icon: FileIcon, desc: 'National curriculum' },
       { label: 'IB Board', href: '/boards/ib', icon: FileIcon, desc: 'International Baccalaureate' },
       { label: 'IGCSE Board', href: '/boards/igcse', icon: FileIcon, desc: 'Cambridge curriculum' },
-    ],
-  },
-  {
-    label: 'Courses',
-    children: [
-      { label: 'All Academy Courses', href: '/courses', icon: BookOpen, desc: 'Browse published courses & syllabus' },
-      { label: 'Batches & Timings', href: '/batches', icon: Calendar, desc: 'Schedules, fees & intake dates' },
-      { label: 'Online Learning', href: '/online-learning', icon: Globe, desc: 'Live & recorded interactive LMS' },
-      { label: 'Offline Classes', href: '/offline-classes', icon: Users, desc: 'Perumbakkam classroom batches' },
-    ],
-  },
-  {
-    label: 'Curricular Activities',
-    badge: 'New',
-    children: [
-      { label: 'Activities & Clubs', href: '/activities', icon: Target, desc: 'Exhibitions, robotics, coding & debates' },
-      { label: 'Olympiads', href: '/olympiads', icon: Trophy, desc: 'IMO, NSO, IEO & HBCSE competitions' },
     ],
   },
   {
@@ -57,8 +40,6 @@ const navigation = [
       { label: 'NEET UG', href: '/neet', icon: Award, desc: 'MBBS / Medical entrance' },
       { label: 'NEET PG', href: '/neet-pg', icon: Award, desc: 'MD / MS postgraduate medical' },
       { label: 'CUET UG', href: '/entrance-exams/cuet-ug', icon: BookOpen, desc: 'Central university admissions' },
-      { label: 'Practice Hub', href: '/practice', icon: Zap, desc: 'Drills, speed tests & mock exams' },
-      { label: 'Diagnostic Test', href: '/diagnostic-test', icon: ClipboardCheck, desc: 'Find your learning level' },
       { label: 'All Entrance Exams', href: '/entrance-exams', icon: GraduationCap, desc: '25+ competitive exams' },
     ],
   },
