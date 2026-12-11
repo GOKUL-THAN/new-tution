@@ -100,7 +100,7 @@ export default function BoardsExplorerClient({ boards }: { boards: BoardInfo[] }
             const meta = BOARD_META[board.slug];
             const classLink =
               selectedClass !== 'ALL' && board.classes.includes(Number(selectedClass))
-                ? `/boards/${board.slug}/class-${selectedClass}`
+                ? `/boards/${board.slug}?class=${selectedClass}#classes`
                 : `/boards/${board.slug}`;
             return (
               <article key={board.slug} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between">

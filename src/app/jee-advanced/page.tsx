@@ -5,7 +5,7 @@ import Footer from '@/components/layout/Footer';
 import { CheckCircle2, ArrowRight, BookOpen, Zap, Target } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'JEE Advanced Preparation — Global Minds Academy',
+  title: 'JEE Advanced Preparation',
   description: 'Expert JEE Advanced preparation for IIT admissions. Conceptual depth, problem-solving workshops, and full-length JEE Advanced pattern mock tests.',
 };
 

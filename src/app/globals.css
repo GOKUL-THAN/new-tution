@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -142,6 +140,105 @@
   .section-subtitle {
     @apply text-lg sm:text-xl text-slate-600 max-w-2xl font-normal leading-relaxed;
   }
+}
+
+#site-visual-theme[data-topic='learning'] {
+  --heading-art: url('/images/hero/courses-lms.jpg');
+}
+
+#site-visual-theme[data-topic='school'] {
+  --heading-art: url('/images/hero/school-boards.jpg');
+}
+
+#site-visual-theme[data-topic='exams'] {
+  --heading-art: url('/images/hero/competitive-exams.jpg');
+}
+
+#site-visual-theme[data-topic='languages'] {
+  --heading-art: url('/images/hero/languages-hub.jpg');
+}
+
+#site-visual-theme[data-topic='courses'] {
+  --heading-art: url('/images/hero/courses-lms.jpg');
+}
+
+#site-visual-theme[data-topic='pathways'] {
+  --heading-art: url('/images/hero/activities-stem.jpg');
+}
+
+#site-visual-theme[data-topic='support'] {
+  --heading-art: url('/images/hero/admissions-guidance.jpg');
+}
+
+#site-visual-theme[data-topic='resources'] {
+  --heading-art: url('/images/hero/admissions-guidance.jpg');
+}
+
+#site-visual-theme[data-topic='portal'] {
+  --heading-art: url('/images/hero/courses-lms.jpg');
+}
+
+#site-visual-theme[data-topic='documents'] {
+  --heading-art: url('/images/hero/school-boards.jpg');
+}
+
+#site-visual-theme :is(h1, section h2) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Content-matched 3D editorial headline visual card on single-column hero sections across desktop */
+@media (min-width: 1024px) {
+  #site-visual-theme main > section:first-of-type:not(:has(.lg\:grid-cols-2)):not(:has(.lg\:grid-cols-\[1\.05fr_0\.95fr\])) {
+    position: relative;
+  }
+
+  #site-visual-theme main > section:first-of-type:not(:has(.lg\:grid-cols-2)):not(:has(.lg\:grid-cols-\[1\.05fr_0\.95fr\]))::after {
+    content: '';
+    position: absolute;
+    right: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
+    top: 56%;
+    transform: translateY(-50%);
+    width: min(24rem, 29vw);
+    height: 15.5rem;
+    border-radius: 1.75rem;
+    background-image: var(--heading-art);
+    background-size: cover;
+    background-position: center;
+    border: 4px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 25px 50px -14px rgba(15, 76, 92, 0.25), 0 0 0 1px rgba(148, 163, 184, 0.22);
+    pointer-events: none;
+    z-index: 5;
+  }
+}
+
+/* Global 3D colourful icon badge elevation across the entire site */
+#site-visual-theme :is(
+  [class*="w-9"][class*="h-9"][class*="rounded-"],
+  [class*="w-10"][class*="h-10"][class*="rounded-"],
+  [class*="w-11"][class*="h-11"][class*="rounded-"],
+  [class*="w-12"][class*="h-12"][class*="rounded-"],
+  [class*="w-14"][class*="h-14"][class*="rounded-"],
+  [class*="w-16"][class*="h-16"][class*="rounded-"],
+  .icon-3d
+) {
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 6px rgba(15, 23, 42, 0.16),
+    0 10px 20px -6px rgba(15, 76, 92, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#site-visual-theme .group:hover :is(
+  [class*="w-9"][class*="h-9"][class*="rounded-"],
+  [class*="w-10"][class*="h-10"][class*="rounded-"],
+  [class*="w-11"][class*="h-11"][class*="rounded-"],
+  [class*="w-12"][class*="h-12"][class*="rounded-"],
+  [class*="w-14"][class*="h-14"][class*="rounded-"],
+  [class*="w-16"][class*="h-16"][class*="rounded-"],
+  .icon-3d
+) {
+  transform: translateY(-2px) scale(1.04);
 }
 
 @layer utilities {

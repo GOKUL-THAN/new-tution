@@ -4,7 +4,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy — Global Minds Academy',
+  title: 'Cookie Policy',
   description: 'How Global Minds Academy uses cookies and similar technologies.',
   robots: { index: true, follow: true },
 };

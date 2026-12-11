@@ -7,7 +7,7 @@ import prisma from '@/lib/db';
 import { GraduationCap, Star, BookOpen, Award } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Our Faculty — Expert Teachers | Global Minds Academy',
+  title: 'Our Faculty — Expert Teachers',
   description:
     'Meet the expert faculty at Global Minds Academy, Perumbakkam Chennai — experienced teachers for JEE and NEET preparation.',
 };

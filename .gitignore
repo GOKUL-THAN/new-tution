@@ -40,3 +40,9 @@ logs/
 
 .vercel
 .env*
+
+# Orkestra AI — estado local (nunca versionar)
+.sta/
+
+.vercel
+.env*

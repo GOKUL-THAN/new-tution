@@ -30,6 +30,7 @@ export interface BoardInfo {
   classNote: string;
   officialWebsite: string;
   classes: number[];
+  classDescriptions?: Partial<Record<number, string>>;
   stages: Record<CurriculumLevel, CurriculumStage>;
 }
 

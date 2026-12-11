@@ -1,13 +1,15 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { getLanguageRegion } from '@/data/language-regions';
+import Icon3D, { type Icon3DTone } from '@/components/ui/Icon3D';
 import {
   ArrowRight, Search, GraduationCap, BookOpen, Stethoscope,
-  Globe, FlaskConical, CheckCircle2, Phone, Users, Star, Trophy,
-  Clock, Atom, Languages, Target, Zap, Shield, ChevronRight,
+  Globe, CheckCircle2, Phone, Users, Trophy,
+  Clock, Atom, Languages, Target, Zap, ChevronRight,
 } from 'lucide-react';
 
 // ── Stats strip ────────────────────────────────────────────────────────────
@@ -21,9 +23,24 @@ const stats = [
 ];
 
 // ── Main programmes ────────────────────────────────────────────────────────
-const programmes = [
+const programmes: {
+  icon: typeof BookOpen;
+  tone: Icon3DTone;
+  image: string;
+  badge: string;
+  title: string;
+  desc: string;
+  color: string;
+  gradient: string;
+  href: string;
+  links: string[];
+  linkHrefs: string[];
+  fee: string;
+}[] = [
   {
     icon: BookOpen,
+    tone: 'teal',
+    image: '/images/hero/school-boards.jpg',
     badge: 'Classes 6–12',
     title: 'School Tuition',
     desc: 'Expert tuition for CBSE, IB, and IGCSE. Small batches and board-exam focus.',
@@ -36,6 +53,8 @@ const programmes = [
   },
   {
     icon: Atom,
+    tone: 'blue',
+    image: '/images/hero/competitive-exams.jpg',
     badge: 'Engineering Entrance',
     title: 'JEE Main & Advanced',
     desc: 'Chapter-wise DPPs, weekly tests, full-length mocks with rank prediction. Classes 11–12 and Dropper batches.',
@@ -48,6 +67,8 @@ const programmes = [
   },
   {
     icon: Stethoscope,
+    tone: 'emerald',
+    image: '/images/hero/competitive-exams.jpg',
     badge: 'Medical Entrance',
     title: 'NEET UG',
     desc: 'NCERT-first strategy, Biology diagram bank, PYQ analysis. Classes 11–12 and Dropper batches at Perumbakkam.',
@@ -60,6 +81,8 @@ const programmes = [
   },
   {
     icon: Languages,
+    tone: 'amber',
+    image: '/images/hero/languages-hub.jpg',
     badge: 'Language Subjects',
     title: 'Languages',
     desc: 'Study Japanese (Japan), French (France, Belgium, Switzerland, Canada & more), and German (Germany, Austria & Switzerland), with certification pathways.',
@@ -74,9 +97,9 @@ const programmes = [
 
 // ── Exam quick cards ────────────────────────────────────────────────────────
 const examCards = [
-  { name: 'JEE Main', auth: 'NTA', desc: 'Gateway to NITs, IIITs. 300 marks, 90Q (75 to attempt). PCM.', href: '/jee-main', color: 'border-blue-200 bg-blue-50' },
+  { name: 'JEE Main', auth: 'NTA', desc: 'Gateway to NITs, IIITs. 300 marks, 75 compulsory Q (PCM).', href: '/jee-main', color: 'border-blue-200 bg-blue-50' },
   { name: 'JEE Advanced', auth: 'IIT (rotational)', desc: 'IIT entrance. Paper 1 & 2. Only top 2.5L JEE Main qualifiers eligible.', href: '/jee-advanced', color: 'border-violet-200 bg-violet-50' },
-  { name: 'NEET UG', auth: 'NTA', desc: 'MBBS/BDS/AYUSH. 720 marks, 180Q (attempt). Biology 90, Physics 45, Chemistry 45.', href: '/neet', color: 'border-emerald-200 bg-emerald-50' },
+  { name: 'NEET UG', auth: 'NTA', desc: 'MBBS/BDS/AYUSH. 720 marks, 180 compulsory Q (Biology 90, Physics 45, Chemistry 45).', href: '/neet', color: 'border-emerald-200 bg-emerald-50' },
   { name: 'BITSAT', auth: 'BITS Pilani', desc: 'BITS campuses. 390 marks, 130 questions. PCM + English + Logical Reasoning.', href: '/entrance-exams/bitsat', color: 'border-orange-200 bg-orange-50' },
   { name: 'CUET UG', auth: 'NTA', desc: 'Central university admissions. Domain subjects + General Test. Computer-based.', href: '/entrance-exams/cuet-ug', color: 'border-sky-200 bg-sky-50' },
   { name: '25+ More Exams', auth: 'Various', desc: 'CLAT, NDA, GATE, SSC, UPSC, IELTS, TOEFL, SAT, IBPS, UGC NET and more.', href: '/entrance-exams', color: 'border-slate-200 bg-slate-50' },
@@ -166,22 +189,42 @@ export default function HomePageClient() {
                 <Link href="/contact" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10 transition">
                   Free Counselling
                 </Link>
-                <a href="tel:+919150001234" className="inline-flex items-center gap-2 border border-white/20 text-white/80 px-5 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10 transition">
-                  <Phone className="w-4 h-4" /> +91 91500 01234
+                <a href="tel:+919597437333" className="inline-flex items-center gap-2 border border-white/25 text-white px-5 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10 transition">
+                  <Phone className="w-4 h-4" /> +91 95974 37333
                 </a>
               </div>
             </div>
 
-            {/* Right — 4 programme mini-cards */}
-            <div className="grid grid-cols-2 gap-4">
+            {/* Right — 4 programme mini-cards with content-matched headline art & 3D icons */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {programmes.map((p) => (
-                <Link key={p.title} href={p.href} className="group rounded-2xl bg-white/10 border border-white/15 p-5 hover:bg-white/20 hover:border-white/30 transition backdrop-blur-sm">
-                  <div className={`w-10 h-10 rounded-xl ${p.color} flex items-center justify-center mb-3 shadow-lg`}>
-                    <p.icon className="w-5 h-5 text-white" />
+                <Link
+                  key={p.title}
+                  href={p.href}
+                  className="group overflow-hidden rounded-2xl bg-white/10 border border-white/20 hover:bg-white/20 hover:border-white/35 transition backdrop-blur-md shadow-lg"
+                >
+                  <div className="relative h-24 w-full overflow-hidden">
+                    <Image
+                      src={p.image}
+                      alt={p.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 280px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E3B43]/85 via-[#0E3B43]/25 to-transparent" />
+                    <div className="absolute bottom-2.5 left-3.5 flex items-center gap-2">
+                      <Icon3D icon={p.icon} tone={p.tone} size="sm" />
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-amber-200 drop-shadow">
+                        {p.badge}
+                      </span>
+                    </div>
                   </div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-teal-300 mb-1">{p.badge}</p>
-                  <h3 className="font-display font-bold text-white text-base mb-1 group-hover:text-amber-200 transition">{p.title}</h3>
-                  <p className="text-xs text-white/60 font-semibold">{p.fee}</p>
+                  <div className="p-4">
+                    <h3 className="font-display font-bold text-white text-base mb-1 group-hover:text-amber-200 transition">
+                      {p.title}
+                    </h3>
+                    <p className="text-xs text-teal-100 font-semibold">{p.fee}</p>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -216,18 +259,16 @@ export default function HomePageClient() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
-            {programmes.map((p, i) => (
-              <div key={p.title} className="bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-lg transition group">
-                {/* Coloured header */}
-                <div className={`bg-gradient-to-r ${p.gradient} px-7 py-6 flex items-start justify-between`}>
+            {programmes.map((p) => (
+              <div key={p.title} className="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl transition group">
+                {/* Coloured header with content-matched visual */}
+                <div className={`bg-gradient-to-r ${p.gradient} px-7 py-6 flex items-start justify-between gap-4`}>
                   <div>
                     <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold mb-3">{p.badge}</span>
                     <h3 className="font-display font-black text-white text-2xl mb-1">{p.title}</h3>
-                    <p className="text-white/70 text-xs font-bold">{p.fee}</p>
+                    <p className="text-white/95 text-xs font-bold">{p.fee}</p>
                   </div>
-                  <div className={`w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center`}>
-                    <p.icon className="w-7 h-7 text-white" />
-                  </div>
+                  <Icon3D icon={p.icon} tone={p.tone} size="lg" />
                 </div>
                 {p.title === 'Languages' && (
                   <p className="px-7 pt-4 text-xs leading-relaxed text-slate-500">
@@ -335,17 +376,15 @@ export default function HomePageClient() {
               <p className="text-slate-500 mb-8 leading-relaxed">Every GMA student follows this structured cycle — repeated for each chapter throughout the year. It is what separates coaching that works from coaching that just covers content.</p>
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
-                  { icon: GraduationCap, label: 'Expert Teachers', val: '8–12 yrs avg exp' },
-                  { icon: Users, label: 'Small Batches', val: 'Max 15 students' },
-                  { icon: Clock, label: 'Flexible Timing', val: 'Morning, Evening, Weekend' },
-                  { icon: Globe, label: 'Learning Support', val: 'Student-focused' },
+                  { icon: GraduationCap, tone: 'teal' as Icon3DTone, label: 'Expert Teachers', val: '8–12 yrs avg exp' },
+                  { icon: Users, tone: 'blue' as Icon3DTone, label: 'Small Batches', val: 'Max 15 students' },
+                  { icon: Clock, tone: 'amber' as Icon3DTone, label: 'Flexible Timing', val: 'Morning, Evening, Weekend' },
+                  { icon: Globe, tone: 'emerald' as Icon3DTone, label: 'Learning Support', val: 'Student-focused' },
                 ].map((item) => (
-                  <div key={item.label} className="flex items-center gap-3 bg-gray-50 rounded-xl p-4 border border-gray-100">
-                    <div className="w-9 h-9 rounded-lg bg-brand-100 flex items-center justify-center shrink-0">
-                      <item.icon className="w-4 h-4 text-brand-600" />
-                    </div>
+                  <div key={item.label} className="group flex items-center gap-3 bg-gray-50 rounded-xl p-4 border border-gray-100">
+                    <Icon3D icon={item.icon} tone={item.tone} size="sm" />
                     <div>
-                      <p className="text-xs text-slate-500">{item.label}</p>
+                      <p className="text-xs text-slate-600">{item.label}</p>
                       <p className="font-bold text-slate-900 text-sm">{item.val}</p>
                     </div>
                   </div>
@@ -372,8 +411,8 @@ export default function HomePageClient() {
                     <h3 className="font-display font-bold text-slate-900 mb-1">{p.title}</h3>
                     <p className="text-sm text-slate-500 leading-relaxed">{p.desc}</p>
                   </div>
-                  <div className="ml-auto shrink-0 opacity-20">
-                    <p.icon className="w-6 h-6 text-brand-600" />
+                  <div className="ml-auto shrink-0">
+                    <Icon3D icon={p.icon} tone="teal" size="sm" />
                   </div>
                 </div>
               ))}
@@ -391,8 +430,8 @@ export default function HomePageClient() {
               <p className="text-teal-100/80 text-sm">Call us or fill the enquiry form — we respond within 2 hours on working days.</p>
             </div>
             <div className="flex flex-wrap gap-3 justify-center">
-              <a href="tel:+919150001234" className="inline-flex items-center gap-2 bg-white text-brand-800 px-6 py-3 rounded-xl font-bold text-sm hover:bg-amber-50 transition shadow-lg">
-                <Phone className="w-4 h-4" /> +91 91500 01234
+              <a href="tel:+919597437333" className="inline-flex items-center gap-2 bg-white text-brand-800 px-6 py-3 rounded-xl font-bold text-sm hover:bg-amber-50 transition shadow-lg">
+                <Phone className="w-4 h-4" /> +91 95974 37333
               </a>
               <Link href="/contact" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-white/10 transition">
                 Send Enquiry <ArrowRight className="w-4 h-4" />

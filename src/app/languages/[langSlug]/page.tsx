@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const profile = getLanguageProfile(langSlug);
   if (!profile) return { title: 'Language Not Found' };
   return {
-    title: `${profile.name} Language Programme | Global Minds Academy`,
+    title: `${profile.name} Language Programme`,
     description: profile.tagline,
   };
 }

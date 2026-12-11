@@ -116,7 +116,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const subject = SUBJECTS[subjectSlug];
   if (!subject) return { title: 'Subject Not Found' };
   return {
-    title: `${subject.name} Tuition — Classes 6-12 | Global Minds Academy`,
+    title: `${subject.name} Tuition — Classes 6-12`,
     description: `${subject.desc} Explore related courses at Global Minds Academy, Perumbakkam Chennai.`,
   };
 }

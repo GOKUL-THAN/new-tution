@@ -5,7 +5,7 @@ import Footer from '@/components/layout/Footer';
 import { Key, ExternalLink, AlertCircle, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Answer Keys & Solutions — JEE Main, NEET, CUET | Global Minds Academy',
+  title: 'Answer Keys & Solutions — JEE Main, NEET, CUET',
   description:
     'Find official answer-key guidance for JEE Main, JEE Advanced, NEET UG, CUET UG, and BITSAT.',
 };

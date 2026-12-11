@@ -7,7 +7,7 @@ import Sidebar from '@/components/dashboard/Sidebar';
 import MobileLogoutButton from '@/components/dashboard/MobileLogoutButton';
 
 export const metadata: Metadata = {
-  title: 'Parent Portal — Global Minds Academy',
+  title: 'Parent Portal',
   robots: { index: false, follow: false },
 };
 

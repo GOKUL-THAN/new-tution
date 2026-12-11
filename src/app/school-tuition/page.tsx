@@ -83,7 +83,7 @@ export default function SchoolTuitionPage() {
               {CLASS_NUMBERS.map((classNumber) => (
                 <Link
                   key={classNumber}
-                  href={`/classes/class-${classNumber}`}
+                  href={`/classes?class=${classNumber}#class-details-${classNumber}`}
                   className="rounded-xl border border-slate-200 bg-white p-5 text-center shadow-sm transition hover:border-brand-500 hover:text-brand-700"
                 >
                   <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Class</span>

@@ -9,7 +9,7 @@ import { Sparkles, Trophy } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Curricular & Extracurricular Activities | Global Minds Academy',
+  title: 'Curricular & Extracurricular Activities',
   description:
     'Science exhibitions, mathematics and science competitions, debate, quiz, coding, robotics, workshops, and student clubs at Global Minds Academy.',
 };

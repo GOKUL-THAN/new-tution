@@ -7,7 +7,7 @@ import { EDUCATION_BOARDS } from '@/data/education';
 import { BookOpen, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Education Boards and Classes 6–12 | Global Minds Academy',
+  title: 'Education Boards and Classes 6–12',
   description:
     'Browse CBSE, IB, and Cambridge IGCSE curriculum details and class pathways at Global Minds Academy.',
 };
