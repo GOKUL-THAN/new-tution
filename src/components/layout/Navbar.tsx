@@ -54,8 +54,6 @@ const navigation = [
       { label: 'Study Planner', href: '/study-planner', icon: Calendar, desc: 'Organise daily & weekly goals' },
       { label: 'College Guide', href: '/college-guide', icon: GraduationCap, desc: 'Compare IITs, NITs, AIIMS & TN colleges' },
       { label: 'Career Paths', href: '/career-paths', icon: Target, desc: 'Career assessment & guidance' },
-      { label: 'NEET PG', href: '/neet-pg', icon: Award, desc: 'MD / MS postgraduate medical' },
-      { label: 'CUET UG', href: '/entrance-exams/cuet-ug', icon: BookOpen, desc: 'Central university admissions' },
     ],
   },
 ];
