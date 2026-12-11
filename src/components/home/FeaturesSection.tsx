@@ -189,7 +189,7 @@ export default function FeaturesSection() {
               <span className="inline-block bg-accent-100 text-accent-800 text-xs font-bold px-3 py-1 rounded-full mb-3 border border-accent-200/60">
                 📊 ANALYTICS
               </span>
-              <h3 className="font-display font-bold text-[#0E3B43] text-xl mb-2">
+              <h3 className="font-display font-bold text-brand-800 text-xl mb-2">
                 Smart Performance Dashboard
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed mb-4">

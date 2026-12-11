@@ -8,38 +8,49 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Global Minds Academy — New Premium Brand Palette
+        // Global Minds Academy — colors sampled from the official logo
         brand: {
-          50:  '#f0f9fa',
-          100: '#d8f1f5',
-          200: '#b4e3ec',
-          300: '#82cfdc',
-          400: '#48b2c4',
-          500: '#168b9e',
-          600: '#0F4C5C',  // New majestic teal
-          700: '#0E3B43',  // New deep logo teal
-          800: '#0a2b31',
-          900: '#061d22',
-          950: '#031013',
+          50:  '#eef5fc',
+          100: '#dceafa',
+          200: '#b7d3f2',
+          300: '#85b7e7',
+          400: '#4d94d7',
+          500: '#0d5c9e',
+          600: '#064a86',
+          700: '#00346f',
+          800: '#001952',
+          900: '#00133e',
+          950: '#000d2d',
         },
-        // Gold accent (from new logo leaves & book)
         accent: {
-          50:  '#fffdf5',
-          100: '#fef7da',
-          200: '#fdecb3',
-          300: '#fbdc81',
-          400: '#f8c646',
-          500: '#F5A623',  // Vibrant golden amber
-          600: '#D98A12',  // Rich gold
-          700: '#b36c0a',
-          800: '#8f530e',
-          900: '#75440f',
-          950: '#452504',
+          50:  '#fff9e9',
+          100: '#fff1c9',
+          200: '#f9dfa1',
+          300: '#f0ca70',
+          400: '#e8b84f',
+          500: '#dba331',
+          600: '#c9863f',
+          700: '#a76b30',
+          800: '#845126',
+          900: '#643d20',
+          950: '#3f2817',
         },
-        // Deep Navy / Teal text
+        logoRed: {
+          50: '#fff4f4',
+          100: '#ffe1e1',
+          200: '#ffc5c5',
+          300: '#f59292',
+          400: '#e95d60',
+          500: '#d03032',
+          600: '#b92227',
+          700: '#981b20',
+          800: '#7d191d',
+          900: '#68191c',
+          950: '#39090b',
+        },
         navy: {
-          800: '#0E3B43',
-          900: '#061d22',
+          800: '#001952',
+          900: '#000d2d',
         },
         success: {
           50:  '#f0fdf4',
@@ -84,9 +95,9 @@ module.exports = {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'hero-pattern': 'linear-gradient(135deg, #071f2a 0%, #0f4c5c 52%, #087b72 100%)',
-        'premium-gold': 'linear-gradient(135deg, #f8ca62 0%, #e7ad3f 50%, #d98a12 100%)',
-        'premium-teal': 'linear-gradient(135deg, #087b72 0%, #0f4c5c 55%, #071f2a 100%)',
+        'hero-pattern': 'linear-gradient(135deg, #000d2d 0%, #001952 45%, #0d5c9e 100%)',
+        'premium-gold': 'linear-gradient(135deg, #f0ca70 0%, #dba331 50%, #c9863f 100%)',
+        'premium-teal': 'linear-gradient(135deg, #001952 0%, #00346f 55%, #0d5c9e 100%)',
       },
     },
   },

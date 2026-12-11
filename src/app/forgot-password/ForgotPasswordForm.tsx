@@ -45,8 +45,8 @@ export default function ForgotPasswordForm() {
           <Link href="/" className="inline-flex items-center gap-3.5 mb-8">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={224} height={56} priority className="shrink-0" />
             <div className="text-left">
-              <span className="font-display font-black text-2xl text-[#0E3B43] block">GLOBAL MINDS</span>
-              <span className="text-[10px] uppercase tracking-widest text-[#D98A12] font-bold">BUILD SKILLS | OWN THE FUTURE</span>
+              <span className="font-display font-black text-2xl text-brand-800 block">GLOBAL MINDS</span>
+              <span className="text-[10px] uppercase tracking-widest text-accent-600 font-bold">BUILD SKILLS | OWN THE FUTURE</span>
             </div>
           </Link>
           <h1 className="text-3xl font-display font-black text-slate-900 mb-4">
@@ -65,8 +65,8 @@ export default function ForgotPasswordForm() {
           <Link href="/" className="lg:hidden flex items-center gap-2.5 mb-8">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={160} height={40} priority className="shrink-0" />
             <div className="text-left">
-              <span className="font-display font-black text-base text-[#0E3B43] block">GLOBAL MINDS</span>
-              <span className="text-[9px] uppercase tracking-widest text-[#D98A12] font-bold">BUILD SKILLS | OWN THE FUTURE</span>
+              <span className="font-display font-black text-base text-brand-800 block">GLOBAL MINDS</span>
+              <span className="text-[9px] uppercase tracking-widest text-accent-600 font-bold">BUILD SKILLS | OWN THE FUTURE</span>
             </div>
           </Link>
 

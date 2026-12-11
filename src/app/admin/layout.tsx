@@ -47,7 +47,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin" className="flex items-center gap-2.5">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={144} height={36} priority className="shrink-0" />
             <div className="hidden sm:block">
-              <span className="font-display font-black text-[#0E3B43] text-sm block leading-tight">Global Minds Academy</span>
+              <span className="font-display font-black text-brand-800 text-sm block leading-tight">Global Minds Academy</span>
               <span className="text-[10px] text-brand-600 font-bold uppercase tracking-wider">Admin Panel</span>
             </div>
           </Link>

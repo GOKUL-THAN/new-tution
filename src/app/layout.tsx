@@ -61,7 +61,7 @@ export default function RootLayout({
       <head>
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" href="/logo-new.png" type="image/png" />
-        <meta name="theme-color" content="#071f2a" />
+        <meta name="theme-color" content="#001952" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="GMA" />

@@ -53,8 +53,8 @@ export default function AboutPage() {
                 <div className="flex items-center gap-3.5 mb-5">
                   <Image src="/logo-new.png" alt="Global Minds Academy" width={224} height={56} priority />
                   <div>
-                    <p className="font-display font-black text-xl text-[#0E3B43] uppercase tracking-wide">GLOBAL MINDS</p>
-                    <p className="text-[10px] text-[#D98A12] uppercase tracking-widest font-bold">BUILD SKILLS | OWN THE FUTURE</p>
+                    <p className="font-display font-black text-xl text-brand-800 uppercase tracking-wide">GLOBAL MINDS</p>
+                    <p className="text-[10px] text-accent-600 uppercase tracking-widest font-bold">BUILD SKILLS | OWN THE FUTURE</p>
                   </div>
                 </div>
                 <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5 leading-tight tracking-tight">

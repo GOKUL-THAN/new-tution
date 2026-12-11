@@ -13,7 +13,7 @@ export default function CTASection() {
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
-          backgroundImage: `radial-gradient(circle, #0F4C5C 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle, #0d5c9e 1px, transparent 1px)`,
           backgroundSize: '32px 32px',
         }}
       />

@@ -39,7 +39,7 @@ export default async function ParentLayout({ children }: { children: React.React
           <Link href="/parent/dashboard" className="flex items-center gap-2.5">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={132} height={33} priority className="shrink-0" />
             <div className="hidden sm:block">
-              <span className="font-display font-black text-[#0E3B43] text-sm block leading-tight">Global Minds Academy</span>
+              <span className="font-display font-black text-brand-800 text-sm block leading-tight">Global Minds Academy</span>
               <span className="text-[10px] text-amber-600 font-bold uppercase tracking-wider">Parent Portal</span>
             </div>
           </Link>

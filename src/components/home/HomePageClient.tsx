@@ -139,7 +139,7 @@ export default function HomePageClient() {
     <>
       {/* ── HERO ─────────────────────────────────────────────────────── */}
       <section
-        className="relative overflow-hidden bg-gradient-to-br from-[#0E3B43] via-[#0F4C5C] to-[#0E3B43] pt-24 pb-16 sm:pt-28 lg:pt-32 lg:pb-20"
+        className="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500 pt-24 pb-16 sm:pt-28 lg:pt-32 lg:pb-20"
         style={{
           backgroundImage: 'linear-gradient(rgba(14,59,67,0.84), rgba(15,76,92,0.88)), url("/education-hero-bg.svg")',
           backgroundSize: 'cover',

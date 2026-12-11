@@ -23,8 +23,8 @@ export default function GMALogo({
   dark = false,
 }: GMALogoProps) {
   const { img, titleClass, subClass } = sizes[size];
-  const titleCol = dark ? 'text-white' : 'text-[#0E3B43]';
-  const subCol = dark ? 'text-accent-400' : 'text-[#D98A12]';
+  const titleCol = dark ? 'text-white' : 'text-brand-800';
+  const subCol = dark ? 'text-accent-300' : 'text-accent-600';
 
   const content = (
     <span className={`flex items-center gap-2.5 group ${className}`}>

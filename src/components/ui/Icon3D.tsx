@@ -4,14 +4,14 @@ import Image from 'next/image';
 export type Icon3DTone = 'teal' | 'amber' | 'violet' | 'emerald' | 'blue' | 'rose' | 'indigo' | 'orange';
 
 const TONE_MAP: Record<Icon3DTone, string> = {
-  teal: 'from-teal-400 via-teal-600 to-brand-800 shadow-teal-600/35',
-  amber: 'from-amber-300 via-amber-500 to-orange-600 shadow-amber-500/35',
-  violet: 'from-violet-400 via-purple-600 to-indigo-800 shadow-purple-600/35',
-  emerald: 'from-emerald-400 via-emerald-600 to-green-800 shadow-emerald-600/35',
-  blue: 'from-sky-400 via-blue-600 to-indigo-800 shadow-blue-600/35',
-  rose: 'from-rose-400 via-pink-600 to-rose-800 shadow-rose-600/35',
-  indigo: 'from-indigo-400 via-indigo-600 to-slate-900 shadow-indigo-600/35',
-  orange: 'from-orange-400 via-orange-600 to-red-700 shadow-orange-600/35',
+  teal: 'from-[#4d94d7] via-[#0d5c9e] to-[#001952] shadow-brand-700/35',
+  amber: 'from-[#f0ca70] via-[#dba331] to-[#a76b30] shadow-accent-600/35',
+  violet: 'from-[#4d94d7] via-[#00346f] to-[#000d2d] shadow-brand-800/35',
+  emerald: 'from-[#85b7e7] via-[#0d5c9e] to-[#001952] shadow-brand-700/35',
+  blue: 'from-[#85b7e7] via-[#0d5c9e] to-[#001952] shadow-brand-700/35',
+  rose: 'from-[#f59292] via-[#d03032] to-[#981b20] shadow-logoRed-600/35',
+  indigo: 'from-[#4d94d7] via-[#00346f] to-[#000d2d] shadow-brand-800/35',
+  orange: 'from-[#f0ca70] via-[#dba331] to-[#d03032] shadow-accent-600/35',
 };
 
 interface Icon3DProps {
