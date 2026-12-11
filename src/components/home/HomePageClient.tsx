@@ -79,12 +79,6 @@ const programmes: {
   },
 ];
 
-const programmeCardThemes = [
-  'from-teal-400/20 via-white/[0.06] to-emerald-400/10',
-  'from-blue-400/20 via-white/[0.06] to-violet-400/10',
-  'from-amber-400/20 via-white/[0.06] to-orange-400/10',
-];
-
 // ── Exam quick cards ────────────────────────────────────────────────────────
 const examCards = [
   { name: 'JEE Main', auth: 'NTA', desc: 'Gateway to NITs, IIITs. 300 marks, 75 compulsory Q (PCM).', href: '/jee-main', color: 'border-blue-200 bg-blue-50' },
@@ -137,7 +131,7 @@ export default function HomePageClient() {
         <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
 
         <div className="container-wide relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="max-w-3xl">
             {/* Left — text */}
             <div className="text-center lg:text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-white/10 px-4 py-2 text-xs font-semibold text-teal-100 mb-6 backdrop-blur-sm">
@@ -185,29 +179,6 @@ export default function HomePageClient() {
               </div>
             </div>
 
-            {/* Right — premium programme cards */}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              {programmes.map((p, index) => (
-                <Link
-                  key={p.title}
-                  href={p.href}
-                  className={`group relative min-h-44 overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-br ${programmeCardThemes[index]} p-5 shadow-xl shadow-slate-950/10 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/40 hover:shadow-2xl`}
-                >
-                  <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full border-[20px] border-white/[0.06] transition duration-500 group-hover:scale-110" />
-                  <div className="relative">
-                    <div className={`mb-5 flex h-11 w-11 items-center justify-center rounded-2xl ${p.color} shadow-lg ring-1 ring-white/20`}>
-                      <p.icon className="h-5 w-5 text-white" />
-                    </div>
-                    <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-teal-200">{p.badge}</p>
-                    <h3 className="mb-2 font-display text-lg font-bold text-white transition group-hover:text-amber-200">{p.title}</h3>
-                    <p className="text-xs font-semibold text-white/65">{p.fee}</p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-white/80">
-                      Explore programme <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
           </div>
         </div>
       </section>
