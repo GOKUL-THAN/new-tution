@@ -152,7 +152,7 @@ export async function GET(request: NextRequest) {
             title: `Class ${cls.number}`,
             subtitle: `${cls.stage} · School Tuition`,
             description: cls.description,
-            href: `/classes/class-${cls.number}`,
+            href: `/classes?class=${cls.number}#class-details-${cls.number}`,
             badge: 'Class',
           });
         }

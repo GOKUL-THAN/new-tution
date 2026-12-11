@@ -5,7 +5,7 @@ import Footer from '@/components/layout/Footer';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Accessibility Statement — Global Minds Academy',
+  title: 'Accessibility Statement',
   description: 'Global Minds Academy is committed to making our platform accessible to all students, including those with disabilities.',
 };
 

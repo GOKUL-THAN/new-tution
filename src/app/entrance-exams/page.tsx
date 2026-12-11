@@ -214,7 +214,7 @@ export default function EntranceExamsPage() {
               <p className="text-sm text-gray-500 mb-4">
                 Contact us to ask about an entrance exam that is not listed here. We will share information only when it is available and can be verified.
               </p>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-gray-600">
                 All examination information is sourced from official websites. Dates and patterns may change — always verify with the official conducting authority.
               </p>
             </div>

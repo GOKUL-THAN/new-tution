@@ -135,7 +135,7 @@ export default function TestimonialsSection() {
               <span className="text-left">
                 <span className="block text-sm font-semibold text-slate-800">{item.source}</span>
                 <span className="block text-xs text-brand-600 font-bold">{item.rating}</span>
-                <span className="block text-xs text-slate-400">{item.count}</span>
+                <span className="block text-xs text-slate-600">{item.count}</span>
               </span>
             </div>
           ))}
@@ -254,7 +254,7 @@ export default function TestimonialsSection() {
           </div>
         ) : (
           <div className="rounded-3xl border border-slate-200 bg-slate-50 px-6 py-12 text-center">
-            <ShieldCheck className="mx-auto mb-3 h-9 w-9 text-slate-400" aria-hidden="true" />
+            <ShieldCheck className="mx-auto mb-3 h-9 w-9 text-slate-600" aria-hidden="true" />
             <h3 className="font-semibold text-slate-900">No stories in this category yet</h3>
             <p className="mt-2 text-sm text-slate-600">
               Choose another category or check back as verified stories are added.

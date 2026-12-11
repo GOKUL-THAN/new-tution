@@ -45,6 +45,7 @@ const navigation = [
       { label: 'All Entrance Exams', href: '/entrance-exams', icon: GraduationCap, desc: 'Explore more competitive exams' },
     ],
   },
+  { label: 'Contact Us', href: '/contact' },
   {
     label: 'More',
     children: [
@@ -55,7 +56,6 @@ const navigation = [
       { label: 'Career Paths', href: '/career-paths', icon: Target, desc: 'Career assessment & guidance' },
       { label: 'NEET PG', href: '/neet-pg', icon: Award, desc: 'MD / MS postgraduate medical' },
       { label: 'CUET UG', href: '/entrance-exams/cuet-ug', icon: BookOpen, desc: 'Central university admissions' },
-      { label: 'Contact Us', href: '/contact', icon: Globe, desc: 'Talk to our team' },
     ],
   },
 ];
@@ -81,6 +81,20 @@ export default function Navbar() {
       .catch(() => {});
   }, []);
 
+  useEffect(() => {
+    if (!isOpen && !activeDropdown) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        setActiveDropdown(null);
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [activeDropdown, isOpen]);
+
   const portalHref = !portalUser
     ? '/login'
     : portalUser.role === 'STUDENT'
@@ -95,8 +109,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-xl shadow-lg shadow-brand-950/10 border-b border-brand-100'
-          : 'bg-white/90 backdrop-blur-xl border-b border-brand-100'
+          ? 'bg-white/95 backdrop-blur-xl shadow-sm shadow-slate-900/5 border-b border-slate-200/80'
+          : 'bg-white/95 backdrop-blur-xl border-b border-slate-200/80'
       }`}
     >
       <nav className="container-wide" aria-label="Main navigation">
@@ -125,13 +139,13 @@ export default function Navbar() {
                     onClick={() =>
                       setActiveDropdown(activeDropdown === item.label ? null : item.label)
                     }
-                    className="relative flex items-center gap-1 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-medium text-[#233b63] transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                    className="relative flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium text-brand-800 transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                     aria-expanded={activeDropdown === item.label}
                     aria-haspopup="true"
                   >
                     {item.label}
                     {'badge' in item && item.badge && (
-                      <span className="absolute -right-1 -top-2.5 rounded bg-white px-1 text-[9px] font-bold leading-none text-orange-600">
+                      <span className="rounded-full bg-accent-50 px-1.5 py-0.5 text-[9px] font-bold leading-none text-accent-700">
                         {item.badge}
                       </span>
                     )}
@@ -144,7 +158,7 @@ export default function Navbar() {
 
                   {activeDropdown === item.label && (
                     <div className="absolute top-full left-0 pt-2 animate-fade-in z-50">
-                      <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl shadow-brand-950/15 border border-brand-100 p-3 min-w-[270px] max-h-[75vh] overflow-y-auto">
+                      <div className="bg-white rounded-2xl shadow-xl shadow-black/10 border border-gray-100 p-3 min-w-[270px] max-h-[75vh] overflow-y-auto">
                         {item.children.map((child) => (
                           <Link
                             key={child.href}
@@ -175,7 +189,7 @@ export default function Navbar() {
                   href={item.href!}
                   target={'external' in item && item.external ? '_blank' : undefined}
                   rel={'external' in item && item.external ? 'noopener noreferrer' : undefined}
-                  className="flex shrink-0 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-medium text-[#233b63] transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                  className="flex shrink-0 items-center whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium text-brand-800 transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                 >
                   {item.label}
                 </Link>
@@ -187,7 +201,7 @@ export default function Navbar() {
             <Link
               href="/search"
               aria-label="Search site"
-              className="p-2 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition-colors"
+              className="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-brand-700 transition-colors"
               title="Search courses, boards, languages & exams"
             >
               <Search className="w-4 h-4" />
@@ -195,7 +209,7 @@ export default function Navbar() {
             {portalUser ? (
               <Link
                 href={portalHref}
-                className="hidden lg:inline-flex items-center justify-center rounded-xl bg-premium-teal px-3.5 py-2 text-[13px] font-semibold text-white shadow-lg shadow-brand-950/20 transition-all hover:-translate-y-0.5"
+                className="hidden lg:inline-flex items-center justify-center rounded-lg bg-brand-600 px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-brand-700"
               >
                 {portalUser.firstName} · Portal
               </Link>
@@ -203,7 +217,7 @@ export default function Navbar() {
               <>
                 <Link
                   href="/login"
-                  className="hidden lg:inline-flex items-center justify-center rounded-xl border border-brand-200 bg-white px-3 py-2 text-[13px] font-semibold text-[#233b63] shadow-sm transition-all hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                  className="hidden lg:inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-2 text-[13px] font-semibold text-[#233b63] transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
                 >
                   Login
                 </Link>
@@ -214,75 +228,74 @@ export default function Navbar() {
               className="lg:hidden p-2 rounded-lg transition-colors text-slate-700 hover:bg-slate-100"
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
 
-        {isOpen && (
-          <div className="lg:hidden bg-white rounded-2xl shadow-xl mt-2 mb-4 p-4 animate-fade-in border border-gray-100 max-h-[80vh] overflow-y-auto">
-            <div className="flex items-center gap-2.5 px-2 pb-4 border-b border-gray-100 mb-2">
-              <Image src="/logo-new.png" alt="Global Minds Academy" width={152} height={38} priority />
-            </div>
+        <div id="mobile-navigation" className={`lg:hidden bg-white rounded-2xl shadow-xl mt-2 mb-4 p-4 border border-gray-100 max-h-[80vh] overflow-y-auto ${isOpen ? 'animate-fade-in' : 'hidden'}`}>
+          <div className="flex items-center gap-2.5 px-2 pb-4 border-b border-gray-100 mb-2">
+            <Image src="/logo-new.png" alt="Global Minds Academy" width={152} height={38} priority />
+          </div>
 
-            <div className="space-y-1">
-              {navigation.map((item) =>
-                item.children ? (
-                  <div key={item.label}>
-                    <button
-                      onClick={() =>
-                        setActiveDropdown(activeDropdown === item.label ? null : item.label)
-                      }
-                      className="flex items-center justify-between w-full px-4 py-3 text-sm font-medium text-gray-700 rounded-xl hover:bg-brand-50"
-                    >
-                      {item.label}
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform ${
-                          activeDropdown === item.label ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-                    {activeDropdown === item.label && (
-                      <div className="ml-4 space-y-1 animate-fade-in">
-                        {item.children.map((child) => (
-                          <Link
-                            key={child.href}
-                            href={child.href}
-                            onClick={() => setIsOpen(false)}
-                            className="block px-4 py-2.5 text-sm text-gray-600 hover:text-brand-600 rounded-lg hover:bg-brand-50"
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <Link
-                    key={item.label}
-                    href={item.href!}
-                    target={'external' in item && item.external ? '_blank' : undefined}
-                    rel={'external' in item && item.external ? 'noopener noreferrer' : undefined}
-                    onClick={() => setIsOpen(false)}
-                    className="block px-4 py-3 text-sm font-medium text-gray-700 rounded-xl hover:bg-brand-50"
+          <div className="space-y-1">
+            {navigation.map((item) =>
+              item.children ? (
+                <div key={item.label}>
+                  <button
+                    onClick={() =>
+                      setActiveDropdown(activeDropdown === item.label ? null : item.label)
+                    }
+                    className="flex items-center justify-between w-full px-4 py-3 text-sm font-medium text-gray-700 rounded-xl hover:bg-brand-50"
+                    aria-expanded={activeDropdown === item.label}
+                    aria-controls={`mobile-menu-${item.label.toLowerCase().replace(/\W+/g, '-')}`}
                   >
                     {item.label}
-                  </Link>
-                )
-              )}
-            </div>
-            <div className="mt-4 pt-4 border-t border-gray-100 space-y-2">
-              <Link
-                href={portalHref}
-                onClick={() => setIsOpen(false)}
-                className="block w-full text-center btn-primary"
-              >
-                {portalUser ? `Go to Portal (${portalUser.firstName})` : 'Login'}
-              </Link>
-            </div>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform ${
+                        activeDropdown === item.label ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  <div id={`mobile-menu-${item.label.toLowerCase().replace(/\W+/g, '-')}`} className={`ml-4 space-y-1 ${activeDropdown === item.label ? 'animate-fade-in' : 'hidden'}`}>
+                    {item.children.map((child) => (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        onClick={() => setIsOpen(false)}
+                        className="block px-4 py-2.5 text-sm text-gray-600 hover:text-brand-600 rounded-lg hover:bg-brand-50"
+                      >
+                        {child.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={item.label}
+                  href={item.href!}
+                  target={'external' in item && item.external ? '_blank' : undefined}
+                  rel={'external' in item && item.external ? 'noopener noreferrer' : undefined}
+                  onClick={() => setIsOpen(false)}
+                  className="block px-4 py-3 text-sm font-medium text-gray-700 rounded-xl hover:bg-brand-50"
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
           </div>
-        )}
+          <div className="mt-4 pt-4 border-t border-gray-100 space-y-2">
+            <Link
+              href={portalHref}
+              onClick={() => setIsOpen(false)}
+              className="block w-full text-center btn-primary"
+            >
+              {portalUser ? `Go to Portal (${portalUser.firstName})` : 'Login'}
+            </Link>
+          </div>
+        </div>
       </nav>
     </header>
   );

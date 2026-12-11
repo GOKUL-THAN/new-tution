@@ -9,7 +9,7 @@ import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Admin Dashboard — Global Minds Academy',
+  title: 'Admin Dashboard',
   robots: { index: false, follow: false },
 };
 

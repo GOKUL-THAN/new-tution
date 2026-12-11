@@ -6,7 +6,7 @@ import GlobalSearchClient from '@/components/search/GlobalSearchClient';
 import { Search } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Search Courses, Boards, Languages & Exams | Global Minds Academy',
+  title: 'Search Courses, Boards, Languages & Exams',
   description:
     'Search Global Minds Academy courses, CBSE/IB/IGCSE boards, classes, languages, entrance exams, activities, and colleges.',
 };

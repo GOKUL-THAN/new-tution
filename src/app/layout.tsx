@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Outfit } from 'next/font/google';
 import Providers from '@/components/providers/Providers';
+import SiteVisualTheme from '@/components/layout/SiteVisualTheme';
 import './globals.css';
 
 const inter = Inter({
@@ -17,21 +18,23 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Global Minds Academy — JEE & NEET Preparation',
+    default: 'Global Minds Academy — School Tuition, JEE, NEET & Languages',
     template: '%s | Global Minds Academy',
   },
   description:
-    'Entrance-exam preparation for JEE Main, JEE Advanced, and NEET UG, with live classes and personalised support.',
+    'School tuition for Classes 6–12 across CBSE, IB, and Cambridge IGCSE, plus JEE, NEET, entrance exams, and language learning in Perumbakkam, Chennai.',
   keywords: [
     'education', 'coaching', 'JEE preparation', 'NEET preparation',
+    'CBSE tuition', 'IB tuition', 'IGCSE tuition', 'language learning',
     'online learning', 'mock tests', 'entrance exam',
   ],
   openGraph: {
     type: 'website',
     locale: 'en_IN',
     siteName: 'Global Minds Academy',
-    title: 'Global Minds Academy — JEE & NEET Preparation',
-    description: 'Comprehensive education platform for Indian students.',
+    title: 'Global Minds Academy — School Tuition, JEE, NEET & Languages',
+    description:
+      'School tuition, exam preparation, and language learning in Perumbakkam, Chennai.',
   },
   robots: {
     index: true,
@@ -65,7 +68,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col font-sans">
         <Providers>
-          {children}
+          <SiteVisualTheme>{children}</SiteVisualTheme>
         </Providers>
         <script
           dangerouslySetInnerHTML={{

@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const exam = await getExam(examSlug);
   if (!exam) return { title: 'Exam Not Found' };
   return {
-    title: `${exam.name} Preparation — ${CATEGORY_LABEL[exam.category] ?? exam.category} | Global Minds Academy`,
+    title: `${exam.name} Preparation — ${CATEGORY_LABEL[exam.category] ?? exam.category}`,
     description: exam.description?.slice(0, 155) || `Prepare for ${exam.name} with expert-designed courses and practice tests at Global Minds Academy, Perumbakkam Chennai.`,
   };
 }

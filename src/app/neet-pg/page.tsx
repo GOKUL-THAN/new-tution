@@ -5,7 +5,7 @@ import Footer from '@/components/layout/Footer';
 import { CheckCircle2, ArrowRight, BookOpen, FileText, BarChart3, ExternalLink, AlertCircle, Stethoscope, GraduationCap, Phone } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'NEET PG Preparation — Postgraduate Medical Entrance | Global Minds Academy',
+  title: 'NEET PG Preparation — Postgraduate Medical Entrance',
   description:
     'NEET PG preparation at Global Minds Academy. Targeted coaching for MD/MS/Diploma seats — subject-wise preparation and mock tests for MBBS graduates.',
 };

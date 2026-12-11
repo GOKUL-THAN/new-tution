@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'JEE Preparation — Main & Advanced | Global Minds Academy',
+  title: 'JEE Preparation — Main & Advanced',
   description:
     'Comprehensive JEE Main & Advanced preparation at Global Minds Academy, Perumbakkam Chennai. Full syllabus, chapter-wise DPPs, mock tests, small batches, and dropper batches from ₹5,000/month.',
 };
@@ -428,7 +428,7 @@ export default function JEEPage() {
         {/* Disclaimer */}
         <section className="bg-gray-50 py-6">
           <div className="container-wide">
-            <p className="text-xs text-gray-400 text-center max-w-3xl mx-auto">
+            <p className="text-xs text-gray-600 text-center max-w-3xl mx-auto">
               Examination dates, patterns, and eligibility criteria change annually. Always verify the latest information from the official JEE Main (<a href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer" className="underline">jeemain.nta.nic.in</a>) and JEE Advanced (<a href="https://jeeadv.ac.in/" target="_blank" rel="noopener noreferrer" className="underline">jeeadv.ac.in</a>) websites.
               Global Minds Academy is an independent preparation platform and is not affiliated with NTA, any IIT, or JoSAA.
             </p>

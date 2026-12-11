@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import prisma from '@/lib/db';
-import { CLASS_NUMBERS, EDUCATION_BOARDS } from '@/data/education';
+import { EDUCATION_BOARDS } from '@/data/education';
 import { LANGUAGE_PROFILES } from '@/data/languages';
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
@@ -13,18 +13,10 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/school-tuition`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${BASE_URL}/boards`, changeFrequency: 'monthly', priority: 0.7 },
   { url: `${BASE_URL}/classes`, changeFrequency: 'monthly', priority: 0.7 },
-  ...EDUCATION_BOARDS.flatMap((board) => [
-    { url: `${BASE_URL}/boards/${board.slug}`, changeFrequency: 'monthly' as const, priority: 0.7 },
-    ...board.classes.map((classNumber) => ({
-      url: `${BASE_URL}/boards/${board.slug}/class-${classNumber}`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    })),
-  ]),
-  ...CLASS_NUMBERS.map((classNumber) => ({
-    url: `${BASE_URL}/classes/class-${classNumber}`,
+  ...EDUCATION_BOARDS.map((board) => ({
+    url: `${BASE_URL}/boards/${board.slug}`,
     changeFrequency: 'monthly' as const,
-    priority: 0.6,
+    priority: 0.7,
   })),
   { url: `${BASE_URL}/subjects`, changeFrequency: 'monthly', priority: 0.8 },
   ...['japanese', 'tamil', 'english', 'german', 'french'].map((subjectSlug) => ({

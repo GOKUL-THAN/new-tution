@@ -127,7 +127,7 @@ export default function BoardsExplorerClient({ boards }: { boards: BoardInfo[] }
             const profile = BOARD_PROFILES[board.slug] ?? BOARD_PROFILES.cbse;
             const classLink =
               selectedClass !== 'ALL' && board.classes.includes(Number(selectedClass))
-                ? `/boards/${board.slug}/class-${selectedClass}`
+                ? `/boards/${board.slug}?class=${selectedClass}#classes`
                 : `/boards/${board.slug}`;
             return (
               <article key={board.slug} className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">

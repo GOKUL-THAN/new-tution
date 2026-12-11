@@ -5,7 +5,7 @@ import Footer from '@/components/layout/Footer';
 import { AlertCircle, ArrowRight, ExternalLink } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Exam Results & Official Portals — Global Minds Academy',
+  title: 'Exam Results & Official Portals',
   description:
     'Find official exam result portals and information about exam preparation at Global Minds Academy.',
 };

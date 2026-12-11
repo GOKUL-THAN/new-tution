@@ -8,7 +8,7 @@ import { CheckCircle2, ArrowRight, BookOpen, Target, Clock, FileText } from 'luc
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'JEE Main Preparation — Global Minds Academy',
+  title: 'JEE Main Preparation',
   description: 'Comprehensive JEE Main preparation for Paper 1 (B.E./B.Tech), Paper 2A (B.Arch) and Paper 2B (B.Planning). Full-length mock tests, structured curriculum, and personalised study plans.',
 };
 

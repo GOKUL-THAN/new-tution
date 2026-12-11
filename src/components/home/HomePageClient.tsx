@@ -1,13 +1,14 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import Icon3D, { type Icon3DTone } from '@/components/ui/Icon3D';
 import {
   ArrowRight, Search, GraduationCap, BookOpen,
-  Globe, FlaskConical, CheckCircle2, Phone, Users, Star, Trophy,
-  Clock, Atom, Languages, Target, Zap, Shield, ChevronRight,
+  Globe, CheckCircle2, Phone, Users, Trophy,
+  Clock, Atom, Languages, Target, Zap, ChevronRight,
 } from 'lucide-react';
 
 // ── Stats strip ────────────────────────────────────────────────────────────
@@ -21,46 +22,71 @@ const stats = [
 ];
 
 // ── Main programmes ────────────────────────────────────────────────────────
-const programmes = [
+const programmes: {
+  icon: typeof BookOpen;
+  tone: Icon3DTone;
+  image: string;
+  imageAlt: string;
+  imageOnRight: boolean;
+  badge: string;
+  title: string;
+  desc: string;
+  color: string;
+  gradient: string;
+  href: string;
+  links: string[];
+  linkHrefs: string[];
+  highlights: string[];
+  fee: string;
+}[] = [
   {
     icon: BookOpen,
+    tone: 'teal',
+    image: '/images/hero/school-boards.jpg',
+    imageAlt: 'Students learning together in a modern classroom',
+    imageOnRight: true,
     badge: 'Classes 6–12',
     title: 'School Tuition',
     desc: 'Build strong academic foundations with board-aligned teaching, personalised attention, and structured exam preparation.',
     color: 'bg-teal-600',
     gradient: 'from-teal-600 to-cyan-700',
     href: '/school-tuition',
-    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=85',
-    imageAlt: 'Students learning together in a modern classroom',
-    imageOnRight: true,
+    links: ['CBSE', 'IB', 'IGCSE'],
+    linkHrefs: ['/boards/cbse', '/boards/ib', '/boards/igcse'],
     highlights: ['CBSE, IB & IGCSE pathways', 'Small batches with individual support', 'Board-focused revision and assessments', 'Classes 6–12 subject specialists'],
     fee: 'From ₹2,000/month',
   },
   {
     icon: Atom,
+    tone: 'blue',
+    image: '/images/hero/competitive-exams.jpg',
+    imageAlt: 'Student preparing for competitive examinations',
+    imageOnRight: false,
     badge: 'Engineering & Medical Entrance',
     title: 'JEE / NEET Preparation',
     desc: 'A focused preparation pathway combining concept clarity, exam strategy, regular testing, and detailed performance review.',
     color: 'bg-blue-600',
     gradient: 'from-blue-600 to-indigo-700',
     href: '/entrance-exams',
-    image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=85',
-    imageAlt: 'Student preparing for competitive examinations',
-    imageOnRight: false,
+    links: ['JEE Main', 'JEE Advanced', 'NEET UG'],
+    linkHrefs: ['/jee-main', '/jee-advanced', '/neet'],
     highlights: ['JEE Main & Advanced preparation', 'NCERT-first NEET UG preparation', 'Chapter drills and full-length mocks', 'Performance analysis and doubt support'],
     fee: 'From ₹5,000/month',
   },
   {
     icon: Languages,
+    tone: 'amber',
+    image: '/images/hero/languages-hub.jpg',
+    imageAlt: 'Students practising languages together',
+    imageOnRight: false,
     badge: 'Language Subjects',
     title: 'Languages',
     desc: 'Learn Japanese, French, and German through engaging lessons, speaking practice, and clear pathways to internationally recognised exams.',
     color: 'bg-amber-600',
     gradient: 'from-amber-500 to-orange-600',
     href: '/languages',
-    image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85',
-    imageAlt: 'Students practising languages together',
-    imageOnRight: false,
+    links: ['Japanese', 'German', 'French'],
+    linkHrefs: ['/languages/japanese', '/languages/german', '/languages/french'],
     highlights: ['Japanese, French & German programmes', 'Beginner to advanced levels', 'Speaking and listening practice', 'JLPT, DELF & Goethe exam pathways'],
     fee: 'Contact for pricing',
   },
@@ -74,9 +100,9 @@ const programmeCardThemes = [
 
 // ── Exam quick cards ────────────────────────────────────────────────────────
 const examCards = [
-  { name: 'JEE Main', auth: 'NTA', desc: 'Gateway to NITs, IIITs. 300 marks, 90Q (75 to attempt). PCM.', href: '/jee-main', color: 'border-blue-200 bg-blue-50' },
+  { name: 'JEE Main', auth: 'NTA', desc: 'Gateway to NITs, IIITs. 300 marks, 75 compulsory Q (PCM).', href: '/jee-main', color: 'border-blue-200 bg-blue-50' },
   { name: 'JEE Advanced', auth: 'IIT (rotational)', desc: 'IIT entrance. Paper 1 & 2. Only top 2.5L JEE Main qualifiers eligible.', href: '/jee-advanced', color: 'border-violet-200 bg-violet-50' },
-  { name: 'NEET UG', auth: 'NTA', desc: 'MBBS/BDS/AYUSH. 720 marks, 180Q (attempt). Biology 90, Physics 45, Chemistry 45.', href: '/neet', color: 'border-emerald-200 bg-emerald-50' },
+  { name: 'NEET UG', auth: 'NTA', desc: 'MBBS/BDS/AYUSH. 720 marks, 180 compulsory Q (Biology 90, Physics 45, Chemistry 45).', href: '/neet', color: 'border-emerald-200 bg-emerald-50' },
   { name: 'BITSAT', auth: 'BITS Pilani', desc: 'BITS campuses. 390 marks, 130 questions. PCM + English + Logical Reasoning.', href: '/entrance-exams/bitsat', color: 'border-orange-200 bg-orange-50' },
   { name: 'CUET UG', auth: 'NTA', desc: 'Central university admissions. Domain subjects + General Test. Computer-based.', href: '/entrance-exams/cuet-ug', color: 'border-sky-200 bg-sky-50' },
   { name: '25+ More Exams', auth: 'Various', desc: 'CLAT, NDA, GATE, SSC, UPSC, IELTS, TOEFL, SAT, IBPS, UGC NET and more.', href: '/entrance-exams', color: 'border-slate-200 bg-slate-50' },
@@ -132,7 +158,7 @@ export default function HomePageClient() {
                 Perumbakkam, Chennai — Est. 2016
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-white leading-[1.06] tracking-tight mb-5">
-                Build Skills.<br />
+                Build Skills.{' '}<br />
                 <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent">
                   Own the Future.
                 </span>
@@ -150,6 +176,7 @@ export default function HomePageClient() {
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Search JEE, NEET, CBSE, Japanese..."
+                  aria-label="Search courses, boards, languages, and exams"
                   className="w-full bg-transparent px-2 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none"
                 />
                 <button type="submit" className="shrink-0 rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-slate-900 hover:bg-amber-300 transition">
@@ -165,13 +192,13 @@ export default function HomePageClient() {
                 <Link href="/contact" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10 transition">
                   Free Counselling
                 </Link>
-                <a href="tel:+919150001234" className="inline-flex items-center gap-2 border border-white/20 text-white/80 px-5 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10 transition">
-                  <Phone className="w-4 h-4" /> +91 91500 01234
+                <a href="tel:+919597437333" className="inline-flex items-center gap-2 border border-white/25 text-white px-5 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10 transition">
+                  <Phone className="w-4 h-4" /> +91 95974 37333
                 </a>
               </div>
             </div>
 
-            {/* Right — 4 programme mini-cards */}
+            {/* Right — premium programme cards */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {programmes.map((p, index) => (
                 <Link
@@ -376,17 +403,15 @@ export default function HomePageClient() {
               <p className="text-slate-500 mb-8 leading-relaxed">Every GMA student follows this structured cycle — repeated for each chapter throughout the year. It is what separates coaching that works from coaching that just covers content.</p>
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
-                  { icon: GraduationCap, label: 'Expert Teachers', val: '8–12 yrs avg exp' },
-                  { icon: Users, label: 'Small Batches', val: 'Max 15 students' },
-                  { icon: Clock, label: 'Flexible Timing', val: 'Morning, Evening, Weekend' },
-                  { icon: Globe, label: 'Learning Support', val: 'Student-focused' },
+                  { icon: GraduationCap, tone: 'teal' as Icon3DTone, label: 'Expert Teachers', val: '8–12 yrs avg exp' },
+                  { icon: Users, tone: 'blue' as Icon3DTone, label: 'Small Batches', val: 'Max 15 students' },
+                  { icon: Clock, tone: 'amber' as Icon3DTone, label: 'Flexible Timing', val: 'Morning, Evening, Weekend' },
+                  { icon: Globe, tone: 'emerald' as Icon3DTone, label: 'Learning Support', val: 'Student-focused' },
                 ].map((item) => (
-                  <div key={item.label} className="flex items-center gap-3 bg-gray-50 rounded-xl p-4 border border-gray-100">
-                    <div className="w-9 h-9 rounded-lg bg-brand-100 flex items-center justify-center shrink-0">
-                      <item.icon className="w-4 h-4 text-brand-600" />
-                    </div>
+                  <div key={item.label} className="group flex items-center gap-3 bg-gray-50 rounded-xl p-4 border border-gray-100">
+                    <Icon3D icon={item.icon} tone={item.tone} size="sm" />
                     <div>
-                      <p className="text-xs text-slate-500">{item.label}</p>
+                      <p className="text-xs text-slate-600">{item.label}</p>
                       <p className="font-bold text-slate-900 text-sm">{item.val}</p>
                     </div>
                   </div>
@@ -413,8 +438,8 @@ export default function HomePageClient() {
                     <h3 className="font-display font-bold text-slate-900 mb-1">{p.title}</h3>
                     <p className="text-sm text-slate-500 leading-relaxed">{p.desc}</p>
                   </div>
-                  <div className="ml-auto shrink-0 opacity-20">
-                    <p.icon className="w-6 h-6 text-brand-600" />
+                  <div className="ml-auto shrink-0">
+                    <Icon3D icon={p.icon} tone="teal" size="sm" />
                   </div>
                 </div>
               ))}
@@ -432,8 +457,8 @@ export default function HomePageClient() {
               <p className="text-teal-100/80 text-sm">Call us or fill the enquiry form — we respond within 2 hours on working days.</p>
             </div>
             <div className="flex flex-wrap gap-3 justify-center">
-              <a href="tel:+919150001234" className="inline-flex items-center gap-2 bg-white text-brand-800 px-6 py-3 rounded-xl font-bold text-sm hover:bg-amber-50 transition shadow-lg">
-                <Phone className="w-4 h-4" /> +91 91500 01234
+              <a href="tel:+919597437333" className="inline-flex items-center gap-2 bg-white text-brand-800 px-6 py-3 rounded-xl font-bold text-sm hover:bg-amber-50 transition shadow-lg">
+                <Phone className="w-4 h-4" /> +91 95974 37333
               </a>
               <Link href="/contact" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-white/10 transition">
                 Send Enquiry <ArrowRight className="w-4 h-4" />

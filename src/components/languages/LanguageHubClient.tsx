@@ -298,7 +298,7 @@ export default function LanguageHubClient() {
                 <BookOpen className="w-5 h-5 text-brand-600" />
                 <h3 className="font-display font-bold text-slate-900">Vocabulary &amp; Audio Pronunciation</h3>
               </div>
-              <span className="text-xs text-slate-400">Click speaker icon to listen</span>
+              <span className="text-xs text-slate-600">Click speaker icon to listen</span>
             </div>
             <div className="space-y-3">
               {lang.vocabulary.map((v) => (

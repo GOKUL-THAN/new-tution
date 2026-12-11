@@ -4,7 +4,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'Content Licensing — Global Minds Academy',
+  title: 'Content Licensing',
   description: 'Content licensing policy for Global Minds Academy — how we use, attribute, and manage educational content.',
 };
 

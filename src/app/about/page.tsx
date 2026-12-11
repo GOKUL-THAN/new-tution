@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About Us — Global Minds Academy',
+  title: 'About Us',
   description:
     'Global Minds Academy supports JEE and NEET preparation in Perumbakkam, Chennai. Build Skills | Own the Future.',
 };
@@ -204,7 +204,7 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
-            <p className="text-xs text-gray-400 text-center mt-6">* Pass rate and selection figures reflect our annual student cohort. Individual results vary.</p>
+            <p className="text-xs text-gray-600 text-center mt-6">* Pass rate and selection figures reflect our annual student cohort. Individual results vary.</p>
           </div>
         </section>
 
