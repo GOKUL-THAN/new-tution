@@ -95,7 +95,7 @@ export default function CourseCatalogClient({
             Browse structured courses for school boards, JEE, NEET, and competitive examinations.
           </p>
           <div className="max-w-xl mx-auto relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600" />
             <input
               type="search"
               value={search}
@@ -105,7 +105,7 @@ export default function CourseCatalogClient({
               }}
               aria-label="Search courses"
               placeholder="Search courses by title, subject, or exam..."
-              className="w-full px-12 py-4 rounded-2xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600"
+              className="w-full px-12 py-4 rounded-2xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-600 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600"
             />
           </div>
         </div>
@@ -167,7 +167,7 @@ export default function CourseCatalogClient({
             </div>
 
             <div className="flex items-center gap-2">
-              <ArrowUpDown className="w-4 h-4 text-slate-400" />
+              <ArrowUpDown className="w-4 h-4 text-slate-600" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
@@ -222,7 +222,7 @@ export default function CourseCatalogClient({
                         )}
                         <span
                           className={`text-xs px-3 py-1 rounded-full font-semibold ${
-                            isFree ? 'bg-emerald-400 text-white' : 'bg-white text-slate-900'
+                            isFree ? 'bg-emerald-700 text-white' : 'bg-white text-slate-900'
                           }`}
                         >
                           {isFree ? 'Free' : `₹${(course.price / 100).toLocaleString('en-IN')}`}

@@ -152,7 +152,7 @@ export default function ContactPage() {
                         <h3 className="font-semibold text-gray-900 mb-1">Working Hours</h3>
                         <p className="text-sm text-gray-600">Monday – Saturday</p>
                         <p className="text-sm text-gray-600">8:00 AM – 8:00 PM</p>
-                        <p className="text-xs text-gray-400 mt-1">Sundays: by appointment only</p>
+                        <p className="text-xs text-gray-600 mt-1">Sundays: by appointment only</p>
                       </div>
                     </div>
                   </div>
@@ -160,10 +160,10 @@ export default function ContactPage() {
 
                 {/* Google Maps embed placeholder */}
                 <div className="rounded-2xl overflow-hidden border border-gray-200 aspect-video bg-gray-100 flex items-center justify-center">
-                  <div className="text-center text-gray-400 p-4">
+                  <div className="text-center text-gray-600 p-4">
                     <MapPin className="w-8 h-8 mx-auto mb-2 opacity-40" />
                     <p className="text-xs font-medium text-gray-600">Perumbakkam, Chennai</p>
-                    <p className="text-xs text-gray-400 mt-1">Near Bus Terminus</p>
+                    <p className="text-xs text-gray-600 mt-1">Near Bus Terminus</p>
                     <a
                       href="https://maps.google.com/?q=Global+Minds+Academy,+Perumbakkam+Main+Road,+Near+Perumbakkam+Bus+Terminus,+Perumbakkam,+Chennai,+Tamil+Nadu+600100"
                       target="_blank" rel="noopener noreferrer"
@@ -238,7 +238,7 @@ export default function ContactPage() {
                         : <><Send className="w-4 h-4" />Submit Enquiry</>
                       }
                     </button>
-                    <p className="text-xs text-gray-400 text-center">
+                    <p className="text-xs text-gray-600 text-center">
                       Or WhatsApp us directly:{' '}
                       <a
                         href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hi%2C%20I%27m%20interested%20in%20Global%20Minds%20Academy`}

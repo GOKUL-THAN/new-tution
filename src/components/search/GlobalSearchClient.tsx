@@ -72,7 +72,7 @@ export default function GlobalSearchClient() {
     <div className="container-wide py-10 space-y-6">
       <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-600 absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={query}
@@ -154,7 +154,7 @@ export default function GlobalSearchClient() {
                     <span className="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 text-[11px] font-bold">
                       {item.badge}
                     </span>
-                    <span className="text-[11px] text-slate-400 truncate max-w-[200px]">{item.subtitle}</span>
+                    <span className="text-[11px] text-slate-600 truncate max-w-[200px]">{item.subtitle}</span>
                   </div>
                   <h2 className="font-display font-bold text-slate-900 group-hover:text-brand-700 transition-colors">
                     {item.title}

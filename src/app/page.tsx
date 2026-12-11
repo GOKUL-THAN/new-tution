@@ -31,8 +31,8 @@ const organizationJsonLd = {
   name: 'Global Minds Academy',
   url: BASE_URL,
   logo: `${BASE_URL}/logo-new.png`,
-  telephone: '+91-91500-01234',
-  email: 'info@globalmindsacademy.in',
+  telephone: '+91-95974-37333',
+  email: 'globalminds.learn@gmail.com',
   description: 'Expert tuition for Classes 6-12 and JEE/NEET preparation in Perumbakkam, Chennai.',
   address: { '@type': 'PostalAddress', streetAddress: 'Perumbakkam Main Road', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
 };

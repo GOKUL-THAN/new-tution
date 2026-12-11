@@ -11,7 +11,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'NEET UG Preparation — Biology, Physics & Chemistry | Global Minds Academy',
+  title: 'NEET UG Preparation — Biology, Physics & Chemistry',
   description:
     'Comprehensive NEET UG preparation at Global Minds Academy, Perumbakkam Chennai. Full Biology, Physics & Chemistry syllabus (180 compulsory questions, 720 marks, 3 hours), mock tests, and dropper batches.',
 };
@@ -431,7 +431,7 @@ export default async function NEETPage() {
         {/* Disclaimer */}
         <section className="bg-gray-50 py-6">
           <div className="container-wide">
-            <p className="text-xs text-gray-400 text-center max-w-3xl mx-auto">
+            <p className="text-xs text-gray-600 text-center max-w-3xl mx-auto">
               NEET examination pattern, syllabus, and eligibility are subject to change. Always verify the latest information from the official NEET website (<a href="https://neet.nta.nic.in/" target="_blank" rel="noopener noreferrer" className="underline">neet.nta.nic.in</a>).
               Global Minds Academy is an independent preparation platform and is not affiliated with NTA or any medical council.
             </p>

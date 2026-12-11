@@ -39,7 +39,7 @@ const practiceTypes = [
     desc: '60 questions in 60 minutes. Rapid-fire format to build speed and accuracy. Crucial for JEE and NEET time management.',
     tag: 'Speed',
     tagColor: 'bg-orange-100 text-orange-700',
-    color: 'bg-orange-500',
+    color: 'bg-orange-700',
     link: '/student/practice',
     time: '60 min',
     features: ['60 Qs in 60 min', 'Mixed subjects', 'Timer pressure training', 'Time-per-question analysis'],
@@ -70,7 +70,7 @@ const practiceTypes = [
 
 const subjects = [
   { name: 'Physics',          chapters: 14, slug: 'physics',          color: 'bg-violet-600', for: 'JEE + NEET' },
-  { name: 'Chemistry',        chapters: 14, slug: 'chemistry',        color: 'bg-orange-500', for: 'JEE + NEET' },
+  { name: 'Chemistry',        chapters: 14, slug: 'chemistry',        color: 'bg-orange-700', for: 'JEE + NEET' },
   { name: 'Mathematics',      chapters: 13, slug: 'mathematics',      color: 'bg-blue-600',   for: 'JEE' },
   { name: 'Biology',          chapters: 14, slug: 'biology',          color: 'bg-emerald-600',for: 'NEET' },
   { name: 'English',          chapters: 10, slug: 'english',          color: 'bg-rose-600',   for: 'CUET' },
@@ -137,7 +137,7 @@ export default function PracticePage() {
                       </div>
                       <h3 className="font-display font-bold text-white">{p.title}</h3>
                     </div>
-                    <div className="flex items-center gap-1.5 text-white/70 text-xs">
+                    <div className="flex items-center gap-1.5 text-white/95 text-xs">
                       <Clock className="w-3 h-3" />
                       {p.time}
                     </div>

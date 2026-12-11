@@ -5,7 +5,7 @@ import Footer from '@/components/layout/Footer';
 import { ArrowRight, FlaskConical, Stethoscope, Clock, Users, Phone, Calendar, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Batches & Programmes — Timings, Fees & Schedule | Global Minds Academy',
+  title: 'Batches & Programmes — Timings, Fees & Schedule',
   description: 'View JEE and NEET batch schedules, timings, fees, and intake dates at Global Minds Academy, Perumbakkam Chennai.',
 };
 
@@ -107,7 +107,7 @@ export default function BatchesPage() {
                     <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><prog.icon className="w-5 h-5 text-white" /></div>
                     <div>
                       <h3 className="font-display font-bold text-white text-lg">{prog.programme}</h3>
-                      <Link href={prog.link} className="text-white/70 text-xs hover:text-white hover:underline">View full programme details</Link>
+                      <Link href={prog.link} className="text-white/95 text-xs hover:text-white hover:underline">View full programme details</Link>
                     </div>
                   </div>
                   <div className="overflow-x-auto">
@@ -138,7 +138,7 @@ export default function BatchesPage() {
                 </div>
               ))}
             </div>
-            <p className="text-xs text-gray-400 text-center mt-6">
+            <p className="text-xs text-gray-600 text-center mt-6">
               * All fees are indicative. Final fees confirmed at the counselling session.
             </p>
           </div>
@@ -169,7 +169,7 @@ export default function BatchesPage() {
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-gray-400 text-center mt-3">* Dates are approximate. Call +91 95974 37333 to confirm current batch status.</p>
+            <p className="text-xs text-gray-600 text-center mt-3">* Dates are approximate. Call +91 95974 37333 to confirm current batch status.</p>
           </div>
         </section>
 

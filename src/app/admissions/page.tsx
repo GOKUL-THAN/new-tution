@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Phone, Mail, GraduationCap, ClipboardList, Users } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Admissions — Enrol at Global Minds Academy, Perumbakkam Chennai',
+  title: 'Admissions — Enrol at Perumbakkam, Chennai',
   description:
     'Enrol for JEE Main, JEE Advanced, and NEET UG preparation at Global Minds Academy, Perumbakkam Chennai.',
 };
@@ -106,7 +106,7 @@ export default function AdmissionsPage() {
                 </div>
               ))}
             </div>
-            <p className="text-xs text-gray-400 text-center mt-5">
+            <p className="text-xs text-gray-600 text-center mt-5">
               * Fees are per student per month and vary by batch size and format. All prices include study material.
             </p>
           </div>
@@ -128,7 +128,7 @@ export default function AdmissionsPage() {
                   <div className="text-left">
                     <div className="text-xs text-gray-500 mb-0.5">Phone / WhatsApp</div>
                     <div className="font-semibold text-gray-900 text-sm">+91 95974 37333</div>
-                    <div className="text-xs text-gray-400">Mon–Sat, 8 AM – 8 PM</div>
+                    <div className="text-xs text-gray-600">Mon–Sat, 8 AM – 8 PM</div>
                   </div>
                 </a>
                 <a href="mailto:globalminds.learn@gmail.com" className="card p-5 flex items-center gap-3 hover:shadow-md transition-shadow">
@@ -174,7 +174,7 @@ export default function AdmissionsPage() {
                   </li>
                 ))}
               </ul>
-              <p className="text-xs text-gray-400 mt-5 border-t pt-4">
+              <p className="text-xs text-gray-600 mt-5 border-t pt-4">
                 All documents are used for verification only and are stored securely. We do not share student data with third parties.
               </p>
             </div>
@@ -215,7 +215,7 @@ export default function AdmissionsPage() {
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-gray-400 text-center mt-3">
+            <p className="text-xs text-gray-600 text-center mt-3">
               * Dates are approximate and subject to change. Contact +91 95974 37333 to confirm current availability and register your interest early — batches fill quickly.
             </p>
           </div>

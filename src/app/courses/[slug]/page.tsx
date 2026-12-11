@@ -317,7 +317,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                                 )}
                                 <span className="flex-1 text-gray-700">{lesson.title}</span>
                                 {lesson.duration && (
-                                  <span className="text-gray-400 text-xs">{lesson.duration} min</span>
+                                  <span className="text-gray-600 text-xs">{lesson.duration} min</span>
                                 )}
                                 {lesson.isFree && (
                                   <span className="text-xs text-emerald-600 font-medium">Preview</span>
@@ -353,7 +353,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                 <div className="card p-6 sticky top-24">
                   <div className="text-3xl font-display font-bold text-gray-900 mb-1">{priceDisplay}</div>
                   {course.discountPrice && course.discountPrice < course.price && (
-                    <div className="text-sm text-gray-400 line-through mb-4">
+                    <div className="text-sm text-gray-600 line-through mb-4">
                       ₹{(course.price / 100).toLocaleString('en-IN')}
                     </div>
                   )}

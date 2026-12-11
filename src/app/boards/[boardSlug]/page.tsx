@@ -3,11 +3,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import BoardClassesClient from '@/components/boards/BoardClassesClient';
 import { EDUCATION_BOARDS, getBoardBySlug } from '@/data/education';
 import { ArrowRight, ExternalLink, CheckCircle2, BookOpen, Users, Clock, GraduationCap, Phone, Star, Zap } from 'lucide-react';
 
 interface PageProps {
   params: Promise<{ boardSlug: string }>;
+  searchParams?: Promise<{ class?: string | string[] }>;
 }
 
 export function generateStaticParams() {
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const board = getBoardBySlug(boardSlug);
   if (!board) return { title: 'Board Not Found' };
   return {
-    title: `${board.menuName} Tuition — Classes ${board.classes[0]}–${board.classes[board.classes.length - 1]} | Global Minds Academy`,
+    title: `${board.menuName} Tuition — Classes ${board.classes[0]}–${board.classes[board.classes.length - 1]}`,
     description: `${board.menuName} tuition at Global Minds Academy, Perumbakkam Chennai. Expert teachers, small batches, online and offline. Classes ${board.classes[0]}–${board.classes[board.classes.length - 1]}.`,
   };
 }
@@ -57,8 +59,8 @@ const BOARD_DETAILS: Record<string, {
       '1:1 doubt sessions 6 days a week',
       'Recorded classes available for revision',
     ],
-    color: 'bg-blue-600',
-    gradient: 'from-blue-600 to-indigo-700',
+    color: 'bg-brand-700',
+    gradient: 'from-brand-800 via-brand-700 to-brand-600',
   },
   icse: {
     tagline: 'Detailed, analytical CISCE syllabus — expert support for ICSE and ISC students',
@@ -151,8 +153,8 @@ const BOARD_DETAILS: Record<string, {
       'Flexible scheduling to fit IB school timetables',
       'Experience with students applying to US, UK, and global universities',
     ],
-    color: 'bg-violet-700',
-    gradient: 'from-violet-600 to-purple-700',
+    color: 'bg-brand-700',
+    gradient: 'from-brand-800 via-brand-700 to-brand-600',
   },
   igcse: {
     tagline: 'Cambridge IGCSE and A Level — structured expert coaching online and offline',
@@ -176,15 +178,20 @@ const BOARD_DETAILS: Record<string, {
       'Subject specialists for IGCSE Sciences and Mathematics',
       'Guidance on Cambridge coursework and portfolio components',
     ],
-    color: 'bg-sky-700',
-    gradient: 'from-sky-600 to-blue-700',
+    color: 'bg-brand-700',
+    gradient: 'from-brand-800 via-brand-700 to-brand-600',
   },
 };
 
-export default async function BoardDetailPage({ params }: PageProps) {
+export default async function BoardDetailPage({ params, searchParams }: PageProps) {
   const { boardSlug } = await params;
   const board = getBoardBySlug(boardSlug);
   if (!board) notFound();
+  const query = await searchParams;
+  const classQuery = Array.isArray(query?.class) ? query.class[0] : query?.class;
+  const requestedClass = classQuery && /^\d+$/.test(classQuery) ? Number(classQuery) : undefined;
+  const initialSelectedClass =
+    requestedClass && board.classes.includes(requestedClass) ? requestedClass : undefined;
 
   const details = BOARD_DETAILS[board.slug] ?? BOARD_DETAILS['cbse'];
   const classRange = `Classes ${board.classes[0]}–${board.classes[board.classes.length - 1]}`;
@@ -194,18 +201,20 @@ export default async function BoardDetailPage({ params }: PageProps) {
       <Navbar />
       <main className="min-h-screen bg-white">
         {/* Hero */}
-        <section className={`bg-gradient-to-b ${details.gradient} pt-32 pb-16 relative overflow-hidden`}>
-          <div className="absolute inset-0 bg-black/10 pointer-events-none" />
+        <section className={`relative overflow-hidden bg-gradient-to-br ${details.gradient} pt-32 pb-16`}>
+          <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-accent-400/15 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-brand-300/10 blur-3xl" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/10 via-transparent to-black/5" />
           <div className="container-wide relative z-10 max-w-5xl">
-            <Link href="/school-tuition" className="inline-flex items-center gap-1 text-white/70 text-sm mb-6 hover:text-white font-medium transition-colors">
+            <Link href="/school-tuition" className="mb-6 inline-flex items-center gap-1 text-sm font-medium text-white/80 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
               ← School Tuition
             </Link>
-            <div className="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold mb-4">{board.curriculum} · {classRange}</div>
+            <div className="mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">{board.curriculum} · {classRange}</div>
             <h1 className="text-4xl sm:text-5xl font-display font-black text-white mb-4 tracking-tight">{board.menuName}</h1>
             <p className="text-white/80 text-lg max-w-2xl leading-relaxed mb-6">{details.tagline}</p>
             <div className="flex flex-wrap gap-2 mb-8">
               {details.highlights.map((h) => (
-                <span key={h} className="px-3 py-1.5 rounded-full bg-white/20 text-white text-xs font-semibold">{h}</span>
+                <span key={h} className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">{h}</span>
               ))}
             </div>
             <div className="grid sm:grid-cols-3 gap-4 mb-8">
@@ -214,7 +223,7 @@ export default async function BoardDetailPage({ params }: PageProps) {
                 { label: 'Starting Fee', value: details.feeRange },
                 { label: 'Batch Size', value: 'Max 15 students' },
               ].map((s) => (
-                <div key={s.label} className="bg-white/15 rounded-xl px-4 py-3">
+                <div key={s.label} className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm">
                   <p className="text-white/60 text-xs">{s.label}</p>
                   <p className="text-white font-bold">{s.value}</p>
                 </div>
@@ -335,28 +344,10 @@ export default async function BoardDetailPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* Class Grid */}
-        <section className="section-padding bg-white" id="classes">
-          <div className="container-wide max-w-5xl">
-            <h2 className="mb-3 text-2xl font-bold text-slate-900">Classes Available — {board.menuName}</h2>
-            <p className="mb-7 text-sm text-slate-600">Select a class to view subjects, streams, and board-specific curriculum details for that year.</p>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-              {board.classes.map((classNumber) => (
-                <Link
-                  key={classNumber}
-                  href={`/boards/${board.slug}/class-${classNumber}`}
-                  className={`rounded-xl border-2 border-slate-200 p-5 text-center transition hover:border-brand-500 hover:shadow-md group`}
-                >
-                  <span className="block text-xs font-semibold uppercase text-slate-400 group-hover:text-brand-500">Class</span>
-                  <span className="mt-1 block text-2xl font-black text-slate-800 group-hover:text-brand-700">{classNumber}</span>
-                  <span className="block text-[10px] text-slate-400 mt-1">
-                    {classNumber <= 8 ? 'Middle' : classNumber <= 10 ? 'Secondary' : 'Senior'}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        <BoardClassesClient
+          board={board}
+          initialSelectedClass={initialSelectedClass}
+        />
 
         {/* Batch Info strip */}
         <section className="bg-gray-50 border-y border-gray-100 py-8">

@@ -68,7 +68,7 @@ const programmes = [
     href: '/languages',
     links: ['Japanese', 'German', 'French'],
     linkHrefs: ['/languages/japanese', '/languages/german', '/languages/french'],
-    fee: 'Contact for pricing',
+    fee: 'Japanese · German · French',
   },
 ];
 
@@ -132,7 +132,7 @@ export default function HomePageClient() {
                 Perumbakkam, Chennai — Est. 2016
               </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-white leading-[1.06] tracking-tight mb-5">
-                Build Skills.<br />
+                Build Skills.{' '}<br />
                 <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent">
                   Own the Future.
                 </span>
@@ -150,6 +150,7 @@ export default function HomePageClient() {
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Search JEE, NEET, CBSE, Japanese..."
+                  aria-label="Search courses, boards, languages, and exams"
                   className="w-full bg-transparent px-2 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none"
                 />
                 <button type="submit" className="shrink-0 rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-slate-900 hover:bg-amber-300 transition">
