@@ -1,13 +1,14 @@
 import type { LucideIcon } from 'lucide-react';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 import clsx from 'clsx';
+import Icon3D, { type Icon3DTone } from '@/components/ui/Icon3D';
 
 interface StatsCardProps {
   icon: LucideIcon;
   label: string;
   value: string | number;
   trend?: number; // positive = up, negative = down
-  colorClass?: string; // e.g. 'bg-blue-100 text-blue-600'
+  tone?: Icon3DTone;
 }
 
 export default function StatsCard({
@@ -15,15 +16,13 @@ export default function StatsCard({
   label,
   value,
   trend,
-  colorClass = 'bg-brand-100 text-brand-600',
+  tone = 'teal',
 }: StatsCardProps) {
   const isPositive = trend !== undefined && trend >= 0;
 
   return (
     <div className="card p-5">
-      <div className={clsx('w-10 h-10 rounded-xl flex items-center justify-center mb-3', colorClass)}>
-        <Icon className="w-5 h-5" aria-hidden="true" />
-      </div>
+      <Icon3D icon={Icon} tone={tone} size="sm" className="mb-3" />
       <p className="text-2xl font-display font-bold text-gray-900">{value}</p>
       <p className="text-xs text-gray-500 mt-1">{label}</p>
       {trend !== undefined && (

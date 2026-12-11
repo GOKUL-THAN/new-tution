@@ -142,12 +142,194 @@
   }
 }
 
+#site-visual-theme[data-topic='learning'] {
+  --heading-art: url('/images/hero/courses-lms.jpg');
+}
+
+#site-visual-theme[data-topic='school'] {
+  --heading-art: url('/images/hero/school-boards.jpg');
+}
+
+#site-visual-theme[data-topic='exams'] {
+  --heading-art: url('/images/hero/competitive-exams.jpg');
+}
+
+#site-visual-theme[data-topic='courses'] {
+  --heading-art: url('/images/hero/courses-lms.jpg');
+}
+
+#site-visual-theme[data-topic='pathways'] {
+  --heading-art: url('/images/hero/activities-stem.jpg');
+}
+
+#site-visual-theme[data-topic='support'] {
+  --heading-art: url('/images/hero/admissions-guidance.jpg');
+}
+
+#site-visual-theme[data-topic='resources'] {
+  --heading-art: url('/images/hero/admissions-guidance.jpg');
+}
+
+#site-visual-theme[data-topic='portal'] {
+  --heading-art: url('/images/hero/courses-lms.jpg');
+}
+
+#site-visual-theme[data-topic='documents'] {
+  --heading-art: url('/images/hero/school-boards.jpg');
+}
+
 #site-visual-theme :is(h1, section h2) {
   position: relative;
   isolation: isolate;
 }
 
+/* Content-matched 3D editorial headline visual card on single-column hero sections across desktop */
+@media (min-width: 1024px) {
+  #site-visual-theme main > section:first-of-type:not(:has(.lg\:grid-cols-2)):not(:has(.lg\:grid-cols-\[1\.05fr_0\.95fr\])) {
+    position: relative;
+  }
+
+  #site-visual-theme[data-topic='languages'] main > section:first-of-type::after {
+    display: none;
+  }
+
+  #site-visual-theme main > section:first-of-type:not(:has(.lg\:grid-cols-2)):not(:has(.lg\:grid-cols-\[1\.05fr_0\.95fr\]))::after {
+    content: '';
+    position: absolute;
+    right: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
+    top: 56%;
+    transform: translateY(-50%);
+    width: min(24rem, 29vw);
+    height: 15.5rem;
+    border-radius: 1.75rem;
+    background-image: var(--heading-art);
+    background-size: cover;
+    background-position: center;
+    border: 4px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 25px 50px -14px rgba(15, 76, 92, 0.25), 0 0 0 1px rgba(148, 163, 184, 0.22);
+    pointer-events: none;
+    z-index: 5;
+  }
+}
+
 /* Global 3D colourful icon badge elevation across the entire site */
+#site-visual-theme svg.lucide {
+  stroke-width: 2.15;
+  filter:
+    drop-shadow(0 2px 1px rgba(15, 23, 42, 0.18))
+    drop-shadow(0 5px 7px rgba(15, 76, 92, 0.12));
+  transition: color 180ms ease, filter 180ms ease, transform 180ms ease;
+}
+
+#site-visual-theme svg.lucide:is(
+  .lucide-book-open,
+  .lucide-graduation-cap,
+  .lucide-library,
+  .lucide-school,
+  .lucide-book,
+  .lucide-bookmark,
+  .lucide-notebook-tabs
+) {
+  color: #0f766e;
+}
+
+#site-visual-theme svg.lucide:is(
+  .lucide-atom,
+  .lucide-flask-conical,
+  .lucide-target,
+  .lucide-trophy,
+  .lucide-award,
+  .lucide-sparkles,
+  .lucide-zap
+) {
+  color: #4f46e5;
+}
+
+#site-visual-theme svg.lucide:is(
+  .lucide-stethoscope,
+  .lucide-heart-pulse,
+  .lucide-heart,
+  .lucide-shield-check,
+  .lucide-check-circle-2,
+  .lucide-circle-check
+) {
+  color: #059669;
+}
+
+#site-visual-theme svg.lucide:is(
+  .lucide-globe,
+  .lucide-languages,
+  .lucide-map-pin,
+  .lucide-compass,
+  .lucide-search,
+  .lucide-navigation
+) {
+  color: #0284c7;
+}
+
+#site-visual-theme svg.lucide:is(
+  .lucide-calendar,
+  .lucide-clock,
+  .lucide-calendar-check,
+  .lucide-hourglass,
+  .lucide-sun
+) {
+  color: #d97706;
+}
+
+#site-visual-theme svg.lucide:is(
+  .lucide-users,
+  .lucide-user,
+  .lucide-user-round,
+  .lucide-contact,
+  .lucide-message-square,
+  .lucide-message-circle,
+  .lucide-mail
+) {
+  color: #7c3aed;
+}
+
+#site-visual-theme svg.lucide:is(
+  .lucide-credit-card,
+  .lucide-wallet,
+  .lucide-badge-dollar-sign,
+  .lucide-coins,
+  .lucide-circle-dollar-sign
+) {
+  color: #0891b2;
+}
+
+#site-visual-theme svg.lucide:is(
+  .lucide-settings,
+  .lucide-database,
+  .lucide-shield,
+  .lucide-lock-keyhole,
+  .lucide-key-round,
+  .lucide-code,
+  .lucide-terminal
+) {
+  color: #4338ca;
+}
+
+#site-visual-theme svg.lucide:is(
+  .lucide-bell,
+  .lucide-alert-circle,
+  .lucide-triangle-alert,
+  .lucide-info,
+  .lucide-phone
+) {
+  color: #ea580c;
+}
+
+#site-visual-theme a:hover > svg.lucide,
+#site-visual-theme button:hover > svg.lucide,
+#site-visual-theme .group:hover > svg.lucide {
+  filter:
+    drop-shadow(0 3px 1px rgba(15, 23, 42, 0.2))
+    drop-shadow(0 7px 9px rgba(15, 76, 92, 0.18));
+  transform: translateY(-1px) scale(1.07);
+}
+
 #site-visual-theme :is(
   [class*="w-9"][class*="h-9"][class*="rounded-"],
   [class*="w-10"][class*="h-10"][class*="rounded-"],

@@ -68,17 +68,17 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <StatsCard icon={Users} label="Total Users" value={stats.totalUsers} colorClass="bg-blue-100 text-blue-600" />
-        <StatsCard icon={Users} label="Students" value={stats.totalStudents} colorClass="bg-violet-100 text-violet-600" />
-        <StatsCard icon={Users} label="Faculty" value={stats.totalTeachers} colorClass="bg-emerald-100 text-emerald-600" />
-        <StatsCard icon={BookOpen} label="Published Courses" value={`${stats.publishedCourses}/${stats.totalCourses}`} colorClass="bg-amber-100 text-amber-600" />
+        <StatsCard icon={Users} label="Total Users" value={stats.totalUsers} tone="blue" />
+        <StatsCard icon={Users} label="Students" value={stats.totalStudents} tone="violet" />
+        <StatsCard icon={Users} label="Faculty" value={stats.totalTeachers} tone="emerald" />
+        <StatsCard icon={BookOpen} label="Published Courses" value={`${stats.publishedCourses}/${stats.totalCourses}`} tone="amber" />
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <StatsCard icon={TrendingUp} label="Enrolments" value={stats.totalEnrolments} colorClass="bg-cyan-100 text-cyan-600" />
-        <StatsCard icon={Calendar} label="Active Batches" value={stats.activeBatches} colorClass="bg-teal-100 text-teal-600" />
-        <StatsCard icon={MessageSquare} label="Enquiries (Conv %)" value={`${stats.totalEnquiries} (${stats.conversionRate}%)`} colorClass="bg-indigo-100 text-indigo-600" />
-        <StatsCard icon={CreditCard} label="Fee Collections" value={`₹${stats.feeCollectedInr.toLocaleString('en-IN')}`} colorClass="bg-orange-100 text-orange-600" />
+        <StatsCard icon={TrendingUp} label="Enrolments" value={stats.totalEnrolments} tone="blue" />
+        <StatsCard icon={Calendar} label="Active Batches" value={stats.activeBatches} tone="teal" />
+        <StatsCard icon={MessageSquare} label="Enquiries (Conv %)" value={`${stats.totalEnquiries} (${stats.conversionRate}%)`} tone="violet" />
+        <StatsCard icon={CreditCard} label="Fee Collections" value={`₹${stats.feeCollectedInr.toLocaleString('en-IN')}`} tone="orange" />
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">

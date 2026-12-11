@@ -26,6 +26,7 @@ import {
   Award,
 } from 'lucide-react';
 import clsx from 'clsx';
+import Icon3D, { type Icon3DTone } from '@/components/ui/Icon3D';
 
 const ICON_MAP: Record<string, LucideIcon> = {
   BarChart3,
@@ -74,6 +75,33 @@ const ICON_MAP: Record<string, LucideIcon> = {
   'test-results': ClipboardCheck,
 };
 
+const ICON_TONE_MAP: Record<string, Icon3DTone> = {
+  dashboard: 'blue',
+  users: 'violet',
+  courses: 'teal',
+  'question-bank': 'amber',
+  exams: 'indigo',
+  enquiries: 'rose',
+  testimonials: 'amber',
+  payments: 'emerald',
+  notifications: 'orange',
+  'audit-logs': 'violet',
+  health: 'emerald',
+  settings: 'indigo',
+  subjects: 'teal',
+  tests: 'blue',
+  progress: 'emerald',
+  planner: 'amber',
+  profile: 'blue',
+  classes: 'teal',
+  students: 'violet',
+  assignments: 'orange',
+  attendance: 'amber',
+  children: 'rose',
+  fees: 'emerald',
+  'test-results': 'blue',
+};
+
 export interface NavItem {
   icon: LucideIcon | string;
   label: string;
@@ -101,6 +129,10 @@ export default function Sidebar({ navItems, portalName }: SidebarProps) {
         {navItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== '/' && item.href !== '/admin' && item.href !== '/student' && item.href !== '/teacher' && item.href !== '/parent' && pathname.startsWith(item.href + '/'));
           const Icon = typeof item.icon === 'string' ? (ICON_MAP[item.icon] || BookOpen) : item.icon;
+          const tone =
+            typeof item.icon === 'string'
+              ? ICON_TONE_MAP[item.icon] ?? 'teal'
+              : 'teal';
 
           return (
             <Link
@@ -114,9 +146,14 @@ export default function Sidebar({ navItems, portalName }: SidebarProps) {
                   : 'text-gray-600 hover:bg-brand-50 hover:text-brand-700 hover:translate-x-0.5',
               )}
             >
-              <Icon
-                className={clsx('w-5 h-5 shrink-0', isActive ? 'text-brand-600' : 'text-gray-400')}
-                aria-hidden="true"
+              <Icon3D
+                icon={Icon}
+                tone={tone}
+                size="sm"
+                className={clsx(
+                  'h-9 w-9',
+                  isActive ? 'opacity-100' : 'opacity-75 saturate-[0.85]',
+                )}
               />
               <span className="truncate">{item.label}</span>
             </Link>
