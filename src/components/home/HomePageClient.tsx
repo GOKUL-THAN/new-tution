@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import Icon3D, { type Icon3DTone } from '@/components/ui/Icon3D';
 import {
@@ -24,6 +25,9 @@ const stats = [
 const programmes: {
   icon: typeof BookOpen;
   tone: Icon3DTone;
+  image: string;
+  imageAlt: string;
+  imageOnRight: boolean;
   badge: string;
   title: string;
   desc: string;
@@ -39,6 +43,9 @@ const programmes: {
   {
     icon: BookOpen,
     tone: 'teal',
+    image: '/images/programmes/school-tuition.jpg',
+    imageAlt: 'Students learning together in a classroom',
+    imageOnRight: true,
     badge: 'Classes 6–12',
     title: 'School Tuition',
     desc: 'Build strong academic foundations with board-aligned teaching, personalised attention, and structured exam preparation.',
@@ -54,6 +61,9 @@ const programmes: {
   {
     icon: Atom,
     tone: 'blue',
+    image: '/images/programmes/jee-neet.jpg',
+    imageAlt: 'Student preparing for a competitive examination',
+    imageOnRight: false,
     badge: 'Engineering & Medical Entrance',
     title: 'JEE / NEET Preparation',
     desc: 'A focused preparation pathway combining concept clarity, exam strategy, regular testing, and detailed performance review.',
@@ -69,6 +79,9 @@ const programmes: {
   {
     icon: Languages,
     tone: 'amber',
+    image: '/images/programmes/languages.jpg',
+    imageAlt: 'Students practising and learning together',
+    imageOnRight: false,
     badge: 'Language Subjects',
     title: 'Languages',
     desc: 'Learn Japanese, French, and German through engaging lessons, speaking practice, and clear pathways to internationally recognised exams.',
@@ -248,10 +261,41 @@ export default function HomePageClient() {
                 </div>
               );
 
+              const image = (
+                <div className="relative min-h-[320px] overflow-hidden bg-slate-100 lg:min-h-[440px]">
+                  <Image
+                    src={programme.image}
+                    alt={programme.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover transition duration-700 group-hover:scale-[1.035]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-950/35 via-transparent to-white/5" />
+                  <div className="absolute bottom-5 left-5 rounded-2xl border border-white/40 bg-white/90 px-4 py-3 shadow-xl backdrop-blur-sm">
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">
+                      Global Minds Academy
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-slate-800">
+                      Learn with clarity. Grow with confidence.
+                    </p>
+                  </div>
+                </div>
+              );
+
               return (
-                <article key={programme.title} className="group relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white shadow-[0_18px_50px_-28px_rgba(15,23,42,0.35)] transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_28px_65px_-30px_rgba(15,76,92,0.38)]">
+                <article key={programme.title} className="group relative grid overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white shadow-[0_18px_50px_-28px_rgba(15,23,42,0.35)] transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_28px_65px_-30px_rgba(15,76,92,0.38)] lg:grid-cols-2">
                   <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${programme.accent}`} />
-                  {content}
+                  {programme.imageOnRight ? (
+                    <>
+                      {content}
+                      {image}
+                    </>
+                  ) : (
+                    <>
+                      {image}
+                      {content}
+                    </>
+                  )}
                 </article>
               );
             })}
