@@ -23,7 +23,7 @@ const reasons = [
   {
     emoji: '📊',
     title: 'Deep Performance Analytics',
-    desc: 'Accuracy, speed, topic mastery, and rank prediction — all in one dashboard.',
+    desc: 'Accuracy, speed, topic mastery, and progress tracking — all in one dashboard.',
     detail: 'More detailed than BYJU\'S or Toppr — subject-wise, chapter-wise, question-type-wise.',
   },
   {

@@ -158,7 +158,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Google Maps embed placeholder */}
+                {/* Location card */}
                 <div className="rounded-2xl overflow-hidden border border-gray-200 aspect-video bg-gray-100 flex items-center justify-center">
                   <div className="text-center text-gray-600 p-4">
                     <MapPin className="w-8 h-8 mx-auto mb-2 opacity-40" />

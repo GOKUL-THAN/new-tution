@@ -22,7 +22,7 @@ const features = [
   {
     icon: ClipboardCheck,
     title: 'Full-Length Mock Tests',
-    desc: 'JEE/NEET pattern mocks with NTA-style interface, auto-scoring, rank prediction, and detailed analytics.',
+    desc: 'JEE/NEET pattern mocks with a timed interface, auto-scoring, and detailed performance analytics.',
     tag: 'Assessment',
     color: 'bg-accent-600',
     tagColor: 'bg-amber-50 text-amber-700',
@@ -193,7 +193,7 @@ export default function FeaturesSection() {
                 Smart Performance Dashboard
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed mb-4">
-                Subject accuracy, score trends, rank prediction, and weak-topic detection.
+                Subject accuracy, score trends, time analysis, and weak-topic detection.
                 Deeper insights than Embibe and Toppr — fully database-backed.
               </p>
               <div className="flex flex-wrap gap-2">

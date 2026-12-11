@@ -67,10 +67,10 @@ async function getDBTeachers() {
 }
 
 const achievements = [
-  { icon: Award,         value: '500+',  label: 'Students yearly',    sub: 'Across all programmes' },
-  { icon: Star,          value: '4.9/5', label: 'Average rating',     sub: 'From student feedback' },
-  { icon: GraduationCap, value: '95%',   label: 'Exam qualification rate', sub: 'JEE and NEET programmes' },
-  { icon: BookOpen,      value: '12+',   label: 'Years avg experience', sub: 'Per faculty member' },
+  { icon: Award,         value: '3',    label: 'Core programmes',     sub: 'Tuition, entrance exams, languages' },
+  { icon: Star,          value: '1:1',  label: 'Doubt support',       sub: 'Subject-focused guidance' },
+  { icon: GraduationCap, value: '15',   label: 'Maximum batch size', sub: 'Focused attention' },
+  { icon: BookOpen,      value: '6–12', label: 'School class range', sub: 'Board-aligned learning' },
 ];
 
 export default async function TeachersPage() {

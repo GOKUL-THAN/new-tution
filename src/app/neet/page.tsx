@@ -328,7 +328,8 @@ export default async function NEETPage() {
           <div className="container-wide max-w-3xl mx-auto">
             <h2 className="section-title text-center mb-3">Our NCERT-First Strategy</h2>
             <p className="section-subtitle text-center mb-10">
-              NCERT is the backbone of NEET. 90%+ of NEET Biology questions come directly from NCERT lines.
+              NCERT is the backbone of NEET Biology. We use chapter-wise NCERT reading, diagrams, and
+              revision checks before extending preparation into application-based practice.
               Here is how GMA teaches it.
             </p>
             <div className="space-y-4">

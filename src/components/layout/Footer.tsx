@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 const footerLinks = {
   Programmes: [
@@ -41,8 +42,22 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-brand-100 bg-gradient-to-b from-brand-950 via-brand-900 to-[#031013] text-slate-300">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(231,173,63,0.12),transparent_28rem)]" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full border-[42px] border-white/[0.025]" />
       <div className="relative">
       <div className="container-wide section-padding">
+        <div className="mb-10 flex flex-col gap-5 border-b border-white/10 pb-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <div className="rounded-2xl bg-white p-2 shadow-xl shadow-black/20">
+              <Image src="/logo-new.png" alt="Global Minds Academy" width={176} height={44} />
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-slate-300">
+              Building confident learners through expert tuition, focused exam preparation, and personalised support.
+            </p>
+          </div>
+          <Link href="/contact" className="btn-accent w-fit shrink-0">
+            Talk to our academic team
+          </Link>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>

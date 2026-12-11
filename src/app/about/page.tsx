@@ -25,7 +25,7 @@ const values = [
 
 const overview = [
   { value: 'Since 2016', label: 'Serving Chennai students',      sub: 'Perumbakkam, OMR corridor' },
-  { value: '500+',       label: 'Students enrolled yearly',       sub: 'Across our programmes' },
+  { value: 'Chennai',     label: 'Local academic community',      sub: 'Perumbakkam and the OMR corridor' },
   { value: 'Online · In‑person', label: 'Learning formats',       sub: 'Flexible access to coaching' },
   { value: 'JEE · NEET', label: 'Entrance exam coaching',        sub: 'Main, Advanced, UG Medical' },
 ];
@@ -192,7 +192,7 @@ export default function AboutPage() {
             <p className="section-subtitle text-center mb-12">Numbers and facts that reflect what happens inside our classrooms every year.</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
-                { stat: 'JEE & NEET', label: 'Selections Every Year', desc: 'GMA students secure seats at NITs, IIITs, and medical colleges through JEE and NEET every year.', color: 'from-blue-500 to-indigo-600' },
+                { stat: 'JEE & NEET', label: 'Entrance Exam Pathways', desc: 'Structured subject preparation and exam guidance for learners pursuing engineering and medical entrances.', color: 'from-blue-500 to-indigo-600' },
                 { stat: '1:1', label: 'Doubt Sessions Available', desc: 'Personalised doubt-clearing with subject experts — scheduled 6 days a week at the Perumbakkam centre.', color: 'from-rose-500 to-orange-500' },
               ].map((item, i) => (
                 <div key={i} className="card p-6 text-center hover:shadow-md transition-shadow">

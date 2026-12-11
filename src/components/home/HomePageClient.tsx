@@ -14,10 +14,10 @@ import {
 // ── Stats strip ────────────────────────────────────────────────────────────
 const stats = [
   { value: '2016', label: 'Est. Perumbakkam' },
-  { value: '500+', label: 'Students yearly' },
+  { value: 'Perumbakkam', label: 'Chennai, Tamil Nadu' },
   { value: '3', label: 'Boards covered' },
-  { value: '95%+', label: 'Board pass rate' },
-  { value: 'JEE & NEET', label: 'Selections every year' },
+  { value: 'CBSE · IB · IGCSE', label: 'Board pathways' },
+  { value: 'JEE · NEET', label: 'Entrance pathways' },
   { value: '3', label: 'Language programmes' },
 ];
 

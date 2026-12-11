@@ -171,7 +171,7 @@ const methodology = [
   {
     step: '5',
     title: 'Full Mock Tests + Rank Prediction',
-    desc: 'Monthly full-length JEE Main pattern mocks with All India Rank estimation and performance analytics.',
+    desc: 'Full-length JEE Main pattern mocks with detailed score, accuracy, and weak-topic analysis.',
     color: 'bg-rose-600',
   },
 ];

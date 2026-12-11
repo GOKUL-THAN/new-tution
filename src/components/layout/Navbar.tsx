@@ -107,10 +107,11 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/95 backdrop-blur-xl shadow-sm shadow-slate-900/5 border-b border-slate-200/80'
-          : 'bg-white/95 backdrop-blur-xl border-b border-slate-200/80'
+          ? 'bg-white/92 backdrop-blur-2xl shadow-xl shadow-brand-950/10 border-b border-brand-100'
+          : 'bg-white/88 backdrop-blur-2xl border-b border-brand-100'
       }`}
     >
+      <div className="h-[3px] bg-gradient-to-r from-brand-700 via-accent-400 to-brand-500" />
       <nav className="container-wide" aria-label="Main navigation">
         <div className="flex items-center justify-between h-16 lg:h-20">
           <Link href="/" className="flex items-center gap-3 group shrink-0">
@@ -137,7 +138,7 @@ export default function Navbar() {
                     onClick={() =>
                       setActiveDropdown(activeDropdown === item.label ? null : item.label)
                     }
-                    className="relative flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium text-brand-800 transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                    className="relative flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-semibold text-brand-800 transition-all hover:-translate-y-0.5 hover:bg-brand-50 hover:text-brand-700 hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                     aria-expanded={activeDropdown === item.label}
                     aria-haspopup="true"
                   >
@@ -156,7 +157,7 @@ export default function Navbar() {
 
                   {activeDropdown === item.label && (
                     <div className="absolute top-full left-0 pt-2 animate-fade-in z-50">
-                      <div className="bg-white rounded-2xl shadow-xl shadow-black/10 border border-gray-100 p-3 min-w-[270px] max-h-[75vh] overflow-y-auto">
+                      <div className="bg-white/96 backdrop-blur-xl rounded-2xl shadow-2xl shadow-brand-950/15 border border-brand-100 p-3 min-w-[270px] max-h-[75vh] overflow-y-auto">
                         {item.children.map((child) => (
                           <Link
                             key={child.href}
@@ -187,7 +188,7 @@ export default function Navbar() {
                   href={item.href!}
                   target={'external' in item && item.external ? '_blank' : undefined}
                   rel={'external' in item && item.external ? 'noopener noreferrer' : undefined}
-                  className="flex shrink-0 items-center whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-medium text-brand-800 transition-colors hover:bg-brand-50 hover:text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                  className="flex shrink-0 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-semibold text-brand-800 transition-all hover:-translate-y-0.5 hover:bg-brand-50 hover:text-brand-700 hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                 >
                   {item.label}
                 </Link>
@@ -199,7 +200,7 @@ export default function Navbar() {
             <Link
               href="/search"
               aria-label="Search site"
-              className="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-brand-700 transition-colors"
+              className="p-2 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition-colors"
               title="Search courses, boards, languages & exams"
             >
               <Search className="w-4 h-4" />
@@ -207,7 +208,7 @@ export default function Navbar() {
             {portalUser ? (
               <Link
                 href={portalHref}
-                className="hidden lg:inline-flex items-center justify-center rounded-lg bg-brand-600 px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-brand-700"
+                className="hidden lg:inline-flex items-center justify-center rounded-xl bg-premium-teal px-3.5 py-2 text-[13px] font-semibold text-white shadow-lg shadow-brand-950/20 transition-all hover:-translate-y-0.5"
               >
                 {portalUser.firstName} · Portal
               </Link>
@@ -215,7 +216,7 @@ export default function Navbar() {
               <>
                 <Link
                   href="/login"
-                  className="hidden lg:inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-2 text-[13px] font-semibold text-[#233b63] transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                  className="hidden lg:inline-flex items-center justify-center rounded-xl border border-brand-200 bg-white px-3 py-2 text-[13px] font-semibold text-[#233b63] shadow-sm transition-all hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
                 >
                   Login
                 </Link>
