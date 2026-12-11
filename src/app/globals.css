@@ -142,74 +142,9 @@
   }
 }
 
-#site-visual-theme[data-topic='learning'] {
-  --heading-art: url('/images/hero/courses-lms.jpg');
-}
-
-#site-visual-theme[data-topic='school'] {
-  --heading-art: url('/images/hero/school-boards.jpg');
-}
-
-#site-visual-theme[data-topic='exams'] {
-  --heading-art: url('/images/hero/competitive-exams.jpg');
-}
-
-#site-visual-theme[data-topic='courses'] {
-  --heading-art: url('/images/hero/courses-lms.jpg');
-}
-
-#site-visual-theme[data-topic='pathways'] {
-  --heading-art: url('/images/hero/activities-stem.jpg');
-}
-
-#site-visual-theme[data-topic='support'] {
-  --heading-art: url('/images/hero/admissions-guidance.jpg');
-}
-
-#site-visual-theme[data-topic='resources'] {
-  --heading-art: url('/images/hero/admissions-guidance.jpg');
-}
-
-#site-visual-theme[data-topic='portal'] {
-  --heading-art: url('/images/hero/courses-lms.jpg');
-}
-
-#site-visual-theme[data-topic='documents'] {
-  --heading-art: url('/images/hero/school-boards.jpg');
-}
-
 #site-visual-theme :is(h1, section h2) {
   position: relative;
   isolation: isolate;
-}
-
-/* Content-matched 3D editorial headline visual card on single-column hero sections across desktop */
-@media (min-width: 1024px) {
-  #site-visual-theme main > section:first-of-type:not(:has(.lg\:grid-cols-2)):not(:has(.lg\:grid-cols-\[1\.05fr_0\.95fr\])) {
-    position: relative;
-  }
-
-  #site-visual-theme[data-topic='languages'] main > section:first-of-type::after {
-    display: none;
-  }
-
-  #site-visual-theme main > section:first-of-type:not(:has(.lg\:grid-cols-2)):not(:has(.lg\:grid-cols-\[1\.05fr_0\.95fr\]))::after {
-    content: '';
-    position: absolute;
-    right: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
-    top: 56%;
-    transform: translateY(-50%);
-    width: min(24rem, 29vw);
-    height: 15.5rem;
-    border-radius: 1.75rem;
-    background-image: var(--heading-art);
-    background-size: cover;
-    background-position: center;
-    border: 4px solid rgba(255, 255, 255, 0.92);
-    box-shadow: 0 25px 50px -14px rgba(15, 76, 92, 0.25), 0 0 0 1px rgba(148, 163, 184, 0.22);
-    pointer-events: none;
-    z-index: 5;
-  }
 }
 
 /* Global 3D colourful icon badge elevation across the entire site */
