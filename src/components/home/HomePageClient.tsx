@@ -25,6 +25,7 @@ const stats = [
 const programmes: {
   icon: typeof BookOpen;
   tone: Icon3DTone;
+  imageSrc: string;
   image: string;
   imageAlt: string;
   imageOnRight: boolean;
@@ -43,6 +44,7 @@ const programmes: {
   {
     icon: BookOpen,
     tone: 'teal',
+    imageSrc: '/icons3d/book.svg',
     image: '/images/programmes/school-tuition.jpg',
     imageAlt: 'Students learning together in a classroom',
     imageOnRight: true,
@@ -61,6 +63,7 @@ const programmes: {
   {
     icon: Atom,
     tone: 'blue',
+    imageSrc: '/icons3d/atom.svg',
     image: '/images/programmes/jee-neet.jpg',
     imageAlt: 'Student preparing for a competitive examination',
     imageOnRight: false,
@@ -79,6 +82,7 @@ const programmes: {
   {
     icon: Languages,
     tone: 'amber',
+    imageSrc: '/icons3d/languages.svg',
     image: '/images/programmes/languages.jpg',
     imageAlt: 'Students practising and learning together',
     imageOnRight: false,
@@ -233,9 +237,13 @@ export default function HomePageClient() {
                   <div className="pointer-events-none absolute right-8 top-8 hidden h-28 w-28 rounded-full border border-slate-100 sm:block" />
                   <div className="pointer-events-none absolute right-14 top-14 hidden h-16 w-16 rounded-full bg-slate-50 sm:block" />
                   <div className="relative mb-6 flex items-center gap-4">
-                    <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${programme.color} text-white shadow-lg ring-4 ring-white`}>
-                      <programme.icon className="h-6 w-6" />
-                    </span>
+                    <Icon3D
+                      icon={programme.icon}
+                      tone={programme.tone}
+                      size="md"
+                      imageSrc={programme.imageSrc}
+                      className="ring-4 ring-white"
+                    />
                     <span className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-slate-700 shadow-sm">
                       {programme.badge}
                     </span>
@@ -390,7 +398,20 @@ export default function HomePageClient() {
                   { icon: Globe, tone: 'emerald' as Icon3DTone, label: 'Learning Support', val: 'Student-focused' },
                 ].map((item) => (
                   <div key={item.label} className="group flex items-center gap-3 bg-gray-50 rounded-xl p-4 border border-gray-100">
-                    <Icon3D icon={item.icon} tone={item.tone} size="sm" />
+                    <Icon3D
+                      icon={item.icon}
+                      tone={item.tone}
+                      size="sm"
+                      imageSrc={
+                        item.label === 'Expert Teachers'
+                          ? '/icons3d/users.svg'
+                          : item.label === 'Small Batches'
+                            ? '/icons3d/users.svg'
+                            : item.label === 'Flexible Timing'
+                              ? '/icons3d/calendar.svg'
+                              : '/icons3d/book.svg'
+                      }
+                    />
                     <div>
                       <p className="text-xs text-slate-600">{item.label}</p>
                       <p className="font-bold text-slate-900 text-sm">{item.val}</p>
@@ -420,7 +441,22 @@ export default function HomePageClient() {
                     <p className="text-sm text-slate-500 leading-relaxed">{p.desc}</p>
                   </div>
                   <div className="ml-auto shrink-0">
-                    <Icon3D icon={p.icon} tone="teal" size="sm" />
+                    <Icon3D
+                      icon={p.icon}
+                      tone="teal"
+                      size="sm"
+                      imageSrc={
+                        p.title === 'Concept Clarity First'
+                          ? '/icons3d/book.svg'
+                          : p.title === 'Daily Practice Problems'
+                            ? '/icons3d/atom.svg'
+                            : p.title === 'Weekly Chapter Tests'
+                              ? '/icons3d/calendar.svg'
+                              : p.title === 'Error Analysis Sessions'
+                                ? '/icons3d/dashboard.svg'
+                                : '/icons3d/users.svg'
+                      }
+                    />
                   </div>
                 </div>
               ))}

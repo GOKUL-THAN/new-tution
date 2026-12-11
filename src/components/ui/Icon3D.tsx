@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
+import Image from 'next/image';
 
 export type Icon3DTone = 'teal' | 'amber' | 'violet' | 'emerald' | 'blue' | 'rose' | 'indigo' | 'orange';
 
@@ -18,9 +19,16 @@ interface Icon3DProps {
   tone?: Icon3DTone;
   size?: 'sm' | 'md' | 'lg';
   className?: string;
+  imageSrc?: string;
 }
 
-export default function Icon3D({ icon: Icon, tone = 'teal', size = 'md', className = '' }: Icon3DProps) {
+export default function Icon3D({
+  icon: Icon,
+  tone = 'teal',
+  size = 'md',
+  className = '',
+  imageSrc,
+}: Icon3DProps) {
   const dims =
     size === 'sm'
       ? 'h-9 w-9 rounded-xl'
@@ -35,7 +43,18 @@ export default function Icon3D({ icon: Icon, tone = 'teal', size = 'md', classNa
       className={`icon-3d relative inline-flex shrink-0 items-center justify-center bg-gradient-to-br ${TONE_MAP[tone]} text-white shadow-lg ring-1 ring-white/40 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 ${dims} ${className}`}
     >
       <span className="pointer-events-none absolute inset-x-1 top-0.5 h-1/2 rounded-t-xl bg-gradient-to-b from-white/45 to-transparent" />
-      <Icon className={`relative z-10 drop-shadow-sm ${iconDims}`} />
+      {imageSrc ? (
+        <Image
+          src={imageSrc}
+          alt=""
+          width={48}
+          height={48}
+          unoptimized
+          className={`relative z-10 object-contain drop-shadow-md ${size === 'sm' ? 'h-7 w-7' : size === 'lg' ? 'h-10 w-10' : 'h-8 w-8'}`}
+        />
+      ) : (
+        <Icon className={`relative z-10 drop-shadow-sm ${iconDims}`} />
+      )}
     </span>
   );
 }

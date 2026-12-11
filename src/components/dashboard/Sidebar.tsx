@@ -102,6 +102,33 @@ const ICON_TONE_MAP: Record<string, Icon3DTone> = {
   'test-results': 'blue',
 };
 
+const ICON_IMAGE_MAP: Record<string, string> = {
+  dashboard: '/icons3d/dashboard.svg',
+  users: '/icons3d/users.svg',
+  courses: '/icons3d/book.svg',
+  'question-bank': '/icons3d/book.svg',
+  exams: '/icons3d/calendar.svg',
+  enquiries: '/icons3d/users.svg',
+  testimonials: '/icons3d/users.svg',
+  payments: '/icons3d/payment.svg',
+  notifications: '/icons3d/bell.svg',
+  'audit-logs': '/icons3d/settings.svg',
+  health: '/icons3d/settings.svg',
+  settings: '/icons3d/settings.svg',
+  subjects: '/icons3d/book.svg',
+  tests: '/icons3d/calendar.svg',
+  progress: '/icons3d/dashboard.svg',
+  planner: '/icons3d/calendar.svg',
+  profile: '/icons3d/users.svg',
+  classes: '/icons3d/book.svg',
+  students: '/icons3d/users.svg',
+  assignments: '/icons3d/book.svg',
+  attendance: '/icons3d/calendar.svg',
+  children: '/icons3d/users.svg',
+  fees: '/icons3d/payment.svg',
+  'test-results': '/icons3d/calendar.svg',
+};
+
 export interface NavItem {
   icon: LucideIcon | string;
   label: string;
@@ -154,6 +181,7 @@ export default function Sidebar({ navItems, portalName }: SidebarProps) {
                   'h-9 w-9',
                   isActive ? 'opacity-100' : 'opacity-75 saturate-[0.85]',
                 )}
+                imageSrc={typeof item.icon === 'string' ? ICON_IMAGE_MAP[item.icon] : undefined}
               />
               <span className="truncate">{item.label}</span>
             </Link>

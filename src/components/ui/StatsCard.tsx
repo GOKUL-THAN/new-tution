@@ -9,6 +9,7 @@ interface StatsCardProps {
   value: string | number;
   trend?: number; // positive = up, negative = down
   tone?: Icon3DTone;
+  imageSrc?: string;
 }
 
 export default function StatsCard({
@@ -17,12 +18,13 @@ export default function StatsCard({
   value,
   trend,
   tone = 'teal',
+  imageSrc,
 }: StatsCardProps) {
   const isPositive = trend !== undefined && trend >= 0;
 
   return (
     <div className="card p-5">
-      <Icon3D icon={Icon} tone={tone} size="sm" className="mb-3" />
+      <Icon3D icon={Icon} tone={tone} size="sm" className="mb-3" imageSrc={imageSrc} />
       <p className="text-2xl font-display font-bold text-gray-900">{value}</p>
       <p className="text-xs text-gray-500 mt-1">{label}</p>
       {trend !== undefined && (
