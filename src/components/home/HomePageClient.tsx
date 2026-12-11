@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import Icon3D, { type Icon3DTone } from '@/components/ui/Icon3D';
 import {
@@ -25,9 +24,6 @@ const stats = [
 const programmes: {
   icon: typeof BookOpen;
   tone: Icon3DTone;
-  image: string;
-  imageAlt: string;
-  imageOnRight: boolean;
   badge: string;
   title: string;
   desc: string;
@@ -42,9 +38,6 @@ const programmes: {
   {
     icon: BookOpen,
     tone: 'teal',
-    image: '/images/hero/school-boards.jpg',
-    imageAlt: 'Students learning together in a modern classroom',
-    imageOnRight: true,
     badge: 'Classes 6–12',
     title: 'School Tuition',
     desc: 'Build strong academic foundations with board-aligned teaching, personalised attention, and structured exam preparation.',
@@ -59,9 +52,6 @@ const programmes: {
   {
     icon: Atom,
     tone: 'blue',
-    image: '/images/hero/competitive-exams.jpg',
-    imageAlt: 'Student preparing for competitive examinations',
-    imageOnRight: false,
     badge: 'Engineering & Medical Entrance',
     title: 'JEE / NEET Preparation',
     desc: 'A focused preparation pathway combining concept clarity, exam strategy, regular testing, and detailed performance review.',
@@ -76,9 +66,6 @@ const programmes: {
   {
     icon: Languages,
     tone: 'amber',
-    image: '',
-    imageAlt: '',
-    imageOnRight: false,
     badge: 'Language Subjects',
     title: 'Languages',
     desc: 'Learn Japanese, French, and German through engaging lessons, speaking practice, and clear pathways to internationally recognised exams.',
@@ -282,38 +269,9 @@ export default function HomePageClient() {
                 </div>
               );
 
-              const image = (
-                <div className="relative min-h-[330px] overflow-hidden lg:min-h-[430px]">
-                  <Image
-                    src={programme.image}
-                    alt={programme.imageAlt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover transition duration-700 group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-brand-950/20" />
-                  <div className="absolute bottom-5 left-5 rounded-2xl border border-white/30 bg-white/90 px-4 py-3 shadow-xl backdrop-blur-sm">
-                    <p className="text-xs font-bold uppercase tracking-wider text-brand-700">Global Minds Academy</p>
-                    <p className="mt-1 text-sm font-semibold text-slate-800">Learn with clarity. Grow with confidence.</p>
-                  </div>
-                </div>
-              );
-
               return (
-                <article key={programme.title} className={`group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl ${programme.image ? 'grid lg:grid-cols-2' : ''}`}>
-                  {programme.image && programme.imageOnRight ? (
-                    <>
-                      {content}
-                      {image}
-                    </>
-                  ) : programme.image ? (
-                    <>
-                      {image}
-                      {content}
-                    </>
-                  ) : (
-                    content
-                  )}
+                <article key={programme.title} className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                  {content}
                 </article>
               );
             })}
