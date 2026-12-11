@@ -207,9 +207,6 @@ export default function HomePageClient() {
                   className={`group relative min-h-44 overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-br ${programmeCardThemes[index]} p-5 shadow-xl shadow-slate-950/10 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/40 hover:shadow-2xl`}
                 >
                   <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full border-[20px] border-white/[0.06] transition duration-500 group-hover:scale-110" />
-                  <div className="pointer-events-none absolute bottom-3 right-4 h-16 w-16 opacity-[0.07]">
-                    <p.icon className="h-full w-full text-white" />
-                  </div>
                   <div className="relative">
                     <div className={`mb-5 flex h-11 w-11 items-center justify-center rounded-2xl ${p.color} shadow-lg ring-1 ring-white/20`}>
                       <p.icon className="h-5 w-5 text-white" />
