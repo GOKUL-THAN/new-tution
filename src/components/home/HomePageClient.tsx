@@ -76,8 +76,8 @@ const programmes: {
   {
     icon: Languages,
     tone: 'amber',
-    image: '/images/hero/languages-hub.jpg',
-    imageAlt: 'Students practising languages together',
+    image: '',
+    imageAlt: '',
     imageOnRight: false,
     badge: 'Language Subjects',
     title: 'Languages',
@@ -300,17 +300,19 @@ export default function HomePageClient() {
               );
 
               return (
-                <article key={programme.title} className="group grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl lg:grid-cols-2">
-                  {programme.imageOnRight ? (
+                <article key={programme.title} className={`group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl ${programme.image ? 'grid lg:grid-cols-2' : ''}`}>
+                  {programme.image && programme.imageOnRight ? (
                     <>
                       {content}
                       {image}
+                    </>
+                  ) : programme.image ? (
+                    <>
+                      {image}
+                      {content}
                     </>
                   ) : (
-                    <>
-                      {image}
-                      {content}
-                    </>
+                    content
                   )}
                 </article>
               );
