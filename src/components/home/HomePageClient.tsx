@@ -29,6 +29,7 @@ const programmes: {
   desc: string;
   color: string;
   gradient: string;
+  accent: string;
   href: string;
   links: string[];
   linkHrefs: string[];
@@ -43,6 +44,7 @@ const programmes: {
     desc: 'Build strong academic foundations with board-aligned teaching, personalised attention, and structured exam preparation.',
     color: 'bg-teal-600',
     gradient: 'from-teal-600 to-cyan-700',
+    accent: 'from-teal-500 via-emerald-400 to-cyan-400',
     href: '/school-tuition',
     links: ['CBSE', 'IB', 'IGCSE'],
     linkHrefs: ['/boards/cbse', '/boards/ib', '/boards/igcse'],
@@ -57,6 +59,7 @@ const programmes: {
     desc: 'A focused preparation pathway combining concept clarity, exam strategy, regular testing, and detailed performance review.',
     color: 'bg-blue-600',
     gradient: 'from-blue-600 to-indigo-700',
+    accent: 'from-blue-500 via-indigo-500 to-violet-500',
     href: '/entrance-exams',
     links: ['JEE Main', 'JEE Advanced', 'NEET UG'],
     linkHrefs: ['/jee-main', '/jee-advanced', '/neet'],
@@ -71,6 +74,7 @@ const programmes: {
     desc: 'Learn Japanese, French, and German through engaging lessons, speaking practice, and clear pathways to internationally recognised exams.',
     color: 'bg-amber-600',
     gradient: 'from-amber-500 to-orange-600',
+    accent: 'from-amber-400 via-orange-400 to-rose-400',
     href: '/languages',
     links: ['Japanese', 'German', 'French'],
     linkHrefs: ['/languages/japanese', '/languages/german', '/languages/french'],
@@ -119,6 +123,11 @@ export default function HomePageClient() {
       {/* ── HERO ─────────────────────────────────────────────────────── */}
       <section
         className="relative overflow-hidden bg-gradient-to-br from-[#0E3B43] via-[#0F4C5C] to-[#0E3B43] pt-24 pb-16 sm:pt-28 lg:pt-32 lg:pb-20"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(14,59,67,0.84), rgba(15,76,92,0.88)), url("/education-hero-bg.svg")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
       >
         {/* Background blobs */}
         <div className="pointer-events-none absolute -right-24 top-0 h-[500px] w-[500px] rounded-full bg-teal-400/10 blur-3xl" />
@@ -193,7 +202,7 @@ export default function HomePageClient() {
       </section>
 
       {/* ── PROGRAMMES ───────────────────────────────────────────────── */}
-      <section className="section-padding bg-gray-50" id="programmes">
+      <section className="section-padding bg-gradient-to-b from-slate-50 via-white to-slate-50" id="programmes">
         <div className="container-wide">
           <div className="text-center mb-12">
             <span className="inline-block px-4 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold uppercase tracking-wider mb-4">What We Offer</span>
@@ -204,39 +213,44 @@ export default function HomePageClient() {
             <p className="text-slate-500 max-w-2xl mx-auto">From school tuition to JEE Advanced and NEET UG — taught by subject specialists in small batches at Perumbakkam, Chennai.</p>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-6">
             {programmes.map((programme) => {
               const content = (
-                <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-                  <div className="mb-5 flex items-center gap-3">
-                    <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${programme.color} text-white shadow-lg`}>
-                      <programme.icon className="h-5 w-5" />
+                <div className="relative flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+                  <div className="pointer-events-none absolute right-8 top-8 hidden h-28 w-28 rounded-full border border-slate-100 sm:block" />
+                  <div className="pointer-events-none absolute right-14 top-14 hidden h-16 w-16 rounded-full bg-slate-50 sm:block" />
+                  <div className="relative mb-6 flex items-center gap-4">
+                    <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${programme.color} text-white shadow-lg ring-4 ring-white`}>
+                      <programme.icon className="h-6 w-6" />
                     </span>
-                    <span className="rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
+                    <span className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-slate-700 shadow-sm">
                       {programme.badge}
                     </span>
                   </div>
-                  <h3 className="mb-3 font-display text-3xl font-black text-slate-900">{programme.title}</h3>
-                  <p className="mb-6 max-w-xl text-base leading-relaxed text-slate-600">{programme.desc}</p>
-                  <div className="mb-7 grid gap-3 sm:grid-cols-2">
+                  <h3 className="relative mb-3 font-display text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">{programme.title}</h3>
+                  <p className="relative mb-7 max-w-2xl text-base leading-relaxed text-slate-600">{programme.desc}</p>
+                  <div className="relative mb-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                     {programme.highlights.map((highlight) => (
-                      <p key={highlight} className="flex items-start gap-2.5 text-sm font-medium text-slate-700">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                      <p key={highlight} className="flex items-start gap-3 text-sm font-semibold text-slate-700">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 ring-1 ring-emerald-100">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                        </span>
                         {highlight}
                       </p>
                     ))}
                   </div>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <Link href={programme.href} className="inline-flex items-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-800">
+                  <div className="relative flex flex-wrap items-center gap-4 border-t border-slate-100 pt-6">
+                    <Link href={programme.href} className="inline-flex items-center gap-2 rounded-xl bg-brand-800 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-900/20 transition hover:-translate-y-0.5 hover:bg-brand-900 hover:shadow-xl">
                       More Details <ArrowRight className="h-4 w-4" />
                     </Link>
-                    <span className="text-sm font-bold text-slate-500">{programme.fee}</span>
+                    <span className="rounded-full bg-slate-50 px-3.5 py-2 text-sm font-bold text-slate-600">{programme.fee}</span>
                   </div>
                 </div>
               );
 
               return (
-                <article key={programme.title} className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+                <article key={programme.title} className="group relative overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white shadow-[0_18px_50px_-28px_rgba(15,23,42,0.35)] transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_28px_65px_-30px_rgba(15,76,92,0.38)]">
+                  <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${programme.accent}`} />
                   {content}
                 </article>
               );
