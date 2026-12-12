@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --premium-navy: #001952;
-    --premium-teal: #0d5c9e;
-    --premium-emerald: #00346f;
-    --premium-gold: #dba331;
+    --premium-navy: #103b3d;
+    --premium-teal: #0f8f7e;
+    --premium-emerald: #0b5f59;
+    --premium-gold: #ca902b;
     --premium-red: #d03032;
     --premium-cream: #fbf8ef;
     --premium-shadow: 0 18px 45px -24px rgba(7, 31, 42, 0.32);
@@ -27,9 +27,9 @@
   body {
     @apply font-sans text-slate-800 antialiased;
     background:
-      radial-gradient(circle at 8% 4%, rgba(219, 163, 49, 0.13), transparent 24rem),
-      radial-gradient(circle at 92% 18%, rgba(13, 92, 158, 0.12), transparent 28rem),
-      linear-gradient(180deg, #fbfdfd 0%, #f7faf9 55%, #fbf8ef 100%);
+      radial-gradient(circle at 8% 4%, rgba(202, 144, 43, 0.13), transparent 24rem),
+      radial-gradient(circle at 92% 18%, rgba(15, 143, 126, 0.12), transparent 28rem),
+      linear-gradient(180deg, #fbfdfc 0%, #f4faf7 55%, #fbf8ef 100%);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -65,13 +65,13 @@
            shadow-lg shadow-brand-900/20 hover:shadow-xl hover:shadow-brand-900/30
            focus-visible:outline-brand-600
            px-6 py-3 text-sm;
-    background: linear-gradient(135deg, #001952 0%, #00346f 55%, #0d5c9e 100%);
+    background: linear-gradient(135deg, #103b3d 0%, #0b5f59 55%, #0f8f7e 100%);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 12px 24px -10px rgba(7, 31, 42, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    box-shadow: 0 12px 24px -10px rgba(16, 48, 71, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
 
   .btn-primary:hover {
-    background: linear-gradient(135deg, #001952 0%, #0d5c9e 55%, #00346f 100%);
+    background: linear-gradient(135deg, #103b3d 0%, #0f8f7e 55%, #0b5f59 100%);
     transform: translateY(-1px);
   }
 
@@ -87,9 +87,9 @@
            shadow-lg shadow-accent-700/20
            focus-visible:outline-accent-600
            px-6 py-3 text-sm;
-    background: linear-gradient(135deg, #f0ca70 0%, #dba331 48%, #c9863f 100%);
+    background: linear-gradient(135deg, #edc467 0%, #ca902b 48%, #ad7222 100%);
     border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 13px 25px -12px rgba(179, 108, 10, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    box-shadow: 0 13px 25px -12px rgba(173, 114, 34, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
   }
 
   .btn-ghost {
@@ -124,9 +124,8 @@
            shadow-lg;
   }
 
-  /* Global Minds Academy — new brand teal-to-gold gradient text */
   .gradient-text {
-    background: linear-gradient(135deg, #001952 0%, #0d5c9e 48%, #d03032 100%);
+    background: linear-gradient(135deg, #103b3d 0%, #0f8f7e 65%, #ca902b 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -148,11 +147,10 @@
     @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
   }
 
-  /* Global Minds Academy — badge-primary: new logo teal */
   .badge-primary {
     @apply badge text-brand-800 border border-brand-200 font-semibold;
-    background: linear-gradient(135deg, #f0f9fa, #fffdf5);
-    box-shadow: 0 5px 12px -8px rgba(15, 76, 92, 0.45);
+    background: linear-gradient(135deg, #effaf6, #fff9ec);
+    box-shadow: 0 5px 12px -8px rgba(16, 74, 72, 0.35);
   }
 
   /* Shared premium surfaces across public pages and portals. */
@@ -173,8 +171,8 @@
   main section[class*="bg-slate-50"],
   main section[class*="bg-gray-50"] {
     background-image:
-      radial-gradient(circle at 12% 10%, rgba(219, 163, 49, 0.09), transparent 23rem),
-      radial-gradient(circle at 88% 85%, rgba(13, 92, 158, 0.08), transparent 26rem);
+      radial-gradient(circle at 12% 10%, rgba(202, 144, 43, 0.09), transparent 23rem),
+      radial-gradient(circle at 88% 85%, rgba(15, 143, 126, 0.08), transparent 26rem);
   }
 
   main h1,
@@ -190,8 +188,8 @@
   }
 
   main th {
-    background: linear-gradient(180deg, #f8fafc 0%, #eef6f6 100%);
-    color: #00346f;
+    background: linear-gradient(180deg, #f8fafc 0%, #e7f4ef 100%);
+    color: #0b5f59;
   }
 
   main th:first-child {
@@ -207,7 +205,7 @@
   }
 
   main tbody tr:hover {
-    background: rgba(240, 249, 250, 0.72);
+    background: rgba(239, 250, 246, 0.8);
   }
 
   main input,
@@ -219,8 +217,8 @@
   main input:focus,
   main textarea:focus,
   main select:focus {
-    border-color: #087b72;
-    box-shadow: 0 0 0 4px rgba(8, 123, 114, 0.10);
+    border-color: #0f8f7e;
+    box-shadow: 0 0 0 4px rgba(15, 143, 126, 0.12);
   }
 
   @keyframes premium-float {
@@ -324,7 +322,7 @@
     background-size: cover;
     background-position: center;
     border: 4px solid rgba(255, 255, 255, 0.92);
-    box-shadow: 0 25px 50px -14px rgba(15, 76, 92, 0.25), 0 0 0 1px rgba(148, 163, 184, 0.22);
+    box-shadow: 0 25px 50px -14px rgba(16, 74, 72, 0.22), 0 0 0 1px rgba(148, 163, 184, 0.22);
     pointer-events: none;
     z-index: 5;
   }
@@ -335,7 +333,7 @@
   stroke-width: 2.15;
   filter:
     drop-shadow(0 2px 1px rgba(15, 23, 42, 0.18))
-    drop-shadow(0 5px 7px rgba(15, 76, 92, 0.12));
+    drop-shadow(0 5px 7px rgba(16, 74, 72, 0.12));
   transition: color 180ms ease, filter 180ms ease, transform 180ms ease;
 }
 
@@ -348,7 +346,7 @@
   .lucide-bookmark,
   .lucide-notebook-tabs
 ) {
-  color: #00346f;
+  color: #0b5f59;
 }
 
 #site-visual-theme svg.lucide:is(
@@ -360,7 +358,7 @@
   .lucide-sparkles,
   .lucide-zap
 ) {
-  color: #0d5c9e;
+  color: #0f8f7e;
 }
 
 #site-visual-theme svg.lucide:is(
@@ -382,7 +380,7 @@
   .lucide-search,
   .lucide-navigation
 ) {
-  color: #0d5c9e;
+  color: #0f8f7e;
 }
 
 #site-visual-theme svg.lucide:is(
@@ -392,7 +390,7 @@
   .lucide-hourglass,
   .lucide-sun
 ) {
-  color: #dba331;
+  color: #ca902b;
 }
 
 #site-visual-theme svg.lucide:is(
@@ -404,7 +402,7 @@
   .lucide-message-circle,
   .lucide-mail
 ) {
-  color: #001952;
+  color: #103b3d;
 }
 
 #site-visual-theme svg.lucide:is(
@@ -414,7 +412,7 @@
   .lucide-coins,
   .lucide-circle-dollar-sign
 ) {
-  color: #00346f;
+  color: #0b5f59;
 }
 
 #site-visual-theme svg.lucide:is(
@@ -426,7 +424,7 @@
   .lucide-code,
   .lucide-terminal
 ) {
-  color: #001952;
+  color: #103b3d;
 }
 
 #site-visual-theme svg.lucide:is(
@@ -444,7 +442,7 @@
 #site-visual-theme .group:hover > svg.lucide {
   filter:
     drop-shadow(0 3px 1px rgba(15, 23, 42, 0.2))
-    drop-shadow(0 7px 9px rgba(15, 76, 92, 0.18));
+    drop-shadow(0 7px 9px rgba(16, 74, 72, 0.18));
   transform: translateY(-1px) scale(1.07);
 }
 
@@ -460,7 +458,7 @@
   box-shadow:
     inset 0 2px 3px rgba(255, 255, 255, 0.55),
     inset 0 -3px 6px rgba(15, 23, 42, 0.16),
-    0 10px 20px -6px rgba(0, 25, 82, 0.30);
+    0 10px 20px -6px rgba(16, 59, 61, 0.28);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -484,7 +482,7 @@
 #site-visual-theme [class*="bg-violet-"],
 #site-visual-theme [class*="bg-teal-"],
 #site-visual-theme [class*="bg-emerald-"] {
-  background-color: #eef5fc !important;
+  background-color: #effaf6 !important;
 }
 
 #site-visual-theme [class*="bg-blue-600"],
@@ -499,7 +497,7 @@
 #site-visual-theme [class*="bg-violet-700"],
 #site-visual-theme [class*="bg-teal-700"],
 #site-visual-theme [class*="bg-emerald-700"] {
-  background-color: #00346f !important;
+  background-color: #0b5f59 !important;
 }
 
 #site-visual-theme [class*="bg-blue-800"],
@@ -507,19 +505,19 @@
 #site-visual-theme [class*="bg-violet-800"],
 #site-visual-theme [class*="bg-teal-800"],
 #site-visual-theme [class*="bg-emerald-800"] {
-  background-color: #001952 !important;
+  background-color: #103b3d !important;
 }
 
 #site-visual-theme [class*="bg-amber-"],
 #site-visual-theme [class*="bg-orange-"] {
-  background-color: #fff9e9 !important;
+  background-color: #fff9ec !important;
 }
 
 #site-visual-theme [class*="bg-amber-500"],
 #site-visual-theme [class*="bg-amber-600"],
 #site-visual-theme [class*="bg-orange-500"],
 #site-visual-theme [class*="bg-orange-600"] {
-  background-color: #dba331 !important;
+  background-color: #ca902b !important;
 }
 
 #site-visual-theme [class*="bg-rose-"],
@@ -541,7 +539,7 @@
 #site-visual-theme [class*="text-violet-"],
 #site-visual-theme [class*="text-teal-"],
 #site-visual-theme [class*="text-emerald-"] {
-  color: #00346f !important;
+  color: #0b5f59 !important;
 }
 
 #site-visual-theme [class*="text-blue-900"],
@@ -549,12 +547,12 @@
 #site-visual-theme [class*="text-violet-900"],
 #site-visual-theme [class*="text-teal-900"],
 #site-visual-theme [class*="text-emerald-900"] {
-  color: #001952 !important;
+  color: #103b3d !important;
 }
 
 #site-visual-theme [class*="text-amber-"],
 #site-visual-theme [class*="text-orange-"] {
-  color: #a76b30 !important;
+  color: #8c571f !important;
 }
 
 #site-visual-theme [class*="text-rose-"],
@@ -569,12 +567,12 @@
 #site-visual-theme [class*="border-violet-"],
 #site-visual-theme [class*="border-teal-"],
 #site-visual-theme [class*="border-emerald-"] {
-  border-color: #b7d3f2 !important;
+  border-color: #b3e3d3 !important;
 }
 
 #site-visual-theme [class*="border-amber-"],
 #site-visual-theme [class*="border-orange-"] {
-  border-color: #f9dfa1 !important;
+  border-color: #f8dda0 !important;
 }
 
 #site-visual-theme [class*="border-rose-"],
@@ -589,12 +587,12 @@
 #site-visual-theme [class*="from-violet-"],
 #site-visual-theme [class*="from-teal-"],
 #site-visual-theme [class*="from-emerald-"] {
-  background-image: linear-gradient(135deg, #001952 0%, #0d5c9e 100%) !important;
+  background-image: linear-gradient(135deg, #103b3d 0%, #0f8f7e 100%) !important;
 }
 
 #site-visual-theme [class*="from-amber-"],
 #site-visual-theme [class*="from-orange-"] {
-  background-image: linear-gradient(135deg, #dba331 0%, #c9863f 100%) !important;
+  background-image: linear-gradient(135deg, #ca902b 0%, #ad7222 100%) !important;
 }
 
 #site-visual-theme [class*="from-rose-"],
