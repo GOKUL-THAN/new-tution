@@ -794,19 +794,6 @@ body {
   filter: drop-shadow(0 3px 5px rgba(16, 42, 67, 0.14));
 }
 
-/* Keep light text readable over premium navy hero surfaces. */
-#site-visual-theme section[style*="#102A43"] [class*="text-white"],
-#site-visual-theme section[style*="#102A43"] [class*="text-sky-"],
-#site-visual-theme section[style*="#102A43"] [class*="text-blue-"],
-#site-visual-theme section[style*="#102A43"] [class*="text-slate-"] {
-  color: #FFFFFF !important;
-}
-
-#site-visual-theme section[style*="#102A43"] [class*="text-sky-200"],
-#site-visual-theme section[style*="#102A43"] [class*="text-sky-300"] {
-  color: #BAE6FD !important;
-}
-
 /* Reduced motion */
 /* Final premium UI normalization. This layer is intentionally global: every public,
    portal, form, table, card, dropdown, and mobile menu uses the same visible palette. */
@@ -848,11 +835,6 @@ body {
 #site-visual-theme main [class*="bg-gray-50"] {
   background: var(--gma-wash) !important;
   background-image: none !important;
-}
-
-#site-visual-theme main section[class*="bg-white"],
-#site-visual-theme main [class*="bg-white"] {
-  background-color: var(--gma-white) !important;
 }
 
 #site-visual-theme [class*="bg-blue-50"],
@@ -1041,9 +1023,6 @@ body {
 }
 
 /* Dark hero and footer text/icons stay crisp and never transparent. */
-#site-visual-theme section[style*="#102A43"] [class*="text-white"],
-#site-visual-theme section[style*="#102A43"] [class*="text-sky-"],
-#site-visual-theme section[style*="#102A43"] [class*="text-blue-"],
 #site-visual-theme footer [class*="text-white"],
 #site-visual-theme footer [class*="text-slate-"] {
   color: #FFFFFF !important;
@@ -1053,6 +1032,17 @@ body {
 #site-visual-theme footer svg.lucide {
   color: #38BDF8 !important;
   opacity: 1 !important;
+}
+
+/* Preserve the translucent navy hero's intended glass surfaces. */
+#site-visual-theme section[style*="#102A43"] [class*="bg-white/"] {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(14px);
+}
+
+#site-visual-theme section[style*="#102A43"] [class*="bg-sky-400/"],
+#site-visual-theme section[style*="#102A43"] [class*="bg-amber-400/"] {
+  background-color: rgba(56, 189, 248, 0.18) !important;
 }
 
 /* Navigation dropdown and mobile menu must always be fully opaque. */
