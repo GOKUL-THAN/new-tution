@@ -140,7 +140,7 @@ export default function PremiumHomePage() {
             {/* CTAs */}
             <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Link href="/school-tuition"
-                className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-black text-slate-900 shadow-lg shadow-amber-500/30 transition hover:-translate-y-0.5 hover:shadow-xl"
+                className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-black text-slate-950 shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:shadow-xl"
                 style={{ background: 'linear-gradient(135deg, #38BDF8, #2563EB)' }}>
                 Explore Programmes <ArrowRight className="h-4 w-4" />
               </Link>
@@ -188,9 +188,9 @@ export default function PremiumHomePage() {
               <p className="text-2xl font-black text-white">95%+</p>
               <p className="text-xs font-semibold text-sky-200">Board pass rate</p>
             </div>
-            <div className="absolute -left-4 bottom-20 rounded-2xl border border-amber-400/30 bg-amber-400/15 px-4 py-3 backdrop-blur-xl shadow-xl">
-              <p className="text-sm font-black text-amber-200">JEE & NEET</p>
-              <p className="text-xs text-amber-200/70">Selections every year</p>
+            <div className="absolute -left-4 bottom-20 rounded-2xl border border-sky-400/40 bg-sky-400/20 px-4 py-3 backdrop-blur-xl shadow-xl">
+              <p className="text-sm font-black text-sky-100">JEE & NEET</p>
+              <p className="text-xs text-sky-100/80">Selections every year</p>
             </div>
             <div className="absolute -right-6 bottom-10 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xl shadow-xl">
               <p className="text-sm font-black text-white">Est. 2020</p>

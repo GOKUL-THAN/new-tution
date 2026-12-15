@@ -88,7 +88,7 @@ export default function Navbar() {
           ? 'bg-white/92 backdrop-blur-2xl shadow-xl shadow-brand-950/10 border-b border-brand-100'
           : 'bg-white/88 backdrop-blur-2xl border-b border-brand-100'
       }`}
-      style={{ backgroundColor: 'rgba(255,255,255,0.96)' }}
+      style={{ backgroundColor: '#FFFFFF' }}
     >
       <div className="h-[3px] bg-gradient-to-r from-brand-700 via-accent-400 to-brand-500" />
       <nav className="container-wide" aria-label="Main navigation">
@@ -131,7 +131,7 @@ export default function Navbar() {
 
                   {activeDropdown === item.label && (
                     <div className="absolute top-full left-0 pt-2 animate-fade-in z-50">
-                      <div className="bg-white/96 backdrop-blur-xl rounded-2xl shadow-2xl shadow-brand-950/15 border border-brand-100 p-3 min-w-[270px] max-h-[75vh] overflow-y-auto">
+                      <div className="bg-white rounded-2xl shadow-2xl shadow-brand-950/20 border border-brand-200 p-3 min-w-[270px] max-h-[75vh] overflow-y-auto opacity-100">
                         {item.children.map((child) => (
                           <Link
                             key={child.href}
@@ -189,7 +189,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div id="mobile-navigation" className={`lg:hidden bg-white rounded-2xl shadow-xl mt-2 mb-4 p-4 border border-gray-100 max-h-[80vh] overflow-y-auto ${isOpen ? 'animate-fade-in' : 'hidden'}`}>
+        <div id="mobile-navigation" className={`lg:hidden bg-white opacity-100 rounded-2xl shadow-xl mt-2 mb-4 p-4 border border-brand-200 max-h-[80vh] overflow-y-auto ${isOpen ? 'animate-fade-in' : 'hidden'}`}>
           <div className="flex items-center gap-2.5 px-2 pb-4 border-b border-gray-100 mb-2">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={152} height={38} priority />
           </div>
