@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import prisma from '@/lib/db';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
@@ -17,11 +18,14 @@ interface ExamDetail {
 interface PageProps { params: Promise<{ examSlug: string }>; }
 
 async function getExam(slug: string): Promise<ExamDetail | null> {
+  // Query the database directly rather than fetching our own API over HTTP,
+  // which broke whenever NEXT_PUBLIC_APP_URL did not match the running host.
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-    const res = await fetch(`${baseUrl}/api/exams/${slug}`, { next: { revalidate: 3600 } });
-    if (!res.ok) return null;
-    return res.json();
+    const exam = await prisma.examCatalogue.findFirst({
+      where: { slug, category: { not: 'SCHOLARSHIP', mode: 'insensitive' } },
+    });
+    // Serialise dates to strings to keep the same shape the API returned.
+    return exam ? (JSON.parse(JSON.stringify(exam)) as ExamDetail) : null;
   } catch { return null; }
 }
 
@@ -36,7 +40,7 @@ const CATEGORY_LABEL: Record<string, string> = {
 };
 
 const CATEGORY_COLOR: Record<string, string> = {
-  ENGINEERING: 'from-blue-600 to-indigo-700', MEDICAL: 'from-emerald-600 to-teal-700',
+  ENGINEERING: 'from-blue-600 to-indigo-700', MEDICAL: 'from-emerald-600 to-sky-700',
   UNIVERSITY: 'from-violet-600 to-purple-700', PROFESSIONAL: 'from-slate-700 to-gray-800', OLYMPIAD: 'from-amber-500 to-orange-600',
 };
 
