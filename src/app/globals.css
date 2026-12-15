@@ -4,6 +4,8 @@
 
 @layer base {
   :root {
+    --font-inter: Inter, "Segoe UI", Arial, sans-serif;
+    --font-display: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
     --premium-navy: #0b1f4b;
     --premium-teal: #2563eb;
     --premium-emerald: #1e40af;

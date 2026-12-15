@@ -98,8 +98,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans:    ['var(--font-inter)',  'Inter',  'system-ui', '-apple-system', 'sans-serif'],
-        display: ['var(--font-display)', 'Plus Jakarta Sans', 'Inter',     'system-ui',     'sans-serif'],
+        sans:    ['var(--font-inter)', 'Inter', 'Segoe UI', 'Arial', 'sans-serif'],
+        display: ['var(--font-display)', 'Plus Jakarta Sans', 'Segoe UI', 'Arial', 'sans-serif'],
       },
       animation: {
         'fade-in':        'fadeIn 0.5s ease-out',
