@@ -50,30 +50,6 @@ export default async function HomePage() {
     }
   } catch { /* non-fatal */ }
 
-  let faculty: {
-    name: string;
-    qualification: string | null;
-    subjects: string[];
-    experience: string | null;
-    imageUrl: string | null;
-  }[] = [];
-
-  try {
-    const profiles = await prisma.teacherProfile.findMany({
-      where: { showOnWebsite: true, isVerified: true },
-      include: { user: { select: { firstName: true, lastName: true, avatarUrl: true } } },
-      orderBy: { displayOrder: 'asc' },
-      take: 3,
-    });
-    faculty = profiles.map((profile) => ({
-      name: [profile.user.firstName, profile.user.lastName].filter(Boolean).join(' '),
-      qualification: profile.qualification,
-      subjects: profile.subjects,
-      experience: profile.experience,
-      imageUrl: profile.user.avatarUrl,
-    }));
-  } catch { /* non-fatal */ }
-
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
@@ -93,7 +69,7 @@ export default async function HomePage() {
             </div>
           </div>
         )}
-        <PremiumHomePage faculty={faculty} />
+        <PremiumHomePage />
         <TestimonialsSection />
         <ConnectSection />
         <CTASection />
