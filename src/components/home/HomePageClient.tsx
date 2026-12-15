@@ -34,7 +34,7 @@ const stories = [
 
 // Stats
 const stats = [
-  { value: '2016', label: 'Est. in Chennai' },
+  { value: '2020', label: 'Est. in Chennai' },
   { value: '500+', label: 'Students yearly' },
   { value: '7', label: 'Boards covered' },
   { value: '95%+', label: 'Board pass rate' },
@@ -145,7 +145,7 @@ export default function HomePageClient() {
               {/* Badge */}
               <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 px-4 py-2 text-xs font-semibold text-cyan-200 mb-6 backdrop-blur-sm">
                 <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
-                Perumbakkam, Chennai — Est. 2016
+                Perumbakkam, Chennai — Est. 2020
               </div>
 
               <h1 className="font-display font-black leading-[1.04] tracking-tight mb-5 text-white">

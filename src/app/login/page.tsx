@@ -74,7 +74,7 @@ function LoginForm() {
             Welcome Back
           </h1>
           <p className="text-slate-600 font-medium leading-relaxed">
-            Sign in to access your Student Portal, Parent Dashboard, Faculty Workspace, or Administration Panel.
+            Sign in to access your Student Portal, Parent Dashboard, or Faculty Workspace.
           </p>
         </div>
       </div>
@@ -91,7 +91,7 @@ function LoginForm() {
           </Link>
 
           <h2 className="text-2xl font-display font-bold text-gray-900 mb-2">Sign in to your account</h2>
-          <p className="text-gray-500 mb-8">Access your student, parent, instructor, or admin portal.</p>
+          <p className="text-gray-500 mb-8">Access your student, parent, or instructor account.</p>
 
           {verified === '1' && (
             <div className="flex items-center gap-2 bg-success-50 text-success-700 px-4 py-3 rounded-xl text-sm mb-6">

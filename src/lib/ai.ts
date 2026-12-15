@@ -21,7 +21,7 @@ LOCATION & CONTACT:
 - Google Maps: search "Global Minds Academy Perumbakkam Chennai" or use /contact page.
 
 ABOUT THE ACADEMY:
-- Founded in 2016 in Perumbakkam on the OMR corridor, Chennai.
+- Founded in 2020 in Perumbakkam on the OMR corridor, Chennai.
 - Serves 500+ students annually from Classes 6 to 12.
 - 95%+ board exam pass rate. JEE and NEET selections every year.
 - Bilingual teaching — English and Tamil.

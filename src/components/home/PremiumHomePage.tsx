@@ -14,7 +14,7 @@ import EnquiryForm from '@/components/forms/EnquiryForm';
 /* ─── data ─────────────────────────────────────────────────────────────── */
 
 const STATS = [
-  { value: 'Est. 2016', sub: 'Perumbakkam, Chennai' },
+  { value: 'Est. 2020', sub: 'Perumbakkam, Chennai' },
   { value: '500+', sub: 'Students every year' },
   { value: '95%+', sub: 'Board exam pass rate' },
   { value: '3 Boards', sub: 'CBSE · IB · IGCSE' },
@@ -102,7 +102,7 @@ export default function PremiumHomePage() {
           HERO — Full-bleed dark gradient + real photo collage overlay
       ══════════════════════════════════════════════════════════════ */}
       <section className="relative isolate overflow-hidden pt-20 sm:pt-24"
-        style={{ background: 'linear-gradient(135deg, #020917 0%, #07163a 30%, #0c2d6b 60%, #122b55 100%)' }}>
+        style={{ background: 'linear-gradient(135deg, #102A43 0%, #163A63 55%, #2563EB 100%)' }}>
 
         {/* Subtle dot grid */}
         <div className="pointer-events-none absolute inset-0 opacity-[0.07]"
@@ -120,13 +120,13 @@ export default function PremiumHomePage() {
           <div className="text-center lg:text-left">
             {/* Badge */}
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-white/8 px-4 py-1.5 backdrop-blur-xl">
-              <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.9)] animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-widest text-sky-200">Perumbakkam · Chennai · Est. 2016</span>
+              <span className="h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.9)] animate-pulse" />
+              <span className="text-xs font-bold uppercase tracking-widest text-sky-200">Perumbakkam · Chennai · Est. 2020</span>
             </div>
 
             <h1 className="font-display font-black leading-[1.03] tracking-tight text-white text-5xl sm:text-6xl lg:text-7xl">
               Build Skills.<br />
-              <span style={{ background: 'linear-gradient(90deg, #fbbf24 0%, #f59e0b 50%, #ef8c00 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              <span style={{ background: 'linear-gradient(90deg, #38BDF8 0%, #60A5FA 55%, #2563EB 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                 Own the Future.
               </span>
             </h1>
@@ -141,7 +141,7 @@ export default function PremiumHomePage() {
             <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Link href="/school-tuition"
                 className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-black text-slate-900 shadow-lg shadow-amber-500/30 transition hover:-translate-y-0.5 hover:shadow-xl"
-                style={{ background: 'linear-gradient(135deg, #fbbf24, #f59e0b)' }}>
+                style={{ background: 'linear-gradient(135deg, #38BDF8, #2563EB)' }}>
                 Explore Programmes <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="#connect"
@@ -158,7 +158,7 @@ export default function PremiumHomePage() {
             <div className="mt-7 flex flex-wrap justify-center gap-2 lg:justify-start">
               {['JEE Main & Advanced','NEET UG','CBSE · IB · IGCSE','500+ students/year'].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/8 px-3 py-1.5 text-xs font-semibold text-white/70 backdrop-blur-sm">
-                  <ShieldCheck className="h-3 w-3 text-amber-400" /> {t}
+                  <ShieldCheck className="h-3 w-3 text-sky-400" /> {t}
                 </span>
               ))}
             </div>
@@ -193,7 +193,7 @@ export default function PremiumHomePage() {
               <p className="text-xs text-amber-200/70">Selections every year</p>
             </div>
             <div className="absolute -right-6 bottom-10 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xl shadow-xl">
-              <p className="text-sm font-black text-white">Est. 2016</p>
+              <p className="text-sm font-black text-white">Est. 2020</p>
               <p className="text-xs text-sky-200">Perumbakkam, Chennai</p>
             </div>
           </div>
@@ -300,7 +300,7 @@ export default function PremiumHomePage() {
           REAL STUDENT STORIES — dark section
       ══════════════════════════════════════════════════════════════ */}
       <section className="section-padding" id="stories"
-        style={{ background: 'linear-gradient(135deg, #020917 0%, #07163a 50%, #0c2061 100%)' }}>
+        style={{ background: 'linear-gradient(135deg, #102A43 0%, #163A63 55%, #2563EB 100%)' }}>
         <div className="container-wide">
           <div className="text-center mb-12">
             <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4">
@@ -308,7 +308,7 @@ export default function PremiumHomePage() {
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-black text-white mb-3">
               What Students{' '}
-              <span style={{ background: 'linear-gradient(90deg, #fbbf24, #f59e0b)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              <span style={{ background: 'linear-gradient(90deg, #38BDF8, #2563EB)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                 Are Saying
               </span>
             </h2>
@@ -463,7 +463,7 @@ export default function PremiumHomePage() {
           LOCATION + CONTACT — dark split layout
       ══════════════════════════════════════════════════════════════ */}
       <section className="section-padding" id="connect"
-        style={{ background: 'linear-gradient(135deg, #020917 0%, #07163a 60%, #0a2550 100%)' }}>
+        style={{ background: 'linear-gradient(135deg, #102A43 0%, #163A63 55%, #2563EB 100%)' }}>
         <div className="container-wide">
           <div className="grid lg:grid-cols-5 gap-8 items-start">
 
@@ -494,7 +494,7 @@ export default function PremiumHomePage() {
                     <a href="https://maps.google.com/?q=Global+Minds+Academy,+Perumbakkam+Chennai"
                       target="_blank" rel="noopener noreferrer"
                       className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold px-3 py-2.5 rounded-xl transition text-slate-900"
-                      style={{ background: 'linear-gradient(135deg, #fbbf24, #f59e0b)' }}>
+                      style={{ background: 'linear-gradient(135deg, #38BDF8, #2563EB)' }}>
                       <ExternalLink className="w-3.5 h-3.5" /> Open in Maps
                     </a>
                     <a href="tel:+919597437333"

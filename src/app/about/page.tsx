@@ -24,7 +24,7 @@ const values = [
 ];
 
 const overview = [
-  { value: 'Since 2016', label: 'Serving Chennai students',      sub: 'Perumbakkam, OMR corridor' },
+  { value: 'Since 2020', label: 'Serving Chennai students',      sub: 'Perumbakkam, OMR corridor' },
   { value: 'Chennai',     label: 'Local academic community',      sub: 'Perumbakkam and the OMR corridor' },
   { value: 'Online · In‑person', label: 'Learning formats',       sub: 'Flexible access to coaching' },
   { value: 'JEE · NEET', label: 'Entrance exam coaching',        sub: 'Main, Advanced, UG Medical' },
@@ -61,7 +61,7 @@ export default function AboutPage() {
                   About <span className="text-brand-600">Global Minds Academy</span>
                 </h1>
                 <p className="text-lg text-slate-600 leading-relaxed mb-6">
-                  Founded in 2016 in Perumbakkam, Chennai, Global Minds Academy was built with one
+                  Founded in 2020 in Perumbakkam, Chennai, Global Minds Academy was built with one
                   purpose: to give every student in the OMR corridor access to quality coaching that
                   was previously only available in distant coaching hubs. We focus on dedicated JEE
                   and NEET preparation, with structured lessons, practice, and student support.

@@ -54,7 +54,7 @@ export default function AdmissionsPage() {
               Admissions &amp; <span className="text-blue-600">Enrolment</span>
             </h1>
             <p className="text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-              Simple, transparent, and student-first. JEE and NEET preparation in Perumbakkam, Chennai, since 2016.
+              Simple, transparent, and student-first. JEE and NEET preparation in Perumbakkam, Chennai, since 2020.
             </p>
           </div>
         </section>

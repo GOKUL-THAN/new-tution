@@ -641,6 +641,172 @@
   @apply bg-gray-400;
 }
 
+/* Premium website design system: navy, secondary blue, sky accent, and white. */
+:root {
+  --premium-navy: #102A43;
+  --premium-blue: #2563EB;
+  --premium-accent: #38BDF8;
+  --premium-background: #FFFFFF;
+  --premium-secondary-background: #F5F7FB;
+  --premium-light-blue: #EAF3FF;
+  --premium-primary-text: #1E293B;
+  --premium-secondary-text: #64748B;
+  --premium-shadow: 0 18px 45px -24px rgba(16, 42, 67, 0.28);
+}
+
+body {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F7FB 100%);
+  color: var(--premium-primary-text);
+}
+
+#site-visual-theme {
+  --heading-art: url('/images/hero/courses-lms.jpg');
+  color: var(--premium-primary-text);
+}
+
+#site-visual-theme main section[class*="bg-slate-50"],
+#site-visual-theme main section[class*="bg-gray-50"] {
+  background: var(--premium-secondary-background) !important;
+  background-image: none !important;
+}
+
+#site-visual-theme main section[class*="bg-white"] {
+  background: #FFFFFF !important;
+}
+
+#site-visual-theme [class*="bg-blue-50"],
+#site-visual-theme [class*="bg-cyan-50"],
+#site-visual-theme [class*="bg-sky-50"],
+#site-visual-theme [class*="bg-indigo-50"],
+#site-visual-theme [class*="bg-violet-50"],
+#site-visual-theme [class*="bg-teal-50"],
+#site-visual-theme [class*="bg-emerald-50"] {
+  background-color: var(--premium-light-blue) !important;
+}
+
+#site-visual-theme [class*="bg-blue-600"],
+#site-visual-theme [class*="bg-cyan-600"],
+#site-visual-theme [class*="bg-sky-600"],
+#site-visual-theme [class*="bg-indigo-600"],
+#site-visual-theme [class*="bg-violet-600"],
+#site-visual-theme [class*="bg-teal-600"],
+#site-visual-theme [class*="bg-emerald-600"],
+#site-visual-theme [class*="bg-blue-700"],
+#site-visual-theme [class*="bg-cyan-700"],
+#site-visual-theme [class*="bg-sky-700"],
+#site-visual-theme [class*="bg-indigo-700"],
+#site-visual-theme [class*="bg-violet-700"],
+#site-visual-theme [class*="bg-teal-700"],
+#site-visual-theme [class*="bg-emerald-700"] {
+  background-color: var(--premium-blue) !important;
+}
+
+#site-visual-theme [class*="bg-blue-800"],
+#site-visual-theme [class*="bg-cyan-800"],
+#site-visual-theme [class*="bg-sky-800"],
+#site-visual-theme [class*="bg-indigo-800"],
+#site-visual-theme [class*="bg-violet-800"],
+#site-visual-theme [class*="bg-teal-800"],
+#site-visual-theme [class*="bg-emerald-800"],
+#site-visual-theme [class*="bg-blue-900"],
+#site-visual-theme [class*="bg-indigo-900"] {
+  background-color: var(--premium-navy) !important;
+}
+
+#site-visual-theme [class*="text-slate-900"],
+#site-visual-theme [class*="text-gray-900"],
+#site-visual-theme [class*="text-slate-800"],
+#site-visual-theme [class*="text-gray-800"] {
+  color: var(--premium-primary-text) !important;
+}
+
+#site-visual-theme [class*="text-slate-700"],
+#site-visual-theme [class*="text-gray-700"],
+#site-visual-theme [class*="text-slate-600"],
+#site-visual-theme [class*="text-gray-600"],
+#site-visual-theme [class*="text-slate-500"],
+#site-visual-theme [class*="text-gray-500"],
+#site-visual-theme [class*="text-slate-400"],
+#site-visual-theme [class*="text-gray-400"] {
+  color: var(--premium-secondary-text) !important;
+}
+
+#site-visual-theme [class*="text-blue-"],
+#site-visual-theme [class*="text-cyan-"],
+#site-visual-theme [class*="text-sky-"],
+#site-visual-theme [class*="text-indigo-"],
+#site-visual-theme [class*="text-violet-"],
+#site-visual-theme [class*="text-teal-"],
+#site-visual-theme [class*="text-emerald-"] {
+  color: var(--premium-blue) !important;
+}
+
+#site-visual-theme [class*="border-blue-"],
+#site-visual-theme [class*="border-cyan-"],
+#site-visual-theme [class*="border-sky-"],
+#site-visual-theme [class*="border-indigo-"],
+#site-visual-theme [class*="border-violet-"],
+#site-visual-theme [class*="border-teal-"],
+#site-visual-theme [class*="border-emerald-"] {
+  border-color: #D6E7FF !important;
+}
+
+#site-visual-theme [class*="from-blue-"],
+#site-visual-theme [class*="from-cyan-"],
+#site-visual-theme [class*="from-sky-"],
+#site-visual-theme [class*="from-indigo-"],
+#site-visual-theme [class*="from-violet-"],
+#site-visual-theme [class*="from-teal-"],
+#site-visual-theme [class*="from-emerald-"],
+#site-visual-theme [class*="from-amber-"] {
+  background-image: linear-gradient(135deg, #102A43 0%, #2563EB 100%) !important;
+}
+
+#site-visual-theme [class*="rounded-"][class*="border"][class*="bg-white"],
+#site-visual-theme [class*="rounded-"][class*="border"][class*="bg-slate-"] {
+  border-radius: 16px;
+  box-shadow: 0 16px 40px -28px rgba(16, 42, 67, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  border-color: #D6E7FF;
+}
+
+#site-visual-theme input,
+#site-visual-theme textarea,
+#site-visual-theme select {
+  color: var(--premium-primary-text);
+  background-color: #FFFFFF;
+  border-color: #CBD5E1;
+}
+
+#site-visual-theme input::placeholder,
+#site-visual-theme textarea::placeholder {
+  color: #94A3B8;
+}
+
+#site-visual-theme input:focus,
+#site-visual-theme textarea:focus,
+#site-visual-theme select:focus {
+  border-color: var(--premium-blue);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+#site-visual-theme svg.lucide {
+  color: var(--premium-blue);
+  filter: drop-shadow(0 3px 5px rgba(16, 42, 67, 0.14));
+}
+
+/* Keep light text readable over premium navy hero surfaces. */
+#site-visual-theme section[style*="#102A43"] [class*="text-white"],
+#site-visual-theme section[style*="#102A43"] [class*="text-sky-"],
+#site-visual-theme section[style*="#102A43"] [class*="text-blue-"],
+#site-visual-theme section[style*="#102A43"] [class*="text-slate-"] {
+  color: #FFFFFF !important;
+}
+
+#site-visual-theme section[style*="#102A43"] [class*="text-sky-200"],
+#site-visual-theme section[style*="#102A43"] [class*="text-sky-300"] {
+  color: #BAE6FD !important;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
