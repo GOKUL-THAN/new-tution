@@ -143,7 +143,7 @@ export default function PremiumHomePage({ faculty }: PremiumHomePageProps) {
               </span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-blue-100/80 lg:mx-0">
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-sky-100/80 lg:mx-0">
               Expert tuition for Classes&nbsp;6–12 across CBSE, IB and Cambridge IGCSE —
               plus dedicated JEE&nbsp;Main, JEE&nbsp;Advanced and NEET&nbsp;UG preparation.
               Taught in English and Tamil from our Perumbakkam centre.

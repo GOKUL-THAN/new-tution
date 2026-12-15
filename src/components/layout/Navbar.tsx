@@ -107,6 +107,7 @@ export default function Navbar() {
           ? 'bg-white/92 backdrop-blur-2xl shadow-xl shadow-brand-950/10 border-b border-brand-100'
           : 'bg-white/88 backdrop-blur-2xl border-b border-brand-100'
       }`}
+      style={{ backgroundColor: 'rgba(255,255,255,0.96)' }}
     >
       <div className="h-[3px] bg-gradient-to-r from-brand-700 via-accent-400 to-brand-500" />
       <nav className="container-wide" aria-label="Main navigation">
