@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   Menu, X, ChevronDown, BookOpen, FlaskConical, Award,
-  GraduationCap, Users, Globe, Target, Search,
+  GraduationCap, Users, Globe, Target,
   FileText as FileIcon, Calendar,
 } from 'lucide-react';
 
@@ -21,23 +21,7 @@ const navigation = [
     ],
   },
   {
-    label: 'Tech Training',
-    href: 'https://globalmindstechnologies.com/courses',
-    external: true,
-  },
-  {
-    label: 'Language',
-    badge: 'New',
-    children: [
-      { label: 'Language Learning Hub', href: '/languages', icon: Globe, desc: 'Levels, audio & conversation practice' },
-      { label: 'Japanese', href: '/languages/japanese', icon: Globe, desc: 'Hiragana, Katakana, Kanji & JLPT N5–N1' },
-      { label: 'German', href: '/languages/german', icon: Globe, desc: 'CEFR A1–C2 & Goethe exam pathway' },
-      { label: 'French', href: '/languages/french', icon: Globe, desc: 'CEFR A1–C2 & DELF exam pathway' },
-    ],
-  },
-  {
     label: 'Crack Exam',
-    badge: 'New',
     children: [
       { label: 'JEE Main', href: '/jee-main', icon: FlaskConical, desc: 'NITs, IIITs entrance' },
       { label: 'JEE Advanced', href: '/jee-advanced', icon: Target, desc: 'IIT entrance exam' },
@@ -45,7 +29,15 @@ const navigation = [
       { label: 'All Entrance Exams', href: '/entrance-exams', icon: GraduationCap, desc: 'Explore more competitive exams' },
     ],
   },
-  { label: 'Contact Us', href: '/contact' },
+  {
+    label: 'Language',
+    children: [
+      { label: 'Language Learning Hub', href: '/languages', icon: Globe, desc: 'Levels, audio & conversation practice' },
+      { label: 'Japanese', href: '/languages/japanese', icon: Globe, desc: 'Hiragana, Katakana, Kanji & JLPT N5–N1' },
+      { label: 'German', href: '/languages/german', icon: Globe, desc: 'CEFR A1–C2 & Goethe exam pathway' },
+      { label: 'French', href: '/languages/french', icon: Globe, desc: 'CEFR A1–C2 & DELF exam pathway' },
+    ],
+  },
   {
     label: 'More',
     children: [
@@ -55,6 +47,11 @@ const navigation = [
       { label: 'College Guide', href: '/college-guide', icon: GraduationCap, desc: 'Compare IITs, NITs, AIIMS & TN colleges' },
       { label: 'Career Paths', href: '/career-paths', icon: Target, desc: 'Career assessment & guidance' },
     ],
+  },
+  {
+    label: 'Tech Training',
+    href: 'https://globalmindstechnologies.com/courses',
+    external: true,
   },
 ];
 
@@ -143,11 +140,6 @@ export default function Navbar() {
                     aria-haspopup="true"
                   >
                     {item.label}
-                    {'badge' in item && item.badge && (
-                      <span className="rounded-full bg-accent-50 px-1.5 py-0.5 text-[9px] font-bold leading-none text-accent-700">
-                        {item.badge}
-                      </span>
-                    )}
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform ${
                         activeDropdown === item.label ? 'rotate-180' : ''
@@ -198,12 +190,10 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/search"
-              aria-label="Search site"
-              className="p-2 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition-colors"
-              title="Search courses, boards, languages & exams"
+              href="/admissions"
+              className="hidden lg:inline-flex items-center justify-center rounded-xl bg-accent-400 px-4 py-2.5 text-[13px] font-black text-slate-950 shadow-lg shadow-accent-700/20 transition-all hover:-translate-y-0.5 hover:bg-accent-300"
             >
-              <Search className="w-4 h-4" />
+              Admissions
             </Link>
             {portalUser ? (
               <Link
@@ -286,6 +276,13 @@ export default function Navbar() {
             )}
           </div>
           <div className="mt-4 pt-4 border-t border-gray-100 space-y-2">
+            <Link
+              href="/admissions"
+              onClick={() => setIsOpen(false)}
+              className="block w-full text-center rounded-xl bg-accent-400 px-5 py-3 text-sm font-black text-slate-950"
+            >
+              Admissions
+            </Link>
             <Link
               href={portalHref}
               onClick={() => setIsOpen(false)}
