@@ -14,7 +14,6 @@ const navigation = [
   {
     label: 'Tuitions',
     children: [
-      { label: 'School Tuition', href: '/school-tuition', icon: BookOpen, desc: 'CBSE, IB, IGCSE · Classes 6–12' },
       { label: 'CBSE Board', href: '/boards/cbse', icon: FileIcon, desc: 'National curriculum' },
       { label: 'IB Board', href: '/boards/ib', icon: FileIcon, desc: 'International Baccalaureate' },
       { label: 'IGCSE Board', href: '/boards/igcse', icon: FileIcon, desc: 'Cambridge curriculum' },
@@ -32,7 +31,6 @@ const navigation = [
   {
     label: 'Language',
     children: [
-      { label: 'Language Learning Hub', href: '/languages', icon: Globe, desc: 'Levels, audio & conversation practice' },
       { label: 'Japanese', href: '/languages/japanese', icon: Globe, desc: 'Hiragana, Katakana, Kanji & JLPT N5–N1' },
       { label: 'German', href: '/languages/german', icon: Globe, desc: 'CEFR A1–C2 & Goethe exam pathway' },
       { label: 'French', href: '/languages/french', icon: Globe, desc: 'CEFR A1–C2 & DELF exam pathway' },
