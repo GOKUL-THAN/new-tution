@@ -130,7 +130,7 @@ export default function NEETPGPage() {
                 their compulsory rotatory internship.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/register" className="btn bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-500/25 px-7 py-3.5 text-sm font-bold rounded-xl transition-colors inline-flex items-center gap-2">
+                <Link href="/register" className="btn-highlight btn bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-500/25 px-7 py-3.5 text-sm font-bold rounded-xl transition-colors inline-flex items-center gap-2">
                   Enrol Now <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/contact" className="btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 px-7 py-3.5 text-sm font-semibold rounded-xl shadow-xs transition-colors inline-flex items-center gap-2">
@@ -271,7 +271,7 @@ export default function NEETPGPage() {
               Call us at <a href="tel:+919597437333" className="text-white font-bold hover:underline">+91 95974 37333</a> for a free counselling session on your NEET PG preparation plan.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/register" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
+              <Link href="/register" className="btn-highlight inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
                 Enrol Now <ArrowRight className="w-4 h-4" />
               </Link>
               <a href="tel:+919597437333" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">

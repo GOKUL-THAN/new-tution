@@ -61,7 +61,7 @@ export default async function JEEMainPage() {
                 Joint Entrance Examination (Main) — conducted by NTA for admission to NITs, IIITs, and other centrally funded technical institutions. Qualifying score also determines eligibility for JEE Advanced.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/register" className="btn bg-blue-600 text-white hover:bg-blue-700 px-7 py-3.5 rounded-xl font-bold shadow-md shadow-blue-500/25 inline-flex items-center gap-2 transition-colors">
+                <Link href="/register" className="btn-highlight btn bg-blue-600 text-white hover:bg-blue-700 px-7 py-3.5 rounded-xl font-bold shadow-md shadow-blue-500/25 inline-flex items-center gap-2 transition-colors">
                   Start Preparation <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/contact" className="btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 px-7 py-3.5 rounded-xl font-semibold shadow-xs transition-colors">

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Outfit } from 'next/font/google';
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import Providers from '@/components/providers/Providers';
 import SiteVisualTheme from '@/components/layout/SiteVisualTheme';
 import './globals.css';
@@ -10,9 +10,10 @@ const inter = Inter({
   display: 'swap',
 });
 
-const outfit = Outfit({
+const display = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-outfit',
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-display',
   display: 'swap',
 });
 
@@ -57,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable} ${outfit.variable}`}>
+    <html lang="en" className={`scroll-smooth ${inter.variable} ${display.variable}`}>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" href="/logo-new.png" type="image/png" />

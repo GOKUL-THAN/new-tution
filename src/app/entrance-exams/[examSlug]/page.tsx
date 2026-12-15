@@ -99,7 +99,7 @@ export default async function ExamDetailPage({ params }: PageProps) {
             <Link href="/entrance-exams" className="inline-flex items-center gap-1 text-white/70 text-sm mb-6 hover:text-white font-medium transition-colors">
               &#8592; All Entrance Exams
             </Link>
-            <div className="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold mb-4">{CATEGORY_LABEL[exam.category] ?? exam.category}</div>
+            <div className="inline-block px-3 py-1 rounded-full bg-slate-950/25 ring-1 ring-white/30 text-white text-xs font-bold mb-4">{CATEGORY_LABEL[exam.category] ?? exam.category}</div>
             <h1 className="text-4xl sm:text-5xl font-display font-black text-white mb-3 tracking-tight">{exam.name}</h1>
             {exam.conductingAuth && (
               <p className="text-white/70 text-sm mb-4 font-medium">Conducted by: <span className="text-white font-semibold">{exam.conductingAuth}</span></p>
@@ -108,7 +108,7 @@ export default async function ExamDetailPage({ params }: PageProps) {
               <p className="text-white/80 text-base mb-8 max-w-2xl leading-relaxed">{exam.description}</p>
             )}
             <div className="flex flex-wrap gap-4">
-              <Link href="/register" className="inline-flex items-center gap-2 bg-white text-slate-900 px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-gray-50 shadow-lg">
+              <Link href="/register" className="btn-highlight inline-flex items-center gap-2 bg-white text-slate-900 px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-gray-50 shadow-lg">
                 Start Preparation <ArrowRight className="w-4 h-4" />
               </Link>
               <Link href="/contact" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10">
@@ -287,7 +287,7 @@ export default async function ExamDetailPage({ params }: PageProps) {
               Call <a href="tel:+919597437333" className="text-white font-bold hover:underline">+91 95974 37333</a> to book a free demo class or fill the enquiry form.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/register" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
+              <Link href="/register" className="btn-highlight inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
                 Enrol Now <ArrowRight className="w-4 h-4" />
               </Link>
               <a href="tel:+919597437333" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">

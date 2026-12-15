@@ -39,7 +39,7 @@ export default function CTASection() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
           <Link
             href="/admissions"
-            className="btn bg-accent-500 text-slate-950 hover:bg-accent-600 shadow-lg shadow-accent-500/25 px-8 py-4 text-base font-black rounded-2xl w-full sm:w-auto group transition-all"
+            className="btn-highlight btn bg-accent-500 text-white hover:bg-accent-600 shadow-lg shadow-accent-500/25 px-8 py-4 text-base font-black rounded-2xl w-full sm:w-auto group transition-all"
           >
             <BookOpen className="w-5 h-5" />
             Apply for Admission

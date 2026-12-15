@@ -140,8 +140,7 @@ export default function PremiumHomePage() {
             {/* CTAs */}
             <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Link href="/school-tuition"
-                className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-black text-slate-950 shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:shadow-xl"
-                style={{ background: 'linear-gradient(135deg, #38BDF8, #2563EB)' }}>
+                className="btn-highlight inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-black text-slate-950 shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:shadow-xl">
                 Explore Programmes <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="#connect"
@@ -387,7 +386,7 @@ export default function PremiumHomePage() {
                   </div>
                   <span className="shrink-0 text-[10px] font-black uppercase tracking-widest opacity-50 mt-1">{ex.tag}</span>
                 </div>
-                <div className="inline-flex items-center gap-1 text-xs font-bold opacity-70 group-hover:opacity-100 transition">
+                <div className="inline-flex items-center gap-1 text-xs font-bold opacity-90 group-hover:opacity-100 transition">
                   Prepare now <ArrowRight className="w-3 h-3" />
                 </div>
               </Link>
@@ -413,7 +412,7 @@ export default function PremiumHomePage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               {/* Overlay info */}
-              <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/30 bg-white/15 p-4 backdrop-blur-md">
+              <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/25 bg-slate-950/45 p-4 backdrop-blur-md">
                 <p className="font-display font-black text-white text-lg">Max 15 students per batch</p>
                 <p className="text-white/70 text-sm mt-0.5">Personalised attention guaranteed — always</p>
               </div>

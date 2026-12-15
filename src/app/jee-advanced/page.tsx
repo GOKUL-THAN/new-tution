@@ -50,7 +50,7 @@ export default function JEEAdvancedPage() {
                 The gateway to the IITs — among the most challenging undergraduate engineering entrance examinations in India. Conducted by one of the IITs on a rotational basis. Only JEE Main qualifiers (top ~2.5 lakh) are eligible.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/register" className="btn bg-blue-600 text-white hover:bg-blue-700 px-7 py-3.5 rounded-xl font-bold shadow-md shadow-blue-500/25 inline-flex items-center gap-2 transition-colors">
+                <Link href="/register" className="btn-highlight btn bg-blue-600 text-white hover:bg-blue-700 px-7 py-3.5 rounded-xl font-bold shadow-md shadow-blue-500/25 inline-flex items-center gap-2 transition-colors">
                   Start Preparation <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/jee-main" className="btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 px-7 py-3.5 rounded-xl font-semibold shadow-xs transition-colors">
