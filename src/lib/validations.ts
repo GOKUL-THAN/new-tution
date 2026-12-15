@@ -47,6 +47,8 @@ export const enquirySchema = z.object({
     .or(z.literal('')),
   phone: z.string().trim().min(10, 'Valid phone number is required').max(15),
   interest: z.string().trim().max(200).optional(),
+  studentClass: z.string().trim().max(50).optional(),
+  board: z.string().trim().max(100).optional(),
   learningFormat: z.string().trim().max(100).optional(),
   source: z.string().trim().max(100).optional(),
   message: z.string().max(2000).optional(),

@@ -5,23 +5,11 @@ import Image from 'next/image';
 import {
   ArrowRight, Atom, BookOpen, Languages, Phone,
   CheckCircle2, Users, MapPin, ExternalLink,
-  Star, Quote, Award, Sparkles, ChevronRight,
+  Star, Quote, Award, Sparkles,
   FlaskConical, Target, GraduationCap, Zap,
   ShieldCheck, Clock, Globe, Trophy,
 } from 'lucide-react';
 import EnquiryForm from '@/components/forms/EnquiryForm';
-
-interface FacultyProfile {
-  name: string;
-  qualification: string | null;
-  subjects: string[];
-  experience: string | null;
-  imageUrl: string | null;
-}
-
-interface PremiumHomePageProps {
-  faculty: FacultyProfile[];
-}
 
 /* ─── data ─────────────────────────────────────────────────────────────── */
 
@@ -107,7 +95,7 @@ const WHY = [
 
 /* ─── component ─────────────────────────────────────────────────────────── */
 
-export default function PremiumHomePage({ faculty }: PremiumHomePageProps) {
+export default function PremiumHomePage() {
   return (
     <>
       {/* ══════════════════════════════════════════════════════════════
@@ -549,39 +537,6 @@ export default function PremiumHomePage({ faculty }: PremiumHomePageProps) {
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════════
-          FACULTY — only if DB has records
-      ══════════════════════════════════════════════════════════════ */}
-      {faculty.length > 0 && (
-        <section className="section-padding bg-white">
-          <div className="container-wide">
-            <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-blue-700 mb-3">Our Faculty</p>
-                <h2 className="text-3xl font-display font-black text-slate-900">Meet the Teachers</h2>
-              </div>
-              <Link href="/teachers" className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-800">
-                View all faculty <ChevronRight className="w-4 h-4" />
-              </Link>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {faculty.slice(0, 3).map((p) => (
-                <div key={p.name}
-                  className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:shadow-md hover:border-blue-200 hover:-translate-y-0.5 transition group">
-                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white text-lg font-black mb-4 shadow-md"
-                    style={{ background: 'linear-gradient(135deg, #0a2550, #1e40af)' }}>
-                    {p.name.split(/\s+/).slice(0, 2).map((n) => n[0]).join('')}
-                  </div>
-                  <h3 className="font-display font-black text-slate-900 text-lg">{p.name}</h3>
-                  {p.qualification && <p className="text-xs font-semibold text-blue-700 mt-1">{p.qualification}</p>}
-                  {p.subjects.length > 0 && <p className="text-sm text-slate-600 mt-2">{p.subjects.join(' · ')}</p>}
-                  {p.experience && <p className="text-xs text-slate-400 mt-1">{p.experience}</p>}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

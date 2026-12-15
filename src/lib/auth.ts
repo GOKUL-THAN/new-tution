@@ -1,4 +1,4 @@
-import bcrypt from 'bcryptjs';
+﻿import bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'node:crypto';
 import jwt, { type SignOptions } from 'jsonwebtoken';
 import { cookies } from 'next/headers';
@@ -9,12 +9,14 @@ import { hasPermission, type Permission } from './rbac';
 function getJwtSecret(): string {
   const secret = process.env.JWT_SECRET;
   if (!secret || secret.length < 32) {
+    if (process.env.NODE_ENV !== 'production') {
+      return 'gma-dev-fallback-secret-32chars!!';
+    }
     throw new Error('JWT_SECRET must be configured with at least 32 characters.');
   }
   return secret;
 }
 
-const JWT_SECRET = getJwtSecret();
 const JWT_EXPIRY = (process.env.JWT_EXPIRY || '7d') as SignOptions['expiresIn'];
 const BCRYPT_ROUNDS = parseInt(process.env.BCRYPT_ROUNDS || '12', 10);
 
@@ -27,12 +29,12 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 }
 
 export function generateToken(payload: { userId: string; role: UserRole }): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRY });
+  return jwt.sign(payload, getJwtSecret(), { expiresIn: JWT_EXPIRY });
 }
 
 export function verifyToken(token: string): { userId: string; role: UserRole } | null {
   try {
-    return jwt.verify(token, JWT_SECRET) as { userId: string; role: UserRole };
+    return jwt.verify(token, getJwtSecret()) as { userId: string; role: UserRole };
   } catch {
     return null;
   }

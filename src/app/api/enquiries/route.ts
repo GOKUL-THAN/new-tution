@@ -1,8 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server';
+﻿import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/db';
 import { enquirySchema } from '@/lib/validations';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 import { classifyEnquiry } from '@/lib/enquiry-classification';
+import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,10 +34,7 @@ export async function POST(request: NextRequest) {
     const data = parsed.data;
     const since24h = new Date(Date.now() - 24 * 60 * 60 * 1000);
     const duplicate = await prisma.enquiry.findFirst({
-      where: {
-        phone: data.phone,
-        createdAt: { gte: since24h },
-      },
+      where: { phone: data.phone, createdAt: { gte: since24h } },
       select: { id: true, referenceNo: true },
     });
 
@@ -46,19 +44,27 @@ export async function POST(request: NextRequest) {
         email: data.email || null,
         phone: data.phone,
         interest: data.interest || null,
+        studentClass: data.studentClass || null,
+        board: data.board || null,
         classification: classifyEnquiry(data),
         learningFormat: data.learningFormat || null,
         message: data.message || null,
         consentGiven: data.consentGiven,
         source: data.source || 'WEBSITE',
-        notes: duplicate
-          ? `Possible duplicate of ${duplicate.referenceNo} within 24 hours.`
-          : null,
+        notes: duplicate ? `Possible duplicate of ${duplicate.referenceNo} within 24 hours.` : null,
       },
-      select: {
-        id: true,
-        referenceNo: true,
-      },
+      select: { id: true, referenceNo: true, name: true, phone: true, interest: true, message: true, createdAt: true },
+    });
+
+    // Build WhatsApp deep-link so academy can receive enquiry via WhatsApp in one click
+    const whatsappLink = buildWhatsAppLink({
+      id: enquiry.id,
+      referenceNo: enquiry.referenceNo,
+      name: enquiry.name,
+      phone: enquiry.phone,
+      interest: enquiry.interest,
+      message: enquiry.message,
+      createdAt: enquiry.createdAt,
     });
 
     return NextResponse.json(
@@ -66,6 +72,7 @@ export async function POST(request: NextRequest) {
         message: 'Thank you for your enquiry! We will get back to you soon.',
         referenceNo: enquiry.referenceNo,
         duplicateDetected: Boolean(duplicate),
+        whatsappLink,
       },
       { status: 201 }
     );
@@ -76,4 +83,4 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
-}
+}
