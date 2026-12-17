@@ -82,8 +82,8 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-          ? 'bg-white/92 backdrop-blur-2xl shadow-xl shadow-brand-950/10 border-b border-brand-100'
-          : 'bg-white/88 backdrop-blur-2xl border-b border-brand-100'
+        ? 'bg-white/92 backdrop-blur-2xl shadow-xl shadow-brand-950/10 border-b border-brand-100'
+        : 'bg-white/88 backdrop-blur-2xl border-b border-brand-100'
         }`}
       style={{ backgroundColor: '#FFFFFF' }}
     >
@@ -249,4 +249,3 @@ export default function Navbar() {
     </header>
   );
 }
-deploy the 
