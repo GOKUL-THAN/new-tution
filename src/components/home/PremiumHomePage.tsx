@@ -12,6 +12,8 @@ import {
 import EnquiryForm from '@/components/forms/EnquiryForm';
 import { getAllContent, getContact } from '@/lib/content/server';
 import { telHref } from '@/lib/content/schema';
+import BackgroundVideo from '@/components/media/BackgroundVideo';
+import PhotoMarquee from '@/components/media/PhotoMarquee';
 
 /* Text is edited in the admin portal (Website Content). Colours and icons stay here. */
 
@@ -49,6 +51,11 @@ export default async function PremiumHomePage() {
       ══════════════════════════════════════════════════════════════ */}
       <section className="relative isolate overflow-hidden pt-20 sm:pt-24"
         style={{ background: 'linear-gradient(135deg, #102A43 0%, #163A63 55%, #2563EB 100%)' }}>
+
+        {/* Classroom video under a navy veil so the headline stays readable */}
+        <BackgroundVideo id="35954" />
+        <div className="pointer-events-none absolute inset-0"
+          style={{ background: 'linear-gradient(100deg, rgba(7,18,45,0.94) 0%, rgba(13,34,82,0.82) 50%, rgba(29,78,216,0.4) 100%)' }} />
 
         {/* Subtle dot grid */}
         <div className="pointer-events-none absolute inset-0 opacity-[0.07]"
@@ -112,11 +119,11 @@ export default async function PremiumHomePage() {
             {/* Real photo — students in classroom (Unsplash, free to use) */}
             <div className="relative h-[400px] w-[380px] overflow-hidden rounded-3xl shadow-2xl shadow-black/50">
               <Image
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=760&q=80&auto=format&fit=crop"
-                alt="Students learning together at Global Minds Academy"
+                src="/media/photos/students-class.jpg"
+                alt="Students studying together in a classroom"
                 fill
                 sizes="380px"
-                className="object-cover"
+                className="object-cover ken-burns"
                 priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#07163a]/60 via-transparent to-transparent" />
@@ -155,6 +162,9 @@ export default async function PremiumHomePage() {
           </div>
         </div>
       </section>
+
+      {/* Running photos */}
+      <div className="bg-white"><PhotoMarquee /></div>
 
       {/* ══════════════════════════════════════════════════════════════
           PROGRAMMES — 3 large cards with real photos
@@ -328,6 +338,19 @@ export default async function PremiumHomePage() {
         </div>
       </section>
 
+      {/* Video band */}
+      <section className="relative isolate overflow-hidden py-24 sm:py-32 text-center">
+        <BackgroundVideo id="4619" />
+        <div className="absolute inset-0 bg-[#07122d]/70" />
+        <div className="container-wide relative">
+          <h2 className="font-display font-black text-white text-4xl sm:text-6xl"><T>Learn. Practise. Achieve.</T></h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-white"><T>Concept classes, regular tests and doubt clearing for boards and entrance exams.</T></p>
+          <Link href="/admissions" className="btn-highlight mt-8 inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-black">
+            <T>Apply for Admission</T>{' '}<ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
       {/* ══════════════════════════════════════════════════════════════
           WHY GMA — grid of 6 value points with real classroom photo
       ══════════════════════════════════════════════════════════════ */}
@@ -337,8 +360,8 @@ export default async function PremiumHomePage() {
             {/* Left — photo */}
             <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[420px]">
               <Image
-                src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80&auto=format&fit=crop"
-                alt="Small group tuition classroom at Global Minds Academy"
+                src="/media/photos/classroom.jpg"
+                alt="A teacher leading a small class"
                 fill
                 sizes="(max-width:1024px) 100vw, 50vw"
                 className="object-cover"
@@ -409,8 +432,8 @@ export default async function PremiumHomePage() {
                 {/* Real map photo */}
                 <div className="relative h-44 overflow-hidden">
                   <Image
-                    src="https://images.unsplash.com/photo-1524813686514-a57563d77965?w=600&q=80&auto=format&fit=crop"
-                    alt="Perumbakkam, Chennai area"
+                    src="/media/photos/library-walk.jpg"
+                    alt=""
                     fill
                     sizes="400px"
                     className="object-cover opacity-60"

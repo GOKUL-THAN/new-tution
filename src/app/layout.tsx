@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
+import { Manrope, Outfit } from 'next/font/google';
 import Providers from '@/components/providers/Providers';
 import SiteVisualTheme from '@/components/layout/SiteVisualTheme';
 import { ContactProvider } from '@/components/site/SiteContact';
 import { TextProvider } from '@/components/site/SiteText';
 import { getContact, getContent, getTextOverrides } from '@/lib/content/server';
 import './globals.css';
+
+const body = Manrope({ subsets: ['latin'], variable: '--f-body', display: 'swap' });
+const heading = Outfit({ subsets: ['latin'], variable: '--f-head', display: 'swap' });
 
 // Admin saves refresh pages at once; this is the fallback refresh interval.
 export const revalidate = 300;
@@ -52,7 +56,7 @@ export default async function RootLayout({
   const [contact, overrides, interests] = await Promise.all([getContact(), getTextOverrides(), getContent('forms.interests')]);
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`scroll-smooth ${body.variable} ${heading.variable}`}>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" href="/logo-new.png" type="image/png" />

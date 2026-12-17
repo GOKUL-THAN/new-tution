@@ -81,11 +81,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
           ? 'bg-white/92 backdrop-blur-2xl shadow-xl shadow-brand-950/10 border-b border-brand-100'
           : 'bg-white/88 backdrop-blur-2xl border-b border-brand-100'
-      }`}
+        }`}
       style={{ backgroundColor: '#FFFFFF' }}
     >
       <div className="h-[3px] bg-gradient-to-r from-brand-700 via-accent-400 to-brand-500" />
@@ -121,9 +120,8 @@ export default function Navbar() {
                   >
                     <T>{item.label}</T>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform ${
-                        activeDropdown === item.label ? 'rotate-180' : ''
-                      }`}
+                      className={`w-3.5 h-3.5 transition-transform ${activeDropdown === item.label ? 'rotate-180' : ''
+                        }`}
                     />
                   </button>
 
@@ -206,9 +204,8 @@ export default function Navbar() {
                   >
                     <T>{item.label}</T>
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform ${
-                        activeDropdown === item.label ? 'rotate-180' : ''
-                      }`}
+                      className={`w-4 h-4 transition-transform ${activeDropdown === item.label ? 'rotate-180' : ''
+                        }`}
                     />
                   </button>
                   <div id={`mobile-menu-${item.label.toLowerCase().replace(/\W+/g, '-')}`} className={`ml-4 space-y-1 ${activeDropdown === item.label ? 'animate-fade-in' : 'hidden'}`}>
@@ -252,3 +249,4 @@ export default function Navbar() {
     </header>
   );
 }
+deploy the 
