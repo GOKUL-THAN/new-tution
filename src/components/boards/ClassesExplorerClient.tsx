@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CLASS_INFO, EDUCATION_BOARDS } from '@/data/education';
@@ -56,19 +57,19 @@ export default function ClassesExplorerClient({
           <div>
             <p className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-brand-700">
               <GraduationCap aria-hidden="true" className="h-4 w-4" />
-              Classes 6–12
+              <T>Classes 6–12</T>
             </p>
             <h2 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
-              Choose a class
+              <T>Choose a class</T>
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              Compare the learning stages, then explore the curriculum
-              information available for each board.
+              <T>Compare the learning stages, then explore the curriculum
+              information available for each board.</T>
             </p>
           </div>
           <span className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-600 shadow-sm">
             <BookOpen aria-hidden="true" className="h-4 w-4 text-brand-700" />
-            7 classes
+            <T>7 classes</T>
           </span>
         </div>
 
@@ -93,7 +94,7 @@ export default function ClassesExplorerClient({
               >
                 <span className="flex items-start justify-between gap-3">
                   <span className="text-xs font-bold uppercase tracking-[0.12em] text-brand-700">
-                    {classItem.stage}
+                    <T>{classItem.stage}</T>
                   </span>
                   <span
                     className={`flex h-10 w-10 items-center justify-center rounded-xl text-lg font-black transition ${
@@ -106,13 +107,13 @@ export default function ClassesExplorerClient({
                   </span>
                 </span>
                 <span className="mt-4 block text-base font-bold text-slate-900">
-                  Class {classItem.number}
+                  <T>Class</T>{' '}{classItem.number}
                 </span>
                 <span className="mt-2 line-clamp-2 block text-sm leading-relaxed text-slate-600">
-                  {classItem.description}
+                  <T>{classItem.description}</T>
                 </span>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-700">
-                  {isSelected ? 'Hide details' : 'Explore class'}
+                  <T>{isSelected ? 'Hide details' : 'Explore class'}</T>
                   <ArrowRight
                     aria-hidden="true"
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
@@ -133,13 +134,13 @@ export default function ClassesExplorerClient({
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
               <div>
                 <p className="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-brand-700">
-                  {selectedClassInfo.stage} · Class {selectedClassInfo.number}
+                  <T>{selectedClassInfo.stage}</T>{' '}<T>· Class</T>{' '}{selectedClassInfo.number}
                 </p>
                 <h2
                   id={`${detailsId}-title`}
                   className="text-xl font-black tracking-tight text-slate-900 sm:text-2xl"
                 >
-                  Class {selectedClassInfo.number} learning overview
+                  <T>Class</T>{' '}{selectedClassInfo.number}{' '}<T>learning overview</T>
                 </h2>
               </div>
               <button
@@ -147,20 +148,20 @@ export default function ClassesExplorerClient({
                 onClick={() => selectClass(null)}
                 className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
               >
-                Close details
+                <T>Close details</T>
               </button>
             </div>
 
             <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
               <div className="rounded-2xl border border-brand-100 bg-brand-50/50 p-5">
                 <h3 className="mb-2 font-bold text-slate-900">
-                  Learning stage
+                  <T>Learning stage</T>
                 </h3>
                 <p className="text-sm leading-7 text-slate-600">
-                  {selectedClassInfo.description}
+                  <T>{selectedClassInfo.description}</T>
                 </p>
                 <h3 className="mb-3 mt-6 font-bold text-slate-900">
-                  Common subject areas
+                  <T>Common subject areas</T>
                 </h3>
                 <ul className="grid gap-2 sm:grid-cols-2">
                   {selectedClassInfo.subjects.map((subject) => (
@@ -168,7 +169,7 @@ export default function ClassesExplorerClient({
                       key={subject}
                       className="rounded-xl border border-slate-100 bg-white px-3 py-2.5 text-sm text-slate-700"
                     >
-                      {subject}
+                      <T>{subject}</T>
                     </li>
                   ))}
                 </ul>
@@ -176,7 +177,7 @@ export default function ClassesExplorerClient({
 
               <div>
                 <h3 className="mb-3 font-bold text-slate-900">
-                  Explore Class {selectedClassInfo.number} by board
+                  <T>Explore Class</T>{' '}{selectedClassInfo.number}{' '}<T>by board</T>
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {availableBoards.map((board) => (
@@ -186,26 +187,26 @@ export default function ClassesExplorerClient({
                       className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                     >
                       <span className="text-xs font-semibold text-brand-700">
-                        {board.curriculum}
+                        <T>{board.curriculum}</T>
                       </span>
                       <span className="mt-1 flex items-center justify-between gap-2 font-bold text-slate-900 group-hover:text-brand-800">
-                        {board.menuName}
+                        <T>{board.menuName}</T>
                         <ArrowRight
                           aria-hidden="true"
                           className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1"
                         />
                       </span>
                       <span className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
-                        {board.classDescriptions?.[selectedClassInfo.number] ??
-                          board.description}
+                        <T>{board.classDescriptions?.[selectedClassInfo.number] ??
+                          board.description}</T>
                       </span>
                     </Link>
                   ))}
                 </div>
                 <p className="mt-4 text-xs leading-relaxed text-slate-500">
-                  Subject choices, programme placement, and assessments can
+                  <T>Subject choices, programme placement, and assessments can
                   vary by board and school. Confirm the current requirements
-                  with the student&apos;s school.
+                  with the student&apos;s school.</T>
                 </p>
               </div>
             </div>

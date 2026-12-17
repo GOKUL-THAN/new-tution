@@ -1,10 +1,13 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
+import { useSelectedLayoutSegment } from 'next/navigation';
 import { useState, useEffect, useCallback, useRef, type FormEvent } from 'react';
 import {
   Bot, MessageCircle, Mail, X, ChevronUp, Send, Loader2,
   MapPin, ExternalLink, Phone,
 } from 'lucide-react';
+import { PhoneLink, EmailLink, WhatsAppLink, AddressText, CityText, MapLink } from '@/components/site/SiteContact';
 
 interface ChatMessage {
   role: 'assistant' | 'user';
@@ -36,6 +39,12 @@ function getSearchTerms(question: string): string[] {
 type Panel = 'chat' | 'location' | null;
 
 export default function FloatingActions() {
+  // No visitor chat or contact buttons inside the admin site.
+  const segment = useSelectedLayoutSegment();
+  return segment === 'admin' || segment === 'admin-login' ? null : <VisitorActions />;
+}
+
+function VisitorActions() {
   const [isOpen, setIsOpen]       = useState(false);
   const [activePanel, setPanel]   = useState<Panel>(null);
   const [showScrollTop, setShow]  = useState(false);
@@ -134,23 +143,18 @@ export default function FloatingActions() {
             </div>
             {/* Info */}
             <div className="p-4 text-center">
-              <p className="font-display font-black text-slate-900 text-base">Perumbakkam, Chennai</p>
-              <p className="text-xs text-slate-500 mt-0.5 mb-3">Near Bus Terminus · Chennai – 600 100</p>
+              <p className="font-display font-black text-slate-900 text-base"><CityText /></p>
+              <p className="text-xs text-slate-500 mt-0.5 mb-3"><AddressText /></p>
               <div className="flex gap-2">
-                <a
-                  href="https://maps.google.com/?q=Global+Minds+Academy,+Perumbakkam+Main+Road,+Near+Perumbakkam+Bus+Terminus,+Perumbakkam,+Chennai,+Tamil+Nadu+600100"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <MapLink
                   className="flex-1 flex items-center justify-center gap-1.5 bg-brand-700 text-white text-xs font-bold px-3 py-2.5 rounded-xl hover:bg-brand-800 transition"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" /> Open in Maps
-                </a>
-                <a
-                  href="tel:+919597437333"
-                  className="flex-1 flex items-center justify-center gap-1.5 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-2.5 rounded-xl hover:bg-slate-50 transition"
+                  <ExternalLink className="w-3.5 h-3.5" />{' '}<T>Open in Maps</T>
+                </MapLink>
+                <PhoneLink className="flex-1 flex items-center justify-center gap-1.5 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-2.5 rounded-xl hover:bg-slate-50 transition"
                 >
-                  <Phone className="w-3.5 h-3.5" /> Call Us
-                </a>
+                  <Phone className="w-3.5 h-3.5" />{' '}<T>Call Us</T>
+                </PhoneLink>
               </div>
             </div>
           </div>
@@ -171,11 +175,11 @@ export default function FloatingActions() {
                 <div className="w-9 h-9 rounded-xl bg-purple-600 flex items-center justify-center shadow-lg">
                   <Bot className="h-5 w-5 text-white" />
                 </div>
-                <span className="absolute -top-1.5 -right-1.5 bg-amber-400 text-slate-900 text-[9px] font-black px-1.5 py-0.5 rounded-full leading-none">AI</span>
+                <span className="absolute -top-1.5 -right-1.5 bg-amber-400 text-slate-900 text-[9px] font-black px-1.5 py-0.5 rounded-full leading-none"><T>AI</T></span>
               </div>
               <div>
-                <p className="text-sm font-bold text-white leading-tight">GMA Assistant</p>
-                <p className="text-[11px] text-white/60">Ask anything about the academy</p>
+                <p className="text-sm font-bold text-white leading-tight"><T>GMA Assistant</T></p>
+                <p className="text-[11px] text-white/60"><T>Ask anything about the academy</T></p>
               </div>
             </div>
             <button onClick={() => setPanel(null)} className="p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Close">
@@ -197,7 +201,7 @@ export default function FloatingActions() {
                     ? 'bg-brand-700 text-white rounded-br-sm'
                     : 'bg-white border border-slate-200 text-slate-700 rounded-bl-sm shadow-xs'
                 }`}>
-                  {msg.content}
+                  <T>{msg.content}</T>
                 </div>
               </div>
             ))}
@@ -216,7 +220,7 @@ export default function FloatingActions() {
           {/* Quick suggestions (shown only when just 1 message) */}
           {messages.length === 1 && (
             <div className="shrink-0 px-3 pb-2 bg-slate-50/80">
-              <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wide mb-1.5 px-1">Quick questions</p>
+              <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wide mb-1.5 px-1"><T>Quick questions</T></p>
               <div className="flex flex-wrap gap-1.5">
                 {SUGGESTIONS.map((s) => (
                   <button
@@ -225,7 +229,7 @@ export default function FloatingActions() {
                     onClick={() => setPrompt(s)}
                     className="text-xs bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-full hover:border-brand-300 hover:text-brand-700 transition"
                   >
-                    {s}
+                    <T>{s}</T>
                   </button>
                 ))}
               </div>
@@ -234,13 +238,13 @@ export default function FloatingActions() {
 
           {chatError && (
             <p role="alert" className="shrink-0 border-t border-rose-100 bg-rose-50 px-3 py-2 text-xs text-rose-700">
-              {chatError}
+              <T>{chatError}</T>
             </p>
           )}
 
           {/* Input */}
           <form onSubmit={askAssistant} className="shrink-0 flex items-center gap-2 border-t border-slate-200 bg-white p-3">
-            <label htmlFor="ai-chat-input" className="sr-only">Ask a question</label>
+            <label htmlFor="ai-chat-input" className="sr-only"><T>Ask a question</T></label>
             <input
               id="ai-chat-input"
               value={prompt}
@@ -282,13 +286,11 @@ export default function FloatingActions() {
             style={{ background: 'linear-gradient(135deg, #7c3aed, #9333ea)' }}
           >
             <Bot className="h-6 w-6 text-white" />
-            <span className="absolute -right-1 -top-1.5 rounded-full bg-amber-400 px-1.5 py-0.5 text-[9px] font-black text-slate-900 leading-none">AI</span>
+            <span className="absolute -right-1 -top-1.5 rounded-full bg-amber-400 px-1.5 py-0.5 text-[9px] font-black text-slate-900 leading-none"><T>AI</T></span>
           </button>
 
           {/* WhatsApp */}
-          <a
-            href="https://wa.me/919597437333?text=Hi%2C%20I%27m%20interested%20in%20Global%20Minds%20Academy"
-            target="_blank"
+          <WhatsAppLink target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp us"
             title="WhatsApp"
@@ -297,19 +299,17 @@ export default function FloatingActions() {
             style={{ background: 'linear-gradient(135deg, #25d366, #128c7e)' }}
           >
             <MessageCircle className="h-6 w-6 text-white" />
-          </a>
+          </WhatsAppLink>
 
           {/* Email */}
-          <a
-            href="mailto:globalminds.learn@gmail.com"
-            aria-label="Email us"
+          <EmailLink aria-label="Email us"
             title="Email"
             tabIndex={isOpen ? 0 : -1}
             className="flex h-12 w-12 items-center justify-center rounded-full shadow-xl shadow-orange-900/25 transition-transform hover:scale-110 active:scale-95"
             style={{ background: 'linear-gradient(135deg, #f97316, #dc2626)' }}
           >
             <Mail className="h-6 w-6 text-white" />
-          </a>
+          </EmailLink>
 
           {/* Location */}
           <button

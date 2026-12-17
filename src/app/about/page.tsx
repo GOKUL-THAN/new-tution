@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -7,6 +8,7 @@ import {
   GraduationCap, Users, Heart,
   Lightbulb, Shield, Globe, CheckCircle2, MapPin, Mail,
 } from 'lucide-react';
+import { PhoneLink, EmailLink, PhoneText, EmailText } from '@/components/site/SiteContact';
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -53,37 +55,37 @@ export default function AboutPage() {
                 <div className="flex items-center gap-3.5 mb-5">
                   <Image src="/logo-new.png" alt="Global Minds Academy" width={224} height={56} priority />
                   <div>
-                    <p className="font-display font-black text-xl text-brand-800 uppercase tracking-wide">GLOBAL MINDS</p>
-                    <p className="text-[10px] text-accent-600 uppercase tracking-widest font-bold">BUILD SKILLS | OWN THE FUTURE</p>
+                    <p className="font-display font-black text-xl text-brand-800 uppercase tracking-wide"><T>GLOBAL MINDS</T></p>
+                    <p className="text-[10px] text-accent-600 uppercase tracking-widest font-bold"><T>BUILD SKILLS | OWN THE FUTURE</T></p>
                   </div>
                 </div>
                 <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5 leading-tight tracking-tight">
-                  About <span className="text-brand-600">Global Minds Academy</span>
+                  <T>About</T>{' '}<span className="text-brand-600"><T>Global Minds Academy</T></span>
                 </h1>
                 <p className="text-lg text-slate-600 leading-relaxed mb-6">
-                  Founded in 2020 in Perumbakkam, Chennai, Global Minds Academy was built with one
+                  <T>Founded in 2020 in Perumbakkam, Chennai, Global Minds Academy was built with one
                   purpose: to give every student in the OMR corridor access to quality coaching that
                   was previously only available in distant coaching hubs. We focus on dedicated JEE
-                  and NEET preparation, with structured lessons, practice, and student support.
+                  and NEET preparation, with structured lessons, practice, and student support.</T>
                 </p>
                 <div className="flex items-center gap-2 text-slate-600 text-sm font-medium">
                   <MapPin className="w-4 h-4 text-blue-600 shrink-0" />
-                  <span>Perumbakkam, Chennai, Tamil Nadu, India</span>
+                  <span><T>Perumbakkam, Chennai, Tamil Nadu, India</T></span>
                 </div>
                 <div className="flex items-center gap-2 text-slate-600 text-sm mt-2 font-medium">
                   <Mail className="w-4 h-4 text-blue-600 shrink-0" />
-                  <a href="mailto:globalminds.learn@gmail.com" className="hover:text-blue-600 text-slate-700 transition-colors">
-                    globalminds.learn@gmail.com
-                  </a>
+                  <EmailLink className="hover:text-blue-600 text-slate-700 transition-colors">
+                    <EmailText />
+                  </EmailLink>
                 </div>
               </div>
               {/* Learning pathways */}
               <div className="grid grid-cols-2 gap-4">
                 {overview.map((s) => (
                   <div key={s.value} className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm shadow-slate-100/50 hover:shadow-md hover:border-teal-300 transition-all text-center">
-                    <p className={`${s.label === 'Learning formats' ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'} font-display font-black text-blue-600 mb-1`}>{s.value}</p>
-                    <p className="font-bold text-slate-800 text-sm">{s.label}</p>
-                    <p className="text-slate-500 text-xs mt-0.5">{s.sub}</p>
+                    <p className={`${s.label === 'Learning formats' ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'} font-display font-black text-blue-600 mb-1`}><T>{s.value}</T></p>
+                    <p className="font-bold text-slate-800 text-sm"><T>{s.label}</T></p>
+                    <p className="text-slate-500 text-xs mt-0.5"><T>{s.sub}</T></p>
                   </div>
                 ))}
               </div>
@@ -95,17 +97,17 @@ export default function AboutPage() {
         <section className="section-padding bg-white">
           <div className="container-wide max-w-4xl text-center">
             <span className="inline-block bg-blue-50 text-blue-600 text-xs font-semibold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wider">
-              Our Mission
+              <T>Our Mission</T>
             </span>
             <h2 className="section-title mb-6">
-              One Platform for All of{' '}
+              <T>One Platform for All of</T>{' '}
               <span className="bg-gradient-to-r from-blue-600 to-sky-500 bg-clip-text text-transparent">
-                Academic India
+                <T>Academic India</T>
               </span>
             </h2>
             <p className="text-lg text-gray-600 leading-relaxed max-w-3xl mx-auto">
-              Global Minds Academy brings entrance preparation, courses, and study tools together,
-              so learners and families can explore options and contact the academy from one place.
+              <T>Global Minds Academy brings entrance preparation, courses, and study tools together,
+              so learners and families can explore options and contact the academy from one place.</T>
             </p>
           </div>
         </section>
@@ -113,15 +115,15 @@ export default function AboutPage() {
         {/* Values */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-12">Our Values</h2>
+            <h2 className="section-title text-center mb-12"><T>Our Values</T></h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {values.map((v, i) => (
                 <div key={i} className="bg-white rounded-2xl border border-gray-100 p-6 hover:border-blue-400 hover:shadow-md transition-all">
                   <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center mb-4">
                     <v.icon className="w-6 h-6 text-blue-600" />
                   </div>
-                  <h3 className="font-display font-bold text-gray-900 mb-2">{v.title}</h3>
-                  <p className="text-sm text-gray-500">{v.desc}</p>
+                  <h3 className="font-display font-bold text-gray-900 mb-2"><T>{v.title}</T></h3>
+                  <p className="text-sm text-gray-500"><T>{v.desc}</T></p>
                 </div>
               ))}
             </div>
@@ -133,13 +135,13 @@ export default function AboutPage() {
           <div className="container-wide">
             <div className="bg-gradient-to-br from-teal-50 via-slate-50 to-emerald-50 border border-teal-200/80 rounded-3xl p-8 sm:p-12 shadow-sm">
               <h2 className="text-2xl sm:text-3xl font-display font-black text-slate-900 mb-8 text-center">
-                What We Offer
+                <T>What We Offer</T>
               </h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {offerings.map((item, i) => (
                   <div key={i} className="flex items-start gap-2 bg-white border border-teal-100 rounded-xl p-3 shadow-sm">
                     <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
-                    <span className="text-sm text-slate-800 font-medium">{item}</span>
+                    <span className="text-sm text-slate-800 font-medium"><T>{item}</T></span>
                   </div>
                 ))}
               </div>
@@ -150,14 +152,14 @@ export default function AboutPage() {
         {/* Reference note */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide max-w-3xl text-center">
-            <h2 className="text-xl font-display font-bold text-gray-900 mb-4">Find a Learning Path</h2>
+            <h2 className="text-xl font-display font-bold text-gray-900 mb-4"><T>Find a Learning Path</T></h2>
             <p className="text-gray-500 text-sm leading-relaxed mb-6">
-              Explore the available course and exam-preparation information, or contact
-              the academy to ask about current programme details and availability.
+              <T>Explore the available course and exam-preparation information, or contact
+              the academy to ask about current programme details and availability.</T>
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-primary bg-blue-600 hover:bg-blue-700">Get in Touch</Link>
-              <Link href="/admissions" className="btn-secondary">Explore Admissions</Link>
+              <Link href="/contact" className="btn-primary bg-blue-600 hover:bg-blue-700"><T>Get in Touch</T></Link>
+              <Link href="/admissions" className="btn-secondary"><T>Explore Admissions</T></Link>
             </div>
           </div>
         </section>
@@ -165,8 +167,8 @@ export default function AboutPage() {
         {/* Teaching Methodology */}
         <section className="section-padding bg-white">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Our Teaching Methodology</h2>
-            <p className="section-subtitle text-center mb-12">Five pillars that support every GMA learner from first concepts to exam day.</p>
+            <h2 className="section-title text-center mb-3"><T>Our Teaching Methodology</T></h2>
+            <p className="section-subtitle text-center mb-12"><T>Five pillars that support every GMA learner from first concepts to exam day.</T></p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
               {[
                 { step: '1', title: 'Conceptual Clarity First', desc: 'Every topic starts with deep concept explanation — not shortcuts. We make sure students understand why, not just how.', color: 'bg-blue-600' },
@@ -176,9 +178,9 @@ export default function AboutPage() {
                 { step: '5', title: 'Parent Progress Reports', desc: 'Monthly reports shared with parents — attendance, test scores, improvement areas, and teacher feedback.', color: 'bg-rose-600' },
               ].map((m) => (
                 <div key={m.step} className="card p-5 text-center hover:shadow-md transition-shadow">
-                  <div className={`w-10 h-10 rounded-full ${m.color} text-white font-black text-lg flex items-center justify-center mx-auto mb-3`}>{m.step}</div>
-                  <h3 className="font-display font-bold text-gray-900 text-sm mb-2">{m.title}</h3>
-                  <p className="text-xs text-gray-500 leading-relaxed">{m.desc}</p>
+                  <div className={`w-10 h-10 rounded-full ${m.color} text-white font-black text-lg flex items-center justify-center mx-auto mb-3`}><T>{m.step}</T></div>
+                  <h3 className="font-display font-bold text-gray-900 text-sm mb-2"><T>{m.title}</T></h3>
+                  <p className="text-xs text-gray-500 leading-relaxed"><T>{m.desc}</T></p>
                 </div>
               ))}
             </div>
@@ -188,8 +190,8 @@ export default function AboutPage() {
         {/* Why Students Choose GMA */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Why Students Choose GMA</h2>
-            <p className="section-subtitle text-center mb-12">Numbers and facts that reflect what happens inside our classrooms every year.</p>
+            <h2 className="section-title text-center mb-3"><T>Why Students Choose GMA</T></h2>
+            <p className="section-subtitle text-center mb-12"><T>Numbers and facts that reflect what happens inside our classrooms every year.</T></p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
                 { stat: 'JEE & NEET', label: 'Entrance Exam Pathways', desc: 'Structured subject preparation and exam guidance for learners pursuing engineering and medical entrances.', color: 'from-blue-500 to-indigo-600' },
@@ -197,27 +199,27 @@ export default function AboutPage() {
               ].map((item, i) => (
                 <div key={i} className="card p-6 text-center hover:shadow-md transition-shadow">
                   <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center mx-auto mb-4 shadow-lg`}>
-                    <span className="text-white font-display font-black text-base leading-tight text-center px-1">{item.stat}</span>
+                    <span className="text-white font-display font-black text-base leading-tight text-center px-1"><T>{item.stat}</T></span>
                   </div>
-                  <h3 className="font-display font-bold text-gray-900 mb-2">{item.label}</h3>
-                  <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+                  <h3 className="font-display font-bold text-gray-900 mb-2"><T>{item.label}</T></h3>
+                  <p className="text-xs text-gray-500 leading-relaxed"><T>{item.desc}</T></p>
                 </div>
               ))}
             </div>
-            <p className="text-xs text-gray-600 text-center mt-6">* Pass rate and selection figures reflect our annual student cohort. Individual results vary.</p>
+            <p className="text-xs text-gray-600 text-center mt-6"><T>* Pass rate and selection figures reflect our annual student cohort. Individual results vary.</T></p>
           </div>
         </section>
 
         {/* CTA */}
         <section className="section-padding bg-brand-600">
           <div className="container-wide text-center">
-            <h2 className="text-3xl font-display font-bold text-white mb-3">Join Global Minds Academy</h2>
+            <h2 className="text-3xl font-display font-bold text-white mb-3"><T>Join Global Minds Academy</T></h2>
             <p className="text-blue-100/80 mb-6 max-w-lg mx-auto">
-              Visit us in Perumbakkam, call <a href="tel:+919597437333" className="text-white font-bold hover:underline">+91 95974 37333</a>, or fill the online enquiry form.
+              <T>Visit us in Perumbakkam, call</T>{' '}<PhoneLink className="text-white font-bold hover:underline"><PhoneText /></PhoneLink><T>, or fill the online enquiry form.</T>
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/admissions" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">Admissions Info</Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">Contact Us</Link>
+              <Link href="/admissions" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl"><T>Admissions Info</T></Link>
+              <Link href="/contact" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10"><T>Contact Us</T></Link>
             </div>
           </div>
         </section>

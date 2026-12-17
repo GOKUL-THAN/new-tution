@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import Link from 'next/link';
 import { GraduationCap, Home, Search, ArrowLeft } from 'lucide-react';
 
@@ -9,20 +10,20 @@ export default function NotFound() {
           <GraduationCap className="w-10 h-10 text-brand-600" />
         </div>
 
-        <h1 className="text-6xl font-display font-bold text-gray-900 mb-4">404</h1>
-        <h2 className="text-xl font-display font-bold text-gray-700 mb-3">Page Not Found</h2>
+        <h1 className="text-6xl font-display font-bold text-gray-900 mb-4"><T>404</T></h1>
+        <h2 className="text-xl font-display font-bold text-gray-700 mb-3"><T>Page Not Found</T></h2>
         <p className="text-gray-500 mb-8">
-          The page you&apos;re looking for doesn&apos;t exist or has been moved. Let&apos;s get you back on track.
+          <T>The page you&apos;re looking for doesn&apos;t exist or has been moved. Let&apos;s get you back on track.</T>
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link href="/" className="btn-primary w-full sm:w-auto">
             <Home className="w-4 h-4" />
-            Go Home
+            <T>Go Home</T>
           </Link>
           <Link href="/admissions" className="btn-secondary w-full sm:w-auto">
             <Search className="w-4 h-4" />
-            Explore Admissions
+            <T>Explore Admissions</T>
           </Link>
         </div>
       </div>

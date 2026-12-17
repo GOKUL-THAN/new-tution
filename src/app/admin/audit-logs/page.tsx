@@ -10,7 +10,7 @@ export const metadata = { title: 'Audit Logs — Admin', robots: { index: false 
 export default async function AdminAuditLogsPage() {
   const user = await getCurrentUser();
   if (!user) return null;
-  if (user.role !== 'SUPER_ADMIN') redirect('/admin');
+  if (user.role !== 'SUPER_ADMIN') redirect('/');
 
   let logs: {
     id: string; action: string; entity: string; entityId: string | null;

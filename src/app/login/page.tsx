@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -66,15 +67,15 @@ function LoginForm() {
           <Link href="/" className="inline-flex items-center gap-3.5 mb-8">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={224} height={56} priority className="shrink-0" />
             <div className="text-left">
-              <span className="font-display font-black text-2xl text-brand-800 block">GLOBAL MINDS</span>
-              <span className="text-[10px] uppercase tracking-widest text-accent-600 font-bold">BUILD SKILLS | OWN THE FUTURE</span>
+              <span className="font-display font-black text-2xl text-brand-800 block"><T>GLOBAL MINDS</T></span>
+              <span className="text-[10px] uppercase tracking-widest text-accent-600 font-bold"><T>BUILD SKILLS | OWN THE FUTURE</T></span>
             </div>
           </Link>
           <h1 className="text-3xl font-display font-black text-slate-900 mb-4">
-            Welcome Back
+            <T>Welcome Back</T>
           </h1>
           <p className="text-slate-600 font-medium leading-relaxed">
-            Sign in to access your Student Portal, Parent Dashboard, or Faculty Workspace.
+            <T>Sign in to access your Student Portal, Parent Dashboard, or Faculty Workspace.</T>
           </p>
         </div>
       </div>
@@ -85,37 +86,37 @@ function LoginForm() {
           <Link href="/" className="lg:hidden flex items-center gap-2.5 mb-8">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={160} height={40} priority className="shrink-0" />
             <div className="text-left">
-              <span className="font-display font-black text-base text-brand-800 block">GLOBAL MINDS</span>
-              <span className="text-[9px] uppercase tracking-widest text-accent-600 font-bold">BUILD SKILLS | OWN THE FUTURE</span>
+              <span className="font-display font-black text-base text-brand-800 block"><T>GLOBAL MINDS</T></span>
+              <span className="text-[9px] uppercase tracking-widest text-accent-600 font-bold"><T>BUILD SKILLS | OWN THE FUTURE</T></span>
             </div>
           </Link>
 
-          <h2 className="text-2xl font-display font-bold text-gray-900 mb-2">Sign in to your account</h2>
-          <p className="text-gray-500 mb-8">Access your student, parent, or instructor account.</p>
+          <h2 className="text-2xl font-display font-bold text-gray-900 mb-2"><T>Sign in to your account</T></h2>
+          <p className="text-gray-500 mb-8"><T>Access your student, parent, or instructor account.</T></p>
 
           {verified === '1' && (
             <div className="flex items-center gap-2 bg-success-50 text-success-700 px-4 py-3 rounded-xl text-sm mb-6">
               <CheckCircle className="w-4 h-4 shrink-0" />
-              Email verified successfully! You can now sign in.
+              <T>Email verified successfully! You can now sign in.</T>
             </div>
           )}
 
           {reset === '1' && (
             <div className="flex items-center gap-2 bg-success-50 text-success-700 px-4 py-3 rounded-xl text-sm mb-6">
               <CheckCircle className="w-4 h-4 shrink-0" />
-              Password reset successfully. Please sign in with your new password.
+              <T>Password reset successfully. Please sign in with your new password.</T>
             </div>
           )}
 
           {error && (
             <div role="alert" className="bg-danger-50 text-danger-600 px-4 py-3 rounded-xl text-sm mb-6">
-              {error}
+              <T>{error}</T>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1"><T>Email Address</T></label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <input
@@ -133,9 +134,9 @@ function LoginForm() {
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label htmlFor="password" className="text-sm font-medium text-gray-700">Password</label>
+                <label htmlFor="password" className="text-sm font-medium text-gray-700"><T>Password</T></label>
                 <Link href="/forgot-password" className="text-sm text-brand-600 hover:text-brand-700 font-medium">
-                  Forgot password?
+                  <T>Forgot password?</T>
                 </Link>
               </div>
               <div className="relative">
@@ -170,7 +171,7 @@ function LoginForm() {
                 <Loader2 className="w-5 h-5 animate-spin" />
               ) : (
                 <>
-                  Sign In
+                  <T>Sign In</T>
                   <ArrowRight className="w-5 h-5" />
                 </>
               )}
@@ -178,9 +179,9 @@ function LoginForm() {
           </form>
 
           <p className="mt-6 text-center text-sm text-gray-600">
-            New student or parent?{' '}
+            <T>New student or parent?</T>{' '}
             <Link href="/register" className="font-semibold text-brand-600 hover:text-brand-700">
-              Create a free account
+              <T>Create a free account</T>
             </Link>
           </p>
         </div>

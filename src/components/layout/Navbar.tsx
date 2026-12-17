@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -51,7 +52,6 @@ const navigation = [
     href: 'https://globalmindstechnologies.com/courses',
     external: true,
   },
-  { label: 'Login', href: '/login' },
 ];
 
 export default function Navbar() {
@@ -119,7 +119,7 @@ export default function Navbar() {
                     aria-expanded={activeDropdown === item.label}
                     aria-haspopup="true"
                   >
-                    {item.label}
+                    <T>{item.label}</T>
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform ${
                         activeDropdown === item.label ? 'rotate-180' : ''
@@ -142,10 +142,10 @@ export default function Navbar() {
                             )}
                             <div>
                               <p className="text-sm font-semibold text-gray-900 group-hover/item:text-brand-700">
-                                {child.label}
+                                <T>{child.label}</T>
                               </p>
                               {child.desc && (
-                                <p className="text-xs text-gray-500 mt-0.5">{child.desc}</p>
+                                <p className="text-xs text-gray-500 mt-0.5"><T>{child.desc}</T></p>
                               )}
                             </div>
                           </Link>
@@ -162,7 +162,7 @@ export default function Navbar() {
                   rel={'external' in item && item.external ? 'noopener noreferrer' : undefined}
                   className="flex shrink-0 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-semibold text-brand-800 transition-all hover:-translate-y-0.5 hover:bg-brand-50 hover:text-brand-700 hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                 >
-                  {item.label}
+                  <T>{item.label}</T>
                 </Link>
               )
             )}
@@ -173,7 +173,7 @@ export default function Navbar() {
               href="/admissions"
               className="hidden lg:inline-flex items-center justify-center rounded-xl bg-accent-400 px-4 py-2.5 text-[13px] font-black text-slate-950 shadow-lg shadow-accent-700/20 transition-all hover:-translate-y-0.5 hover:bg-accent-300"
             >
-              Admissions
+              <T>Admissions</T>
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -204,7 +204,7 @@ export default function Navbar() {
                     aria-expanded={activeDropdown === item.label}
                     aria-controls={`mobile-menu-${item.label.toLowerCase().replace(/\W+/g, '-')}`}
                   >
-                    {item.label}
+                    <T>{item.label}</T>
                     <ChevronDown
                       className={`w-4 h-4 transition-transform ${
                         activeDropdown === item.label ? 'rotate-180' : ''
@@ -219,7 +219,7 @@ export default function Navbar() {
                         onClick={() => setIsOpen(false)}
                         className="block px-4 py-2.5 text-sm text-gray-600 hover:text-brand-600 rounded-lg hover:bg-brand-50"
                       >
-                        {child.label}
+                        <T>{child.label}</T>
                       </Link>
                     ))}
                   </div>
@@ -233,7 +233,7 @@ export default function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className="block px-4 py-3 text-sm font-medium text-gray-700 rounded-xl hover:bg-brand-50"
                 >
-                  {item.label}
+                  <T>{item.label}</T>
                 </Link>
               )
             )}
@@ -244,7 +244,7 @@ export default function Navbar() {
               onClick={() => setIsOpen(false)}
               className="block w-full text-center rounded-xl bg-accent-400 px-5 py-3 text-sm font-black text-slate-950"
             >
-              Admissions
+              <T>Admissions</T>
             </Link>
           </div>
         </div>

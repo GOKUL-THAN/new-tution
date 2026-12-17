@@ -4,6 +4,7 @@ import { enquirySchema } from '@/lib/validations';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 import { classifyEnquiry } from '@/lib/enquiry-classification';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { getContact } from '@/lib/content/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -65,7 +66,7 @@ export async function POST(request: NextRequest) {
       interest: enquiry.interest,
       message: enquiry.message,
       createdAt: enquiry.createdAt,
-    });
+    }, (await getContact()).whatsapp);
 
     return NextResponse.json(
       {

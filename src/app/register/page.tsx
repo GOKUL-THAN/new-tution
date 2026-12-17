@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -72,13 +73,13 @@ export default function RegisterPage() {
             <div className="lg:col-span-2 space-y-5">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs font-semibold">
                 <GraduationCap className="w-4 h-4" />
-                Student &amp; Parent Registration
+                <T>Student &amp; Parent Registration</T>
               </div>
               <h1 className="text-3xl font-display font-black text-slate-900">
-                Create Your Global Minds Account
+                <T>Create Your Global Minds Account</T>
               </h1>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Register as a Student to take the free Diagnostic Test, use the Practice Hub, and access enrolled courses — or register as a Parent to monitor your child&apos;s attendance, progress, and fees.
+                <T>Register as a Student to take the free Diagnostic Test, use the Practice Hub, and access enrolled courses — or register as a Parent to monitor your child&apos;s attendance, progress, and fees.</T>
               </p>
               <ul className="space-y-2.5 text-sm text-slate-700">
                 {[
@@ -89,15 +90,15 @@ export default function RegisterPage() {
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{item}</span>
+                    <span><T>{item}</T></span>
                   </li>
                 ))}
               </ul>
               <div className="pt-2">
                 <p className="text-xs text-slate-500">
-                  Already have an account?{' '}
+                  <T>Already have an account?</T>{' '}
                   <Link href="/login" className="font-semibold text-brand-700 hover:underline">
-                    Sign in here
+                    <T>Sign in here</T>
                   </Link>
                 </p>
               </div>
@@ -114,7 +115,7 @@ export default function RegisterPage() {
                       role === 'STUDENT' ? 'bg-white text-brand-700 shadow-sm' : 'text-slate-600'
                     }`}
                   >
-                    <GraduationCap className="w-3.5 h-3.5" /> Student
+                    <GraduationCap className="w-3.5 h-3.5" />{' '}<T>Student</T>
                   </button>
                   <button
                     type="button"
@@ -123,14 +124,14 @@ export default function RegisterPage() {
                       role === 'PARENT' ? 'bg-white text-brand-700 shadow-sm' : 'text-slate-600'
                     }`}
                   >
-                    <Users className="w-3.5 h-3.5" /> Parent
+                    <Users className="w-3.5 h-3.5" />{' '}<T>Parent</T>
                   </button>
                 </div>
               </div>
 
               {error && (
                 <div role="alert" className="mb-5 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
-                  {error}
+                  <T>{error}</T>
                 </div>
               )}
 
@@ -138,7 +139,7 @@ export default function RegisterPage() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="reg-first" className="block text-xs font-semibold text-slate-700 mb-1">
-                      First Name *
+                      <T>First Name *</T>
                     </label>
                     <div className="relative">
                       <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -155,7 +156,7 @@ export default function RegisterPage() {
                   </div>
                   <div>
                     <label htmlFor="reg-last" className="block text-xs font-semibold text-slate-700 mb-1">
-                      Last Name *
+                      <T>Last Name *</T>
                     </label>
                     <input
                       id="reg-last"
@@ -172,7 +173,7 @@ export default function RegisterPage() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="reg-email" className="block text-xs font-semibold text-slate-700 mb-1">
-                      Email Address *
+                      <T>Email Address *</T>
                     </label>
                     <div className="relative">
                       <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -189,7 +190,7 @@ export default function RegisterPage() {
                   </div>
                   <div>
                     <label htmlFor="reg-phone" className="block text-xs font-semibold text-slate-700 mb-1">
-                      Mobile Number
+                      <T>Mobile Number</T>
                     </label>
                     <div className="relative">
                       <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -209,7 +210,7 @@ export default function RegisterPage() {
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="reg-stream" className="block text-xs font-semibold text-slate-700 mb-1">
-                        Academic / Exam Goal
+                        <T>Academic / Exam Goal</T>
                       </label>
                       <select
                         id="reg-stream"
@@ -227,7 +228,7 @@ export default function RegisterPage() {
                     </div>
                     <div>
                       <label htmlFor="reg-school" className="block text-xs font-semibold text-slate-700 mb-1">
-                        School / Institution (optional)
+                        <T>School / Institution (optional)</T>
                       </label>
                       <input
                         id="reg-school"
@@ -243,7 +244,7 @@ export default function RegisterPage() {
 
                 <div>
                   <label htmlFor="reg-password" className="block text-xs font-semibold text-slate-700 mb-1">
-                    Password * (min 8 chars, upper, lower &amp; digit)
+                    <T>Password * (min 8 chars, upper, lower &amp; digit)</T>
                   </label>
                   <div className="relative">
                     <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -269,9 +270,9 @@ export default function RegisterPage() {
                     required
                   />
                   <span>
-                    I agree to the{' '}
-                    <Link href="/terms" className="text-brand-700 underline">Terms of Service</Link> and{' '}
-                    <Link href="/privacy" className="text-brand-700 underline">Privacy Policy</Link> (including guardian consent where under 18).
+                    <T>I agree to the</T>{' '}
+                    <Link href="/terms" className="text-brand-700 underline"><T>Terms of Service</T></Link>{' '}<T>and</T>{' '}
+                    <Link href="/privacy" className="text-brand-700 underline"><T>Privacy Policy</T></Link>{' '}<T>(including guardian consent where under 18).</T>
                   </span>
                 </label>
 
@@ -280,7 +281,7 @@ export default function RegisterPage() {
                     <Loader2 className="w-5 h-5 animate-spin" />
                   ) : (
                     <>
-                      Create {role === 'PARENT' ? 'Parent' : 'Student'} Account
+                      <T>Create</T>{' '}<T>{role === 'PARENT' ? 'Parent' : 'Student'}</T>{' '}<T>Account</T>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}

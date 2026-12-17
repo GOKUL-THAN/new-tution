@@ -3,7 +3,8 @@ import prisma from '@/lib/db';
 import { createSessionRecord, generateToken, verifyPassword } from '@/lib/auth';
 import { loginSchema } from '@/lib/validations';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
-import { getPortalHome } from '@/lib/rbac';
+import { ADMIN_PANEL_ROLES, getPortalHome } from '@/lib/rbac';
+import { isAdminHost } from '@/lib/adminHost';
 
 export const dynamic = 'force-dynamic';
 
@@ -82,6 +83,12 @@ export async function POST(request: NextRequest) {
           },
         })
         .catch(() => {});
+      return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
+    }
+
+    // Staff with admin-panel roles sign in only on the admin site, and nobody else does.
+    // Same message as a bad password, so the response reveals nothing about the account.
+    if (isAdminHost(request.headers.get('host')) !== ADMIN_PANEL_ROLES.includes(user.role)) {
       return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
     }
 

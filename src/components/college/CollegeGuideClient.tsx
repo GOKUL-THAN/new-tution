@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import { useState, useMemo } from 'react';
 import { ExternalLink, MapPin, Search, Scale, X } from 'lucide-react';
 
@@ -69,7 +70,7 @@ export default function CollegeGuideClient({ institutions }: { institutions: Ins
                   : 'bg-white text-slate-600 border-slate-200 hover:border-brand-300'
               }`}
             >
-              {t === 'ALL' ? 'All Institutions' : t}
+              <T>{t === 'ALL' ? 'All Institutions' : t}</T>
             </button>
           ))}
         </div>
@@ -80,21 +81,21 @@ export default function CollegeGuideClient({ institutions }: { institutions: Ins
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-display font-bold text-slate-900 flex items-center gap-2">
               <Scale className="w-5 h-5 text-brand-600" />
-              Side-by-Side Comparison ({compareList.length}/3)
+              <T>Side-by-Side Comparison (</T>{compareList.length}<T>/3)</T>
             </h3>
             <button type="button" onClick={() => setCompareIds([])} className="text-xs font-semibold text-slate-500 hover:text-slate-800">
-              Clear Comparison
+              <T>Clear Comparison</T>
             </button>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm bg-white rounded-xl overflow-hidden border border-slate-200">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200">
-                  <th className="text-left p-3 text-xs font-semibold text-slate-500">Attribute</th>
+                  <th className="text-left p-3 text-xs font-semibold text-slate-500"><T>Attribute</T></th>
                   {compareList.map((inst) => (
                     <th key={inst.id} className="text-left p-3 font-bold text-slate-900">
                       <div className="flex items-center justify-between gap-2">
-                        <span>{inst.name}</span>
+                        <span><T>{inst.name}</T></span>
                         <button type="button" onClick={() => toggleCompare(inst.id)} aria-label={`Remove ${inst.name}`}>
                           <X className="w-4 h-4 text-slate-400 hover:text-red-500" />
                         </button>
@@ -105,28 +106,28 @@ export default function CollegeGuideClient({ institutions }: { institutions: Ins
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs">
                 <tr>
-                  <td className="p-3 font-semibold text-slate-600">Type</td>
-                  {compareList.map((i) => <td key={i.id} className="p-3">{i.type}</td>)}
+                  <td className="p-3 font-semibold text-slate-600"><T>Type</T></td>
+                  {compareList.map((i) => <td key={i.id} className="p-3"><T>{i.type}</T></td>)}
                 </tr>
                 <tr>
-                  <td className="p-3 font-semibold text-slate-600">Location</td>
-                  {compareList.map((i) => <td key={i.id} className="p-3">{i.location || '—'}</td>)}
+                  <td className="p-3 font-semibold text-slate-600"><T>Location</T></td>
+                  {compareList.map((i) => <td key={i.id} className="p-3"><T>{i.location || '—'}</T></td>)}
                 </tr>
                 <tr>
-                  <td className="p-3 font-semibold text-slate-600">Entrance Exams</td>
-                  {compareList.map((i) => <td key={i.id} className="p-3">{i.entranceExams.join(', ') || '—'}</td>)}
+                  <td className="p-3 font-semibold text-slate-600"><T>Entrance Exams</T></td>
+                  {compareList.map((i) => <td key={i.id} className="p-3"><T>{i.entranceExams.join(', ') || '—'}</T></td>)}
                 </tr>
                 <tr>
-                  <td className="p-3 font-semibold text-slate-600">Programmes</td>
-                  {compareList.map((i) => <td key={i.id} className="p-3">{i.coursesOffered.join(', ') || '—'}</td>)}
+                  <td className="p-3 font-semibold text-slate-600"><T>Programmes</T></td>
+                  {compareList.map((i) => <td key={i.id} className="p-3"><T>{i.coursesOffered.join(', ') || '—'}</T></td>)}
                 </tr>
                 <tr>
-                  <td className="p-3 font-semibold text-slate-600">Official Portal</td>
+                  <td className="p-3 font-semibold text-slate-600"><T>Official Portal</T></td>
                   {compareList.map((i) => (
                     <td key={i.id} className="p-3">
                       {i.officialWebsite ? (
                         <a href={i.officialWebsite} target="_blank" rel="noopener noreferrer" className="text-blue-600 font-semibold hover:underline">
-                          Visit Official Site
+                          <T>Visit Official Site</T>
                         </a>
                       ) : '—'}
                     </td>
@@ -140,7 +141,7 @@ export default function CollegeGuideClient({ institutions }: { institutions: Ins
 
       {filtered.length === 0 ? (
         <div className="card p-10 text-center text-slate-500">
-          No institutions matched your filter. Try clearing the search query.
+          <T>No institutions matched your filter. Try clearing the search query.</T>
         </div>
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -152,31 +153,31 @@ export default function CollegeGuideClient({ institutions }: { institutions: Ins
                   <div className={`${col.type === 'MEDICAL' ? 'bg-emerald-700' : col.type === 'UNIVERSITY' ? 'bg-violet-700' : 'bg-blue-700'} px-5 py-4`}>
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="font-display font-bold text-white text-base">{col.name}</h3>
+                        <h3 className="font-display font-bold text-white text-base"><T>{col.name}</T></h3>
                         {col.location && (
                           <div className="flex items-center gap-1 text-white/80 text-xs mt-1">
                             <MapPin className="w-3 h-3" />
-                            {col.location}
+                            <T>{col.location}</T>
                           </div>
                         )}
                       </div>
                       <span className="bg-white/20 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0">
-                        {col.type}
+                        <T>{col.type}</T>
                       </span>
                     </div>
                   </div>
 
                   <div className="p-5">
                     {col.description && (
-                      <p className="text-sm text-gray-600 mb-4 leading-relaxed">{col.description}</p>
+                      <p className="text-sm text-gray-600 mb-4 leading-relaxed"><T>{col.description}</T></p>
                     )}
 
                     {col.entranceExams.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5 mb-3">
-                        <span className="text-xs text-gray-500">Entrance:</span>
+                        <span className="text-xs text-gray-500"><T>Entrance:</T></span>
                         {col.entranceExams.map((ex) => (
                           <span key={ex} className="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">
-                            {ex}
+                            <T>{ex}</T>
                           </span>
                         ))}
                       </div>
@@ -186,7 +187,7 @@ export default function CollegeGuideClient({ institutions }: { institutions: Ins
                       <div className="flex flex-wrap gap-1.5 mb-4">
                         {col.coursesOffered.map((c) => (
                           <span key={c} className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
-                            {c}
+                            <T>{c}</T>
                           </span>
                         ))}
                       </div>
@@ -198,12 +199,12 @@ export default function CollegeGuideClient({ institutions }: { institutions: Ins
                   <div className="flex items-center gap-3">
                     {col.officialWebsite && (
                       <a href={col.officialWebsite} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs text-blue-600 font-semibold hover:underline">
-                        Official Site <ExternalLink className="w-3 h-3" />
+                        <T>Official Site</T>{' '}<ExternalLink className="w-3 h-3" />
                       </a>
                     )}
                     {col.prospectusLink && (
                       <a href={col.prospectusLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs text-gray-500 hover:text-blue-600 hover:underline">
-                        Counselling <ExternalLink className="w-3 h-3" />
+                        <T>Counselling</T>{' '}<ExternalLink className="w-3 h-3" />
                       </a>
                     )}
                   </div>
@@ -216,7 +217,7 @@ export default function CollegeGuideClient({ institutions }: { institutions: Ins
                         : 'bg-white text-slate-600 border-slate-200 hover:border-brand-400'
                     }`}
                   >
-                    {isCompared ? 'Selected' : '+ Compare'}
+                    <T>{isCompared ? 'Selected' : '+ Compare'}</T>
                   </button>
                 </div>
               </div>

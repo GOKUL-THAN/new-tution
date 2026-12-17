@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
@@ -20,18 +21,18 @@ export default function SearchPage() {
           <div className="container-wide">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-semibold mb-4">
               <Search className="w-4 h-4 text-blue-600" />
-              Website-Wide Discovery
+              <T>Website-Wide Discovery</T>
             </div>
             <h1 className="text-3xl sm:text-4xl font-display font-black text-slate-900 tracking-tight">
-              Search <span className="text-brand-700">Global Minds Academy</span>
+              <T>Search</T>{' '}<span className="text-brand-700"><T>Global Minds Academy</T></span>
             </h1>
             <p className="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
-              Find courses, school boards, classes, subjects, languages, entrance exams, activities, college guides, and FAQs.
+              <T>Find courses, school boards, classes, subjects, languages, entrance exams, activities, college guides, and FAQs.</T>
             </p>
           </div>
         </section>
 
-        <Suspense fallback={<div className="container-wide py-12 text-sm text-slate-500">Loading search...</div>}>
+        <Suspense fallback={<div className="container-wide py-12 text-sm text-slate-500"><T>Loading search...</T></div>}>
           <GlobalSearchClient />
         </Suspense>
       </main>

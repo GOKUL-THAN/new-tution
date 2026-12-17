@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -7,6 +8,7 @@ import {
   ArrowRight, Stethoscope, BookOpen, CheckCircle2, BarChart3,
   FileText, ClipboardCheck, Users, Zap, Phone, AlertCircle,
 } from 'lucide-react';
+import { PhoneLink, PhoneText } from '@/components/site/SiteContact';
 
 export const dynamic = 'force-dynamic';
 
@@ -182,15 +184,15 @@ export default async function NEETPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-6 shadow-xs">
                 <Stethoscope className="w-4 h-4 text-blue-600" />
-                Medical Entrance · NEET UG
+                <T>Medical Entrance · NEET UG</T>
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-6 tracking-tight">
-                NEET UG <span className="text-blue-600">Preparation</span>
+                <T>NEET UG</T>{' '}<span className="text-blue-600"><T>Preparation</T></span>
               </h1>
               <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
-                Comprehensive preparation for India&apos;s national medical entrance examination.
+                <T>Comprehensive preparation for India&apos;s national medical entrance examination.
                 Master Biology, Physics, and Chemistry with NCERT-first strategy, expert guidance, and
-                NEET-pattern mock tests — at our Perumbakkam centre or online.
+                NEET-pattern mock tests — at our Perumbakkam centre or online.</T>
               </p>
               <div className="grid sm:grid-cols-2 gap-4 mb-8 text-sm">
                 {[
@@ -198,17 +200,17 @@ export default async function NEETPage() {
                   { label: 'Batch Size', value: 'Max 15 students' },
                 ].map((stat) => (
                   <div key={stat.label} className="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-xs">
-                    <p className="text-xs text-gray-500">{stat.label}</p>
-                    <p className="font-bold text-gray-900">{stat.value}</p>
+                    <p className="text-xs text-gray-500"><T>{stat.label}</T></p>
+                    <p className="font-bold text-gray-900"><T>{stat.value}</T></p>
                   </div>
                 ))}
               </div>
               <div className="flex flex-wrap gap-4">
                 <Link href="/register" className="btn-highlight btn bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-500/25 px-7 py-3.5 text-sm font-bold rounded-xl transition-colors inline-flex items-center gap-2">
-                  Enrol Now <ArrowRight className="w-4 h-4" />
+                  <T>Enrol Now</T>{' '}<ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/contact" className="btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 px-7 py-3.5 text-sm font-semibold rounded-xl shadow-xs transition-colors inline-flex items-center gap-2">
-                  Free Counselling
+                  <T>Free Counselling</T>
                 </Link>
               </div>
             </div>
@@ -224,13 +226,13 @@ export default async function NEETPage() {
                   <Stethoscope className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-display font-bold text-gray-900 mb-1">NEET UG at a Glance</h2>
-                  <p className="text-sm text-gray-500 mb-4">Conducted by: National Testing Agency (NTA)</p>
+                  <h2 className="text-2xl font-display font-bold text-gray-900 mb-1"><T>NEET UG at a Glance</T></h2>
+                  <p className="text-sm text-gray-500 mb-4"><T>Conducted by: National Testing Agency (NTA)</T></p>
                   <p className="text-gray-600 leading-relaxed mb-4 text-sm">
-                    NEET UG is the single national entrance examination for admission to MBBS, BDS, AYUSH, nursing,
+                    <T>NEET UG is the single national entrance examination for admission to MBBS, BDS, AYUSH, nursing,
                     and all allied health programmes across India. It tests core concepts in Biology, Physics,
                     and Chemistry. Conducted once per year, it determines your college seat via MCC (All India Quota)
-                    or state-level counselling (Tamil Nadu Medical Selection for TN students).
+                    or state-level counselling (Tamil Nadu Medical Selection for TN students).</T>
                   </p>
                   <ul className="grid sm:grid-cols-2 gap-2">
                     {[
@@ -244,7 +246,7 @@ export default async function NEETPage() {
                       'Age: 17+ years on 31 Dec of admission year',
                     ].map((f) => (
                       <li key={f} className="flex items-center gap-2 text-sm text-gray-600">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> {f}
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> <T>{f}</T>
                       </li>
                     ))}
                   </ul>
@@ -257,9 +259,9 @@ export default async function NEETPage() {
         {/* Question Pattern */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Detailed Question Pattern</h2>
+            <h2 className="section-title text-center mb-3"><T>Detailed Question Pattern</T></h2>
             <p className="section-subtitle text-center mb-10">
-              720 marks total across 180 compulsory questions (no optional Section B) in 180 minutes.
+              <T>720 marks total across 180 compulsory questions (no optional Section B) in 180 minutes.</T>
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               {questionPattern.map((sub) => (
@@ -267,22 +269,22 @@ export default async function NEETPage() {
                   <div className={`w-10 h-10 rounded-xl ${sub.color} text-white flex items-center justify-center mb-3`}>
                     <BookOpen className="w-5 h-5" />
                   </div>
-                  <h3 className="font-display font-bold text-gray-900 mb-3">{sub.subject}</h3>
+                  <h3 className="font-display font-bold text-gray-900 mb-3"><T>{sub.subject}</T></h3>
                   <div className="space-y-2 mb-4">
                     {sub.sections.map((s) => (
                       <div key={s.section} className="bg-white rounded-lg p-2.5 border border-white">
-                        <p className="text-xs font-semibold text-gray-700">{s.section}</p>
+                        <p className="text-xs font-semibold text-gray-700"><T>{s.section}</T></p>
                         <div className="flex gap-3 mt-1 text-xs text-gray-500">
-                          <span>Total: {s.total}</span>
-                          <span>Attempt: {s.attempt}</span>
+                          <span><T>Total:</T>{' '}<T>{s.total}</T></span>
+                          <span><T>Attempt:</T>{' '}<T>{s.attempt}</T></span>
                         </div>
-                        <p className="text-xs text-gray-500">Marks: {s.marks}</p>
+                        <p className="text-xs text-gray-500"><T>Marks:</T>{' '}<T>{s.marks}</T></p>
                       </div>
                     ))}
                   </div>
                   <div className="border-t border-gray-200 pt-3">
-                    <p className="text-sm font-bold text-gray-900">Total: {sub.totalQ} · {sub.totalMarks} marks</p>
-                    <p className="text-xs text-gray-500 mt-1">{sub.note}</p>
+                    <p className="text-sm font-bold text-gray-900"><T>Total:</T>{' '}<T>{sub.totalQ}</T> · <T>{sub.totalMarks}</T>{' '}<T>marks</T></p>
+                    <p className="text-xs text-gray-500 mt-1"><T>{sub.note}</T></p>
                   </div>
                 </div>
               ))}
@@ -291,8 +293,8 @@ export default async function NEETPage() {
               <div className="flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                   <p className="text-xs text-amber-800">
-                    {dbExam?.examPattern && <span className="block font-semibold mb-1">Latest Published Pattern ({dbExam.academicYear || 'Current Cycle'}): {dbExam.examPattern}</span>}
-                    Exam pattern is subject to change. Always verify the latest pattern from the official NEET website at <a href="https://neet.nta.nic.in/" target="_blank" rel="noopener noreferrer" className="underline">neet.nta.nic.in</a>.
+                    {dbExam?.examPattern && <span className="block font-semibold mb-1"><T>Latest Published Pattern (</T><T>{dbExam.academicYear || 'Current Cycle'}</T>): <T>{dbExam.examPattern}</T></span>}
+                    <T>Exam pattern is subject to change. Always verify the latest pattern from the official NEET website at</T>{' '}<a href="https://neet.nta.nic.in/" target="_blank" rel="noopener noreferrer" className="underline"><T>neet.nta.nic.in</T></a>.
                   </p>
               </div>
             </div>
@@ -302,18 +304,18 @@ export default async function NEETPage() {
         {/* High-Weightage Chapters */}
         <section className="section-padding bg-white">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">High-Weightage Chapters</h2>
+            <h2 className="section-title text-center mb-3"><T>High-Weightage Chapters</T></h2>
             <p className="section-subtitle text-center mb-10">
-              These chapters appear in almost every NEET paper. GMA dedicates extra time and DPPs to all of them.
+              <T>These chapters appear in almost every NEET paper. GMA dedicates extra time and DPPs to all of them.</T>
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               {importantChapters.map((sub) => (
                 <div key={sub.subject} className="card p-6">
-                  <h3 className={`font-display font-bold mb-4 ${sub.color}`}>{sub.subject}</h3>
+                  <h3 className={`font-display font-bold mb-4 ${sub.color}`}><T>{sub.subject}</T></h3>
                   <ul className="space-y-2">
                     {sub.chapters.map((ch) => (
                       <li key={ch} className="flex items-start gap-2 text-sm text-gray-600">
-                        <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" /> {ch}
+                        <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" /> <T>{ch}</T>
                       </li>
                     ))}
                   </ul>
@@ -326,11 +328,11 @@ export default async function NEETPage() {
         {/* NCERT Strategy */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide max-w-3xl mx-auto">
-            <h2 className="section-title text-center mb-3">Our NCERT-First Strategy</h2>
+            <h2 className="section-title text-center mb-3"><T>Our NCERT-First Strategy</T></h2>
             <p className="section-subtitle text-center mb-10">
-              NCERT is the backbone of NEET Biology. We use chapter-wise NCERT reading, diagrams, and
+              <T>NCERT is the backbone of NEET Biology. We use chapter-wise NCERT reading, diagrams, and
               revision checks before extending preparation into application-based practice.
-              Here is how GMA teaches it.
+              Here is how GMA teaches it.</T>
             </p>
             <div className="space-y-4">
               {ncertStrategy.map((item, i) => (
@@ -339,8 +341,8 @@ export default async function NEETPage() {
                     {i + 1}
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">{item.point}</h3>
-                    <p className="text-sm text-gray-600">{item.detail}</p>
+                    <h3 className="font-semibold text-gray-900 mb-1"><T>{item.point}</T></h3>
+                    <p className="text-sm text-gray-600"><T>{item.detail}</T></p>
                   </div>
                 </div>
               ))}
@@ -351,14 +353,14 @@ export default async function NEETPage() {
         {/* Batches */}
         <section className="section-padding bg-white">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Our NEET Batches</h2>
+            <h2 className="section-title text-center mb-3"><T>Our NEET Batches</T></h2>
             <p className="section-subtitle text-center mb-10">
-              Choose the batch that fits your class and goals. All batches run from our Perumbakkam centre.
+              <T>Choose the batch that fits your class and goals. All batches run from our Perumbakkam centre.</T>
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               {batches.map((batch) => (
                 <div key={batch.name} className={`rounded-2xl border-2 p-6 ${batch.color}`}>
-                  <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${batch.badge}`}>{batch.name}</span>
+                  <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${batch.badge}`}><T>{batch.name}</T></span>
                   <dl className="mt-4 space-y-2 text-sm">
                     {[
                       { label: 'Eligibility', value: batch.eligibility },
@@ -368,13 +370,13 @@ export default async function NEETPage() {
                       { label: 'Fee', value: batch.fee },
                     ].map((item) => (
                       <div key={item.label} className="flex gap-2">
-                        <dt className="text-gray-500 w-24 shrink-0">{item.label}</dt>
-                        <dd className="font-semibold text-gray-900">{item.value}</dd>
+                        <dt className="text-gray-500 w-24 shrink-0"><T>{item.label}</T></dt>
+                        <dd className="font-semibold text-gray-900"><T>{item.value}</T></dd>
                       </div>
                     ))}
                   </dl>
                   <Link href="/contact" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">
-                    Enquire about this batch <ArrowRight className="w-4 h-4" />
+                    <T>Enquire about this batch</T>{' '}<ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               ))}
@@ -385,7 +387,7 @@ export default async function NEETPage() {
         {/* What We Offer */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-2xl mb-8 text-center">What GMA Offers for NEET</h2>
+            <h2 className="section-title text-2xl mb-8 text-center"><T>What GMA Offers for NEET</T></h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 { icon: BookOpen, title: 'Complete Courses', desc: 'Biology, Physics & Chemistry — NCERT + beyond, chapter by chapter.' },
@@ -400,8 +402,8 @@ export default async function NEETPage() {
                   <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center mx-auto mb-4">
                     <f.icon className="w-6 h-6 text-emerald-600" />
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-1">{f.title}</h3>
-                  <p className="text-sm text-gray-500">{f.desc}</p>
+                  <h3 className="font-semibold text-gray-900 mb-1"><T>{f.title}</T></h3>
+                  <p className="text-sm text-gray-500"><T>{f.desc}</T></p>
                 </div>
               ))}
             </div>
@@ -411,19 +413,19 @@ export default async function NEETPage() {
         {/* CTA */}
         <section className="section-padding bg-brand-600">
           <div className="container-wide text-center">
-            <h2 className="text-3xl font-display font-bold text-white mb-3">Start Your MBBS Journey</h2>
+            <h2 className="text-3xl font-display font-bold text-white mb-3"><T>Start Your MBBS Journey</T></h2>
             <p className="text-blue-100/80 mb-6 max-w-lg mx-auto">
-              Call us at <a href="tel:+919597437333" className="text-white font-bold hover:underline">+91 95974 37333</a> to book a free demo class or fill the enquiry form.
+              <T>Call us at</T>{' '}<PhoneLink className="text-white font-bold hover:underline"><PhoneText /></PhoneLink>{' '}<T>to book a free demo class or fill the enquiry form.</T>
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/register" className="btn-highlight inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
-                Enrol Now <ArrowRight className="w-4 h-4" />
+                <T>Enrol Now</T>{' '}<ArrowRight className="w-4 h-4" />
               </Link>
-              <a href="tel:+919597437333" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
-                <Phone className="w-4 h-4" /> Call Us
-              </a>
+              <PhoneLink className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
+                <Phone className="w-4 h-4" />{' '}<T>Call Us</T>
+              </PhoneLink>
               <Link href="/neet-pg" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
-                NEET PG Info
+                <T>NEET PG Info</T>
               </Link>
             </div>
           </div>
@@ -433,8 +435,8 @@ export default async function NEETPage() {
         <section className="bg-gray-50 py-6">
           <div className="container-wide">
             <p className="text-xs text-gray-600 text-center max-w-3xl mx-auto">
-              NEET examination pattern, syllabus, and eligibility are subject to change. Always verify the latest information from the official NEET website (<a href="https://neet.nta.nic.in/" target="_blank" rel="noopener noreferrer" className="underline">neet.nta.nic.in</a>).
-              Global Minds Academy is an independent preparation platform and is not affiliated with NTA or any medical council.
+              <T>NEET examination pattern, syllabus, and eligibility are subject to change. Always verify the latest information from the official NEET website (</T><a href="https://neet.nta.nic.in/" target="_blank" rel="noopener noreferrer" className="underline"><T>neet.nta.nic.in</T></a><T>).
+              Global Minds Academy is an independent preparation platform and is not affiliated with NTA or any medical council.</T>
             </p>
           </div>
         </section>

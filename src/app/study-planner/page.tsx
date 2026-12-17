@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -38,21 +39,21 @@ export default function StudyPlannerPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-6 shadow-xs">
                 <Calendar className="w-4 h-4 text-blue-600" />
-                Organise · Plan · Succeed
+                <T>Organise · Plan · Succeed</T>
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-6 tracking-tight">
-                Smart Study <span className="text-blue-600">Planner</span>
+                <T>Smart Study</T>{' '}<span className="text-blue-600"><T>Planner</T></span>
               </h1>
               <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
-                Stop studying randomly. Build a structured, realistic plan aligned to your exam dates.
-                Track every chapter, session, and revision cycle — all in one place.
+                <T>Stop studying randomly. Build a structured, realistic plan aligned to your exam dates.
+                Track every chapter, session, and revision cycle — all in one place.</T>
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/student/planner" className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/25 transition-colors">
-                  Open Study Planner <ArrowRight className="w-4 h-4" />
+                  <T>Open Study Planner</T>{' '}<ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/register" className="inline-flex items-center gap-2 border border-slate-300 bg-white text-slate-700 px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-slate-50 shadow-xs transition-colors">
-                  Create Free Account
+                  <T>Create Free Account</T>
                 </Link>
               </div>
             </div>
@@ -62,16 +63,16 @@ export default function StudyPlannerPage() {
         {/* Features */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Planner Features</h2>
-            <p className="section-subtitle text-center mb-12">Everything you need for structured, consistent preparation.</p>
+            <h2 className="section-title text-center mb-3"><T>Planner Features</T></h2>
+            <p className="section-subtitle text-center mb-12"><T>Everything you need for structured, consistent preparation.</T></p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {features.map((f, i) => (
                 <div key={i} className="card-hover p-6">
                   <div className="w-12 h-12 rounded-xl bg-brand-100 flex items-center justify-center mb-4">
                     <f.icon className="w-6 h-6 text-brand-600" />
                   </div>
-                  <h3 className="font-display font-bold text-gray-900 mb-2">{f.title}</h3>
-                  <p className="text-sm text-gray-500">{f.desc}</p>
+                  <h3 className="font-display font-bold text-gray-900 mb-2"><T>{f.title}</T></h3>
+                  <p className="text-sm text-gray-500"><T>{f.desc}</T></p>
                 </div>
               ))}
             </div>
@@ -81,17 +82,17 @@ export default function StudyPlannerPage() {
         {/* How it works */}
         <section className="section-padding">
           <div className="container-wide max-w-3xl">
-            <h2 className="section-title text-center mb-3">How It Works</h2>
-            <p className="section-subtitle text-center mb-12">Get started in four simple steps.</p>
+            <h2 className="section-title text-center mb-3"><T>How It Works</T></h2>
+            <p className="section-subtitle text-center mb-12"><T>Get started in four simple steps.</T></p>
             <div className="space-y-6">
               {steps.map((s, i) => (
                 <div key={i} className="flex items-start gap-5">
                   <div className="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center font-display font-bold text-lg shrink-0 shadow-lg">
-                    {s.step}
+                    <T>{s.step}</T>
                   </div>
                   <div className="pt-2">
-                    <h3 className="font-display font-bold text-gray-900 mb-1">{s.title}</h3>
-                    <p className="text-sm text-gray-500">{s.desc}</p>
+                    <h3 className="font-display font-bold text-gray-900 mb-1"><T>{s.title}</T></h3>
+                    <p className="text-sm text-gray-500"><T>{s.desc}</T></p>
                   </div>
                 </div>
               ))}
@@ -102,12 +103,12 @@ export default function StudyPlannerPage() {
         {/* CTA */}
         <section className="section-padding bg-brand-600">
           <div className="container-wide text-center">
-            <h2 className="text-3xl font-display font-bold text-white mb-4">Ready to Plan Smarter?</h2>
+            <h2 className="text-3xl font-display font-bold text-white mb-4"><T>Ready to Plan Smarter?</T></h2>
             <p className="text-blue-100/80 mb-8 max-w-lg mx-auto">
-              Students who plan their study schedule perform better. Start yours today — it&apos;s free.
+              <T>Students who plan their study schedule perform better. Start yours today — it&apos;s free.</T>
             </p>
             <Link href="/student/planner" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
-              Open Study Planner <ArrowRight className="w-4 h-4" />
+              <T>Open Study Planner</T>{' '}<ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </section>

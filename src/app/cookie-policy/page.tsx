@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
@@ -69,26 +70,26 @@ export default function CookiePolicyPage() {
       <main className="flex-1 pt-32 pb-20">
         <div className="container-wide max-w-3xl">
           <nav className="flex items-center gap-2 text-sm text-slate-500 mb-8" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-brand-600">Home</Link>
+            <Link href="/" className="hover:text-brand-600"><T>Home</T></Link>
             <span>/</span>
-            <span className="text-slate-900 font-semibold">Cookie Policy</span>
+            <span className="text-slate-900 font-semibold"><T>Cookie Policy</T></span>
           </nav>
 
           <div className="card p-8 sm:p-10 border border-slate-200 shadow-sm">
-            <h1 className="text-3xl font-display font-black text-slate-900 mb-2">Cookie Policy</h1>
-            <p className="text-sm text-slate-500 mb-8">Last updated: October 2026</p>
+            <h1 className="text-3xl font-display font-black text-slate-900 mb-2"><T>Cookie Policy</T></h1>
+            <p className="text-sm text-slate-500 mb-8"><T>Last updated: October 2026</T></p>
 
             <p className="text-slate-600 leading-relaxed mb-8">
-              This Cookie Policy explains how Global Minds Academy uses cookies and similar tracking technologies when you use our platform. Please read this policy alongside our{' '}
-              <Link href="/privacy" className="text-brand-600 hover:underline">Privacy Policy</Link>.
+              <T>This Cookie Policy explains how Global Minds Academy uses cookies and similar tracking technologies when you use our platform. Please read this policy alongside our</T>{' '}
+              <Link href="/privacy" className="text-brand-600 hover:underline"><T>Privacy Policy</T></Link>.
             </p>
 
             <div className="space-y-8">
               {sections.map((s) => (
                 <section key={s.title}>
-                  <h2 className="text-lg font-display font-bold text-slate-900 mb-3">{s.title}</h2>
+                  <h2 className="text-lg font-display font-bold text-slate-900 mb-3"><T>{s.title}</T></h2>
                   <div className="prose prose-sm max-w-none text-slate-600 leading-relaxed whitespace-pre-line">
-                    {s.content}
+                    <T>{s.content}</T>
                   </div>
                 </section>
               ))}

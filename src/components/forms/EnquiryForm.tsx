@@ -1,5 +1,7 @@
-﻿'use client';
+'use client';
 
+import { useInterests } from '@/components/site/SiteContact';
+import { T } from '@/components/site/SiteText';
 import { useState } from 'react';
 import { Send, Loader2, CheckCircle2 } from 'lucide-react';
 
@@ -26,6 +28,7 @@ const initialForm: FormState = {
 };
 
 export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
+  const interests = useInterests();
   const [form, setForm] = useState<FormState>(initialForm);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState('');
@@ -67,13 +70,13 @@ export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
       {success && (
         <div className="bg-success-50 text-success-600 px-4 py-3 rounded-xl text-sm mb-6 flex items-center gap-2">
           <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
-          {success}
+          <T>{success}</T>
         </div>
       )}
 
       {error && (
         <div role="alert" className="bg-danger-50 text-danger-600 px-4 py-3 rounded-xl text-sm mb-6">
-          {error}
+          <T>{error}</T>
         </div>
       )}
 
@@ -81,7 +84,7 @@ export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="enq-name" className="block text-sm font-medium text-gray-700 mb-1">
-              Full Name <span aria-hidden="true">*</span>
+              <T>Full Name</T>{' '}<span aria-hidden="true">*</span>
             </label>
             <input
               id="enq-name"
@@ -95,7 +98,7 @@ export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
           </div>
           <div>
             <label htmlFor="enq-phone" className="block text-sm font-medium text-gray-700 mb-1">
-              Phone Number <span aria-hidden="true">*</span>
+              <T>Phone Number</T>{' '}<span aria-hidden="true">*</span>
             </label>
             <input
               id="enq-phone"
@@ -112,7 +115,7 @@ export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
 
         <div>
           <label htmlFor="enq-email" className="block text-sm font-medium text-gray-700 mb-1">
-            Email (optional)
+            <T>Email (optional)</T>
           </label>
           <input
             id="enq-email"
@@ -126,7 +129,7 @@ export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
 
         <div>
           <label htmlFor="enq-interest" className="block text-sm font-medium text-gray-700 mb-1">
-            Area of Interest
+            <T>Area of Interest</T>
           </label>
           <select
             id="enq-interest"
@@ -135,16 +138,13 @@ export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
             className="input-field"
           >
             <option value="">Select interest</option>
-            <option value="JEE Preparation">JEE Preparation</option>
-            <option value="NEET Preparation">NEET Preparation</option>
-            <option value="Olympiads">Olympiads</option>
-            <option value="Other">Other</option>
+            {interests.map((name) => <option key={name} value={name}>{name}</option>)}
           </select>
         </div>
 
         <div>
           <label htmlFor="enq-message" className="block text-sm font-medium text-gray-700 mb-1">
-            Message
+            <T>Message</T>
           </label>
           <textarea
             id="enq-message"
@@ -165,10 +165,10 @@ export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
             required
           />
           <label htmlFor="enq-consent" className="text-sm text-gray-600">
-            I consent to Global Minds Academy collecting this information to respond to my enquiry.
-            I have read the{' '}
+            <T>I consent to Global Minds Academy collecting this information to respond to my enquiry.
+            I have read the</T>{' '}
             <a href="/privacy" className="text-brand-600 underline">
-              Privacy Policy
+              <T>Privacy Policy</T>
             </a>
             .
           </label>
@@ -180,7 +180,7 @@ export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
           ) : (
             <>
               <Send className="w-4 h-4" aria-hidden="true" />
-              Submit Enquiry
+              <T>Submit Enquiry</T>
             </>
           )}
         </button>

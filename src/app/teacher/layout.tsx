@@ -31,7 +31,7 @@ export default async function TeacherLayout({ children }: { children: React.Reac
   if (!TEACHER_PORTAL_ROLES.includes(user.role)) {
     if (user.role === 'STUDENT') redirect('/student/dashboard');
     if (user.role === 'PARENT') redirect('/parent/dashboard');
-    redirect('/admin');
+    redirect('/login');
   }
 
   return (

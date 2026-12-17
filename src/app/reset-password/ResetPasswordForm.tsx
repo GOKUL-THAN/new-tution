@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -25,12 +26,12 @@ function ResetPasswordFormInner() {
         <div className="w-16 h-16 bg-danger-100 rounded-full flex items-center justify-center mx-auto mb-6">
           <AlertCircle className="w-8 h-8 text-danger-600" />
         </div>
-        <h2 className="text-2xl font-display font-bold text-gray-900 mb-3">Invalid Reset Link</h2>
+        <h2 className="text-2xl font-display font-bold text-gray-900 mb-3"><T>Invalid Reset Link</T></h2>
         <p className="text-gray-500 mb-8">
-          This password reset link is missing a token. Please request a new one.
+          <T>This password reset link is missing a token. Please request a new one.</T>
         </p>
         <Link href="/forgot-password" className="btn-primary btn-lg inline-flex">
-          Request New Link
+          <T>Request New Link</T>
         </Link>
       </div>
     );
@@ -76,12 +77,12 @@ function ResetPasswordFormInner() {
         <div className="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle className="w-8 h-8 text-success-600" />
         </div>
-        <h2 className="text-2xl font-display font-bold text-gray-900 mb-3">Password Reset!</h2>
+        <h2 className="text-2xl font-display font-bold text-gray-900 mb-3"><T>Password Reset!</T></h2>
         <p className="text-gray-500 mb-8">
-          Your password has been updated. Redirecting you to sign in&hellip;
+          <T>Your password has been updated. Redirecting you to sign in&hellip;</T>
         </p>
         <Link href="/login" className="btn-primary btn-lg inline-flex">
-          Sign In Now
+          <T>Sign In Now</T>
         </Link>
       </div>
     );
@@ -89,18 +90,18 @@ function ResetPasswordFormInner() {
 
   return (
     <>
-      <h2 className="text-2xl font-display font-bold text-gray-900 mb-2">Set a new password</h2>
+      <h2 className="text-2xl font-display font-bold text-gray-900 mb-2"><T>Set a new password</T></h2>
       <p className="text-gray-500 mb-8">
-        Choose a strong password with at least 8 characters, one uppercase letter, one lowercase letter,
-        and one number.
+        <T>Choose a strong password with at least 8 characters, one uppercase letter, one lowercase letter,
+        and one number.</T>
       </p>
 
       {error && (
         <div className="bg-danger-50 text-danger-600 px-4 py-3 rounded-xl text-sm mb-6">
-          {error}{' '}
+          <T>{error}</T>{' '}
           {error.toLowerCase().includes('expired') || error.toLowerCase().includes('invalid') ? (
             <Link href="/forgot-password" className="font-semibold underline">
-              Request a new link
+              <T>Request a new link</T>
             </Link>
           ) : null}
         </div>
@@ -109,7 +110,7 @@ function ResetPasswordFormInner() {
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
           <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-            New Password
+            <T>New Password</T>
           </label>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -137,7 +138,7 @@ function ResetPasswordFormInner() {
 
         <div>
           <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
-            Confirm New Password
+            <T>Confirm New Password</T>
           </label>
           <div className="relative">
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -171,7 +172,7 @@ function ResetPasswordFormInner() {
             <Loader2 className="w-5 h-5 animate-spin" />
           ) : (
             <>
-              Reset Password
+              <T>Reset Password</T>
               <ArrowRight className="w-5 h-5" />
             </>
           )}
@@ -179,9 +180,9 @@ function ResetPasswordFormInner() {
       </form>
 
       <p className="text-sm text-gray-500 mt-6 text-center">
-        Remembered your password?{' '}
+        <T>Remembered your password?</T>{' '}
         <Link href="/login" className="text-brand-600 font-semibold hover:text-brand-700">
-          Sign in
+          <T>Sign in</T>
         </Link>
       </p>
     </>
@@ -198,16 +199,16 @@ export default function ResetPasswordForm() {
           <Link href="/" className="inline-flex items-center gap-3.5 mb-8">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={224} height={56} priority className="shrink-0" />
             <div className="text-left">
-              <span className="font-display font-black text-2xl text-brand-800 block">GLOBAL MINDS</span>
-              <span className="text-[10px] uppercase tracking-widest text-accent-600 font-bold">BUILD SKILLS | OWN THE FUTURE</span>
+              <span className="font-display font-black text-2xl text-brand-800 block"><T>GLOBAL MINDS</T></span>
+              <span className="text-[10px] uppercase tracking-widest text-accent-600 font-bold"><T>BUILD SKILLS | OWN THE FUTURE</T></span>
             </div>
           </Link>
           <h1 className="text-3xl font-display font-black text-slate-900 mb-4">
-            Create a New Password
+            <T>Create a New Password</T>
           </h1>
           <p className="text-slate-600 font-medium leading-relaxed">
-            Choose a strong password to secure your account and get back to
-            learning.
+            <T>Choose a strong password to secure your account and get back to
+            learning.</T>
           </p>
         </div>
       </div>
@@ -218,8 +219,8 @@ export default function ResetPasswordForm() {
           <Link href="/" className="lg:hidden flex items-center gap-2.5 mb-8">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={160} height={40} priority className="shrink-0" />
             <div className="text-left">
-              <span className="font-display font-black text-base text-brand-800 block">GLOBAL MINDS</span>
-              <span className="text-[9px] uppercase tracking-widest text-accent-600 font-bold">BUILD SKILLS | OWN THE FUTURE</span>
+              <span className="font-display font-black text-base text-brand-800 block"><T>GLOBAL MINDS</T></span>
+              <span className="text-[9px] uppercase tracking-widest text-accent-600 font-bold"><T>BUILD SKILLS | OWN THE FUTURE</T></span>
             </div>
           </Link>
 

@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
@@ -87,13 +88,13 @@ export default async function TeachersPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-6">
                 <GraduationCap className="w-4 h-4 text-blue-600" />
-                Expert Faculty · Verified Qualifications
+                <T>Expert Faculty · Verified Qualifications</T>
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5 tracking-tight">
-                Our <span className="text-blue-600">Faculty</span>
+                <T>Our</T>{' '}<span className="text-blue-600"><T>Faculty</T></span>
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
-                Experienced, qualified teachers who support JEE and NEET aspirants with subject-focused instruction.
+                <T>Experienced, qualified teachers who support JEE and NEET aspirants with subject-focused instruction.</T>
               </p>
             </div>
           </div>
@@ -108,9 +109,9 @@ export default async function TeachersPage() {
                   <div className="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center mx-auto mb-2">
                     <a.icon className="w-5 h-5 text-brand-600" />
                   </div>
-                  <p className="text-2xl font-display font-black text-brand-600">{a.value}</p>
-                  <p className="font-semibold text-gray-900 text-sm">{a.label}</p>
-                  <p className="text-xs text-gray-500">{a.sub}</p>
+                  <p className="text-2xl font-display font-black text-brand-600"><T>{a.value}</T></p>
+                  <p className="font-semibold text-gray-900 text-sm"><T>{a.label}</T></p>
+                  <p className="text-xs text-gray-500"><T>{a.sub}</T></p>
                 </div>
               ))}
             </div>
@@ -120,10 +121,10 @@ export default async function TeachersPage() {
         {/* Faculty grid */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Meet Our Teachers</h2>
+            <h2 className="section-title text-center mb-3"><T>Meet Our Teachers</T></h2>
             <p className="text-gray-500 text-center mb-10">
-              Every teacher at Global Minds Academy is selected for subject expertise,
-              teaching experience, and student results.
+              <T>Every teacher at Global Minds Academy is selected for subject expertise,
+              teaching experience, and student results.</T>
             </p>
 
             {hasDBTeachers ? (
@@ -134,22 +135,22 @@ export default async function TeachersPage() {
                   <div key={teacher.id} className="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md hover:border-brand-200 transition-all">
                     <div className={`${teacher.color} px-6 py-5 flex items-center gap-4`}>
                       <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-white font-display font-black text-xl">
-                        {teacher.initials}
+                        <T>{teacher.initials}</T>
                       </div>
                       <div>
-                        <h3 className="font-display font-bold text-white text-lg">{teacher.name}</h3>
-                        <p className="text-white/70 text-xs mt-0.5">{teacher.qualification}</p>
+                        <h3 className="font-display font-bold text-white text-lg"><T>{teacher.name}</T></h3>
+                        <p className="text-white/70 text-xs mt-0.5"><T>{teacher.qualification}</T></p>
                       </div>
                     </div>
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-3">
                         <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-                        <span className="text-sm font-semibold text-gray-900">{teacher.experience}</span>
+                        <span className="text-sm font-semibold text-gray-900"><T>{teacher.experience}</T></span>
                       </div>
-                      <p className="text-sm text-gray-600 leading-relaxed mb-4">{teacher.bio}</p>
+                      <p className="text-sm text-gray-600 leading-relaxed mb-4"><T>{teacher.bio}</T></p>
                       <div className="flex flex-wrap gap-1.5 mb-3">
                         {teacher.subjects.map((s) => (
-                          <span key={s} className="bg-brand-50 text-brand-700 text-xs font-semibold px-2.5 py-1 rounded-full">{s}</span>
+                          <span key={s} className="bg-brand-50 text-brand-700 text-xs font-semibold px-2.5 py-1 rounded-full"><T>{s}</T></span>
                         ))}
                       </div>
                     </div>
@@ -163,13 +164,13 @@ export default async function TeachersPage() {
         {/* Join team CTA */}
         <section className="section-padding bg-brand-600">
           <div className="container-wide text-center">
-            <h2 className="text-2xl font-display font-bold text-white mb-4">Join Our Faculty</h2>
+            <h2 className="text-2xl font-display font-bold text-white mb-4"><T>Join Our Faculty</T></h2>
             <p className="text-white/80 mb-6 max-w-md mx-auto">
-              We are always looking for passionate teachers with proven results in JEE or NEET preparation.
-              Competitive pay, flexible hours, online and offline options.
+              <T>We are always looking for passionate teachers with proven results in JEE or NEET preparation.
+              Competitive pay, flexible hours, online and offline options.</T>
             </p>
             <Link href="/contact" className="btn bg-white text-brand-700 hover:bg-gray-50 font-bold px-8 py-3 inline-flex items-center gap-2">
-              Apply to Teach
+              <T>Apply to Teach</T>
             </Link>
           </div>
         </section>

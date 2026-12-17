@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Phone, Mail, CheckCircle2, Plus } from 'lucide-react';
+import { Phone, Mail, CheckCircle2, Plus, Search, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
+import { ENQUIRY_SOURCE_LABELS, ENQUIRY_STATUSES, ENQUIRY_STATUS_STYLES } from '@/lib/enquiry-status';
 import { classifyEnquiry, ENQUIRY_CLASSIFICATIONS, type EnquiryClassification } from '@/lib/enquiry-classification';
 
 interface EnquiryItem {
@@ -42,20 +43,38 @@ export default function AdminEnquiriesPage() {
   const [isSuperAdmin, setIsSuperAdmin] = useState(false);
   const [classificationError, setClassificationError] = useState('');
 
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('');
+  const [page, setPage] = useState(1);
+  const [pages, setPages] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+
   const load = async () => {
-    const res = await fetch('/api/admin/admissions');
-    if (res.ok) {
+    const params = new URLSearchParams({ page: String(page), ...(status ? { status } : {}), ...(query.trim() ? { q: query.trim() } : {}) });
+    const res = await fetch(`/api/admin/admissions?${params}`).catch(() => null);
+    setLoading(false);
+    setLoadError(res?.ok ? '' : 'Could not load enquiries. Refresh the page to try again.');
+    if (res?.ok) {
       const data = await res.json();
       setEnquiries(data.enquiries || []);
+      setTotal(data.total ?? 0);
+      setPages(data.pages ?? 1);
+      setCounts(data.counts ?? {});
       setApplications(data.applications || []);
       setBatches(data.batches || []);
       setIsSuperAdmin(data.userRole === 'SUPER_ADMIN');
     }
   };
 
+  // Reload on filter changes (typing is debounced) and every minute for new enquiries.
   useEffect(() => {
-    load();
-  }, []);
+    const wait = setTimeout(load, 300);
+    const refresh = setInterval(load, 60_000);
+    return () => { clearTimeout(wait); clearInterval(refresh); };
+  }, [page, status, query]);
 
   const updateStatus = async (id: string, status: string) => {
     await fetch(`/api/admin/enquiries/${id}`, {
@@ -141,57 +160,69 @@ export default function AdminEnquiriesPage() {
   };
 
   return (
-    <div className="max-w-6xl space-y-8">
+    <div className="max-w-7xl space-y-8">
       <div>
-        <h1 className="text-2xl font-display font-bold text-gray-900">Enquiry CRM &amp; Admission Pipeline</h1>
-        <p className="text-sm text-gray-500 mt-1">Manage leads, counselling follow-ups, document verification, and admission approvals.</p>
+        <h1>Enquiries &amp; Admissions</h1>
+        <p className="admin-subtitle">Every enquiry sent from the website forms, newest first.</p>
       </div>
 
       <div className="space-y-4">
-        <h2 className="font-display font-bold text-lg text-gray-900">Enquiries ({enquiries.length})</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          {['', ...ENQUIRY_STATUSES].map((st) => (
+            <button key={st || 'ALL'} type="button" onClick={() => { setStatus(st); setPage(1); }} className={`admin-chip ${status === st ? 'admin-chip-active' : ''}`}>
+              {st ? st.replace(/_/g, ' ') : 'ALL'} ({st ? counts[st] ?? 0 : Object.values(counts).reduce((sum, n) => sum + n, 0)})
+            </button>
+          ))}
+        </div>
+        <div className="relative max-w-md">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input type="search" aria-label="Search enquiries" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder="Search name, phone, email, reference…" className="input-field py-2.5 pl-9 text-sm" />
+        </div>
+
+        {loadError && <p role="alert" className="text-sm text-red-600">{loadError}</p>}
         {classificationError && <p role="alert" className="text-sm text-red-600">{classificationError}</p>}
+        {!loadError && enquiries.length === 0 && (
+          <p className="card p-6 text-sm text-slate-500">{loading ? 'Loading…' : 'No enquiries match.'}</p>
+        )}
+
         {enquiries.map((enq) => (
-          <div key={enq.id} className="card p-5 space-y-3">
+          <article key={enq.id} className="card p-5 space-y-3">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="font-bold text-gray-900">{enq.name} <span className="text-xs font-mono text-gray-400">#{enq.referenceNo.slice(-6)}</span></p>
-                <div className="flex flex-wrap gap-3 text-xs text-gray-500 mt-1">
-                  {enq.phone && <span className="flex items-center gap-1"><Phone className="w-3 h-3" /> {enq.phone}</span>}
-                  {enq.email && <span className="flex items-center gap-1"><Mail className="w-3 h-3" /> {enq.email}</span>}
+              <div className="min-w-0">
+                <p className="flex flex-wrap items-center gap-2 font-bold text-gray-900">
+                  {enq.name}
+                  <span className={`admin-badge ${ENQUIRY_STATUS_STYLES[enq.status] ?? 'bg-slate-100 text-slate-700'}`}>{enq.status.replace(/_/g, ' ')}</span>
+                </p>
+                <p className="mt-0.5 text-xs text-slate-400">
+                  {new Date(enq.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })} · {enq.referenceNo} · {ENQUIRY_SOURCE_LABELS[enq.source ?? 'WEBSITE'] ?? enq.source}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
+                  {enq.phone && <a href={`tel:${enq.phone}`} className="flex items-center gap-1 text-blue-700"><Phone className="h-3.5 w-3.5" /> {enq.phone}</a>}
+                  {enq.phone && <a href={`https://wa.me/${enq.phone.replace(/\D/g, '').replace(/^(\d{10})$/, '91$1')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-emerald-700"><MessageCircle className="h-3.5 w-3.5" /> WhatsApp</a>}
+                  {enq.email && <a href={`mailto:${enq.email}`} className="flex items-center gap-1 text-blue-700"><Mail className="h-3.5 w-3.5" /> {enq.email}</a>}
                   <span>Interest: {enq.interest || 'General'}</span>
-                  <span>Source: {enq.source || 'WEBSITE'}</span>
-                  {isSuperAdmin ? (
-                    <label className="flex items-center gap-1">
-                      Category:
-                      <select
-                        aria-label={`Classify enquiry from ${enq.name}`}
-                        value={enq.classification || classifyEnquiry(enq)}
-                        onChange={(event) => {
-                          const selected = ENQUIRY_CLASSIFICATIONS.find(({ value }) => value === event.target.value);
-                          if (selected) updateClassification(enq.id, selected.value);
-                        }}
-                        className="rounded border border-gray-200 px-1.5 py-0.5 text-xs"
-                      >
-                        {ENQUIRY_CLASSIFICATIONS.map(({ value, label }) => (
-                          <option key={value} value={value}>{label}</option>
-                        ))}
-                      </select>
-                    </label>
-                  ) : (
-                    <span>Category: {ENQUIRY_CLASSIFICATIONS.find(({ value }) => value === (enq.classification || classifyEnquiry(enq)))?.label}</span>
-                  )}
                 </div>
-                {enq.message && <p className="text-xs text-gray-600 mt-2">{enq.message}</p>}
+                {enq.message && <p className="mt-2 whitespace-pre-line rounded-lg bg-slate-50 p-3 text-sm text-slate-700">{enq.message}</p>}
+                {enq.notes && <p className="mt-2 text-xs text-amber-700">{enq.notes}</p>}
               </div>
-              <div className="flex items-center gap-2">
-                <select
-                  value={enq.status}
-                  onChange={(e) => updateStatus(enq.id, e.target.value)}
-                  className="rounded-lg border border-gray-200 px-2.5 py-1.5 text-xs font-semibold"
-                >
-                  {['NEW', 'CONTACTED', 'COUNSELLING', 'FOLLOW_UP', 'ENROLLED', 'CLOSED'].map((st) => (
-                    <option key={st} value={st}>{st}</option>
-                  ))}
+              <div className="flex flex-wrap items-center gap-2">
+                {isSuperAdmin ? (
+                  <select
+                    aria-label={`Classify enquiry from ${enq.name}`}
+                    value={enq.classification || classifyEnquiry(enq)}
+                    onChange={(event) => {
+                      const selected = ENQUIRY_CLASSIFICATIONS.find(({ value }) => value === event.target.value);
+                      if (selected) updateClassification(enq.id, selected.value);
+                    }}
+                    className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs"
+                  >
+                    {ENQUIRY_CLASSIFICATIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+                  </select>
+                ) : (
+                  <span className="text-xs text-slate-500">{ENQUIRY_CLASSIFICATIONS.find(({ value }) => value === (enq.classification || classifyEnquiry(enq)))?.label}</span>
+                )}
+                <select aria-label={`Status of ${enq.name}`} value={enq.status} onChange={(e) => updateStatus(enq.id, e.target.value)} className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold">
+                  {ENQUIRY_STATUSES.map((st) => <option key={st} value={st}>{st.replace(/_/g, ' ')}</option>)}
                 </select>
                 <button type="button" onClick={() => convertToApplication(enq)} className="btn-secondary py-1.5 px-3 text-xs">
                   <Plus className="w-3.5 h-3.5" /> Start Admission
@@ -200,29 +231,32 @@ export default function AdminEnquiriesPage() {
             </div>
 
             {enq.followUps.length > 0 && (
-              <div className="space-y-1 pl-3 border-l-2 border-brand-200 text-xs text-gray-600">
-                {enq.followUps.map((f) => (
-                  <p key={f.id}><strong>{f.author.firstName} ({f.stage}):</strong> {f.note}</p>
-                ))}
+              <div className="space-y-1 border-l-2 border-blue-200 pl-3 text-xs text-gray-600">
+                {enq.followUps.map((f) => <p key={f.id}><strong>{f.author.firstName} ({f.stage}):</strong> {f.note}</p>)}
               </div>
             )}
 
-            <div className="flex gap-2 pt-2">
-              <input
-                value={noteMap[enq.id] || ''}
-                onChange={(e) => setNoteMap((prev) => ({ ...prev, [enq.id]: e.target.value }))}
-                placeholder="Log follow-up note..."
-                className="input-field py-1.5 text-xs flex-1"
-              />
+            <div className="flex gap-2 border-t border-slate-100 pt-3">
+              <input value={noteMap[enq.id] || ''} onChange={(e) => setNoteMap((prev) => ({ ...prev, [enq.id]: e.target.value }))} placeholder="Log a follow-up note…" className="input-field flex-1 py-1.5 text-xs" />
               <button type="button" onClick={() => addFollowUp(enq)} className="btn-primary py-1.5 px-4 text-xs">Log Follow-up</button>
             </div>
-          </div>
+          </article>
         ))}
+
+        {pages > 1 && (
+          <div className="flex items-center justify-between text-sm text-slate-600">
+            <span>{total} enquiries · page {page} of {pages}</span>
+            <span className="flex gap-2">
+              <button type="button" className="admin-icon-btn" disabled={page <= 1} onClick={() => setPage(page - 1)} aria-label="Previous page"><ChevronLeft className="h-4 w-4" /></button>
+              <button type="button" className="admin-icon-btn" disabled={page >= pages} onClick={() => setPage(page + 1)} aria-label="Next page"><ChevronRight className="h-4 w-4" /></button>
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="space-y-4">
         <h2 className="font-display font-bold text-lg text-gray-900">Admission Applications ({applications.length})</h2>
-        <div className="card overflow-hidden">
+        <div className="card overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100 text-xs text-gray-500 uppercase">

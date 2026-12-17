@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -6,6 +7,7 @@ import Footer from '@/components/layout/Footer';
 import BoardClassesClient from '@/components/boards/BoardClassesClient';
 import { EDUCATION_BOARDS, getBoardBySlug } from '@/data/education';
 import { ArrowRight, ExternalLink, CheckCircle2, BookOpen, Users, Clock, GraduationCap, Phone, Star, Zap } from 'lucide-react';
+import { PhoneLink, PhoneText } from '@/components/site/SiteContact';
 
 interface PageProps {
   params: Promise<{ boardSlug: string }>;
@@ -207,14 +209,14 @@ export default async function BoardDetailPage({ params, searchParams }: PageProp
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/10 via-transparent to-black/5" />
           <div className="container-wide relative z-10 max-w-5xl">
             <Link href="/school-tuition" className="mb-6 inline-flex items-center gap-1 text-sm font-medium text-white/80 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-              ← School Tuition
+              <T>← School Tuition</T>
             </Link>
-            <div className="mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">{board.curriculum} · {classRange}</div>
-            <h1 className="text-4xl sm:text-5xl font-display font-black text-white mb-4 tracking-tight">{board.menuName}</h1>
-            <p className="text-white/80 text-lg max-w-2xl leading-relaxed mb-6">{details.tagline}</p>
+            <div className="mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm"><T>{board.curriculum}</T> · <T>{classRange}</T></div>
+            <h1 className="text-4xl sm:text-5xl font-display font-black text-white mb-4 tracking-tight"><T>{board.menuName}</T></h1>
+            <p className="text-white/80 text-lg max-w-2xl leading-relaxed mb-6"><T>{details.tagline}</T></p>
             <div className="flex flex-wrap gap-2 mb-8">
               {details.highlights.map((h) => (
-                <span key={h} className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">{h}</span>
+                <span key={h} className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm"><T>{h}</T></span>
               ))}
             </div>
             <div className="grid sm:grid-cols-3 gap-4 mb-8">
@@ -224,21 +226,21 @@ export default async function BoardDetailPage({ params, searchParams }: PageProp
                 { label: 'Batch Size', value: 'Max 15 students' },
               ].map((s) => (
                 <div key={s.label} className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm">
-                  <p className="text-white/60 text-xs">{s.label}</p>
-                  <p className="text-white font-bold">{s.value}</p>
+                  <p className="text-white/60 text-xs"><T>{s.label}</T></p>
+                  <p className="text-white font-bold"><T>{s.value}</T></p>
                 </div>
               ))}
             </div>
             <div className="flex flex-wrap gap-4">
               <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-slate-900 px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-gray-50 shadow-lg">
-                Free Counselling <ArrowRight className="w-4 h-4" />
+                <T>Free Counselling</T>{' '}<ArrowRight className="w-4 h-4" />
               </Link>
               <Link href="/admissions" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10">
-                Admissions & Fees
+                <T>Admissions & Fees</T>
               </Link>
               <a href={board.officialWebsite} target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10">
-                Official Website <ExternalLink className="w-4 h-4" />
+                <T>Official Website</T>{' '}<ExternalLink className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -249,22 +251,22 @@ export default async function BoardDetailPage({ params, searchParams }: PageProp
           <div className="container-wide max-w-5xl">
             <div className="grid lg:grid-cols-2 gap-10 items-start">
               <div>
-                <h2 className="text-2xl font-display font-bold text-slate-900 mb-4">Who is {board.menuName} tuition for?</h2>
-                <p className="text-slate-600 leading-relaxed mb-6">{details.who}</p>
-                <h3 className="font-display font-bold text-slate-900 mb-3">Key Exams</h3>
+                <h2 className="text-2xl font-display font-bold text-slate-900 mb-4"><T>Who is</T>{' '}<T>{board.menuName}</T>{' '}<T>tuition for?</T></h2>
+                <p className="text-slate-600 leading-relaxed mb-6"><T>{details.who}</T></p>
+                <h3 className="font-display font-bold text-slate-900 mb-3"><T>Key Exams</T></h3>
                 <div className="flex flex-wrap gap-2">
                   {details.keyExams.map((exam) => (
-                    <span key={exam} className="px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">{exam}</span>
+                    <span key={exam} className="px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold"><T>{exam}</T></span>
                   ))}
                 </div>
               </div>
               <div>
-                <h3 className="font-display font-bold text-slate-900 mb-4">Why choose GMA for {board.menuName}?</h3>
+                <h3 className="font-display font-bold text-slate-900 mb-4"><T>Why choose GMA for</T>{' '}<T>{board.menuName}</T>?</h3>
                 <ul className="space-y-3">
                   {details.whyChoose.map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       <Star className="w-4 h-4 text-amber-400 fill-amber-400 shrink-0 mt-0.5" />
-                      <span className="text-sm text-slate-700">{item}</span>
+                      <span className="text-sm text-slate-700"><T>{item}</T></span>
                     </li>
                   ))}
                 </ul>
@@ -276,13 +278,13 @@ export default async function BoardDetailPage({ params, searchParams }: PageProp
         {/* What GMA Offers */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide max-w-5xl">
-            <h2 className="text-2xl font-display font-bold text-slate-900 mb-3">What GMA Offers for {board.menuName}</h2>
-            <p className="text-slate-500 text-sm mb-8">Everything included in your {board.menuName} tuition at Global Minds Academy.</p>
+            <h2 className="text-2xl font-display font-bold text-slate-900 mb-3"><T>What GMA Offers for</T>{' '}<T>{board.menuName}</T></h2>
+            <p className="text-slate-500 text-sm mb-8"><T>Everything included in your</T>{' '}<T>{board.menuName}</T>{' '}<T>tuition at Global Minds Academy.</T></p>
             <div className="grid sm:grid-cols-2 gap-4">
               {details.gmaOffer.map((item) => (
                 <div key={item} className="flex items-start gap-3 bg-white rounded-xl border border-gray-100 p-4 shadow-xs">
                   <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                  <span className="text-sm text-slate-700">{item}</span>
+                  <span className="text-sm text-slate-700"><T>{item}</T></span>
                 </div>
               ))}
             </div>
@@ -292,16 +294,16 @@ export default async function BoardDetailPage({ params, searchParams }: PageProp
         {/* About the Board */}
         <section className="section-padding bg-white">
           <div className="container-wide max-w-5xl">
-            <h2 className="text-2xl font-display font-bold text-slate-900 mb-3">About {board.fullName}</h2>
-            <p className="text-slate-600 leading-relaxed max-w-3xl mb-6">{board.description}</p>
+            <h2 className="text-2xl font-display font-bold text-slate-900 mb-3"><T>About</T>{' '}<T>{board.fullName}</T></h2>
+            <p className="text-slate-600 leading-relaxed max-w-3xl mb-6"><T>{board.description}</T></p>
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 max-w-3xl space-y-1.5">
-              <p className="text-sm text-amber-800"><strong>Important:</strong> {board.classNote}</p>
+              <p className="text-sm text-amber-800"><strong><T>Important:</T></strong> <T>{board.classNote}</T></p>
               <p className="text-xs text-amber-700">
-                <strong>Source Verification (Academic Year 2026-27 · Verified 2026-12-02):</strong> Curriculum outline cross-checked with{' '}
+                <strong><T>Source Verification (Academic Year 2026-27 · Verified 2026-12-02):</T></strong>{' '}<T>Curriculum outline cross-checked with</T>{' '}
                 <a href={board.officialWebsite} target="_blank" rel="noopener noreferrer" className="underline font-semibold">
-                  {board.fullName}
+                  <T>{board.fullName}</T>
                 </a>
-                . Primary Classes 1–5 support or school-specific electives are subject to confirmation during admission counselling.
+                <T>. Primary Classes 1–5 support or school-specific electives are subject to confirmation during admission counselling.</T>
               </p>
             </div>
           </div>
@@ -310,21 +312,21 @@ export default async function BoardDetailPage({ params, searchParams }: PageProp
         {/* Curriculum Stages */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide max-w-5xl">
-            <h2 className="text-2xl font-display font-bold text-slate-900 mb-2">Curriculum Overview</h2>
-            <p className="text-slate-500 text-sm mb-8">General syllabus structure. Confirm exact subjects with your school. GMA covers all stages listed below.</p>
+            <h2 className="text-2xl font-display font-bold text-slate-900 mb-2"><T>Curriculum Overview</T></h2>
+            <p className="text-slate-500 text-sm mb-8"><T>General syllabus structure. Confirm exact subjects with your school. GMA covers all stages listed below.</T></p>
             <div className="grid gap-5 lg:grid-cols-3">
               {Object.values(board.stages).map((stage) => (
                 <article key={stage.label} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:shadow-md transition-shadow">
                   <div className={`w-10 h-10 rounded-xl ${details.color} flex items-center justify-center mb-4`}>
                     <BookOpen className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="mb-2 text-lg font-bold text-slate-900">{stage.label}</h3>
-                  <p className="mb-4 text-sm leading-relaxed text-slate-600">{stage.description}</p>
+                  <h3 className="mb-2 text-lg font-bold text-slate-900"><T>{stage.label}</T></h3>
+                  <p className="mb-4 text-sm leading-relaxed text-slate-600"><T>{stage.description}</T></p>
                   <ul className="space-y-1.5 text-sm text-slate-700 mb-4">
                     {stage.subjects.map((subject) => (
                       <li key={subject} className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
-                        {subject}
+                        <T>{subject}</T>
                       </li>
                     ))}
                   </ul>
@@ -332,8 +334,8 @@ export default async function BoardDetailPage({ params, searchParams }: PageProp
                     <div className="space-y-3 border-t border-slate-100 pt-4">
                       {stage.streams.map((stream) => (
                         <div key={stream.name}>
-                          <h4 className="text-xs font-bold text-slate-800 mb-1 uppercase tracking-wide">{stream.name}</h4>
-                          <p className="text-xs text-slate-500">{stream.subjects.join(' · ')}</p>
+                          <h4 className="text-xs font-bold text-slate-800 mb-1 uppercase tracking-wide"><T>{stream.name}</T></h4>
+                          <p className="text-xs text-slate-500"><T>{stream.subjects.join(' · ')}</T></p>
                         </div>
                       ))}
                     </div>
@@ -363,8 +365,8 @@ export default async function BoardDetailPage({ params, searchParams }: PageProp
                     <item.icon className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500">{item.label}</p>
-                    <p className="font-bold text-gray-900 text-sm">{item.value}</p>
+                    <p className="text-xs text-gray-500"><T>{item.label}</T></p>
+                    <p className="font-bold text-gray-900 text-sm"><T>{item.value}</T></p>
                   </div>
                 </div>
               ))}
@@ -377,18 +379,18 @@ export default async function BoardDetailPage({ params, searchParams }: PageProp
           <div className="container-wide max-w-5xl">
             <div className={`bg-gradient-to-r ${details.gradient} rounded-3xl p-8 sm:p-12 text-center`}>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-white mb-3">
-                Start {board.menuName} Tuition at GMA
+                <T>Start</T>{' '}<T>{board.menuName}</T>{' '}<T>Tuition at GMA</T>
               </h2>
               <p className="text-white/80 mb-6 max-w-lg mx-auto">
-                Call us at <a href="tel:+919597437333" className="text-white font-bold hover:underline">+91 95974 37333</a> to book a free demo class or fill the enquiry form.
+                <T>Call us at</T>{' '}<PhoneLink className="text-white font-bold hover:underline"><PhoneText /></PhoneLink>{' '}<T>to book a free demo class or fill the enquiry form.</T>
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-slate-900 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
-                  Free Counselling <ArrowRight className="w-4 h-4" />
+                  <T>Free Counselling</T>{' '}<ArrowRight className="w-4 h-4" />
                 </Link>
-                <a href="tel:+919597437333" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
-                  <Phone className="w-4 h-4" /> +91 95974 37333
-                </a>
+                <PhoneLink className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
+                  <Phone className="w-4 h-4" /> <PhoneText />
+                </PhoneLink>
               </div>
             </div>
           </div>

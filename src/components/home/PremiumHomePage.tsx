@@ -1,5 +1,5 @@
-'use client';
 
+import { T } from '@/components/site/SiteText';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -10,92 +10,38 @@ import {
   ShieldCheck, Clock, Globe, Trophy,
 } from 'lucide-react';
 import EnquiryForm from '@/components/forms/EnquiryForm';
+import { getAllContent, getContact } from '@/lib/content/server';
+import { telHref } from '@/lib/content/schema';
 
-/* ─── data ─────────────────────────────────────────────────────────────── */
+/* Text is edited in the admin portal (Website Content). Colours and icons stay here. */
 
-const STATS = [
-  { value: 'Est. 2020', sub: 'Perumbakkam, Chennai' },
-  { value: '500+', sub: 'Students every year' },
-  { value: '95%+', sub: 'Board exam pass rate' },
-  { value: '3 Boards', sub: 'CBSE · IB · IGCSE' },
-  { value: 'JEE & NEET', sub: 'Selections every year' },
+const PROGRAMME_STYLES = [
+  { grad: 'from-[#0a2550] to-[#1e40af]', light: 'bg-blue-50 text-blue-700 border-blue-200' },
+  { grad: 'from-[#0d1b2a] to-[#1b4332]', light: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  { grad: 'from-[#1a0a2e] to-[#4c1d95]', light: 'bg-violet-50 text-violet-700 border-violet-200' },
 ];
+const EXAM_COLOURS = ['blue', 'indigo', 'emerald', 'orange', 'sky', 'slate'].map(
+  (c) => ({ blue: 'bg-blue-50 border-blue-200 text-blue-900', indigo: 'bg-indigo-50 border-indigo-200 text-indigo-900', emerald: 'bg-emerald-50 border-emerald-200 text-emerald-900', orange: 'bg-orange-50 border-orange-200 text-orange-900', sky: 'bg-sky-50 border-sky-200 text-sky-900', slate: 'bg-slate-50 border-slate-200 text-slate-900' })[c],
+);
+const AVATAR_COLOURS = ['from-emerald-500 to-teal-600', 'from-blue-500 to-indigo-600', 'from-violet-500 to-purple-600'];
+const WHY_ICONS = [Users, Zap, ShieldCheck, Trophy, Globe, Clock];
+const FLOAT_CARDS = ['-left-6 top-12 border-white/15 bg-white/10', '-right-4 top-24 border-white/15 bg-white/10', '-left-4 bottom-20 border-sky-400/40 bg-sky-400/20', '-right-6 bottom-10 border-white/15 bg-white/10'];
 
-const PROGRAMMES = [
-  {
-    icon: BookOpen,
-    eyebrow: 'Classes 6–12',
-    title: 'School Tuition',
-    desc: 'Board-aligned subject teaching for CBSE, IB and Cambridge IGCSE. Small batches of 15, taught in English and Tamil.',
-    href: '/school-tuition',
-    pills: [{ l: 'CBSE', h: '/boards/cbse' }, { l: 'IB', h: '/boards/ib' }, { l: 'IGCSE', h: '/boards/igcse' }],
-    grad: 'from-[#0a2550] to-[#1e40af]',
-    light: 'bg-blue-50 text-blue-700 border-blue-200',
-    accent: '#38bdf8',
-  },
-  {
-    icon: Atom,
-    eyebrow: 'Engineering & Medical Entrance',
-    title: 'JEE & NEET',
-    desc: 'Concept-first preparation with daily DPPs, weekly tests, full-length mocks and error analysis sessions.',
-    href: '/entrance-exams',
-    pills: [{ l: 'JEE Main', h: '/jee-main' }, { l: 'JEE Advanced', h: '/jee-advanced' }, { l: 'NEET UG', h: '/neet' }],
-    grad: 'from-[#0d1b2a] to-[#1b4332]',
-    light: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    accent: '#34d399',
-  },
-  {
-    icon: Languages,
-    eyebrow: 'Japanese · French · German',
-    title: 'Language Learning',
-    desc: 'Structured speaking, listening, reading and writing from beginner to advanced — JLPT, Goethe and DELF pathways.',
-    href: '/languages',
-    pills: [{ l: 'Japanese', h: '/languages/japanese' }, { l: 'German', h: '/languages/german' }, { l: 'French', h: '/languages/french' }],
-    grad: 'from-[#2d1457] to-[#5b21b6]',
-    light: 'bg-violet-50 text-violet-700 border-violet-200',
-    accent: '#c084fc',
-  },
-];
-
-const EXAMS = [
-  { name: 'JEE Main', auth: 'NTA', tag: 'Engineering', href: '/jee-main', col: 'bg-blue-50 border-blue-200 text-blue-900' },
-  { name: 'JEE Advanced', auth: 'IIT', tag: 'IIT Entrance', href: '/jee-advanced', col: 'bg-indigo-50 border-indigo-200 text-indigo-900' },
-  { name: 'NEET UG', auth: 'NTA', tag: 'Medical', href: '/neet', col: 'bg-emerald-50 border-emerald-200 text-emerald-900' },
-  { name: 'BITSAT', auth: 'BITS Pilani', tag: 'Engineering', href: '/entrance-exams/bitsat', col: 'bg-orange-50 border-orange-200 text-orange-900' },
-  { name: 'CUET UG', auth: 'NTA', tag: 'University', href: '/entrance-exams/cuet-ug', col: 'bg-sky-50 border-sky-200 text-sky-900' },
-  { name: 'All Entrance Exams', auth: '25+ exams', tag: 'View All', href: '/entrance-exams', col: 'bg-slate-50 border-slate-200 text-slate-900' },
-];
-
-const STORIES = [
-  {
-    name: 'Priya Rajan', loc: 'Perumbakkam, Chennai', init: 'PR', col: 'from-emerald-500 to-teal-600',
-    quote: 'The Biology sessions were exceptional — NCERT line by line, every diagram drilled. I scored 652 marks in NEET UG and got into a government medical college.',
-    badge: 'NEET UG 2024 — 652 marks', category: 'NEET',
-  },
-  {
-    name: 'Arjun Venkatesh', loc: 'Sholinganallur, Chennai', init: 'AV', col: 'from-blue-500 to-indigo-600',
-    quote: 'Daily DPPs, weekly chapter tests, error analysis after every test — that cycle genuinely works. Qualified JEE Main and cleared JEE Advanced in my first attempt.',
-    badge: 'JEE Advanced 2024 — IIT admission', category: 'JEE',
-  },
-  {
-    name: 'Meenakshi Sundaram', loc: 'Medavakkam, Chennai', init: 'MS', col: 'from-violet-500 to-purple-600',
-    quote: 'I was barely passing CBSE Maths. My teacher pinpointed exactly where I made errors. Three months later I scored 94/100 in my board exam.',
-    badge: 'CBSE Class 10 Maths — 94/100', category: 'CBSE',
-  },
-];
-
-const WHY = [
-  { icon: Users,        title: 'Max 15 per batch',          desc: 'Every student gets direct attention, not a crowd.' },
-  { icon: Zap,          title: 'Daily Practice Problems',   desc: 'DPPs at three difficulty levels after every class.' },
-  { icon: ShieldCheck,  title: 'Weekly chapter tests',      desc: 'Timed tests every week in board / exam format.' },
-  { icon: Trophy,       title: 'Error analysis sessions',   desc: 'Every wrong answer reviewed — not just scores.' },
-  { icon: Globe,        title: 'English & Tamil',           desc: 'Bilingual teaching so no student is left behind.' },
-  { icon: Clock,        title: 'Flexible timings',          desc: 'Morning, evening and weekend batches available.' },
-];
+const lines = (value = '') => value.split('\n').map((line) => line.trim()).filter(Boolean);
+const initials = (name = '') => name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
 
 /* ─── component ─────────────────────────────────────────────────────────── */
 
-export default function PremiumHomePage() {
+export default async function PremiumHomePage() {
+  const content = await getAllContent();
+  const contact = await getContact();
+  const hero = content['home.hero'][0] ?? {};
+  const stats = content['home.stats'];
+  const programmes = content['home.programmes'];
+  const stories = content['home.stories'];
+  const exams = content['home.exams'];
+  const why = content['home.why'];
+
   return (
     <>
       {/* ══════════════════════════════════════════════════════════════
@@ -121,43 +67,41 @@ export default function PremiumHomePage() {
             {/* Badge */}
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-white/8 px-4 py-1.5 backdrop-blur-xl">
               <span className="h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.9)] animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-widest text-sky-200">Perumbakkam · Chennai · Est. 2020</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-sky-200"><T>{hero.badge}</T></span>
             </div>
 
             <h1 className="font-display font-black leading-[1.03] tracking-tight text-white text-5xl sm:text-6xl lg:text-7xl">
-              Build Skills.<br />
+              <T>{hero.titleTop}</T><br />
               <span style={{ background: 'linear-gradient(90deg, #38BDF8 0%, #60A5FA 55%, #2563EB 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                Own the Future.
+                <T>{hero.titleBottom}</T>
               </span>
             </h1>
 
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-sky-100/80 lg:mx-0">
-              Expert tuition for Classes&nbsp;6–12 across CBSE, IB and Cambridge IGCSE —
-              plus dedicated JEE&nbsp;Main, JEE&nbsp;Advanced and NEET&nbsp;UG preparation.
-              Taught in English and Tamil from our Perumbakkam centre.
+              <T>{hero.text}</T>
             </p>
 
             {/* CTAs */}
             <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Link href="/school-tuition"
                 className="btn-highlight inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-black text-slate-950 shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:shadow-xl">
-                Explore Programmes <ArrowRight className="h-4 w-4" />
+                <T>Explore Programmes</T>{' '}<ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="#connect"
                 className="inline-flex items-center gap-2 rounded-xl border-2 border-white/20 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/10">
-                Free Counselling
+                <T>Free Counselling</T>
               </Link>
-              <a href="tel:+919597437333"
+              <a href={telHref(contact.phone)}
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3.5 text-sm font-semibold text-white/80 backdrop-blur-sm transition hover:bg-white/8">
-                <Phone className="h-4 w-4" /> +91 95974 37333
+                <Phone className="h-4 w-4" /> <T>{contact.phone}</T>
               </a>
             </div>
 
             {/* Trust chips */}
             <div className="mt-7 flex flex-wrap justify-center gap-2 lg:justify-start">
-              {['JEE Main & Advanced','NEET UG','CBSE · IB · IGCSE','500+ students/year'].map((t) => (
+              {(hero.chips ?? '').split(',').map((t) => t.trim()).filter(Boolean).map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/8 px-3 py-1.5 text-xs font-semibold text-white/70 backdrop-blur-sm">
-                  <ShieldCheck className="h-3 w-3 text-sky-400" /> {t}
+                  <ShieldCheck className="h-3 w-3 text-sky-400" /> <T>{t}</T>
                 </span>
               ))}
             </div>
@@ -179,22 +123,12 @@ export default function PremiumHomePage() {
             </div>
 
             {/* Floating stat cards */}
-            <div className="absolute -left-6 top-12 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xl shadow-xl">
-              <p className="text-2xl font-black text-white">500+</p>
-              <p className="text-xs font-semibold text-sky-200">Students yearly</p>
-            </div>
-            <div className="absolute -right-4 top-24 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xl shadow-xl">
-              <p className="text-2xl font-black text-white">95%+</p>
-              <p className="text-xs font-semibold text-sky-200">Board pass rate</p>
-            </div>
-            <div className="absolute -left-4 bottom-20 rounded-2xl border border-sky-400/40 bg-sky-400/20 px-4 py-3 backdrop-blur-xl shadow-xl">
-              <p className="text-sm font-black text-sky-100">JEE & NEET</p>
-              <p className="text-xs text-sky-100/80">Selections every year</p>
-            </div>
-            <div className="absolute -right-6 bottom-10 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xl shadow-xl">
-              <p className="text-sm font-black text-white">Est. 2020</p>
-              <p className="text-xs text-sky-200">Perumbakkam, Chennai</p>
-            </div>
+            {stats.slice(0, 4).map((s, i) => (
+              <div key={i} className={`absolute rounded-2xl border px-4 py-3 backdrop-blur-xl shadow-xl ${FLOAT_CARDS[i]}`}>
+                <p className={`font-black text-white ${i < 2 ? 'text-2xl' : 'text-sm'}`}><T>{s.value}</T></p>
+                <p className="text-xs font-semibold text-sky-200"><T>{s.sub}</T></p>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -212,10 +146,10 @@ export default function PremiumHomePage() {
       <section className="bg-white border-b border-slate-100">
         <div className="container-wide">
           <div className="flex flex-wrap justify-around divide-x divide-slate-100">
-            {STATS.map((s, i) => (
+            {stats.map((s, i) => (
               <div key={i} className="flex-1 min-w-[120px] px-4 py-5 text-center group">
-                <p className="font-display font-black text-brand-700 text-xl sm:text-2xl group-hover:scale-105 transition-transform">{s.value}</p>
-                <p className="text-xs text-slate-500 font-medium mt-0.5">{s.sub}</p>
+                <p className="font-display font-black text-brand-700 text-xl sm:text-2xl group-hover:scale-105 transition-transform"><T>{s.value}</T></p>
+                <p className="text-xs text-slate-500 font-medium mt-0.5"><T>{s.sub}</T></p>
               </div>
             ))}
           </div>
@@ -230,62 +164,59 @@ export default function PremiumHomePage() {
           {/* Heading */}
           <div className="text-center mb-14">
             <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-              <Sparkles className="w-3.5 h-3.5" /> Our Programmes
+              <Sparkles className="w-3.5 h-3.5" />{' '}<T>Our Programmes</T>
             </span>
             <h2 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-3">
-              Every pathway,<br className="hidden sm:block" />
-              <span className="bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-500 bg-clip-text text-transparent"> one centre</span>
+              <T>Every pathway,</T><br className="hidden sm:block" />
+              <span className="bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-500 bg-clip-text text-transparent">{' '}<T>one centre</T></span>
             </h2>
-            <p className="text-slate-500 max-w-2xl mx-auto text-lg">From school boards to competitive entrances — confirm current availability with our admissions team.</p>
+            <p className="text-slate-500 max-w-2xl mx-auto text-lg"><T>From school boards to competitive entrances — confirm current availability with our admissions team.</T></p>
           </div>
 
           {/* Programme cards */}
           <div className="space-y-6">
-            {PROGRAMMES.map((p, idx) => {
-              const photos = [
-                'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80&auto=format&fit=crop',
-                'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80&auto=format&fit=crop',
-                'https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800&q=80&auto=format&fit=crop',
-              ];
+            {programmes.map((p, idx) => {
+              const style = PROGRAMME_STYLES[idx % PROGRAMME_STYLES.length];
+              const pills = lines(p.pills).map((line) => {
+                const [label, link] = line.split('|').map((part) => part.trim());
+                return { l: label, h: link?.startsWith('/') ? link : p.href || '/' };
+              });
               const imgRight = idx % 2 === 0;
               return (
                 <div key={p.title}
                   className="group grid overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 lg:grid-cols-2">
                   {/* Top colour accent */}
-                  <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${p.grad} opacity-0 group-hover:opacity-100 transition-opacity`} />
+                  <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${style.grad} opacity-0 group-hover:opacity-100 transition-opacity`} />
 
                   {/* Content side */}
                   <div className={`flex flex-col justify-center p-7 sm:p-10 ${imgRight ? 'lg:order-1' : 'lg:order-2'}`}>
-                    <span className={`inline-block w-fit px-3 py-1 rounded-full border text-xs font-bold mb-4 ${p.light}`}>{p.eyebrow}</span>
-                    <h3 className="font-display font-black text-slate-900 text-3xl mb-3">{p.title}</h3>
-                    <p className="text-slate-600 leading-relaxed mb-6">{p.desc}</p>
+                    <span className={`inline-block w-fit px-3 py-1 rounded-full border text-xs font-bold mb-4 ${style.light}`}><T>{p.eyebrow}</T></span>
+                    <h3 className="font-display font-black text-slate-900 text-3xl mb-3"><T>{p.title}</T></h3>
+                    <p className="text-slate-600 leading-relaxed mb-6"><T>{p.desc}</T></p>
                     <div className="flex flex-wrap gap-2 mb-6">
-                      {p.pills.map((pill) => (
+                      {pills.map((pill) => (
                         <Link key={pill.l} href={pill.h}
                           className="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-blue-50 hover:text-blue-700 border border-transparent hover:border-blue-200 transition">
-                          {pill.l}
+                          <T>{pill.l}</T>
                         </Link>
                       ))}
                     </div>
-                    <Link href={p.href}
+                    <Link href={p.href || '/'}
                       className="inline-flex items-center gap-2 font-bold text-sm text-brand-700 hover:text-brand-800 group-hover:gap-3 transition-all">
-                      View full programme <ArrowRight className="w-4 h-4" />
+                      <T>View full programme</T>{' '}<ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
 
                   {/* Photo side */}
                   <div className={`relative min-h-[260px] lg:min-h-[340px] overflow-hidden ${imgRight ? 'lg:order-2' : 'lg:order-1'}`}>
-                    <Image
-                      src={photos[idx]}
-                      alt={p.title}
-                      fill
-                      sizes="(max-width:1024px) 100vw, 50vw"
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                    />
+                    {p.image && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={p.image} alt={p.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                     {/* Overlay badge */}
                     <div className="absolute bottom-4 left-4 rounded-xl border border-white/40 bg-white/90 px-3 py-2 backdrop-blur-sm shadow-lg">
-                      <p className="text-xs font-black text-slate-900">{p.eyebrow}</p>
+                      <p className="text-xs font-black text-slate-900"><T>{p.eyebrow}</T></p>
                     </div>
                   </div>
                 </div>
@@ -298,24 +229,25 @@ export default function PremiumHomePage() {
       {/* ══════════════════════════════════════════════════════════════
           REAL STUDENT STORIES — dark section
       ══════════════════════════════════════════════════════════════ */}
+      {stories.length > 0 && (
       <section className="section-padding" id="stories"
         style={{ background: 'linear-gradient(135deg, #102A43 0%, #163A63 55%, #2563EB 100%)' }}>
         <div className="container-wide">
           <div className="text-center mb-12">
             <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4">
-              <Star className="w-3.5 h-3.5 fill-current" /> Real Student Stories
+              <Star className="w-3.5 h-3.5 fill-current" />{' '}<T>Real Student Stories</T>
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-black text-white mb-3">
-              What Students{' '}
+              <T>What Students</T>{' '}
               <span style={{ background: 'linear-gradient(90deg, #38BDF8, #2563EB)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                Are Saying
+                <T>Are Saying</T>
               </span>
             </h2>
-            <p className="text-blue-100/60 max-w-xl mx-auto">Verified experiences from students who prepared at Global Minds Academy, Perumbakkam.</p>
+            <p className="text-blue-100/60 max-w-xl mx-auto"><T>Experiences from students who prepared at Global Minds Academy.</T></p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6 mb-10">
-            {STORIES.map((s) => (
+            {stories.map((s, i) => (
               <article key={s.name}
                 className="flex flex-col rounded-3xl border border-white/10 bg-white/6 p-6 backdrop-blur-sm hover:bg-white/10 hover:border-white/20 transition group">
                 {/* Stars */}
@@ -324,21 +256,21 @@ export default function PremiumHomePage() {
                 </div>
                 <Quote className="w-7 h-7 text-amber-400/40 fill-current mb-3" />
                 <p className="text-blue-100/80 text-sm leading-relaxed flex-1 mb-5">
-                  &ldquo;{s.quote}&rdquo;
+                  &ldquo;<T>{s.quote}</T>&rdquo;
                 </p>
                 {/* Achievement badge */}
                 <div className="flex items-center gap-2 rounded-xl bg-white/8 border border-white/10 px-3 py-2 mb-4">
                   <Award className="w-4 h-4 text-amber-400 shrink-0" />
-                  <p className="text-xs font-bold text-amber-200">{s.badge}</p>
+                  <p className="text-xs font-bold text-amber-200"><T>{s.badge}</T></p>
                 </div>
                 {/* Author */}
                 <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-                  <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${s.col} flex items-center justify-center text-white text-xs font-black shrink-0 shadow-lg`}>
-                    {s.init}
+                  <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${AVATAR_COLOURS[i % AVATAR_COLOURS.length]} flex items-center justify-center text-white text-xs font-black shrink-0 shadow-lg`}>
+                    <T>{initials(s.name)}</T>
                   </div>
                   <div>
-                    <p className="font-bold text-white text-sm">{s.name}</p>
-                    <p className="text-xs text-blue-200/50">{s.loc} · {s.category}</p>
+                    <p className="font-bold text-white text-sm"><T>{s.name}</T></p>
+                    <p className="text-xs text-blue-200/50"><T>{s.loc}</T> · <T>{s.category}</T></p>
                   </div>
                 </div>
               </article>
@@ -348,11 +280,12 @@ export default function PremiumHomePage() {
           <div className="text-center">
             <Link href="/results"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/20 text-white font-semibold text-sm hover:bg-white/10 transition">
-              View all student results <ArrowRight className="w-4 h-4" />
+              <T>View all student results</T>{' '}<ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </section>
+      )}
 
       {/* ══════════════════════════════════════════════════════════════
           EXAM PREP — bright cards on white
@@ -362,32 +295,32 @@ export default function PremiumHomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
             <div>
               <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-                <FlaskConical className="w-3.5 h-3.5" /> Crack Exams
+                <FlaskConical className="w-3.5 h-3.5" />{' '}<T>Crack Exams</T>
               </span>
               <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-900 mb-2">
-                Entrance exam preparation
+                <T>Entrance exam preparation</T>
               </h2>
-              <p className="text-slate-500 max-w-xl">Expert coaching for every major national entrance — with verified patterns, full-length mocks, and GMA batch support.</p>
+              <p className="text-slate-500 max-w-xl"><T>Expert coaching for every major national entrance — with verified patterns, full-length mocks, and GMA batch support.</T></p>
             </div>
             <Link href="/entrance-exams"
               className="inline-flex items-center gap-2 border-2 border-slate-200 bg-white text-slate-700 px-5 py-2.5 rounded-xl font-semibold text-sm hover:border-blue-300 hover:text-blue-700 shrink-0 transition">
-              All 25+ Exams <ArrowRight className="w-4 h-4" />
+              <T>All 25+ Exams</T>{' '}<ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {EXAMS.map((ex) => (
-              <Link key={ex.name} href={ex.href}
-                className={`group rounded-2xl border p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all ${ex.col}`}>
+            {exams.map((ex, i) => (
+              <Link key={ex.name} href={ex.href || '/entrance-exams'}
+                className={`group rounded-2xl border p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all ${EXAM_COLOURS[i % EXAM_COLOURS.length]}`}>
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div>
-                    <h3 className="font-display font-bold text-lg group-hover:opacity-80 transition">{ex.name}</h3>
-                    <p className="text-xs opacity-60 font-medium">{ex.auth}</p>
+                    <h3 className="font-display font-bold text-lg group-hover:opacity-80 transition"><T>{ex.name}</T></h3>
+                    <p className="text-xs opacity-60 font-medium"><T>{ex.auth}</T></p>
                   </div>
-                  <span className="shrink-0 text-[10px] font-black uppercase tracking-widest opacity-50 mt-1">{ex.tag}</span>
+                  <span className="shrink-0 text-[10px] font-black uppercase tracking-widest opacity-50 mt-1"><T>{ex.tag}</T></span>
                 </div>
                 <div className="inline-flex items-center gap-1 text-xs font-bold opacity-90 group-hover:opacity-100 transition">
-                  Prepare now <ArrowRight className="w-3 h-3" />
+                  <T>Prepare now</T>{' '}<ArrowRight className="w-3 h-3" />
                 </div>
               </Link>
             ))}
@@ -413,44 +346,47 @@ export default function PremiumHomePage() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               {/* Overlay info */}
               <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/25 bg-slate-950/45 p-4 backdrop-blur-md">
-                <p className="font-display font-black text-white text-lg">Max 15 students per batch</p>
-                <p className="text-white/70 text-sm mt-0.5">Personalised attention guaranteed — always</p>
+                <p className="font-display font-black text-white text-lg"><T>Max 15 students per batch</T></p>
+                <p className="text-white/70 text-sm mt-0.5"><T>Personalised attention guaranteed — always</T></p>
               </div>
             </div>
 
             {/* Right — why points */}
             <div>
               <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold uppercase tracking-wider mb-4">
-                <Award className="w-3.5 h-3.5" /> Why Choose GMA
+                <Award className="w-3.5 h-3.5" />{' '}<T>Why Choose GMA</T>
               </span>
               <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-900 mb-6">
-                What makes us<br />
-                <span className="bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-500 bg-clip-text text-transparent">different</span>
+                <T>What makes us</T><br />
+                <span className="bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-500 bg-clip-text text-transparent"><T>different</T></span>
               </h2>
               <div className="grid sm:grid-cols-2 gap-4">
-                {WHY.map((w, i) => (
+                {why.map((w, i) => {
+                  const WhyIcon = WHY_ICONS[i % WHY_ICONS.length];
+                  return (
                   <div key={i}
                     className="flex items-start gap-3 bg-white rounded-2xl border border-slate-100 p-4 shadow-xs hover:shadow-md hover:border-blue-200 hover:-translate-y-0.5 transition group">
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition group-hover:scale-110"
                       style={{ background: 'linear-gradient(135deg, #0a2550, #1e40af)' }}>
-                      <w.icon className="w-4 h-4 text-white" />
+                      <WhyIcon className="w-4 h-4 text-white" />
                     </div>
                     <div>
-                      <p className="font-bold text-slate-900 text-sm">{w.title}</p>
-                      <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{w.desc}</p>
+                      <p className="font-bold text-slate-900 text-sm"><T>{w.title}</T></p>
+                      <p className="text-xs text-slate-500 mt-0.5 leading-relaxed"><T>{w.desc}</T></p>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
               <div className="flex flex-wrap gap-3 mt-7">
                 <Link href="/about"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-white shadow-md transition hover:-translate-y-0.5"
                   style={{ background: 'linear-gradient(135deg, #0a2550, #1e40af)' }}>
-                  About the Academy <ArrowRight className="w-4 h-4" />
+                  <T>About the Academy</T>{' '}<ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/teachers"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-slate-700 border-2 border-slate-200 bg-white hover:border-blue-300 transition">
-                  Meet Our Teachers
+                  <T>Meet Our Teachers</T>
                 </Link>
               </div>
             </div>
@@ -468,7 +404,7 @@ export default function PremiumHomePage() {
 
             {/* Location card */}
             <div className="lg:col-span-2">
-              <p className="text-xs font-bold uppercase tracking-widest text-sky-300 mb-3">Our Centre</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-sky-300 mb-3"><T>Our Centre</T></p>
               <div className="rounded-3xl overflow-hidden border border-white/10 bg-white/6 backdrop-blur-sm">
                 {/* Real map photo */}
                 <div className="relative h-44 overflow-hidden">
@@ -487,18 +423,18 @@ export default function PremiumHomePage() {
                   </div>
                 </div>
                 <div className="p-5 text-center">
-                  <p className="font-display font-black text-white text-base">Perumbakkam, Chennai</p>
-                  <p className="text-xs text-sky-200/70 mt-1 mb-4">Near Bus Terminus · Chennai – 600 100</p>
+                  <p className="font-display font-black text-white text-base"><T>{contact.city}</T></p>
+                  <p className="text-xs text-sky-200/70 mt-1 mb-4"><T>{contact.address}</T></p>
                   <div className="flex gap-2">
-                    <a href="https://maps.google.com/?q=Global+Minds+Academy,+Perumbakkam+Chennai"
+                    <a href={contact.mapUrl}
                       target="_blank" rel="noopener noreferrer"
                       className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold px-3 py-2.5 rounded-xl transition text-slate-900"
                       style={{ background: 'linear-gradient(135deg, #38BDF8, #2563EB)' }}>
-                      <ExternalLink className="w-3.5 h-3.5" /> Open in Maps
+                      <ExternalLink className="w-3.5 h-3.5" />{' '}<T>Open in Maps</T>
                     </a>
-                    <a href="tel:+919597437333"
+                    <a href={telHref(contact.phone)}
                       className="flex-1 flex items-center justify-center gap-1.5 border border-white/15 text-white text-xs font-bold px-3 py-2.5 rounded-xl hover:bg-white/10 transition">
-                      <Phone className="w-3.5 h-3.5" /> Call Us
+                      <Phone className="w-3.5 h-3.5" />{' '}<T>Call Us</T>
                     </a>
                   </div>
                 </div>
@@ -507,18 +443,18 @@ export default function PremiumHomePage() {
               {/* Quick contact info */}
               <div className="mt-5 space-y-3">
                 {[
-                  { icon: Phone, text: '+91 95974 37333', href: 'tel:+919597437333' },
-                  { icon: Globe, text: 'globalminds.learn@gmail.com', href: 'mailto:globalminds.learn@gmail.com' },
-                  { icon: Clock, text: 'Mon–Sat · 8 AM – 8 PM', href: null },
+                  { icon: Phone, text: contact.phone, href: telHref(contact.phone) },
+                  { icon: Globe, text: contact.email, href: `mailto:${contact.email}` },
+                  { icon: Clock, text: contact.hours, href: null },
                 ].map((c) => (
                   c.href ? (
                     <a key={c.text} href={c.href}
                       className="flex items-center gap-3 text-sm text-sky-200/80 hover:text-white transition">
-                      <c.icon className="w-4 h-4 text-sky-400 shrink-0" /> {c.text}
+                      <c.icon className="w-4 h-4 text-sky-400 shrink-0" /> <T>{c.text}</T>
                     </a>
                   ) : (
                     <p key={c.text} className="flex items-center gap-3 text-sm text-sky-200/80">
-                      <c.icon className="w-4 h-4 text-sky-400 shrink-0" /> {c.text}
+                      <c.icon className="w-4 h-4 text-sky-400 shrink-0" /> <T>{c.text}</T>
                     </p>
                   )
                 ))}
@@ -527,9 +463,9 @@ export default function PremiumHomePage() {
 
             {/* Enquiry form */}
             <div className="lg:col-span-3 rounded-3xl bg-white p-6 sm:p-8 shadow-2xl">
-              <p className="text-xs font-bold uppercase tracking-widest text-blue-700 mb-2">Free Enquiry</p>
-              <h3 className="font-display font-black text-slate-900 text-2xl mb-1">Book a Free Demo Class</h3>
-              <p className="text-slate-500 text-sm mb-6">We respond within 2 hours on working days.</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-blue-700 mb-2"><T>Free Enquiry</T></p>
+              <h3 className="font-display font-black text-slate-900 text-2xl mb-1"><T>Book a Free Demo Class</T></h3>
+              <p className="text-slate-500 text-sm mb-6"><T>We respond within 2 hours on working days.</T></p>
               <EnquiryForm />
             </div>
           </div>

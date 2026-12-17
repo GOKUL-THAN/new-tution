@@ -1,4 +1,5 @@
-﻿import type { Metadata } from 'next';
+import { T } from '@/components/site/SiteText';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -89,13 +90,13 @@ export default function BatchesPage() {
           <div className="container-wide">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-5">
-                <Calendar className="w-4 h-4 text-blue-600" /> Batch Schedules · Timings · Fees
+                <Calendar className="w-4 h-4 text-blue-600" />{' '}<T>Batch Schedules · Timings · Fees</T>
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5 tracking-tight">
-                Programmes &amp; <span className="text-blue-600">Batch Schedule</span>
+                <T>Programmes &amp;</T>{' '}<span className="text-blue-600"><T>Batch Schedule</T></span>
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl leading-relaxed mb-6">
-                All batch timings, formats, seat limits, and indicative fees for every programme at Global Minds Academy, Perumbakkam Chennai. Contact us to confirm current availability.
+                <T>All batch timings, formats, seat limits, and indicative fees for every programme at Global Minds Academy, Perumbakkam Chennai. Contact us to confirm current availability.</T>
               </p>
               <div className="grid sm:grid-cols-3 gap-4 mb-6 text-sm">
                 {[
@@ -105,16 +106,16 @@ export default function BatchesPage() {
                 ].map((item, i) => (
                   <div key={i} className="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-xs flex items-center gap-3">
                     <item.icon className="w-5 h-5 text-brand-600 shrink-0" />
-                    <div><p className="text-xs text-gray-500">{item.label}</p><p className="font-bold text-gray-900 text-sm">{item.value}</p></div>
+                    <div><p className="text-xs text-gray-500"><T>{item.label}</T></p><p className="font-bold text-gray-900 text-sm"><T>{item.value}</T></p></div>
                   </div>
                 ))}
               </div>
               <div className="flex flex-wrap gap-4">
                 <Link href="/contact" className="btn-highlight inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/25">
-                  Enquire Now <ArrowRight className="h-4 w-4" />
+                  <T>Enquire Now</T>{' '}<ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link href="/admissions" className="inline-flex items-center gap-2 border border-slate-300 bg-white text-slate-700 px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-slate-50">
-                  Admissions Info
+                  <T>Admissions Info</T>
                 </Link>
               </div>
             </div>
@@ -123,16 +124,16 @@ export default function BatchesPage() {
 
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Batch Schedule &amp; Fees</h2>
-            <p className="section-subtitle text-center mb-10">Indicative fees — exact pricing confirmed at counselling. All fees are per student per month unless noted.</p>
+            <h2 className="section-title text-center mb-3"><T>Batch Schedule &amp; Fees</T></h2>
+            <p className="section-subtitle text-center mb-10"><T>Indicative fees — exact pricing confirmed at counselling. All fees are per student per month unless noted.</T></p>
             <div className="space-y-10">
               {batchSchedule.map((prog) => (
                 <div key={prog.programme} className="bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
                   <div className={`bg-gradient-to-r ${prog.color} px-6 py-5 flex items-center gap-4`}>
                     <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><prog.icon className="w-5 h-5 text-white" /></div>
                     <div>
-                      <h3 className="font-display font-bold text-white text-lg">{prog.programme}</h3>
-                      <Link href={prog.link} className="text-white/70 text-xs hover:text-white hover:underline">View full programme details</Link>
+                      <h3 className="font-display font-bold text-white text-lg"><T>{prog.programme}</T></h3>
+                      <Link href={prog.link} className="text-white/70 text-xs hover:text-white hover:underline"><T>View full programme details</T></Link>
                     </div>
                   </div>
                   <div className="overflow-x-auto">
@@ -140,21 +141,21 @@ export default function BatchesPage() {
                       <thead>
                         <tr className="bg-gray-50 border-b border-gray-100">
                           {['Batch', 'Timing', 'Days', 'Format', 'Fee', 'Seats'].map((h) => (
-                            <th key={h} className="text-left px-5 py-3 font-semibold text-gray-600 text-xs">{h}</th>
+                            <th key={h} className="text-left px-5 py-3 font-semibold text-gray-600 text-xs"><T>{h}</T></th>
                           ))}
                         </tr>
                       </thead>
                       <tbody>
                         {prog.batches.map((batch, i) => (
                           <tr key={batch.name} className={`border-b border-gray-50 ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'}`}>
-                            <td className="px-5 py-3 font-semibold text-gray-900 text-sm">{batch.name}</td>
-                            <td className="px-5 py-3 text-gray-700 text-sm">{batch.timing}</td>
-                            <td className="px-5 py-3 text-gray-600 text-sm">{batch.days}</td>
+                            <td className="px-5 py-3 font-semibold text-gray-900 text-sm"><T>{batch.name}</T></td>
+                            <td className="px-5 py-3 text-gray-700 text-sm"><T>{batch.timing}</T></td>
+                            <td className="px-5 py-3 text-gray-600 text-sm"><T>{batch.days}</T></td>
                             <td className="px-5 py-3">
-                              <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${batch.format.includes('Online') ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700'}`}>{batch.format}</span>
+                              <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${batch.format.includes('Online') ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700'}`}><T>{batch.format}</T></span>
                             </td>
-                            <td className="px-5 py-3 font-bold text-brand-600 text-sm">{batch.fee}</td>
-                            <td className="px-5 py-3 text-gray-600 text-sm">{batch.seats}</td>
+                            <td className="px-5 py-3 font-bold text-brand-600 text-sm"><T>{batch.fee}</T></td>
+                            <td className="px-5 py-3 text-gray-600 text-sm"><T>{batch.seats}</T></td>
                           </tr>
                         ))}
                       </tbody>
@@ -164,50 +165,50 @@ export default function BatchesPage() {
               ))}
             </div>
             <p className="text-xs text-gray-400 text-center mt-6">
-              * All fees are indicative. Final fees confirmed at the counselling session.{' '}
-              <Link href="/scholarships" className="text-brand-600 hover:underline">Merit scholarships and sibling concessions available.</Link>
+              <T>* All fees are indicative. Final fees confirmed at the counselling session.</T>{' '}
+              <Link href="/scholarships" className="text-brand-600 hover:underline"><T>Merit scholarships and sibling concessions available.</T></Link>
             </p>
           </div>
         </section>
 
         <section className="section-padding bg-white">
           <div className="container-wide max-w-4xl">
-            <h2 className="section-title text-center mb-3">Upcoming Intake Dates</h2>
-            <p className="section-subtitle text-center mb-10">Enquire early — batches fill quickly once applications open.</p>
+            <h2 className="section-title text-center mb-3"><T>Upcoming Intake Dates</T></h2>
+            <p className="section-subtitle text-center mb-10"><T>Enquire early — batches fill quickly once applications open.</T></p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
                 <thead>
                   <tr className="bg-brand-600 text-white">
                     {['Batch Type', 'Start Period', 'Enquiry Window', 'Who Should Enrol'].map((h) => (
-                      <th key={h} className="text-left px-5 py-3.5 font-semibold">{h}</th>
+                      <th key={h} className="text-left px-5 py-3.5 font-semibold"><T>{h}</T></th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {intakeDates.map((row, i) => (
                     <tr key={row.batch} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                      <td className="px-5 py-3 font-semibold text-gray-900">{row.batch}</td>
-                      <td className="px-5 py-3 text-brand-600 font-semibold">{row.start}</td>
-                      <td className="px-5 py-3 text-gray-600">{row.enquiry}</td>
-                      <td className="px-5 py-3 text-gray-600 text-xs">{row.who}</td>
+                      <td className="px-5 py-3 font-semibold text-gray-900"><T>{row.batch}</T></td>
+                      <td className="px-5 py-3 text-brand-600 font-semibold"><T>{row.start}</T></td>
+                      <td className="px-5 py-3 text-gray-600"><T>{row.enquiry}</T></td>
+                      <td className="px-5 py-3 text-gray-600 text-xs"><T>{row.who}</T></td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-gray-400 text-center mt-3">* Dates are approximate. Call +91 91500 01234 to confirm current batch status.</p>
+            <p className="text-xs text-gray-400 text-center mt-3"><T>* Dates are approximate. Call +91 91500 01234 to confirm current batch status.</T></p>
           </div>
         </section>
 
         <section className="section-padding bg-gray-50">
           <div className="container-wide max-w-3xl mx-auto">
-            <h2 className="section-title text-center mb-3">What Every Batch Includes</h2>
-            <p className="section-subtitle text-center mb-10">Regardless of programme or batch type, every GMA student gets these.</p>
+            <h2 className="section-title text-center mb-3"><T>What Every Batch Includes</T></h2>
+            <p className="section-subtitle text-center mb-10"><T>Regardless of programme or batch type, every GMA student gets these.</T></p>
             <div className="grid sm:grid-cols-2 gap-4">
               {inclusions.map((item, i) => (
                 <div key={i} className="flex items-center gap-3 text-gray-700">
                   <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                  <span className="text-sm">{item}</span>
+                  <span className="text-sm"><T>{item}</T></span>
                 </div>
               ))}
             </div>
@@ -216,16 +217,16 @@ export default function BatchesPage() {
 
         <section className="section-padding bg-brand-600">
           <div className="container-wide text-center">
-            <h2 className="text-3xl font-display font-bold text-white mb-3">Book a Free Demo Class</h2>
+            <h2 className="text-3xl font-display font-bold text-white mb-3"><T>Book a Free Demo Class</T></h2>
             <p className="text-blue-100/80 mb-6 max-w-lg mx-auto">
-              Call <a href="tel:+919150001234" className="text-white font-bold hover:underline">+91 91500 01234</a> or fill the enquiry form to book a free trial class before you decide.
+              <T>Call</T>{' '}<a href="tel:+919150001234" className="text-white font-bold hover:underline"><T>+91 91500 01234</T></a>{' '}<T>or fill the enquiry form to book a free trial class before you decide.</T>
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
-                Send Enquiry <ArrowRight className="w-4 h-4" />
+                <T>Send Enquiry</T>{' '}<ArrowRight className="w-4 h-4" />
               </Link>
               <a href="tel:+919150001234" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
-                <Phone className="w-4 h-4" /> Call Now
+                <Phone className="w-4 h-4" />{' '}<T>Call Now</T>
               </a>
             </div>
           </div>

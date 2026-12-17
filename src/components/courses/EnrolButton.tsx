@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -31,7 +32,7 @@ export default function EnrolButton({
         href={`/student/courses/${courseSlug}`}
         className="inline-flex items-center justify-center gap-2 bg-emerald-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-emerald-700 shadow-md transition-colors"
       >
-        <CheckCircle2 className="w-4 h-4" /> Continue Learning
+        <CheckCircle2 className="w-4 h-4" />{' '}<T>Continue Learning</T>
       </Link>
     );
   }
@@ -89,11 +90,11 @@ export default function EnrolButton({
           <Loader2 className="w-4 h-4 animate-spin" />
         ) : (
           <>
-            {isLoggedIn
+            <T>{isLoggedIn
               ? isFree
                 ? 'Enrol Free Now'
                 : `Enrol Now — ${priceDisplay}`
-              : `Register to Enrol ${priceDisplay !== 'Free' ? `— ${priceDisplay}` : '(Free)'}`}
+              : `Register to Enrol ${priceDisplay !== 'Free' ? `— ${priceDisplay}` : '(Free)'}`}</T>
             <ArrowRight className="w-4 h-4" />
           </>
         )}
@@ -101,16 +102,16 @@ export default function EnrolButton({
 
       {message && (
         <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
-          <p>{message}</p>
+          <p><T>{message}</T></p>
           <Link href="/student/fees" className="font-bold underline mt-1 inline-block">
-            Open Student Fees &amp; Invoices →
+            <T>Open Student Fees &amp; Invoices →</T>
           </Link>
         </div>
       )}
 
       {error && (
         <div role="alert" className="rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-700">
-          {error}
+          <T>{error}</T>
         </div>
       )}
     </div>

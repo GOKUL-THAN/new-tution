@@ -1,8 +1,10 @@
+import { T } from '@/components/site/SiteText';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { CheckCircle2, ArrowRight, BookOpen, FileText, BarChart3, ExternalLink, AlertCircle, Stethoscope, GraduationCap, Phone } from 'lucide-react';
+import { PhoneLink, PhoneText } from '@/components/site/SiteContact';
 
 export const metadata: Metadata = {
   title: 'NEET PG Preparation — Postgraduate Medical Entrance',
@@ -110,31 +112,31 @@ export default function NEETPGPage() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
           <div className="container-wide relative z-10">
             <nav className="flex items-center gap-2 text-sm text-slate-500 mb-6 font-medium" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
+              <Link href="/" className="hover:text-slate-900 transition-colors"><T>Home</T></Link>
               <span>/</span>
-              <Link href="/neet" className="hover:text-slate-900 transition-colors">NEET UG</Link>
+              <Link href="/neet" className="hover:text-slate-900 transition-colors"><T>NEET UG</T></Link>
               <span>/</span>
-              <span className="text-slate-900 font-semibold">NEET PG</span>
+              <span className="text-slate-900 font-semibold"><T>NEET PG</T></span>
             </nav>
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-6 shadow-xs">
                 <Stethoscope className="w-4 h-4 text-blue-600" />
-                Postgraduate Medical Entrance
+                <T>Postgraduate Medical Entrance</T>
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-6 tracking-tight">
-                NEET PG <span className="text-blue-600">Preparation</span>
+                <T>NEET PG</T>{' '}<span className="text-blue-600"><T>Preparation</T></span>
               </h1>
               <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
-                NEET PG is the national entrance examination for admission to MD, MS, Diploma, and DNB
+                <T>NEET PG is the national entrance examination for admission to MD, MS, Diploma, and DNB
                 postgraduate medical programmes across India. Open to MBBS graduates who have completed
-                their compulsory rotatory internship.
+                their compulsory rotatory internship.</T>
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/register" className="btn-highlight btn bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-500/25 px-7 py-3.5 text-sm font-bold rounded-xl transition-colors inline-flex items-center gap-2">
-                  Enrol Now <ArrowRight className="w-4 h-4" />
+                  <T>Enrol Now</T>{' '}<ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/contact" className="btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 px-7 py-3.5 text-sm font-semibold rounded-xl shadow-xs transition-colors inline-flex items-center gap-2">
-                  Free Counselling
+                  <T>Free Counselling</T>
                 </Link>
               </div>
             </div>
@@ -144,17 +146,17 @@ export default function NEETPGPage() {
         {/* Exam Highlights */}
         <section className="section-padding bg-white">
           <div className="container-wide">
-            <h2 className="section-title mb-3 text-center">NEET PG — Exam at a Glance</h2>
+            <h2 className="section-title mb-3 text-center"><T>NEET PG — Exam at a Glance</T></h2>
             <p className="section-subtitle text-center mb-10">
-              Key exam facts. Always verify the current year&apos;s notification from <a href="https://natboard.edu.in/" target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline">natboard.edu.in</a>.
+              <T>Key exam facts. Always verify the current year&apos;s notification from</T>{' '}<a href="https://natboard.edu.in/" target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline"><T>natboard.edu.in</T></a>.
             </p>
             <div className="max-w-2xl mx-auto">
               <div className="card overflow-hidden">
                 <dl className="divide-y divide-gray-100">
                   {examHighlights.map((item, i) => (
                     <div key={item.label} className={`flex items-start gap-4 px-6 py-4 ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}>
-                      <dt className="text-sm font-semibold text-gray-500 w-36 shrink-0">{item.label}</dt>
-                      <dd className="text-sm text-gray-900 font-medium">{item.value}</dd>
+                      <dt className="text-sm font-semibold text-gray-500 w-36 shrink-0"><T>{item.label}</T></dt>
+                      <dd className="text-sm text-gray-900 font-medium"><T>{item.value}</T></dd>
                     </div>
                   ))}
                 </dl>
@@ -166,20 +168,20 @@ export default function NEETPGPage() {
         {/* Subjects */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Subjects Covered</h2>
+            <h2 className="section-title text-center mb-3"><T>Subjects Covered</T></h2>
             <p className="section-subtitle text-center mb-10">
-              NEET PG tests all 19 MBBS subjects across pre-clinical, para-clinical, and clinical categories.
+              <T>NEET PG tests all 19 MBBS subjects across pre-clinical, para-clinical, and clinical categories.</T>
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               {subjects.map((group) => (
                 <div key={group.category} className={`rounded-2xl border p-5 ${group.color}`}>
                   <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${group.badge} mb-4 inline-block`}>
-                    {group.category}
+                    <T>{group.category}</T>
                   </span>
                   <ul className="space-y-2">
                     {group.list.map((sub) => (
                       <li key={sub} className="flex items-center gap-2 text-sm text-gray-700">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> {sub}
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> <T>{sub}</T>
                       </li>
                     ))}
                   </ul>
@@ -192,9 +194,9 @@ export default function NEETPGPage() {
         {/* GMA Offering */}
         <section className="section-padding bg-white">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">What GMA Offers for NEET PG</h2>
+            <h2 className="section-title text-center mb-3"><T>What GMA Offers for NEET PG</T></h2>
             <p className="section-subtitle text-center mb-10">
-              Targeted preparation for MBBS graduates — focused on high-yield topics and exam strategy.
+              <T>Targeted preparation for MBBS graduates — focused on high-yield topics and exam strategy.</T>
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {gmaOffering.map((item, i) => (
@@ -202,8 +204,8 @@ export default function NEETPGPage() {
                   <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center mx-auto mb-4">
                     <item.icon className="w-6 h-6 text-emerald-600" />
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">{item.title}</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
+                  <h3 className="font-semibold text-gray-900 mb-2"><T>{item.title}</T></h3>
+                  <p className="text-sm text-gray-500 leading-relaxed"><T>{item.desc}</T></p>
                 </div>
               ))}
             </div>
@@ -213,9 +215,9 @@ export default function NEETPGPage() {
         {/* Preparation Tips */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide max-w-3xl mx-auto">
-            <h2 className="section-title text-center mb-3">Preparation Strategy</h2>
+            <h2 className="section-title text-center mb-3"><T>Preparation Strategy</T></h2>
             <p className="section-subtitle text-center mb-10">
-              Five evidence-based strategies used by successful NEET PG candidates.
+              <T>Five evidence-based strategies used by successful NEET PG candidates.</T>
             </p>
             <div className="space-y-4">
               {preparationTips.map((item, i) => (
@@ -224,8 +226,8 @@ export default function NEETPGPage() {
                     {i + 1}
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">{item.tip}</h3>
-                    <p className="text-sm text-gray-600">{item.detail}</p>
+                    <h3 className="font-semibold text-gray-900 mb-1"><T>{item.tip}</T></h3>
+                    <p className="text-sm text-gray-600"><T>{item.detail}</T></p>
                   </div>
                 </div>
               ))}
@@ -236,7 +238,7 @@ export default function NEETPGPage() {
         {/* Official Links */}
         <section className="section-padding bg-white">
           <div className="container-wide max-w-2xl mx-auto">
-            <h2 className="section-title text-center mb-6">Official Sources</h2>
+            <h2 className="section-title text-center mb-6"><T>Official Sources</T></h2>
             <div className="space-y-3 mb-6">
               {[
                 { label: 'NEET PG — National Board of Examinations (NBE)', url: 'https://natboard.edu.in/' },
@@ -246,7 +248,7 @@ export default function NEETPGPage() {
               ].map((r) => (
                 <a key={r.label} href={r.url} target="_blank" rel="noopener noreferrer"
                   className="flex items-center justify-between p-4 card hover:border-blue-300 transition-colors group">
-                  <span className="text-sm font-medium text-gray-700 group-hover:text-blue-700">{r.label}</span>
+                  <span className="text-sm font-medium text-gray-700 group-hover:text-blue-700"><T>{r.label}</T></span>
                   <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-blue-500" />
                 </a>
               ))}
@@ -255,8 +257,8 @@ export default function NEETPGPage() {
               <div className="flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                 <p className="text-xs text-amber-800">
-                  Exam dates, pattern, and eligibility change annually. Global Minds Academy is an independent preparation platform.
-                  We are not affiliated with NBE, NMC, MCC, or any government medical authority. Always verify from official sources.
+                  <T>Exam dates, pattern, and eligibility change annually. Global Minds Academy is an independent preparation platform.
+                  We are not affiliated with NBE, NMC, MCC, or any government medical authority. Always verify from official sources.</T>
                 </p>
               </div>
             </div>
@@ -266,19 +268,19 @@ export default function NEETPGPage() {
         {/* CTA */}
         <section className="section-padding bg-brand-600">
           <div className="container-wide text-center">
-            <h2 className="text-3xl font-display font-bold text-white mb-3">Start NEET PG Preparation</h2>
+            <h2 className="text-3xl font-display font-bold text-white mb-3"><T>Start NEET PG Preparation</T></h2>
             <p className="text-blue-100/80 mb-6 max-w-lg mx-auto">
-              Call us at <a href="tel:+919597437333" className="text-white font-bold hover:underline">+91 95974 37333</a> for a free counselling session on your NEET PG preparation plan.
+              <T>Call us at</T>{' '}<PhoneLink className="text-white font-bold hover:underline"><PhoneText /></PhoneLink>{' '}<T>for a free counselling session on your NEET PG preparation plan.</T>
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/register" className="btn-highlight inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
-                Enrol Now <ArrowRight className="w-4 h-4" />
+                <T>Enrol Now</T>{' '}<ArrowRight className="w-4 h-4" />
               </Link>
-              <a href="tel:+919597437333" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
-                <Phone className="w-4 h-4" /> Call Us
-              </a>
+              <PhoneLink className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
+                <Phone className="w-4 h-4" />{' '}<T>Call Us</T>
+              </PhoneLink>
               <Link href="/neet" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
-                NEET UG Info
+                <T>NEET UG Info</T>
               </Link>
             </div>
           </div>

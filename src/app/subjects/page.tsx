@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -40,13 +41,13 @@ export default function SubjectsPage() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
           <div className="container-wide text-center relative z-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-4 shadow-xs">
-              Subject Mastery
+              <T>Subject Mastery</T>
             </div>
             <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 tracking-tight">
-              Academic <span className="text-blue-600">Subjects</span>
+              <T>Academic</T>{' '}<span className="text-blue-600"><T>Subjects</T></span>
             </h1>
             <p className="text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-              Deep-dive into any subject with expert-crafted content, practice problems, and live support.
+              <T>Deep-dive into any subject with expert-crafted content, practice problems, and live support.</T>
             </p>
           </div>
         </section>
@@ -61,14 +62,14 @@ export default function SubjectsPage() {
                   className="card-hover group overflow-hidden"
                 >
                   <div className={`h-24 bg-gradient-to-br ${subject.color} flex items-center justify-center relative`}>
-                    <span className="text-3xl">{subject.icon}</span>
+                    <span className="text-3xl"><T>{subject.icon}</T></span>
                     <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />
                   </div>
                   <div className="p-4">
                     <h3 className="font-display font-bold text-gray-900 group-hover:text-brand-600 transition-colors text-sm mb-1">
-                      {subject.name}
+                      <T>{subject.name}</T>
                     </h3>
-                    <p className="text-xs text-gray-500">{subject.desc}</p>
+                    <p className="text-xs text-gray-500"><T>{subject.desc}</T></p>
                   </div>
                 </Link>
               ))}

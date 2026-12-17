@@ -1,149 +1,87 @@
-import {
-  Users, BookOpen, ClipboardCheck, MessageSquare,
-  CreditCard, TrendingUp, AlertCircle, CheckCircle2, Calendar,
-} from 'lucide-react';
-import { getCurrentUser } from '@/lib/auth';
-import prisma from '@/lib/db';
-import StatsCard from '@/components/ui/StatsCard';
 import Link from 'next/link';
+import { ArrowRight, BookOpen, CalendarDays, CreditCard, GraduationCap, Inbox, MessageSquare, type LucideIcon } from 'lucide-react';
+import { getCurrentUser } from '@/lib/auth';
+import { hasPermission } from '@/lib/rbac';
+import prisma from '@/lib/db';
+import { ENQUIRY_STATUS_STYLES } from '@/lib/enquiry-status';
 
 export const dynamic = 'force-dynamic';
-export const metadata = {
-  title: 'Admin Dashboard',
-  robots: { index: false, follow: false },
-};
+export const metadata = { title: 'Admin Dashboard', robots: { index: false, follow: false } };
 
-async function getAdminStats() {
-  try {
-    const [
-      totalUsers, totalStudents, totalTeachers, totalCourses,
-      publishedCourses, totalEnrolments, totalTests, totalEnquiries,
-      newEnquiries, enrolledEnquiries, activeBatches, paidInvoicesSum, pendingInvoicesCount,
-    ] = await Promise.all([
-      prisma.user.count(),
-      prisma.user.count({ where: { role: 'STUDENT' } }),
-      prisma.user.count({ where: { role: 'TEACHER' } }),
-      prisma.course.count(),
-      prisma.course.count({ where: { status: 'PUBLISHED' } }),
-      prisma.enrolment.count(),
-      prisma.test.count(),
-      prisma.enquiry.count(),
-      prisma.enquiry.count({ where: { status: 'NEW' } }),
-      prisma.enquiry.count({ where: { status: 'ENROLLED' } }),
-      prisma.batch.count({ where: { status: 'ACTIVE' } }),
-      prisma.feeInvoice.aggregate({ _sum: { paidPaise: true } }),
-      prisma.feeInvoice.count({ where: { status: { in: ['PENDING', 'PARTIAL', 'OVERDUE'] } } }),
-    ]);
-
-    const conversionRate =
-      totalEnquiries > 0 ? Math.round((enrolledEnquiries / totalEnquiries) * 100) : 0;
-
-    return {
-      totalUsers, totalStudents, totalTeachers, totalCourses,
-      publishedCourses, totalEnrolments, totalTests, totalEnquiries,
-      newEnquiries, conversionRate, activeBatches,
-      feeCollectedInr: Math.round((paidInvoicesSum._sum.paidPaise ?? 0) / 100),
-      pendingInvoicesCount,
-    };
-  } catch {
-    return {
-      totalUsers: 0, totalStudents: 0, totalTeachers: 0, totalCourses: 0,
-      publishedCourses: 0, totalEnrolments: 0, totalTests: 0, totalEnquiries: 0,
-      newEnquiries: 0, conversionRate: 0, activeBatches: 0, feeCollectedInr: 0, pendingInvoicesCount: 0,
-    };
-  }
+function Stat({ icon: Icon, label, value, note, href, tone }: { icon: LucideIcon; label: string; value: string | number; note: string; href: string; tone: string }) {
+  return (
+    <Link href={href} className="card admin-stat hover:-translate-y-0.5">
+      <span className={`admin-stat-icon ${tone}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
+      <span className="min-w-0">
+        <span className="block text-xs font-semibold text-slate-500">{label}</span>
+        <span className="block text-2xl font-display font-black text-slate-900">{value}</span>
+        <span className="block truncate text-xs text-slate-500">{note}</span>
+      </span>
+    </Link>
+  );
 }
 
 export default async function AdminDashboardPage() {
   const user = await getCurrentUser();
   if (!user) return null;
+  const canSeeEnquiries = hasPermission(user.role, 'enquiries:read');
 
-  const stats = await getAdminStats();
+  const [students, teachers, published, courses, batches, totalEnquiries, newEnquiries, enrolled, paid, pending, recent] = await Promise.all([
+    prisma.user.count({ where: { role: 'STUDENT' } }),
+    prisma.user.count({ where: { role: 'TEACHER' } }),
+    prisma.course.count({ where: { status: 'PUBLISHED' } }),
+    prisma.course.count(),
+    prisma.batch.count({ where: { status: 'ACTIVE' } }),
+    prisma.enquiry.count(),
+    prisma.enquiry.count({ where: { status: 'NEW' } }),
+    prisma.enquiry.count({ where: { status: 'ENROLLED' } }),
+    prisma.feeInvoice.aggregate({ _sum: { paidPaise: true } }),
+    prisma.feeInvoice.count({ where: { status: { in: ['PENDING', 'PARTIAL', 'OVERDUE'] } } }),
+    canSeeEnquiries ? prisma.enquiry.findMany({ orderBy: { createdAt: 'desc' }, take: 6 }) : Promise.resolve([]),
+  ]);
+
+  const conversion = totalEnquiries ? Math.round((enrolled / totalEnquiries) * 100) : 0;
+  const collected = Math.round((paid._sum.paidPaise ?? 0) / 100).toLocaleString('en-IN');
 
   return (
-    <div className="max-w-6xl">
-      <div className="mb-8">
-        <h1 className="text-2xl font-display font-bold text-gray-900">Admin Dashboard</h1>
-        <p className="text-gray-500 mt-1">Live platform overview, admissions funnel, academics &amp; finance</p>
+    <div className="max-w-7xl space-y-6">
+      <div>
+        <h1>Welcome back, {user.firstName}</h1>
+        <p className="admin-subtitle">Here is what is happening at the academy.</p>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <StatsCard icon={Users} label="Total Users" value={stats.totalUsers} tone="blue" imageSrc="/icons3d/users.svg" />
-        <StatsCard icon={Users} label="Students" value={stats.totalStudents} tone="violet" imageSrc="/icons3d/users.svg" />
-        <StatsCard icon={Users} label="Faculty" value={stats.totalTeachers} tone="emerald" imageSrc="/icons3d/users.svg" />
-        <StatsCard icon={BookOpen} label="Published Courses" value={`${stats.publishedCourses}/${stats.totalCourses}`} tone="amber" imageSrc="/icons3d/book.svg" />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <Stat icon={Inbox} label="New enquiries" value={newEnquiries} note="Waiting for a first call" href="/enquiries" tone="bg-blue-100 text-blue-700" />
+        <Stat icon={MessageSquare} label="All enquiries" value={totalEnquiries} note={`${conversion}% enrolled`} href="/enquiries" tone="bg-violet-100 text-violet-700" />
+        <Stat icon={GraduationCap} label="Students" value={students} note={`${teachers} faculty`} href="/users" tone="bg-emerald-100 text-emerald-700" />
+        <Stat icon={BookOpen} label="Published courses" value={published} note={`${courses} in total`} href="/courses" tone="bg-sky-100 text-sky-700" />
+        <Stat icon={CalendarDays} label="Active batches" value={batches} note="Timetable and tuitions" href="/tuitions" tone="bg-amber-100 text-amber-700" />
+        <Stat icon={CreditCard} label="Fees collected" value={`₹${collected}`} note={`${pending} invoices pending`} href="/payments" tone="bg-rose-100 text-rose-700" />
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <StatsCard icon={TrendingUp} label="Enrolments" value={stats.totalEnrolments} tone="blue" imageSrc="/icons3d/dashboard.svg" />
-        <StatsCard icon={Calendar} label="Active Batches" value={stats.activeBatches} tone="teal" imageSrc="/icons3d/calendar.svg" />
-        <StatsCard icon={MessageSquare} label="Enquiries (Conv %)" value={`${stats.totalEnquiries} (${stats.conversionRate}%)`} tone="violet" imageSrc="/icons3d/users.svg" />
-        <StatsCard icon={CreditCard} label="Fee Collections" value={`₹${stats.feeCollectedInr.toLocaleString('en-IN')}`} tone="orange" imageSrc="/icons3d/payment.svg" />
-      </div>
-
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        {stats.newEnquiries > 0 && (
-          <Link href="/admin/enquiries" className="card border-l-4 border-l-amber-500 p-5 hover:shadow-md transition-shadow">
-            <div className="flex items-center gap-3">
-              <AlertCircle className="w-5 h-5 text-amber-500" />
-              <div>
-                <p className="font-semibold text-gray-900 text-sm">{stats.newEnquiries} New Enquiries</p>
-                <p className="text-xs text-gray-500">Follow up &amp; convert admissions</p>
-              </div>
-            </div>
-          </Link>
-        )}
-
-        <Link href="/admin/courses" className="card p-5 hover:shadow-md transition-shadow">
-          <div className="flex items-center gap-3">
-            <BookOpen className="w-5 h-5 text-brand-600" />
-            <div>
-              <p className="font-semibold text-gray-900 text-sm">Manage Courses</p>
-              <p className="text-xs text-gray-500">Create, edit &amp; publish courses</p>
-            </div>
+      {canSeeEnquiries && (
+        <section className="card overflow-hidden">
+          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+            <h2 className="font-display font-bold text-slate-900">Latest enquiries</h2>
+            <Link href="/enquiries" className="flex items-center gap-1 text-sm font-semibold text-blue-700">View all <ArrowRight className="h-4 w-4" /></Link>
           </div>
-        </Link>
-
-        <Link href="/admin/tuitions" className="card p-5 hover:shadow-md transition-shadow">
-          <div className="flex items-center gap-3">
-            <Calendar className="w-5 h-5 text-brand-600" />
-            <div>
-              <p className="font-semibold text-gray-900 text-sm">Tuitions, Batches &amp; Timetable</p>
-              <p className="text-xs text-gray-500">{stats.activeBatches} active batches</p>
-            </div>
-          </div>
-        </Link>
-
-        <Link href="/admin/tests" className="card p-5 hover:shadow-md transition-shadow">
-          <div className="flex items-center gap-3">
-            <ClipboardCheck className="w-5 h-5 text-brand-600" />
-            <div>
-              <p className="font-semibold text-gray-900 text-sm">Tests &amp; Question Bank</p>
-              <p className="text-xs text-gray-500">{stats.totalTests} tests configured</p>
-            </div>
-          </div>
-        </Link>
-
-        <Link href="/admin/payments" className="card p-5 hover:shadow-md transition-shadow">
-          <div className="flex items-center gap-3">
-            <CreditCard className="w-5 h-5 text-brand-600" />
-            <div>
-              <p className="font-semibold text-gray-900 text-sm">Fees, Invoices &amp; Refunds</p>
-              <p className="text-xs text-gray-500">{stats.pendingInvoicesCount} pending invoices</p>
-            </div>
-          </div>
-        </Link>
-
-        <Link href="/admin/health" className="card p-5 hover:shadow-md transition-shadow">
-          <div className="flex items-center gap-3">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-            <div>
-              <p className="font-semibold text-gray-900 text-sm">System Health</p>
-              <p className="text-xs text-gray-500">Check DB, auth &amp; provider status</p>
-            </div>
-          </div>
-        </Link>
-      </div>
+          {recent.length === 0 ? (
+            <p className="p-5 text-sm text-slate-500">No enquiries yet.</p>
+          ) : (
+            <ul className="divide-y divide-slate-100">
+              {recent.map((e) => (
+                <li key={e.id} className="flex flex-wrap items-center gap-3 px-5 py-3 text-sm">
+                  <span className="font-semibold text-slate-900">{e.name}</span>
+                  <span className="text-slate-500">{e.phone}</span>
+                  <span className="text-slate-500">{e.interest || 'General'}</span>
+                  <span className="ml-auto text-xs text-slate-400">{e.createdAt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' })}</span>
+                  <span className={`admin-badge ${ENQUIRY_STATUS_STYLES[e.status] ?? 'bg-slate-100 text-slate-700'}`}>{e.status.replace(/_/g, ' ')}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
     </div>
   );
 }

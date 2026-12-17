@@ -1,5 +1,7 @@
+import { T } from '@/components/site/SiteText';
 import Link from 'next/link';
 import Image from 'next/image';
+import { PhoneText, EmailText, CityText } from '@/components/site/SiteContact';
 
 const footerLinks = {
   Programmes: [
@@ -51,17 +53,17 @@ export default function Footer() {
               <Image src="/logo-new.png" alt="Global Minds Academy" width={176} height={44} />
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-slate-300">
-              Building confident learners through expert tuition, focused exam preparation, and personalised support.
+              <T>Building confident learners through expert tuition, focused exam preparation, and personalised support.</T>
             </p>
           </div>
           <Link href="/contact" className="btn-accent w-fit shrink-0">
-            Talk to our academic team
+            <T>Talk to our academic team</T>
           </Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
-              <h3 className="font-bold text-white mb-4 text-sm tracking-wide">{title}</h3>
+              <h3 className="font-bold text-white mb-4 text-sm tracking-wide"><T>{title}</T></h3>
               <ul className="space-y-2.5">
                 {links.map((link) => (
                   <li key={link.href}>
@@ -69,7 +71,7 @@ export default function Footer() {
                       href={link.href}
                       className="text-sm text-slate-300 hover:text-accent-300 font-medium transition-colors"
                     >
-                      {link.label}
+                      <T>{link.label}</T>
                     </Link>
                   </li>
                 ))}
@@ -78,8 +80,8 @@ export default function Footer() {
           ))}
         </div>
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} Global Minds Academy, Perumbakkam, Chennai, Tamil Nadu, India. All rights reserved.</p>
-          <p>Enquiries: +91 95974 37333 · globalminds.learn@gmail.com</p>
+          <p>© {new Date().getFullYear()}{' '}<T>Global Minds Academy,</T>{' '}<CityText /><T>. All rights reserved.</T></p>
+          <p><T>Enquiries:</T>{' '}<PhoneText /> · <EmailText /></p>
         </div>
       </div>
       </div>

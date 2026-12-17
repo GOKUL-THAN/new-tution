@@ -33,7 +33,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
   if (user.role !== 'STUDENT') {
     if (user.role === 'PARENT') redirect('/parent/dashboard');
     if (['TEACHER', 'MENTOR'].includes(user.role)) redirect('/teacher/dashboard');
-    redirect('/admin');
+    redirect('/login');
   }
 
   return (

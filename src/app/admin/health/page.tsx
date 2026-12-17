@@ -72,7 +72,7 @@ async function getSystemHealth(): Promise<HealthCheck[]> {
 export default async function AdminHealthPage() {
   const user = await getCurrentUser();
   if (!user) return null;
-  if (user.role !== 'SUPER_ADMIN') redirect('/admin');
+  if (user.role !== 'SUPER_ADMIN') redirect('/');
 
   const checks = await getSystemHealth();
 

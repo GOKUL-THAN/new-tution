@@ -45,7 +45,11 @@ export const enquirySchema = z.object({
     .email('Valid email is required')
     .optional()
     .or(z.literal('')),
-  phone: z.string().trim().min(10, 'Valid phone number is required').max(15),
+  // Spaces, dashes and brackets are accepted and removed, so a typed number is never rejected for its format.
+  phone: z
+    .string()
+    .transform((value) => value.replace(/[\s().-]/g, ''))
+    .pipe(z.string().min(10, 'Valid phone number is required').max(15)),
   interest: z.string().trim().max(200).optional(),
   studentClass: z.string().trim().max(50).optional(),
   board: z.string().trim().max(100).optional(),

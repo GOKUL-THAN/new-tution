@@ -3,6 +3,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 import { generateStudyGuidance, generateWebsiteAnswer } from '@/lib/ai';
 import { z } from 'zod';
+import { getContact, getContent } from '@/lib/content/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,7 +39,7 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      return NextResponse.json(await generateWebsiteAnswer(prompt, websiteContext));
+      return NextResponse.json(await generateWebsiteAnswer(prompt, websiteContext, await getContact(), (await getContent('assistant'))[0]?.facts));
     }
 
     const user = await getCurrentUser();

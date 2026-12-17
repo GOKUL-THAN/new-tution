@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -141,28 +142,28 @@ export default async function SubjectDetailPage({ params }: PageProps) {
           <div className="container-wide relative z-10">
             <div className="max-w-3xl">
               <Link href="/subjects" className="inline-flex items-center gap-1 text-slate-500 text-sm mb-6 hover:text-slate-900 font-medium transition-colors">
-                &#8592; All Subjects
+                <T>&#8592; All Subjects</T>
               </Link>
               <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${subject.color} flex items-center justify-center mb-4 text-white text-2xl font-black shadow-lg`}>
-                {subject.icon}
+                <T>{subject.icon}</T>
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-2 tracking-tight">
-                {subject.name} <span className="text-blue-600">at GMA</span>
+                <T>{subject.name}</T> <span className="text-blue-600"><T>at GMA</T></span>
               </h1>
-              <p className="text-lg text-slate-600 mb-6 max-w-2xl leading-relaxed">{subject.desc}</p>
+              <p className="text-lg text-slate-600 mb-6 max-w-2xl leading-relaxed"><T>{subject.desc}</T></p>
               {subject.examBoards && (
                 <div className="flex flex-wrap gap-2 mb-6">
                   {subject.examBoards.map((b) => (
-                    <span key={b} className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-medium shadow-xs">{b}</span>
+                    <span key={b} className="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-medium shadow-xs"><T>{b}</T></span>
                   ))}
                 </div>
               )}
               <div className="flex flex-wrap gap-4">
                 <Link href={courseHref} className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/25 transition-colors">
-                  Browse {subject.name} Courses <ArrowRight className="w-4 h-4" />
+                  <T>Browse</T>{' '}<T>{subject.name}</T>{' '}<T>Courses</T>{' '}<ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/contact" className="inline-flex items-center gap-2 border border-slate-300 bg-white text-slate-700 px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-slate-50 shadow-xs transition-colors">
-                  Free Counselling
+                  <T>Free Counselling</T>
                 </Link>
               </div>
             </div>
@@ -175,8 +176,8 @@ export default async function SubjectDetailPage({ params }: PageProps) {
               <div className="flex items-start gap-3">
                 <GraduationCap className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-sm font-semibold text-brand-800">Certification Pathway: </span>
-                  <span className="text-sm text-brand-700">{subject.certificationPath}</span>
+                  <span className="text-sm font-semibold text-brand-800"><T>Certification Pathway:</T>{' '}</span>
+                  <span className="text-sm text-brand-700"><T>{subject.certificationPath}</T></span>
                 </div>
               </div>
             </div>
@@ -186,20 +187,20 @@ export default async function SubjectDetailPage({ params }: PageProps) {
         {hasCurriculum && (
           <section className="section-padding bg-white">
             <div className="container-wide">
-              <h2 className="section-title mb-3">What You Will Learn</h2>
-              <p className="section-subtitle mb-10">Our {subject.name} curriculum is structured by class level. Every topic below is covered in GMA batches.</p>
+              <h2 className="section-title mb-3"><T>What You Will Learn</T></h2>
+              <p className="section-subtitle mb-10"><T>Our</T>{' '}<T>{subject.name}</T>{' '}<T>curriculum is structured by class level. Every topic below is covered in GMA batches.</T></p>
               <div className="space-y-6">
                 {subject.curriculum!.map((level) => (
                   <div key={level.level} className="card overflow-hidden">
                     <div className={`bg-gradient-to-r ${subject.color} px-6 py-4`}>
-                      <h3 className="font-display font-bold text-white">{level.level}</h3>
+                      <h3 className="font-display font-bold text-white"><T>{level.level}</T></h3>
                     </div>
                     <div className="p-6">
                       <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
                         {level.topics.map((topic) => (
                           <li key={topic} className="flex items-start gap-2 text-sm text-gray-700">
                             <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                            {topic}
+                            <T>{topic}</T>
                           </li>
                         ))}
                       </ul>
@@ -214,12 +215,12 @@ export default async function SubjectDetailPage({ params }: PageProps) {
         {subject.officialLinks && subject.officialLinks.length > 0 && (
           <section className="section-padding bg-gray-50">
             <div className="container-wide max-w-2xl">
-              <h2 className="section-title mb-6">Official Resources</h2>
+              <h2 className="section-title mb-6"><T>Official Resources</T></h2>
               <div className="space-y-3">
                 {subject.officialLinks.map((link) => (
                   <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer"
                     className="flex items-center justify-between p-4 card hover:border-brand-300 transition-colors group">
-                    <span className="text-sm font-medium text-gray-700 group-hover:text-brand-700">{link.label}</span>
+                    <span className="text-sm font-medium text-gray-700 group-hover:text-brand-700"><T>{link.label}</T></span>
                     <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-brand-500" />
                   </a>
                 ))}
@@ -231,13 +232,13 @@ export default async function SubjectDetailPage({ params }: PageProps) {
         <section className="section-padding bg-white">
           <div className="container-wide max-w-3xl">
             <div className="card p-6 sm:p-8 text-center">
-              <h2 className="text-2xl font-display font-bold text-gray-900 mb-3">Start Learning {subject.name}</h2>
-              <p className="text-sm text-gray-600 mb-6">Browse available courses for {subject.name} or contact us to book a free demo class at our Perumbakkam centre.</p>
+              <h2 className="text-2xl font-display font-bold text-gray-900 mb-3"><T>Start Learning</T>{' '}<T>{subject.name}</T></h2>
+              <p className="text-sm text-gray-600 mb-6"><T>Browse available courses for</T>{' '}<T>{subject.name}</T>{' '}<T>or contact us to book a free demo class at our Perumbakkam centre.</T></p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Link href={courseHref} className="btn-primary inline-flex items-center gap-2">
-                  View {subject.name} Courses <ArrowRight className="w-4 h-4" />
+                  <T>View</T>{' '}<T>{subject.name}</T>{' '}<T>Courses</T>{' '}<ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link href="/contact" className="btn-secondary">Free Demo Class</Link>
+                <Link href="/contact" className="btn-secondary"><T>Free Demo Class</T></Link>
               </div>
             </div>
           </div>

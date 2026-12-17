@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import { Fragment, useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { BoardInfo } from '@/data/education';
@@ -96,14 +97,14 @@ export default function BoardClassesClient({
               </span>
               <span>
                 <span className="block text-xs font-semibold uppercase tracking-wide text-slate-600">
-                  Class {classNumber}
+                  <T>Class</T>{' '}{classNumber}
                 </span>
                 <span className="mt-0.5 block text-sm font-semibold text-slate-700">
-                  {classNumber <= 8
+                  <T>{classNumber <= 8
                     ? 'Middle school'
                     : classNumber <= 10
                       ? 'Secondary'
-                      : 'Senior secondary'}
+                      : 'Senior secondary'}</T>
                 </span>
               </span>
             </span>
@@ -116,7 +117,7 @@ export default function BoardClassesClient({
           <>
             <span className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-600">
-                Class
+                <T>Class</T>
               </span>
               <GraduationCap
                 aria-hidden="true"
@@ -127,14 +128,14 @@ export default function BoardClassesClient({
               {classNumber}
             </span>
             <span className="mt-1 block text-xs font-medium text-slate-500">
-              {classNumber <= 8
+              <T>{classNumber <= 8
                 ? 'Middle school'
                 : classNumber <= 10
                   ? 'Secondary'
-                  : 'Senior secondary'}
+                  : 'Senior secondary'}</T>
             </span>
             <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
-              Explore class
+              <T>Explore class</T>
               <ArrowRight
                 aria-hidden="true"
                 className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
@@ -161,15 +162,15 @@ export default function BoardClassesClient({
             </span>
             <div className="min-w-0">
               <p className="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-brand-700">
-                {board.menuName} · {stage.label}
+                <T>{board.menuName}</T> · <T>{stage.label}</T>
               </p>
               <h3
                 id={`${detailsId}-title`}
                 className="text-xl font-black tracking-tight text-slate-900 sm:text-2xl"
               >
-                Class {selectedClass} learning pathway
+                <T>Class</T>{' '}{selectedClass}{' '}<T>learning pathway</T>
               </h3>
-              <p className="mt-1 text-sm text-slate-500">{board.curriculum}</p>
+              <p className="mt-1 text-sm text-slate-500"><T>{board.curriculum}</T></p>
             </div>
           </div>
           <button
@@ -178,7 +179,7 @@ export default function BoardClassesClient({
             aria-label={`Hide Class ${selectedClass} details`}
             className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
           >
-            Close details
+            <T>Close details</T>
           </button>
         </div>
 
@@ -189,21 +190,21 @@ export default function BoardClassesClient({
                 <Sparkles aria-hidden="true" className="h-5 w-5" />
               </span>
               <div>
-                <h4 className="font-bold text-slate-900">Learning focus</h4>
+                <h4 className="font-bold text-slate-900"><T>Learning focus</T></h4>
                 <p className="text-xs text-slate-500">
-                  A guide to {board.menuName} · Class {selectedClass}
+                  <T>A guide to</T>{' '}<T>{board.menuName}</T>{' '}<T>· Class</T>{' '}{selectedClass}
                 </p>
               </div>
             </div>
             <p className="text-sm leading-7 text-slate-700">
-              {classDescription}
+              <T>{classDescription}</T>
             </p>
             <div className="mt-5 border-t border-brand-100 pt-4">
               <p className="text-xs font-bold uppercase tracking-wide text-brand-800">
-                {stage.label}
+                <T>{stage.label}</T>
               </p>
               <p className="mt-1 text-sm leading-6 text-slate-600">
-                {stage.description}
+                <T>{stage.description}</T>
               </p>
             </div>
           </article>
@@ -215,7 +216,7 @@ export default function BoardClassesClient({
                   aria-hidden="true"
                   className="h-4 w-4 text-brand-700"
                 />
-                Subject areas
+                <T>Subject areas</T>
               </h4>
               <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
                 {stage.subjects.map((subject) => (
@@ -223,7 +224,7 @@ export default function BoardClassesClient({
                     key={subject}
                     className="rounded-xl border border-slate-100 bg-white px-3 py-2.5 text-sm text-slate-700 shadow-sm shadow-slate-900/[0.02]"
                   >
-                    {subject}
+                    <T>{subject}</T>
                   </li>
                 ))}
               </ul>
@@ -233,10 +234,10 @@ export default function BoardClassesClient({
                   className="mt-4 border-t border-slate-200 pt-4"
                 >
                   <h5 className="mb-2 text-sm font-bold text-slate-900">
-                    {stream.name}
+                    <T>{stream.name}</T>
                   </h5>
                   <p className="text-sm leading-relaxed text-slate-600">
-                    {stream.subjects.join(' · ')}
+                    <T>{stream.subjects.join(' · ')}</T>
                   </p>
                 </div>
               ))}
@@ -244,19 +245,19 @@ export default function BoardClassesClient({
 
             <aside className="rounded-2xl border border-brand-100 bg-brand-50/60 p-5">
               <h4 className="mb-2 font-bold text-slate-900">
-                About this pathway
+                <T>About this pathway</T>
               </h4>
               <p className="text-sm leading-relaxed text-slate-700">
-                {board.description}
+                <T>{board.description}</T>
               </p>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                {board.classNote}
+                <T>{board.classNote}</T>
               </p>
               <Link
                 href={`/contact?class=${selectedClass}&board=${board.slug}`}
                 className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 py-3 text-sm font-bold text-white shadow-md shadow-brand-900/10 transition hover:-translate-y-0.5 hover:bg-brand-800 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
               >
-                Ask about Class {selectedClass} tuition
+                <T>Ask about Class</T>{' '}{selectedClass}{' '}<T>tuition</T>
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </aside>
@@ -264,8 +265,8 @@ export default function BoardClassesClient({
         </div>
 
         <p className="mt-5 border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-500">
-          Subject choices and assessment details can vary by school. Confirm
-          the current syllabus with the student&apos;s school.
+          <T>Subject choices and assessment details can vary by school. Confirm
+          the current syllabus with the student&apos;s school.</T>
         </p>
 
         {(previousClass || nextClass) && (
@@ -277,7 +278,7 @@ export default function BoardClassesClient({
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-left text-sm font-semibold text-slate-700 transition hover:border-brand-300 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
               >
                 <ChevronLeft aria-hidden="true" className="h-4 w-4" />
-                Class {previousClass}
+                <T>Class</T>{' '}{previousClass}
               </button>
             ) : (
               <span />
@@ -288,7 +289,7 @@ export default function BoardClassesClient({
                 onClick={() => selectClass(nextClass)}
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-right text-sm font-semibold text-slate-700 transition hover:border-brand-300 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
               >
-                Class {nextClass}
+                <T>Class</T>{' '}{nextClass}
                 <ChevronRight aria-hidden="true" className="h-4 w-4" />
               </button>
             ) : (
@@ -306,14 +307,14 @@ export default function BoardClassesClient({
           <div className="max-w-2xl">
             <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-700 shadow-sm">
               <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
-              {board.curriculum} · Classes 6–12
+              <T>{board.curriculum}</T>{' '}<T>· Classes 6–12</T>
             </span>
             <h2 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-              Find your class pathway
+              <T>Find your class pathway</T>
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              Choose a class to explore its learning focus, subjects, and
-              {` ${board.menuName}`} guidance.
+              <T>Choose a class to explore its learning focus, subjects, and</T>
+              <T>{` ${board.menuName}`}</T>{' '}<T>guidance.</T>
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-600 shadow-sm">
@@ -321,7 +322,7 @@ export default function BoardClassesClient({
               aria-hidden="true"
               className="h-4 w-4 text-brand-700"
             />
-            {board.classes.length} classes available
+            {board.classes.length}{' '}<T>classes available</T>
           </div>
         </div>
 
@@ -343,8 +344,8 @@ export default function BoardClassesClient({
         )}
 
         <p className="mt-5 text-xs leading-relaxed text-slate-500">
-          Subject offerings and assessment details can vary by school. Confirm
-          the current syllabus with the student&apos;s school.
+          <T>Subject offerings and assessment details can vary by school. Confirm
+          the current syllabus with the student&apos;s school.</T>
         </p>
       </div>
     </section>

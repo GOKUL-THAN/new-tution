@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
@@ -184,15 +185,15 @@ export default function CareerPathsPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-5 shadow-xs">
                 <span>🎓</span>
-                Plan Your Next Step
+                <T>Plan Your Next Step</T>
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5 tracking-tight">
-                Career <span className="text-blue-600">Pathways &amp; Guidance</span>
+                <T>Career</T>{' '}<span className="text-blue-600"><T>Pathways &amp; Guidance</T></span>
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
-                From Engineering to Medicine, Commerce to Law — understand every pathway,
+                <T>From Engineering to Medicine, Commerce to Law — understand every pathway,
                 the entrance exams required, and where each path can lead.
-                All information from official institutional sources.
+                All information from official institutional sources.</T>
               </p>
             </div>
           </div>
@@ -204,9 +205,9 @@ export default function CareerPathsPage() {
             <div className="flex items-start gap-3">
               <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
               <p className="text-xs text-amber-800">
-                Career pathway information is for guidance only. Eligibility criteria, seat availability,
+                <T>Career pathway information is for guidance only. Eligibility criteria, seat availability,
                 and exam patterns change annually. Always verify from official institutional sources.
-                Global Minds Academy does not guarantee admission or specific career outcomes.
+                Global Minds Academy does not guarantee admission or specific career outcomes.</T>
               </p>
             </div>
           </div>
@@ -218,21 +219,21 @@ export default function CareerPathsPage() {
         {/* Stream cards */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-12">Choose Your Stream</h2>
+            <h2 className="section-title text-center mb-12"><T>Choose Your Stream</T></h2>
 
             <div className="space-y-10">
               {streams.map((stream) => (
                 <div key={stream.stream} className={`rounded-3xl border p-6 sm:p-8 ${stream.bg}`}>
                   {/* Stream header */}
                   <div className="flex items-start gap-4 mb-6">
-                    <span className="text-4xl">{stream.icon}</span>
+                    <span className="text-4xl"><T>{stream.icon}</T></span>
                     <div>
-                      <h3 className="font-display font-bold text-gray-900 text-2xl">{stream.stream}</h3>
+                      <h3 className="font-display font-bold text-gray-900 text-2xl"><T>{stream.stream}</T></h3>
                       <p className="text-sm text-gray-600 mt-1">
-                        <strong>Core subjects:</strong> {stream.subjects}
+                        <strong><T>Core subjects:</T></strong> <T>{stream.subjects}</T>
                       </p>
                       <p className="text-sm text-blue-600 font-semibold mt-0.5">
-                        Main entrance: {stream.topExam}
+                        <T>Main entrance:</T>{' '}<T>{stream.topExam}</T>
                       </p>
                     </div>
                   </div>
@@ -242,7 +243,7 @@ export default function CareerPathsPage() {
                     {stream.paths.map((path) => (
                       <div key={path.title} className="bg-white rounded-2xl p-5 border border-white hover:shadow-sm transition-shadow">
                         <div className={`bg-gradient-to-r ${stream.color} text-white text-xs font-bold px-3 py-1 rounded-full w-fit mb-3`}>
-                          {path.title}
+                          <T>{path.title}</T>
                         </div>
 
                         <ol className="space-y-2 mb-4">
@@ -251,7 +252,7 @@ export default function CareerPathsPage() {
                               <span className={`w-5 h-5 rounded-full bg-gradient-to-r ${stream.color} text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5`}>
                                 {i + 1}
                               </span>
-                              {step}
+                              <T>{step}</T>
                             </li>
                           ))}
                         </ol>
@@ -259,19 +260,19 @@ export default function CareerPathsPage() {
                         <div className="bg-gray-50 rounded-xl p-3 mb-4 border border-gray-100">
                           <div className="flex items-start gap-2">
                             <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
-                            <p className="text-xs text-gray-700"><strong>Outcome:</strong> {path.outcome}</p>
+                            <p className="text-xs text-gray-700"><strong><T>Outcome:</T></strong> <T>{path.outcome}</T></p>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-4">
                           <a href={path.examUrl} target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-xs text-blue-600 font-semibold hover:underline">
-                            Exam Portal <ExternalLink className="w-3 h-3" />
+                            <T>Exam Portal</T>{' '}<ExternalLink className="w-3 h-3" />
                           </a>
                           {path.counsellingUrl !== path.examUrl && (
                             <a href={path.counsellingUrl} target="_blank" rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-blue-600 hover:underline">
-                              Counselling <ExternalLink className="w-3 h-3" />
+                              <T>Counselling</T>{' '}<ExternalLink className="w-3 h-3" />
                             </a>
                           )}
                         </div>
@@ -288,21 +289,21 @@ export default function CareerPathsPage() {
         <section className="section-padding bg-gradient-to-b from-blue-50/50 via-slate-50 to-white border-t border-blue-100">
           <div className="container-wide text-center">
             <h2 className="text-2xl sm:text-3xl font-display font-black text-slate-900 mb-4">
-              Start Your Preparation Today
+              <T>Start Your Preparation Today</T>
             </h2>
             <p className="text-slate-600 mb-8 max-w-lg mx-auto font-medium">
-              Now that you know your path — speak with our admissions team to choose the right programme
-              and create a personalised study plan.
+              <T>Now that you know your path — speak with our admissions team to choose the right programme
+              and create a personalised study plan.</T>
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/admissions" className="btn bg-blue-600 text-white hover:bg-blue-700 font-bold px-8 py-3 shadow-md shadow-blue-500/25">
-                Explore Admissions
+                <T>Explore Admissions</T>
               </Link>
               <Link href="/college-guide" className="btn bg-white border-2 border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 shadow-sm px-8 py-3">
-                College Guide <ArrowRight className="w-4 h-4 ml-1" />
+                <T>College Guide</T>{' '}<ArrowRight className="w-4 h-4 ml-1" />
               </Link>
               <Link href="/contact" className="btn bg-white border-2 border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 shadow-sm px-8 py-3">
-                Talk to Admissions
+                <T>Talk to Admissions</T>
               </Link>
             </div>
           </div>

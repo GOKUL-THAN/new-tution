@@ -50,9 +50,9 @@ export function buildWhatsAppEnquiryMessage(enquiry: WhatsAppEnquiry): string {
   return lines.filter((l): l is string => l !== null).join('\n');
 }
 
-export function buildWhatsAppLink(enquiry: WhatsAppEnquiry): string {
+export function buildWhatsAppLink(enquiry: WhatsAppEnquiry, academyNumber = ACADEMY_WHATSAPP): string {
   const message = buildWhatsAppEnquiryMessage(enquiry);
-  return `https://wa.me/${ACADEMY_WHATSAPP}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${academyNumber.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
 }
 
 export function getWhatsAppConfiguration() {

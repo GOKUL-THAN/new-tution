@@ -10,7 +10,7 @@ export const metadata = {
 export default async function AdminTestimonialsPage() {
   const user = await getCurrentUser();
   if (!user) redirect('/login');
-  if (user.role === 'FINANCE_ADMIN') redirect('/admin');
+  if (user.role === 'FINANCE_ADMIN') redirect('/');
 
   return <TestimonialManager />;
 }

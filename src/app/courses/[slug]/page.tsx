@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/layout/Navbar';
@@ -190,37 +191,37 @@ export default async function CourseDetailPage({ params }: PageProps) {
           <div className="container-wide relative z-10">
             <div className="max-w-3xl">
               <Link href="/admissions" className="inline-flex items-center gap-1 text-slate-500 text-sm mb-6 hover:text-slate-900 font-medium transition-colors">
-                ← Admissions
+                <T>← Admissions</T>
               </Link>
               <div className="flex flex-wrap gap-2 mb-4">
                 {course.subject && (
                   <span className="badge bg-white text-slate-700 border border-slate-200 text-xs px-3 py-1 rounded-full font-semibold shadow-xs">
-                    {course.subject.name}
+                    <T>{course.subject.name}</T>
                   </span>
                 )}
                 <span className="badge bg-blue-50 text-blue-900 border border-blue-200/80 text-xs px-3 py-1 rounded-full font-semibold shadow-xs">
-                  {LEVEL_LABEL[course.level] ?? course.level}
+                  <T>{LEVEL_LABEL[course.level] ?? course.level}</T>
                 </span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-display font-black text-slate-900 mb-4 tracking-tight">
-                {course.title}
+                <T>{course.title}</T>
               </h1>
               <p className="text-slate-600 text-base mb-6 max-w-2xl leading-relaxed">
-                {course.shortDescription || course.description.slice(0, 200)}
+                <T>{course.shortDescription || course.description.slice(0, 200)}</T>
               </p>
               <div className="flex flex-wrap gap-4 text-sm text-slate-600 font-medium mb-8">
                 <span className="flex items-center gap-1.5">
                   <BookOpen className="w-4 h-4 text-blue-600" />
-                  {totalLessons > 0 ? `${totalLessons} lessons` : 'Curriculum lessons upcoming'}
+                  <T>{totalLessons > 0 ? `${totalLessons} lessons` : 'Curriculum lessons upcoming'}</T>
                 </span>
                 {course.duration && (
                   <span className="flex items-center gap-1.5">
-                    <Clock className="w-4 h-4 text-blue-600" /> {course.duration}
+                    <Clock className="w-4 h-4 text-blue-600" /> <T>{course.duration}</T>
                   </span>
                 )}
                 {course._count.enrolments > 0 && (
                   <span className="flex items-center gap-1.5">
-                    <Users className="w-4 h-4 text-blue-600" /> {course._count.enrolments.toLocaleString()} enrolled
+                    <Users className="w-4 h-4 text-blue-600" /> <T>{course._count.enrolments.toLocaleString()}</T>{' '}<T>enrolled</T>
                   </span>
                 )}
               </div>
@@ -236,7 +237,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                 />
                 {!currentUser && (
                   <Link href="/login" className="inline-flex items-center gap-2 border border-slate-300 bg-white text-slate-700 px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-slate-50 shadow-xs transition-colors">
-                    Already enrolled? Login
+                    <T>Already enrolled? Login</T>
                   </Link>
                 )}
               </div>
@@ -249,22 +250,22 @@ export default async function CourseDetailPage({ params }: PageProps) {
             <div className="grid lg:grid-cols-3 gap-12">
               <div className="lg:col-span-2 space-y-10">
                 <div>
-                  <h2 className="text-xl font-display font-bold text-gray-900 mb-4">About This Course</h2>
-                  <p className="text-gray-600 leading-relaxed whitespace-pre-line">{course.description}</p>
+                  <h2 className="text-xl font-display font-bold text-gray-900 mb-4"><T>About This Course</T></h2>
+                  <p className="text-gray-600 leading-relaxed whitespace-pre-line"><T>{course.description}</T></p>
                 </div>
 
                 {(course.eligibility || course.prerequisites) && (
                   <div className="grid sm:grid-cols-2 gap-4">
                     {course.eligibility && (
                       <div className="card p-5">
-                        <h3 className="font-semibold text-gray-900 text-sm mb-2">Eligibility</h3>
-                        <p className="text-sm text-gray-600">{course.eligibility}</p>
+                        <h3 className="font-semibold text-gray-900 text-sm mb-2"><T>Eligibility</T></h3>
+                        <p className="text-sm text-gray-600"><T>{course.eligibility}</T></p>
                       </div>
                     )}
                     {course.prerequisites && (
                       <div className="card p-5">
-                        <h3 className="font-semibold text-gray-900 text-sm mb-2">Prerequisites</h3>
-                        <p className="text-sm text-gray-600">{course.prerequisites}</p>
+                        <h3 className="font-semibold text-gray-900 text-sm mb-2"><T>Prerequisites</T></h3>
+                        <p className="text-sm text-gray-600"><T>{course.prerequisites}</T></p>
                       </div>
                     )}
                   </div>
@@ -272,19 +273,19 @@ export default async function CourseDetailPage({ params }: PageProps) {
 
                 {course.instructor && (
                   <div>
-                    <h2 className="text-xl font-display font-bold text-gray-900 mb-4">Instructor</h2>
+                    <h2 className="text-xl font-display font-bold text-gray-900 mb-4"><T>Instructor</T></h2>
                     <div className="card p-5 flex items-start gap-4">
                       <div className="w-14 h-14 rounded-2xl bg-brand-100 flex items-center justify-center shrink-0 font-bold text-brand-600 text-lg">
-                        {course.instructor.user.firstName[0]}
-                        {course.instructor.user.lastName[0]}
+                        <T>{course.instructor.user.firstName[0]}</T>
+                        <T>{course.instructor.user.lastName[0]}</T>
                       </div>
                       <div>
-                        <div className="font-semibold text-gray-900">{instructorName}</div>
+                        <div className="font-semibold text-gray-900"><T>{instructorName}</T></div>
                         {course.instructor.qualification && (
-                          <div className="text-sm text-gray-500 mb-2">{course.instructor.qualification}</div>
+                          <div className="text-sm text-gray-500 mb-2"><T>{course.instructor.qualification}</T></div>
                         )}
                         {course.instructor.user.bio && (
-                          <p className="text-sm text-gray-600">{course.instructor.user.bio}</p>
+                          <p className="text-sm text-gray-600"><T>{course.instructor.user.bio}</T></p>
                         )}
                       </div>
                     </div>
@@ -292,10 +293,10 @@ export default async function CourseDetailPage({ params }: PageProps) {
                 )}
 
                 <div>
-                  <h2 className="text-xl font-display font-bold text-gray-900 mb-4">Course Content</h2>
+                  <h2 className="text-xl font-display font-bold text-gray-900 mb-4"><T>Course Content</T></h2>
                   {course.modules.length === 0 ? (
                     <div className="card p-6 text-sm text-gray-600">
-                      Modules for this batch are currently being finalised by faculty. Enquire with admissions for the weekly timetable.
+                      <T>Modules for this batch are currently being finalised by faculty. Enquire with admissions for the weekly timetable.</T>
                     </div>
                   ) : (
                     <div className="space-y-3">
@@ -303,9 +304,9 @@ export default async function CourseDetailPage({ params }: PageProps) {
                         <div key={mod.id} className="card overflow-hidden">
                           <div className="px-5 py-4 bg-gray-50 border-b border-gray-100">
                             <h3 className="font-semibold text-gray-900 text-sm">
-                              Module {mod.number}: {mod.title}
+                              <T>Module</T>{' '}{mod.number}: <T>{mod.title}</T>
                             </h3>
-                            <p className="text-xs text-gray-500 mt-0.5">{mod.lessons.length} lessons</p>
+                            <p className="text-xs text-gray-500 mt-0.5">{mod.lessons.length}{' '}<T>lessons</T></p>
                           </div>
                           <div className="divide-y divide-gray-50">
                             {mod.lessons.map((lesson) => (
@@ -315,12 +316,12 @@ export default async function CourseDetailPage({ params }: PageProps) {
                                 ) : (
                                   <Lock className="w-4 h-4 text-gray-300 shrink-0" />
                                 )}
-                                <span className="flex-1 text-gray-700">{lesson.title}</span>
+                                <span className="flex-1 text-gray-700"><T>{lesson.title}</T></span>
                                 {lesson.duration && (
-                                  <span className="text-gray-600 text-xs">{lesson.duration} min</span>
+                                  <span className="text-gray-600 text-xs">{lesson.duration}{' '}<T>min</T></span>
                                 )}
                                 {lesson.isFree && (
-                                  <span className="text-xs text-emerald-600 font-medium">Preview</span>
+                                  <span className="text-xs text-emerald-600 font-medium"><T>Preview</T></span>
                                 )}
                               </div>
                             ))}
@@ -333,14 +334,14 @@ export default async function CourseDetailPage({ params }: PageProps) {
 
                 {relatedCourses.length > 0 && (
                   <div>
-                    <h2 className="text-xl font-display font-bold text-gray-900 mb-4">Related Courses</h2>
+                    <h2 className="text-xl font-display font-bold text-gray-900 mb-4"><T>Related Courses</T></h2>
                     <div className="grid sm:grid-cols-3 gap-4">
                       {relatedCourses.map((rc) => (
                         <Link key={rc.slug} href={`/courses/${rc.slug}`} className="card-hover p-4 block">
-                          <p className="font-semibold text-gray-900 text-sm mb-1">{rc.title}</p>
-                          <p className="text-xs text-gray-500 line-clamp-2 mb-2">{rc.shortDescription}</p>
+                          <p className="font-semibold text-gray-900 text-sm mb-1"><T>{rc.title}</T></p>
+                          <p className="text-xs text-gray-500 line-clamp-2 mb-2"><T>{rc.shortDescription}</T></p>
                           <p className="text-xs font-bold text-brand-700">
-                            {rc.isFree || rc.price === 0 ? 'Free' : `₹${(rc.price / 100).toLocaleString('en-IN')}`}
+                            <T>{rc.isFree || rc.price === 0 ? 'Free' : `₹${(rc.price / 100).toLocaleString('en-IN')}`}</T>
                           </p>
                         </Link>
                       ))}
@@ -351,10 +352,10 @@ export default async function CourseDetailPage({ params }: PageProps) {
 
               <div className="lg:col-span-1">
                 <div className="card p-6 sticky top-24">
-                  <div className="text-3xl font-display font-bold text-gray-900 mb-1">{priceDisplay}</div>
+                  <div className="text-3xl font-display font-bold text-gray-900 mb-1"><T>{priceDisplay}</T></div>
                   {course.discountPrice && course.discountPrice < course.price && (
                     <div className="text-sm text-gray-600 line-through mb-4">
-                      ₹{(course.price / 100).toLocaleString('en-IN')}
+                      ₹<T>{(course.price / 100).toLocaleString('en-IN')}</T>
                     </div>
                   )}
                   <div className="mb-4">
@@ -368,31 +369,31 @@ export default async function CourseDetailPage({ params }: PageProps) {
                     />
                   </div>
                   <Link href="/contact" className="btn-secondary w-full text-center mb-6">
-                    Request Demo / Counselling
+                    <T>Request Demo / Counselling</T>
                   </Link>
 
                   <ul className="space-y-2 text-sm text-gray-600">
                     {course.subject && (
                       <li className="flex items-center gap-2">
                         <ChevronRight className="w-4 h-4 text-brand-400 shrink-0" />
-                        <span>{course.subject.name}</span>
+                        <span><T>{course.subject.name}</T></span>
                       </li>
                     )}
                     <li className="flex items-center gap-2">
                       <ChevronRight className="w-4 h-4 text-brand-400 shrink-0" />
-                      <span>{LEVEL_LABEL[course.level] ?? course.level}</span>
+                      <span><T>{LEVEL_LABEL[course.level] ?? course.level}</T></span>
                     </li>
                     <li className="flex items-center gap-2">
                       <ChevronRight className="w-4 h-4 text-brand-400 shrink-0" />
-                      <span>{course.language}</span>
+                      <span><T>{course.language}</T></span>
                     </li>
                     <li className="flex items-center gap-2">
                       <ChevronRight className="w-4 h-4 text-brand-400 shrink-0" />
-                      <span>{totalLessons} lessons · {course.modules.length} modules</span>
+                      <span>{totalLessons}{' '}<T>lessons ·</T>{' '}{course.modules.length}{' '}<T>modules</T></span>
                     </li>
                     <li className="flex items-center gap-2">
                       <ChevronRight className="w-4 h-4 text-brand-400 shrink-0" />
-                      <span>Certificate upon completion</span>
+                      <span><T>Certificate upon completion</T></span>
                     </li>
                   </ul>
                 </div>

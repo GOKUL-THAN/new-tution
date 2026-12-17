@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -81,7 +82,7 @@ export default function GlobalSearchClient() {
           />
         </div>
         <button type="submit" className="btn-primary px-7 py-3 text-sm shrink-0">
-          Search
+          <T>Search</T>
         </button>
       </form>
 
@@ -97,7 +98,7 @@ export default function GlobalSearchClient() {
                 : 'bg-white text-slate-600 border-slate-200 hover:border-brand-300'
             }`}
           >
-            {c.label}
+            <T>{c.label}</T>
           </button>
         ))}
       </div>
@@ -105,18 +106,18 @@ export default function GlobalSearchClient() {
       {loading ? (
         <div className="card p-12 text-center">
           <Loader2 className="w-6 h-6 animate-spin text-brand-600 mx-auto" />
-          <p className="text-sm text-slate-500 mt-3">Searching Global Minds Academy...</p>
+          <p className="text-sm text-slate-500 mt-3"><T>Searching Global Minds Academy...</T></p>
         </div>
       ) : error ? (
         <div className="card p-6 border-red-200 bg-red-50 flex items-center gap-3 text-red-700 text-sm">
           <AlertCircle className="w-5 h-5 shrink-0" />
-          <span>{error}</span>
+          <span><T>{error}</T></span>
         </div>
       ) : results.length === 0 ? (
         <div className="card p-10 text-center space-y-3">
-          <p className="font-display font-bold text-slate-900">No matches found for &ldquo;{query}&rdquo;</p>
+          <p className="font-display font-bold text-slate-900"><T>No matches found for &ldquo;</T><T>{query}</T>&rdquo;</p>
           <p className="text-sm text-slate-500 max-w-md mx-auto">
-            Try shorter keywords such as <span className="font-semibold">CBSE</span>, <span className="font-semibold">NEET</span>, <span className="font-semibold">Japanese</span>, <span className="font-semibold">Physics</span>, or <span className="font-semibold">Robotics</span>.
+            <T>Try shorter keywords such as</T>{' '}<span className="font-semibold"><T>CBSE</T></span>, <span className="font-semibold"><T>NEET</T></span>, <span className="font-semibold"><T>Japanese</T></span>, <span className="font-semibold"><T>Physics</T></span><T>, or</T>{' '}<span className="font-semibold"><T>Robotics</T></span>.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-2">
             {['NEET', 'JEE Main', 'CBSE', 'Japanese', 'Physics'].map((suggestion) => (
@@ -129,7 +130,7 @@ export default function GlobalSearchClient() {
                 }}
                 className="px-3 py-1 rounded-full bg-slate-100 text-xs font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700"
               >
-                {suggestion}
+                <T>{suggestion}</T>
               </button>
             ))}
           </div>
@@ -137,8 +138,8 @@ export default function GlobalSearchClient() {
       ) : (
         <div className="space-y-3">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-            Showing {results.length} result{results.length === 1 ? '' : 's'}
-            {query ? ` for "${query}"` : ''}
+            <T>Showing</T>{' '}{results.length}{' '}<T>result</T><T>{results.length === 1 ? '' : 's'}</T>
+            <T>{query ? ` for "${query}"` : ''}</T>
           </p>
           <div className="grid md:grid-cols-2 gap-4">
             {results.map((item) => (
@@ -150,17 +151,17 @@ export default function GlobalSearchClient() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 text-[11px] font-bold">
-                      {item.badge}
+                      <T>{item.badge}</T>
                     </span>
-                    <span className="text-[11px] text-slate-600 truncate max-w-[200px]">{item.subtitle}</span>
+                    <span className="text-[11px] text-slate-600 truncate max-w-[200px]"><T>{item.subtitle}</T></span>
                   </div>
                   <h2 className="font-display font-bold text-slate-900 group-hover:text-brand-700 transition-colors">
-                    {item.title}
+                    <T>{item.title}</T>
                   </h2>
-                  <p className="text-xs text-slate-600 mt-1.5 line-clamp-2">{item.description}</p>
+                  <p className="text-xs text-slate-600 mt-1.5 line-clamp-2"><T>{item.description}</T></p>
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600">
-                  Open page <ArrowRight className="w-3.5 h-3.5" />
+                  <T>Open page</T>{' '}<ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </Link>
             ))}

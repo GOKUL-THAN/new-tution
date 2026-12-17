@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
@@ -13,7 +14,8 @@ import {
   ShieldCheck,
   Star,
 } from 'lucide-react';
-import { demoTestimonials, TESTIMONIAL_CATEGORIES, type TestimonialCard } from '@/data/testimonials';
+import { TESTIMONIAL_CATEGORIES, type TestimonialCard } from '@/data/testimonials';
+import type { ContentItem } from '@/lib/content/schema';
 
 const PAGE_SIZE = 3;
 
@@ -48,8 +50,8 @@ function getInitials(name: string) {
     .join('');
 }
 
-export default function TestimonialsSection() {
-  const [stories, setStories] = useState<TestimonialCard[]>(demoTestimonials);
+export default function TestimonialsSection({ ratings = [] }: { ratings?: ContentItem[] }) {
+  const [stories, setStories] = useState<TestimonialCard[]>([]);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -71,7 +73,7 @@ export default function TestimonialsSection() {
         }
         const liveStories = payload.map((story) => ({ ...story, isDemo: false }));
 
-        setStories(liveStories.length > 0 ? liveStories : demoTestimonials);
+        setStories(liveStories);
       } catch (error) {
         if (error instanceof Error && error.name === 'AbortError') return;
         setLoadError(true);
@@ -102,27 +104,26 @@ export default function TestimonialsSection() {
     setPage(0);
   }
 
+  // Only testimonials approved in the admin portal are shown.
+  if (!loading && !loadError && stories.length === 0) return null;
+
   return (
     <section className="section-padding overflow-hidden bg-white" id="student-stories">
       <div className="container-wide">
         <div className="mx-auto mb-8 max-w-3xl text-center">
           <span className="mb-4 inline-block rounded-full border border-amber-200 bg-amber-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-700">
-            Student Stories
+            <T>Student Stories</T>
           </span>
           <h2 className="section-title mb-4">
-            What Students <span className="gradient-text">Are Saying</span>
+            <T>What Students</T>{' '}<span className="gradient-text"><T>Are Saying</T></span>
           </h2>
           <p className="section-subtitle mx-auto">
-            Experiences from learners preparing for competitive entrance exams.
+            <T>Experiences from learners preparing for competitive entrance exams.</T>
           </p>
         </div>
 
         <div className="mx-auto mb-8 grid max-w-4xl gap-3 sm:grid-cols-3">
-          {[
-            { source: 'Google Reviews', rating: '4.9', count: '120+ reviews' },
-            { source: 'Parent Feedback', rating: '4.8', count: 'Monthly surveys' },
-            { source: 'Exam Preparation', rating: 'Focused', count: 'JEE & NEET support' },
-          ].map((item) => (
+          {ratings.map((item) => (
             <div
               key={item.source}
               className="flex min-h-[76px] items-center justify-center gap-3 rounded-full border border-slate-200 bg-slate-50 px-4 py-3 text-center"
@@ -133,9 +134,9 @@ export default function TestimonialsSection() {
                 ))}
               </span>
               <span className="text-left">
-                <span className="block text-sm font-semibold text-slate-800">{item.source}</span>
-                <span className="block text-xs text-brand-600 font-bold">{item.rating}</span>
-                <span className="block text-xs text-slate-600">{item.count}</span>
+                <span className="block text-sm font-semibold text-slate-800"><T>{item.source}</T></span>
+                <span className="block text-xs text-brand-600 font-bold"><T>{item.rating}</T></span>
+                <span className="block text-xs text-slate-600"><T>{item.count}</T></span>
               </span>
             </div>
           ))}
@@ -143,18 +144,18 @@ export default function TestimonialsSection() {
 
         {loadError && (
           <p className="mb-4 text-center text-xs text-slate-500" role="status">
-            Live stories are currently unavailable.
+            <T>Live stories are currently unavailable.</T>
           </p>
         )}
         {loading && (
           <p className="mb-6 text-center text-sm text-slate-500" role="status">
-            Loading approved student stories…
+            <T>Loading approved student stories…</T>
           </p>
         )}
 
         <div className="mb-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
           <label className="flex items-center gap-3 text-sm font-semibold text-slate-700">
-            <span>Explore stories by</span>
+            <span><T>Explore stories by</T></span>
             <select
               value={selectedCategory}
               onChange={(event) => changeCategory(event.target.value)}
@@ -169,7 +170,7 @@ export default function TestimonialsSection() {
             </select>
           </label>
           <p className="text-sm text-slate-500" aria-live="polite">
-            {filteredStories.length} {filteredStories.length === 1 ? 'story' : 'stories'}
+            {filteredStories.length} <T>{filteredStories.length === 1 ? 'story' : 'stories'}</T>
           </p>
         </div>
 
@@ -196,26 +197,26 @@ export default function TestimonialsSection() {
                   </div>
                   {story.isDemo && (
                     <span className="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-800">
-                      Demo
+                      <T>Demo</T>
                     </span>
                   )}
                   {!story.isDemo && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800">
                       <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                      Verified
+                      <T>Verified</T>
                     </span>
                   )}
                 </div>
                 <Quote className="mb-3 h-7 w-7 fill-cyan-50 text-cyan-500" aria-hidden="true" />
 
                 <p className="mb-5 flex-1 text-[15px] leading-7 text-slate-700">
-                  “{story.content}”
+                  “<T>{story.content}</T>”
                 </p>
 
                 {story.achievement && (
                   <div className="mb-5 flex items-start gap-2 rounded-xl bg-cyan-50 px-3 py-2.5 text-sm font-medium text-cyan-900">
                     <GraduationCap className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>{story.achievement}</span>
+                    <span><T>{story.achievement}</T></span>
                   </div>
                 )}
 
@@ -233,21 +234,21 @@ export default function TestimonialsSection() {
                       className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cyan-100 to-indigo-100 text-sm font-bold text-indigo-800"
                       aria-hidden="true"
                     >
-                      {getInitials(story.studentName)}
+                      <T>{getInitials(story.studentName)}</T>
                     </span>
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold text-slate-900">{story.studentName}</p>
+                    <p className="truncate font-semibold text-slate-900"><T>{story.studentName}</T></p>
                     {story.location && (
                       <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
                         <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-                        <span className="truncate">{story.location}</span>
+                        <span className="truncate"><T>{story.location}</T></span>
                       </p>
                     )}
                   </div>
                 </div>
                 {story.aspiration && (
-                  <p className="mt-3 text-xs font-semibold text-indigo-700">{story.aspiration}</p>
+                  <p className="mt-3 text-xs font-semibold text-indigo-700"><T>{story.aspiration}</T></p>
                 )}
               </article>
             ))}
@@ -255,9 +256,9 @@ export default function TestimonialsSection() {
         ) : (
           <div className="rounded-3xl border border-slate-200 bg-slate-50 px-6 py-12 text-center">
             <ShieldCheck className="mx-auto mb-3 h-9 w-9 text-slate-600" aria-hidden="true" />
-            <h3 className="font-semibold text-slate-900">No stories in this category yet</h3>
+            <h3 className="font-semibold text-slate-900"><T>No stories in this category yet</T></h3>
             <p className="mt-2 text-sm text-slate-600">
-              Choose another category or check back as verified stories are added.
+              <T>Choose another category or check back as verified stories are added.</T>
             </p>
           </div>
         )}
@@ -271,10 +272,10 @@ export default function TestimonialsSection() {
               className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-              Previous
+              <T>Previous</T>
             </button>
             <span className="text-sm font-medium text-slate-600" aria-live="polite">
-              Page {currentPage + 1} of {pageCount}
+              <T>Page</T>{' '}{currentPage + 1}{' '}<T>of</T>{' '}{pageCount}
             </span>
             <button
               type="button"
@@ -282,7 +283,7 @@ export default function TestimonialsSection() {
               disabled={currentPage >= pageCount - 1}
               className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              Next
+              <T>Next</T>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </nav>
@@ -291,7 +292,7 @@ export default function TestimonialsSection() {
         <div className="mt-8 text-center">
           <Link href="/contact" className="btn-secondary inline-flex">
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            Contact our team
+            <T>Contact our team</T>
           </Link>
         </div>
       </div>

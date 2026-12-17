@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
@@ -22,12 +23,12 @@ export default function ResultsPage() {
       <main>
         <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-16 border-b border-slate-200/80">
           <div className="container-wide max-w-4xl text-center">
-            <p className="text-sm font-semibold text-brand-700 mb-3">Global Minds Academy</p>
+            <p className="text-sm font-semibold text-brand-700 mb-3"><T>Global Minds Academy</T></p>
             <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5">
-              Exam Results &amp; <span className="text-blue-600">Official Portals</span>
+              <T>Exam Results &amp;</T>{' '}<span className="text-blue-600"><T>Official Portals</T></span>
             </h1>
             <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-              Use the relevant examination authority for official results, dates, and eligibility information.
+              <T>Use the relevant examination authority for official results, dates, and eligibility information.</T>
             </p>
           </div>
         </section>
@@ -38,18 +39,18 @@ export default function ResultsPage() {
               <div className="flex items-start gap-3">
                 <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="font-semibold text-amber-900 mb-1">Student results</h2>
+                  <h2 className="font-semibold text-amber-900 mb-1"><T>Student results</T></h2>
                   <p className="text-sm leading-relaxed text-amber-800">
-                    Global Minds Academy does not currently publish student result listings on this page.
-                    Any future achievements will be published only after verification and appropriate consent.
+                    <T>Global Minds Academy does not currently publish student result listings on this page.
+                    Any future achievements will be published only after verification and appropriate consent.</T>
                   </p>
                 </div>
               </div>
             </div>
 
-            <h2 className="section-title text-center mb-3">Official Exam Websites</h2>
+            <h2 className="section-title text-center mb-3"><T>Official Exam Websites</T></h2>
             <p className="text-center text-slate-600 mb-8">
-              Exam schedules and result links may change. Confirm the latest information with the official authority.
+              <T>Exam schedules and result links may change. Confirm the latest information with the official authority.</T>
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               {officialLinks.map((item) => (
@@ -61,8 +62,8 @@ export default function ResultsPage() {
                   className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-400 hover:shadow-md"
                 >
                   <span>
-                    <span className="block font-semibold text-slate-900">{item.label}</span>
-                    <span className="mt-1 block text-sm text-slate-500">{item.source}</span>
+                    <span className="block font-semibold text-slate-900"><T>{item.label}</T></span>
+                    <span className="mt-1 block text-sm text-slate-500"><T>{item.source}</T></span>
                   </span>
                   <ExternalLink className="h-4 w-4 shrink-0 text-blue-600" />
                 </a>
@@ -73,15 +74,15 @@ export default function ResultsPage() {
 
         <section className="section-padding bg-slate-50">
           <div className="container-wide text-center">
-            <h2 className="section-title mb-3">Continue Your Preparation</h2>
+            <h2 className="section-title mb-3"><T>Continue Your Preparation</T></h2>
             <p className="text-slate-600 max-w-xl mx-auto mb-7">
-              Browse available study resources or explore preparation information for entrance exams.
+              <T>Browse available study resources or explore preparation information for entrance exams.</T>
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link href="/student/practice" className="btn-primary">
-                Student Practice <ArrowRight className="h-4 w-4" />
+                <T>Student Practice</T>{' '}<ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/entrance-exams" className="btn-secondary">View Entrance Exams</Link>
+              <Link href="/entrance-exams" className="btn-secondary"><T>View Entrance Exams</T></Link>
             </div>
           </div>
         </section>

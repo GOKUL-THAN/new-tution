@@ -13,7 +13,7 @@ export const metadata = {
 export default async function AdminUsersPage() {
   const user = await getCurrentUser();
   if (!user) return null;
-  if (!['ACADEMIC_ADMIN', 'SUPER_ADMIN'].includes(user.role)) redirect('/admin');
+  if (!['ACADEMIC_ADMIN', 'SUPER_ADMIN'].includes(user.role)) redirect('/');
 
   const [users, courses] = await Promise.all([
     prisma.user.findMany({

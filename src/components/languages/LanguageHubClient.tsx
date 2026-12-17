@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import { useState } from 'react';
 import Link from 'next/link';
 import { getLanguageRegion } from '@/data/language-regions';
@@ -224,7 +225,7 @@ export default function LanguageHubClient() {
                 : 'bg-white text-slate-700 border-slate-200 hover:border-brand-300'
             }`}
           >
-            {l.name}
+            <T>{l.name}</T>
           </button>
         ))}
       </div>
@@ -232,26 +233,26 @@ export default function LanguageHubClient() {
       {/* Header Card */}
       <div className="card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1">Language Programme</p>
-          <h2 className="text-2xl sm:text-3xl font-display font-black text-slate-900">{lang.nativeLabel}</h2>
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1"><T>Language Programme</T></p>
+          <h2 className="text-2xl sm:text-3xl font-display font-black text-slate-900"><T>{lang.nativeLabel}</T></h2>
           <p className="text-sm text-slate-600 mt-1">
-            Structured across Vocabulary, Grammar, Reading, Writing, Listening &amp; Speaking.
+            <T>Structured across Vocabulary, Grammar, Reading, Writing, Listening &amp; Speaking.</T>
           </p>
           {spokenIn && (
             <p className="text-xs text-slate-500 mt-2">
-              Commonly spoken in: {spokenIn}.
+              <T>Commonly spoken in:</T>{' '}<T>{spokenIn}</T>.
             </p>
           )}
         </div>
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <Link href={`/languages/${lang.slug}`} className="btn-secondary text-xs px-4 py-2.5">
-            Full Pathway &amp; Levels <ArrowRight className="w-3.5 h-3.5" />
+            <T>Full Pathway &amp; Levels</T>{' '}<ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link href={`/subjects/${lang.slug}`} className="btn-secondary text-xs px-4 py-2.5">
-            Board Syllabus
+            <T>Board Syllabus</T>
           </Link>
           <Link href="/contact" className="btn-primary text-xs px-4 py-2.5">
-            Enquire for Live Batch
+            <T>Enquire for Live Batch</T>
           </Link>
         </div>
       </div>
@@ -261,7 +262,7 @@ export default function LanguageHubClient() {
         <div className="lg:col-span-1 card p-6">
           <div className="flex items-center gap-2 mb-4">
             <Award className="w-5 h-5 text-brand-600" />
-            <h3 className="font-display font-bold text-slate-900">Proficiency Level</h3>
+            <h3 className="font-display font-bold text-slate-900"><T>Proficiency Level</T></h3>
           </div>
           <div className="space-y-2 mb-5">
             {lang.levels.map((lvl) => (
@@ -275,16 +276,16 @@ export default function LanguageHubClient() {
                     : 'bg-white text-slate-600 border-slate-100 hover:bg-slate-50'
                 }`}
               >
-                {lvl} Level
+                <T>{lvl}</T>{' '}<T>Level</T>
               </button>
             ))}
           </div>
-          <p className="text-xs font-bold text-slate-500 uppercase mb-2">{level} Syllabus Focus</p>
+          <p className="text-xs font-bold text-slate-500 uppercase mb-2"><T>{level}</T>{' '}<T>Syllabus Focus</T></p>
           <ul className="space-y-2">
             {lang.grammarFocus[level].map((item) => (
               <li key={item} className="flex items-start gap-2 text-xs text-slate-700">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                <span>{item}</span>
+                <span><T>{item}</T></span>
               </li>
             ))}
           </ul>
@@ -296,20 +297,20 @@ export default function LanguageHubClient() {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-brand-600" />
-                <h3 className="font-display font-bold text-slate-900">Vocabulary &amp; Audio Pronunciation</h3>
+                <h3 className="font-display font-bold text-slate-900"><T>Vocabulary &amp; Audio Pronunciation</T></h3>
               </div>
-              <span className="text-xs text-slate-600">Click speaker icon to listen</span>
+              <span className="text-xs text-slate-600"><T>Click speaker icon to listen</T></span>
             </div>
             <div className="space-y-3">
               {lang.vocabulary.map((v) => (
                 <div key={v.word} className="rounded-xl border border-slate-100 bg-slate-50/70 p-4 flex items-start justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold text-slate-900">{v.word}</span>
-                      <span className="text-xs text-slate-500 font-mono">[{v.pronunciation}]</span>
+                      <span className="font-bold text-slate-900"><T>{v.word}</T></span>
+                      <span className="text-xs text-slate-500 font-mono">[<T>{v.pronunciation}</T>]</span>
                     </div>
-                    <p className="text-sm text-slate-700 mt-1">{v.meaning}</p>
-                    <p className="text-xs text-slate-500 mt-1 italic">{v.example}</p>
+                    <p className="text-sm text-slate-700 mt-1"><T>{v.meaning}</T></p>
+                    <p className="text-xs text-slate-500 mt-1 italic"><T>{v.example}</T></p>
                   </div>
                   <button
                     type="button"
@@ -329,23 +330,23 @@ export default function LanguageHubClient() {
             <div className="card p-6">
               <div className="flex items-center gap-2 mb-4">
                 <MessageCircle className="w-5 h-5 text-brand-600" />
-                <h3 className="font-display font-bold text-slate-900">Conversation Practice</h3>
+                <h3 className="font-display font-bold text-slate-900"><T>Conversation Practice</T></h3>
               </div>
               <div className="space-y-3">
                 {lang.conversation.map((c, idx) => (
                   <div key={idx} className="rounded-xl bg-slate-50 p-3.5 border border-slate-100">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-bold text-brand-700">{c.speaker}</span>
+                      <span className="text-xs font-bold text-brand-700"><T>{c.speaker}</T></span>
                       <button
                         type="button"
                         onClick={() => speak(c.line, lang.speechLang)}
                         className="text-xs text-brand-600 inline-flex items-center gap-1 hover:underline"
                       >
-                        <Volume2 className="w-3.5 h-3.5" /> Listen
+                        <Volume2 className="w-3.5 h-3.5" />{' '}<T>Listen</T>
                       </button>
                     </div>
-                    <p className="text-sm font-medium text-slate-900">{c.line}</p>
-                    <p className="text-xs text-slate-500 mt-1">{c.translation}</p>
+                    <p className="text-sm font-medium text-slate-900"><T>{c.line}</T></p>
+                    <p className="text-xs text-slate-500 mt-1"><T>{c.translation}</T></p>
                   </div>
                 ))}
               </div>
@@ -353,8 +354,8 @@ export default function LanguageHubClient() {
 
             {quiz && (
               <div className="card p-6">
-                <h3 className="font-display font-bold text-slate-900 mb-3">Quick Check Quiz</h3>
-                <p className="text-sm font-medium text-slate-800 mb-4">{quiz.prompt}</p>
+                <h3 className="font-display font-bold text-slate-900 mb-3"><T>Quick Check Quiz</T></h3>
+                <p className="text-sm font-medium text-slate-800 mb-4"><T>{quiz.prompt}</T></p>
                 <div className="space-y-2">
                   {quiz.options.map((opt, idx) => {
                     const isPicked = selectedQuiz === idx;
@@ -374,14 +375,14 @@ export default function LanguageHubClient() {
                             : 'bg-white border-slate-100 text-slate-500'
                         }`}
                       >
-                        {opt}
+                        <T>{opt}</T>
                       </button>
                     );
                   })}
                 </div>
                 {selectedQuiz !== null && (
                   <p className="mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                    {quiz.explanation}
+                    <T>{quiz.explanation}</T>
                   </p>
                 )}
               </div>

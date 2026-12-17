@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
@@ -102,15 +103,15 @@ export default function AnswerKeysPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-5 shadow-xs">
                 <Key className="w-4 h-4 text-blue-600" />
-                Official Examination Sources Only
+                <T>Official Examination Sources Only</T>
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5 tracking-tight">
-                Answer Keys &amp; <span className="text-blue-600">Solutions Directory</span>
+                <T>Answer Keys &amp;</T>{' '}<span className="text-blue-600"><T>Solutions Directory</T></span>
               </h1>
               <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
-                Step-by-step guides to download official answer keys for JEE Main,
+                <T>Step-by-step guides to download official answer keys for JEE Main,
                 JEE Advanced, NEET UG, CUET UG, and BITSAT.
-                All links go directly to official government and institutional portals.
+                All links go directly to official government and institutional portals.</T>
               </p>
             </div>
           </div>
@@ -122,9 +123,9 @@ export default function AnswerKeysPage() {
             <div className="flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
               <p className="text-sm text-amber-800">
-                <strong>Official Sources:</strong> Global Minds Academy does not host answer key PDFs.
+                <strong><T>Official Sources:</T></strong>{' '}<T>Global Minds Academy does not host answer key PDFs.
                 All keys are available directly from official portals (NTA and BITS Pilani).
-                We provide step-by-step navigation guides. Check official sites for the latest availability.
+                We provide step-by-step navigation guides. Check official sites for the latest availability.</T>
               </p>
             </div>
           </div>
@@ -133,31 +134,31 @@ export default function AnswerKeysPage() {
         {/* Answer key cards */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-12">Answer Keys by Exam</h2>
+            <h2 className="section-title text-center mb-12"><T>Answer Keys by Exam</T></h2>
 
             <div className="grid md:grid-cols-2 gap-6">
               {answerKeyExams.map((exam) => (
                 <div key={exam.exam} className={`rounded-3xl border p-6 ${exam.bg}`}>
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="text-2xl">{exam.icon}</span>
+                    <span className="text-2xl"><T>{exam.icon}</T></span>
                     <div>
-                      <h3 className="font-display font-bold text-gray-900 text-lg">{exam.exam}</h3>
+                      <h3 className="font-display font-bold text-gray-900 text-lg"><T>{exam.exam}</T></h3>
                       <div className="flex flex-wrap gap-1.5 mt-1">
                         {exam.sessions.map((s) => (
                           <span key={s} className="text-xs bg-white text-gray-600 px-2 py-0.5 rounded-full border border-gray-200">
-                            {s}
+                            <T>{s}</T>
                           </span>
                         ))}
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-sm text-gray-600 mb-4 leading-relaxed">{exam.pdfNote}</p>
+                  <p className="text-sm text-gray-600 mb-4 leading-relaxed"><T>{exam.pdfNote}</T></p>
 
                   {/* Steps */}
                   <div className="bg-white rounded-2xl p-4 mb-4 border border-white">
                     <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-                      How to Download
+                      <T>How to Download</T>
                     </p>
                     <ol className="space-y-1.5">
                       {exam.keySteps.map((step, i) => (
@@ -165,7 +166,7 @@ export default function AnswerKeysPage() {
                           <span className={`w-4 h-4 rounded-full ${exam.color} text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5`}>
                             {i + 1}
                           </span>
-                          {step}
+                          <T>{step}</T>
                         </li>
                       ))}
                     </ol>
@@ -173,7 +174,7 @@ export default function AnswerKeysPage() {
 
                   <a href={exam.officialUrl} target="_blank" rel="noopener noreferrer"
                     className={`inline-flex items-center gap-2 text-sm font-semibold text-white ${exam.color} px-4 py-2 rounded-xl hover:opacity-90 transition-opacity`}>
-                    Go to Official Portal <ExternalLink className="w-4 h-4" />
+                    <T>Go to Official Portal</T>{' '}<ExternalLink className="w-4 h-4" />
                   </a>
                 </div>
               ))}
@@ -185,10 +186,10 @@ export default function AnswerKeysPage() {
         <section className="section-padding bg-white">
           <div className="container-wide max-w-3xl">
             <h2 className="section-title mb-4 text-center">
-              How to Use Answer Keys Effectively
+              <T>How to Use Answer Keys Effectively</T>
             </h2>
             <p className="text-gray-500 text-center mb-10">
-              Simply matching answers is not enough. Here is how to extract maximum value from answer key analysis.
+              <T>Simply matching answers is not enough. Here is how to extract maximum value from answer key analysis.</T>
             </p>
             <div className="grid sm:grid-cols-2 gap-5">
               {[
@@ -199,10 +200,10 @@ export default function AnswerKeysPage() {
               ].map((item) => (
                 <div key={item.step} className="bg-gray-50 rounded-2xl border border-gray-100 p-5">
                   <div className="flex items-start gap-3">
-                    <span className="text-2xl font-display font-black text-blue-600/20">{item.step}</span>
+                    <span className="text-2xl font-display font-black text-blue-600/20"><T>{item.step}</T></span>
                     <div>
-                      <h3 className="font-semibold text-gray-900 text-sm mb-1">{item.title}</h3>
-                      <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+                      <h3 className="font-semibold text-gray-900 text-sm mb-1"><T>{item.title}</T></h3>
+                      <p className="text-xs text-gray-500 leading-relaxed"><T>{item.desc}</T></p>
                     </div>
                   </div>
                 </div>
@@ -215,17 +216,17 @@ export default function AnswerKeysPage() {
         <section className="section-padding bg-gradient-to-b from-blue-50/50 via-slate-50 to-white border-t border-blue-100">
           <div className="container-wide text-center">
             <h2 className="text-2xl font-display font-black text-slate-900 mb-4">
-              Practice Before the Exam
+              <T>Practice Before the Exam</T>
             </h2>
             <p className="text-slate-600 mb-8 max-w-lg mx-auto font-medium">
-              Use our mock tests to practise in exam conditions and check your answers with server-side scoring.
+              <T>Use our mock tests to practise in exam conditions and check your answers with server-side scoring.</T>
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/student/practice" className="btn bg-blue-600 text-white hover:bg-blue-700 font-bold px-8 py-3 shadow-md shadow-blue-500/25">
-                Student Practice
+                <T>Student Practice</T>
               </Link>
               <Link href="/student/diagnostic" className="btn bg-white border-2 border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50/50 shadow-sm px-8 py-3">
-                Student Diagnostic <ArrowRight className="w-4 h-4 ml-1" />
+                <T>Student Diagnostic</T>{' '}<ArrowRight className="w-4 h-4 ml-1" />
               </Link>
             </div>
           </div>

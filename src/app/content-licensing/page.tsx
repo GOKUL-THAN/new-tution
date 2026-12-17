@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
@@ -15,76 +16,76 @@ export default function ContentLicensingPage() {
       <main className="flex-1 pt-32 pb-20">
         <div className="container-wide max-w-3xl">
           <nav className="flex items-center gap-2 text-sm text-slate-500 mb-8" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-brand-600">Home</Link>
+            <Link href="/" className="hover:text-brand-600"><T>Home</T></Link>
             <span>/</span>
-            <span className="text-slate-900 font-semibold">Content Licensing</span>
+            <span className="text-slate-900 font-semibold"><T>Content Licensing</T></span>
           </nav>
 
           <div className="card p-8 sm:p-10 border border-slate-200 shadow-sm">
-            <h1 className="text-3xl font-display font-black text-slate-900 mb-2">Content Licensing Policy</h1>
-            <p className="text-sm text-slate-500 mb-8">Last updated: October 2026</p>
+            <h1 className="text-3xl font-display font-black text-slate-900 mb-2"><T>Content Licensing Policy</T></h1>
+            <p className="text-sm text-slate-500 mb-8"><T>Last updated: October 2026</T></p>
 
           <div className="space-y-8 text-sm text-gray-600 leading-relaxed">
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mb-3">1. Original Content</h2>
-              <p>Course notes, practice questions, worksheets, formula sheets, explanation texts, and other content created directly by Global Minds Academy and its authorised team are the intellectual property of Global Minds Academy. All rights reserved. This content may not be reproduced, redistributed, or used outside the platform without written permission.</p>
+              <h2 className="text-lg font-display font-bold text-gray-900 mb-3"><T>1. Original Content</T></h2>
+              <p><T>Course notes, practice questions, worksheets, formula sheets, explanation texts, and other content created directly by Global Minds Academy and its authorised team are the intellectual property of Global Minds Academy. All rights reserved. This content may not be reproduced, redistributed, or used outside the platform without written permission.</T></p>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mb-3">2. Official Government and Educational Resources</h2>
-              <p className="mb-3">Examination information is checked against the relevant authority. We do not redistribute protected content without permission and follow the applicable terms when referring to external sources:</p>
+              <h2 className="text-lg font-display font-bold text-gray-900 mb-3"><T>2. Official Government and Educational Resources</T></h2>
+              <p className="mb-3"><T>Examination information is checked against the relevant authority. We do not redistribute protected content without permission and follow the applicable terms when referring to external sources:</T></p>
               <ul className="space-y-2 ml-4">
                 {[
                   { name: 'NTA Official Notifications', url: 'https://www.nta.ac.in/', note: 'Exam information is sourced from official NTA notifications and linked to official sources.' },
                 ].map((r) => (
                   <li key={r.name} className="border-l-2 border-gray-200 pl-4">
-                    <p className="font-medium text-gray-900">{r.name}</p>
-                    <p className="text-gray-500">{r.note}</p>
-                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline text-xs">{r.url}</a>
+                    <p className="font-medium text-gray-900"><T>{r.name}</T></p>
+                    <p className="text-gray-500"><T>{r.note}</T></p>
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline text-xs"><T>{r.url}</T></a>
                   </li>
                 ))}
               </ul>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mb-3">3. Third-Party Content</h2>
-              <p className="mb-3">Where third-party content is used, we ensure:</p>
+              <h2 className="text-lg font-display font-bold text-gray-900 mb-3"><T>3. Third-Party Content</T></h2>
+              <p className="mb-3"><T>Where third-party content is used, we ensure:</T></p>
               <ul className="list-disc ml-5 space-y-1">
-                <li>Content is used only within the terms of its licence</li>
-                <li>Attribution is provided as required by the licence</li>
-                <li>The source URL, licence type, and access date are recorded in our content database</li>
-                <li>We do not use paid or restricted content without appropriate authorisation</li>
-                <li>We do not download and re-host copyrighted textbooks or commercial question banks</li>
+                <li><T>Content is used only within the terms of its licence</T></li>
+                <li><T>Attribution is provided as required by the licence</T></li>
+                <li><T>The source URL, licence type, and access date are recorded in our content database</T></li>
+                <li><T>We do not use paid or restricted content without appropriate authorisation</T></li>
+                <li><T>We do not download and re-host copyrighted textbooks or commercial question banks</T></li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mb-3">4. Examination Questions</h2>
-              <p>Previous-year examination questions may be subject to copyright held by the conducting authorities. We include such questions only where reproduction is permitted under applicable law or with appropriate authorisation. Questions in our question bank are clearly marked with their source, licence, and review status.</p>
+              <h2 className="text-lg font-display font-bold text-gray-900 mb-3"><T>4. Examination Questions</T></h2>
+              <p><T>Previous-year examination questions may be subject to copyright held by the conducting authorities. We include such questions only where reproduction is permitted under applicable law or with appropriate authorisation. Questions in our question bank are clearly marked with their source, licence, and review status.</T></p>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mb-3">5. User-Generated Content</h2>
-              <p>Teachers and content editors who create content on the platform represent that they have the right to create and share that content and that it does not infringe third-party rights. Academy administrators are responsible for reviewing and approving content before publication.</p>
+              <h2 className="text-lg font-display font-bold text-gray-900 mb-3"><T>5. User-Generated Content</T></h2>
+              <p><T>Teachers and content editors who create content on the platform represent that they have the right to create and share that content and that it does not infringe third-party rights. Academy administrators are responsible for reviewing and approving content before publication.</T></p>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mb-3">6. Takedown Requests</h2>
-              <p className="mb-3">If you believe content on Global Minds Academy infringes your copyright or other intellectual property rights, please contact us with:</p>
+              <h2 className="text-lg font-display font-bold text-gray-900 mb-3"><T>6. Takedown Requests</T></h2>
+              <p className="mb-3"><T>If you believe content on Global Minds Academy infringes your copyright or other intellectual property rights, please contact us with:</T></p>
               <ul className="list-disc ml-5 space-y-1">
-                <li>A description of the copyrighted work you claim has been infringed</li>
-                <li>The URL or location of the allegedly infringing content on our platform</li>
-                <li>Your contact information</li>
-                <li>A statement that you have a good-faith belief that the use is not authorised</li>
+                <li><T>A description of the copyrighted work you claim has been infringed</T></li>
+                <li><T>The URL or location of the allegedly infringing content on our platform</T></li>
+                <li><T>Your contact information</T></li>
+                <li><T>A statement that you have a good-faith belief that the use is not authorised</T></li>
               </ul>
-              <p className="mt-3">We will respond promptly and remove content that is found to infringe rights.</p>
-              <Link href="/contact" className="text-brand-600 hover:underline mt-2 inline-block">Submit a content concern</Link>
+              <p className="mt-3"><T>We will respond promptly and remove content that is found to infringe rights.</T></p>
+              <Link href="/contact" className="text-brand-600 hover:underline mt-2 inline-block"><T>Submit a content concern</T></Link>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mb-3">7. Attribution</h2>
-              <p>Where content licences require attribution, we display attribution alongside the content. Attribution typically includes the author name, source title, source URL, and licence name.</p>
+              <h2 className="text-lg font-display font-bold text-gray-900 mb-3"><T>7. Attribution</T></h2>
+              <p><T>Where content licences require attribution, we display attribution alongside the content. Attribution typically includes the author name, source title, source URL, and licence name.</T></p>
             </section>
 
           </div>

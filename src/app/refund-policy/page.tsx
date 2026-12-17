@@ -1,6 +1,8 @@
+import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import { EmailText } from '@/components/site/SiteContact';
 
 export const metadata: Metadata = {
   title: 'Cancellation & Refund Policy',
@@ -20,10 +22,10 @@ export default function RefundPolicyPage() {
           </div>
           <div className="container-wide relative text-center">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-teal-200">
-              Global Minds Academy
+              <T>Global Minds Academy</T>
             </p>
             <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
-              Cancellation / Refund Policy
+              <T>Cancellation / Refund Policy</T>
             </h1>
           </div>
         </section>
@@ -32,107 +34,107 @@ export default function RefundPolicyPage() {
           <article className="container-wide relative max-w-4xl rounded border border-slate-200 bg-white px-6 pb-8 pt-10 shadow-sm sm:px-10 sm:pb-10">
             <div className="absolute -top-5 left-5 inline-flex items-center gap-2 border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-orange-600 sm:left-8">
               <span aria-hidden="true" className="text-lg leading-none">−</span>
-              Cancellation / Refund Policy
+              <T>Cancellation / Refund Policy</T>
             </div>
-            <p className="mb-8 text-sm text-slate-500">Last updated: October 2026</p>
+            <p className="mb-8 text-sm text-slate-500"><T>Last updated: October 2026</T></p>
 
             <div className="prose prose-gray max-w-none space-y-6 text-sm leading-relaxed text-gray-600">
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">1. Overview</h2>
+              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3"><T>1. Overview</T></h2>
               <p>
-                At Global Minds Academy, we want every student to have a positive learning experience. This Refund
+                <T>At Global Minds Academy, we want every student to have a positive learning experience. This Refund
                 Policy describes the conditions under which refunds may be requested and processed for course
-                enrolments and fee payments made on our platform.
+                enrolments and fee payments made on our platform.</T>
               </p>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">2. Free Courses</h2>
+              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3"><T>2. Free Courses</T></h2>
               <p>
-                No payment is required for free courses. No refund is applicable.
+                <T>No payment is required for free courses. No refund is applicable.</T>
               </p>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">3. Paid Course Enrolments</h2>
+              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3"><T>3. Paid Course Enrolments</T></h2>
               <p>
-                Refund eligibility for paid course enrolments is as follows:
+                <T>Refund eligibility for paid course enrolments is as follows:</T>
               </p>
               <ul className="list-disc ml-5 mt-3 space-y-2">
                 <li>
-                  <strong>Within 7 days of enrolment, with no more than 2 lessons accessed:</strong> Full refund,
-                  less any payment gateway charges.
+                  <strong><T>Within 7 days of enrolment, with no more than 2 lessons accessed:</T></strong>{' '}<T>Full refund,
+                  less any payment gateway charges.</T>
                 </li>
                 <li>
-                  <strong>Within 14 days of enrolment:</strong> 50% refund, provided the student has accessed fewer
-                  than 25% of the course content.
+                  <strong><T>Within 14 days of enrolment:</T></strong>{' '}<T>50% refund, provided the student has accessed fewer
+                  than 25% of the course content.</T>
                 </li>
                 <li>
-                  <strong>After 14 days or more than 25% content accessed:</strong> No refund is provided.
+                  <strong><T>After 14 days or more than 25% content accessed:</T></strong>{' '}<T>No refund is provided.</T>
                 </li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">4. Offline Classes and Batches</h2>
+              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3"><T>4. Offline Classes and Batches</T></h2>
               <p>
-                For offline batch programmes, the following applies:
+                <T>For offline batch programmes, the following applies:</T>
               </p>
               <ul className="list-disc ml-5 mt-3 space-y-2">
-                <li>Cancellation before the batch start date: Full refund of fees paid, less a ₹500 administrative charge.</li>
-                <li>Cancellation within the first week of the batch: 75% refund.</li>
-                <li>Cancellation after the first week: No refund. The student may request a transfer to a future batch,
-                  subject to availability.</li>
+                <li><T>Cancellation before the batch start date: Full refund of fees paid, less a ₹500 administrative charge.</T></li>
+                <li><T>Cancellation within the first week of the batch: 75% refund.</T></li>
+                <li><T>Cancellation after the first week: No refund. The student may request a transfer to a future batch,
+                  subject to availability.</T></li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">5. How to Request a Refund</h2>
+              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3"><T>5. How to Request a Refund</T></h2>
               <p>
-                To request a refund, contact us via the enquiry form on our Contact page or email us at
-                globalminds.learn@gmail.com with the following information:
+                <T>To request a refund, contact us via the enquiry form on our Contact page or email us at</T>
+                <EmailText />{' '}<T>with the following information:</T>
               </p>
               <ul className="list-disc ml-5 mt-3 space-y-1">
-                <li>Your registered email address</li>
-                <li>Order or enrolment reference number</li>
-                <li>Reason for refund</li>
+                <li><T>Your registered email address</T></li>
+                <li><T>Order or enrolment reference number</T></li>
+                <li><T>Reason for refund</T></li>
               </ul>
               <p className="mt-3">
-                We aim to process valid refund requests within 7–10 business days. Approved refunds will be
-                credited to the original payment method.
+                <T>We aim to process valid refund requests within 7–10 business days. Approved refunds will be
+                credited to the original payment method.</T>
               </p>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">6. Discounts</h2>
+              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3"><T>6. Discounts</T></h2>
               <p>
-                Refunds for discounted enrolments are calculated on the actual amount paid, not the original
-                course price.
+                <T>Refunds for discounted enrolments are calculated on the actual amount paid, not the original
+                course price.</T>
               </p>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">7. Technical Issues</h2>
+              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3"><T>7. Technical Issues</T></h2>
               <p>
-                If you experience a technical issue that prevents you from accessing paid content, contact our
+                <T>If you experience a technical issue that prevents you from accessing paid content, contact our
                 support team immediately. We will investigate and, if the issue is on our end, either resolve it or
-                process a full refund.
+                process a full refund.</T>
               </p>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">8. Changes to This Policy</h2>
+              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3"><T>8. Changes to This Policy</T></h2>
               <p>
-                Global Minds Academy reserves the right to modify this Refund Policy at any time. Changes will be
-                communicated via the platform and take effect from the date of publication.
+                <T>Global Minds Academy reserves the right to modify this Refund Policy at any time. Changes will be
+                communicated via the platform and take effect from the date of publication.</T>
               </p>
             </section>
 
             <section>
-              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3">9. Contact</h2>
+              <h2 className="text-lg font-display font-bold text-gray-900 mt-8 mb-3"><T>9. Contact</T></h2>
               <p>
-                For refund-related questions, contact us at globalminds.learn@gmail.com or through the Contact
-                page on our website.
+                <T>For refund-related questions, contact us at</T>{' '}<EmailText />{' '}<T>or through the Contact
+                page on our website.</T>
               </p>
             </section>
 

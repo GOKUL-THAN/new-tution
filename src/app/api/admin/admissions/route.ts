@@ -6,14 +6,31 @@ import { createNotification } from '@/lib/notifications';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+const PAGE_SIZE = 25;
+
+export async function GET(request: NextRequest) {
   try {
     const admin = await requirePermission('enquiries:read');
 
-    const [enquiries, applications, counsellors, courses, batches] = await Promise.all([
+    // Every enquiry is reachable: the list is paged, and search covers all of them.
+    const params = request.nextUrl.searchParams;
+    const page = Math.max(1, Number.parseInt(params.get('page') ?? '1', 10) || 1);
+    const status = params.get('status');
+    const search = params.get('q')?.trim().slice(0, 100);
+    const where = {
+      ...(status ? { status } : {}),
+      ...(search
+        ? { OR: ['name', 'phone', 'email', 'interest', 'referenceNo', 'message'].map((field) => ({ [field]: { contains: search, mode: 'insensitive' as const } })) }
+        : {}),
+    };
+
+    const [enquiries, total, statusCounts, applications, counsellors, courses, batches] = await Promise.all([
       prisma.enquiry.findMany({
-        orderBy: { createdAt: 'desc' },
-        take: 100,
+        where,
+        // The id breaks ties so paging never skips or repeats an enquiry.
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        skip: (page - 1) * PAGE_SIZE,
+        take: PAGE_SIZE,
         include: {
           handler: { select: { id: true, firstName: true, lastName: true } },
           followUps: {
@@ -22,6 +39,8 @@ export async function GET() {
           },
         },
       }),
+      prisma.enquiry.count({ where }),
+      prisma.enquiry.groupBy({ by: ['status'], _count: { _all: true } }),
       prisma.admissionApplication.findMany({
         orderBy: { createdAt: 'desc' },
         take: 100,
@@ -45,7 +64,9 @@ export async function GET() {
       }),
     ]);
 
-    return NextResponse.json({ enquiries, applications, counsellors, courses, batches, userRole: admin.role });
+    const counts = Object.fromEntries(statusCounts.map((row) => [row.status, row._count._all]));
+
+    return NextResponse.json({ enquiries, total, page, pages: Math.max(1, Math.ceil(total / PAGE_SIZE)), counts, applications, counsellors, courses, batches, userRole: admin.role });
   } catch (err) {
     if (err instanceof Error && (err.message === 'UNAUTHORIZED' || err.message === 'FORBIDDEN')) {
       return NextResponse.json({ error: err.message }, { status: err.message === 'UNAUTHORIZED' ? 401 : 403 });

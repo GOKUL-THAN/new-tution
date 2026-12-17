@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -6,6 +7,7 @@ import {
   ArrowRight, Target, BookOpen, GraduationCap, CheckCircle2,
   Atom, Clock, FileText, BarChart3, ClipboardCheck, Users, Zap, Phone,
 } from 'lucide-react';
+import { PhoneLink, PhoneText } from '@/components/site/SiteContact';
 
 export const metadata: Metadata = {
   title: 'JEE Preparation — Main & Advanced',
@@ -188,15 +190,15 @@ export default function JEEPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-6 shadow-xs">
                 <Atom className="w-4 h-4 text-blue-600" />
-                Engineering Entrance · JEE Main &amp; Advanced
+                <T>Engineering Entrance · JEE Main &amp; Advanced</T>
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-6 tracking-tight">
-                JEE Main &amp; <span className="text-blue-600">Advanced Preparation</span>
+                <T>JEE Main &amp;</T>{' '}<span className="text-blue-600"><T>Advanced Preparation</T></span>
               </h1>
               <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
-                Structured preparation for India&apos;s most competitive engineering entrance examinations.
+                <T>Structured preparation for India&apos;s most competitive engineering entrance examinations.
                 Master Physics, Chemistry, and Mathematics with expert-designed courses, chapter-wise DPPs,
-                and mock tests — at our Perumbakkam centre or online.
+                and mock tests — at our Perumbakkam centre or online.</T>
               </p>
               <div className="grid sm:grid-cols-2 gap-4 mb-8 text-sm">
                 {[
@@ -204,17 +206,17 @@ export default function JEEPage() {
                   { label: 'Batch Size', value: 'Max 15 students' },
                 ].map((stat) => (
                   <div key={stat.label} className="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-xs">
-                    <p className="text-xs text-gray-500">{stat.label}</p>
-                    <p className="font-bold text-gray-900">{stat.value}</p>
+                    <p className="text-xs text-gray-500"><T>{stat.label}</T></p>
+                    <p className="font-bold text-gray-900"><T>{stat.value}</T></p>
                   </div>
                 ))}
               </div>
               <div className="flex flex-wrap gap-4">
                 <Link href="/register" className="btn-highlight btn bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-500/25 px-7 py-3.5 text-sm font-bold rounded-xl transition-colors inline-flex items-center gap-2">
-                  Enrol Now <ArrowRight className="w-4 h-4" />
+                  <T>Enrol Now</T>{' '}<ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link href="/contact" className="btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 px-7 py-3.5 text-sm font-semibold rounded-xl shadow-xs transition-colors inline-flex items-center gap-2">
-                  Free Counselling
+                  <T>Free Counselling</T>
                 </Link>
               </div>
             </div>
@@ -224,8 +226,8 @@ export default function JEEPage() {
         {/* JEE Main vs Advanced */}
         <section className="section-padding bg-white">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">JEE Main vs JEE Advanced</h2>
-            <p className="section-subtitle text-center mb-10">Two separate exams — one pathway to India&apos;s top engineering colleges.</p>
+            <h2 className="section-title text-center mb-3"><T>JEE Main vs JEE Advanced</T></h2>
+            <p className="section-subtitle text-center mb-10"><T>Two separate exams — one pathway to India&apos;s top engineering colleges.</T></p>
             <div className="grid lg:grid-cols-2 gap-8">
               {[
                 {
@@ -263,18 +265,18 @@ export default function JEEPage() {
                   <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${exam.color} flex items-center justify-center mb-5 shadow-lg`}>
                     <Target className="w-7 h-7 text-white" />
                   </div>
-                  <h2 className="text-2xl font-display font-bold text-gray-900 mb-1">{exam.title}</h2>
-                  <p className="text-sm text-gray-500 mb-3">Conducted by: {exam.authority}</p>
-                  <p className="text-gray-600 mb-5 leading-relaxed text-sm">{exam.desc}</p>
+                  <h2 className="text-2xl font-display font-bold text-gray-900 mb-1"><T>{exam.title}</T></h2>
+                  <p className="text-sm text-gray-500 mb-3"><T>Conducted by:</T>{' '}<T>{exam.authority}</T></p>
+                  <p className="text-gray-600 mb-5 leading-relaxed text-sm"><T>{exam.desc}</T></p>
                   <ul className="space-y-2 mb-5">
                     {exam.features.map((f) => (
                       <li key={f} className="flex items-start gap-2 text-sm text-gray-600">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> {f}
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> <T>{f}</T>
                       </li>
                     ))}
                   </ul>
                   <Link href={exam.link} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">
-                    Detailed {exam.title} Guide <ArrowRight className="w-4 h-4" />
+                    <T>Detailed</T>{' '}<T>{exam.title}</T>{' '}<T>Guide</T>{' '}<ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               ))}
@@ -285,10 +287,10 @@ export default function JEEPage() {
         {/* Syllabus */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Chapter-Wise Syllabus</h2>
+            <h2 className="section-title text-center mb-3"><T>Chapter-Wise Syllabus</T></h2>
             <p className="section-subtitle text-center mb-10">
-              The JEE syllabus spans a broad range of concepts across all three subjects. <br className="hidden sm:block" />
-              Every chapter listed here is covered systematically in our batches.
+              <T>The JEE syllabus spans a broad range of concepts across all three subjects.</T>{' '}<br className="hidden sm:block" />
+              <T>Every chapter listed here is covered systematically in our batches.</T>
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               {syllabus.map((sub) => (
@@ -298,23 +300,23 @@ export default function JEEPage() {
                       <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">
                         <BookOpen className="w-4 h-4 text-white" />
                       </div>
-                      <h3 className="font-display font-bold text-white text-lg">{sub.subject}</h3>
+                      <h3 className="font-display font-bold text-white text-lg"><T>{sub.subject}</T></h3>
                     </div>
                   </div>
                   <div className="p-5">
-                    <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Part 1</p>
+                    <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"><T>Part 1</T></p>
                     <ul className="space-y-1 mb-4">
                       {sub.partOne.map((ch) => (
                         <li key={ch} className="flex items-center gap-2 text-xs text-gray-600">
-                          <span className="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" /> {ch}
+                          <span className="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" /> <T>{ch}</T>
                         </li>
                       ))}
                     </ul>
-                    <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Part 2</p>
+                    <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2"><T>Part 2</T></p>
                     <ul className="space-y-1">
                       {sub.partTwo.map((ch) => (
                         <li key={ch} className="flex items-center gap-2 text-xs text-gray-600">
-                          <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0" /> {ch}
+                          <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0" /> <T>{ch}</T>
                         </li>
                       ))}
                     </ul>
@@ -328,14 +330,14 @@ export default function JEEPage() {
         {/* GMA Batches */}
         <section className="section-padding bg-white">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Our JEE Batches</h2>
+            <h2 className="section-title text-center mb-3"><T>Our JEE Batches</T></h2>
             <p className="section-subtitle text-center mb-10">
-              Choose the batch that fits your goals. All batches run from our Perumbakkam centre.
+              <T>Choose the batch that fits your goals. All batches run from our Perumbakkam centre.</T>
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               {batches.map((batch) => (
                 <div key={batch.name} className={`rounded-2xl border-2 p-6 ${batch.color}`}>
-                  <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${batch.badge}`}>{batch.name}</span>
+                  <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${batch.badge}`}><T>{batch.name}</T></span>
                   <dl className="mt-4 space-y-2 text-sm">
                     {[
                       { label: 'Eligibility', value: batch.eligibility },
@@ -345,13 +347,13 @@ export default function JEEPage() {
                       { label: 'Fee', value: batch.fee },
                     ].map((item) => (
                       <div key={item.label} className="flex gap-2">
-                        <dt className="text-gray-500 w-24 shrink-0">{item.label}</dt>
-                        <dd className="font-semibold text-gray-900">{item.value}</dd>
+                        <dt className="text-gray-500 w-24 shrink-0"><T>{item.label}</T></dt>
+                        <dd className="font-semibold text-gray-900"><T>{item.value}</T></dd>
                       </div>
                     ))}
                   </dl>
                   <Link href="/contact" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">
-                    Enquire about this batch <ArrowRight className="w-4 h-4" />
+                    <T>Enquire about this batch</T>{' '}<ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               ))}
@@ -362,18 +364,18 @@ export default function JEEPage() {
         {/* Methodology */}
         <section className="section-padding bg-gray-50">
           <div className="container-wide">
-            <h2 className="section-title text-center mb-3">Our 5-Step Preparation Approach</h2>
+            <h2 className="section-title text-center mb-3"><T>Our 5-Step Preparation Approach</T></h2>
             <p className="section-subtitle text-center mb-10">
-              Every GMA JEE student follows this structured cycle — repeated for each chapter throughout the year.
+              <T>Every GMA JEE student follows this structured cycle — repeated for each chapter throughout the year.</T>
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
               {methodology.map((m) => (
                 <div key={m.step} className="card p-5 text-center">
                   <div className={`w-10 h-10 rounded-full ${m.color} text-white font-black text-lg flex items-center justify-center mx-auto mb-3`}>
-                    {m.step}
+                    <T>{m.step}</T>
                   </div>
-                  <h3 className="font-display font-bold text-gray-900 text-sm mb-2">{m.title}</h3>
-                  <p className="text-xs text-gray-500 leading-relaxed">{m.desc}</p>
+                  <h3 className="font-display font-bold text-gray-900 text-sm mb-2"><T>{m.title}</T></h3>
+                  <p className="text-xs text-gray-500 leading-relaxed"><T>{m.desc}</T></p>
                 </div>
               ))}
             </div>
@@ -383,7 +385,7 @@ export default function JEEPage() {
         {/* What We Offer */}
         <section className="section-padding bg-white">
           <div className="container-wide">
-            <h2 className="section-title text-2xl mb-8 text-center">What GMA Offers for JEE</h2>
+            <h2 className="section-title text-2xl mb-8 text-center"><T>What GMA Offers for JEE</T></h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
               {[
                 { icon: BookOpen, title: 'Complete Courses', desc: 'Physics, Chemistry & Mathematics aligned to the JEE syllabus.' },
@@ -399,8 +401,8 @@ export default function JEEPage() {
                   <div className="w-12 h-12 rounded-xl bg-brand-100 flex items-center justify-center mx-auto mb-4">
                     <f.icon className="w-6 h-6 text-brand-600" />
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-1">{f.title}</h3>
-                  <p className="text-sm text-gray-500">{f.desc}</p>
+                  <h3 className="font-semibold text-gray-900 mb-1"><T>{f.title}</T></h3>
+                  <p className="text-sm text-gray-500"><T>{f.desc}</T></p>
                 </div>
               ))}
             </div>
@@ -410,17 +412,17 @@ export default function JEEPage() {
         {/* CTA */}
         <section className="section-padding bg-brand-600">
           <div className="container-wide text-center">
-            <h2 className="text-3xl font-display font-bold text-white mb-3">Start Your IIT / NIT Journey</h2>
+            <h2 className="text-3xl font-display font-bold text-white mb-3"><T>Start Your IIT / NIT Journey</T></h2>
             <p className="text-blue-100/80 mb-6 max-w-lg mx-auto">
-              Call us at <a href="tel:+919597437333" className="text-white font-bold hover:underline">+91 95974 37333</a> to book a free demo class or fill the enquiry form.
+              <T>Call us at</T>{' '}<PhoneLink className="text-white font-bold hover:underline"><PhoneText /></PhoneLink>{' '}<T>to book a free demo class or fill the enquiry form.</T>
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/register" className="btn-highlight inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
-                Enrol Now <ArrowRight className="w-4 h-4" />
+                <T>Enrol Now</T>{' '}<ArrowRight className="w-4 h-4" />
               </Link>
-              <a href="tel:+919597437333" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
-                <Phone className="w-4 h-4" /> Call Us
-              </a>
+              <PhoneLink className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
+                <Phone className="w-4 h-4" />{' '}<T>Call Us</T>
+              </PhoneLink>
             </div>
           </div>
         </section>
@@ -429,8 +431,8 @@ export default function JEEPage() {
         <section className="bg-gray-50 py-6">
           <div className="container-wide">
             <p className="text-xs text-gray-600 text-center max-w-3xl mx-auto">
-              Examination dates, patterns, and eligibility criteria change annually. Always verify the latest information from the official JEE Main (<a href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer" className="underline">jeemain.nta.nic.in</a>) and JEE Advanced (<a href="https://jeeadv.ac.in/" target="_blank" rel="noopener noreferrer" className="underline">jeeadv.ac.in</a>) websites.
-              Global Minds Academy is an independent preparation platform and is not affiliated with NTA, any IIT, or JoSAA.
+              <T>Examination dates, patterns, and eligibility criteria change annually. Always verify the latest information from the official JEE Main (</T><a href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer" className="underline"><T>jeemain.nta.nic.in</T></a><T>) and JEE Advanced (</T><a href="https://jeeadv.ac.in/" target="_blank" rel="noopener noreferrer" className="underline"><T>jeeadv.ac.in</T></a><T>) websites.
+              Global Minds Academy is an independent preparation platform and is not affiliated with NTA, any IIT, or JoSAA.</T>
             </p>
           </div>
         </section>

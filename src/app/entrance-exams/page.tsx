@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -173,14 +174,14 @@ export default function EntranceExamsPage() {
           <div className="container-wide text-center relative z-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-4 shadow-xs">
               <GraduationCap className="w-4 h-4 text-blue-600" />
-              National &amp; State Level Entrances
+              <T>National &amp; State Level Entrances</T>
             </div>
             <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 tracking-tight">
-              Entrance Exam <span className="text-blue-600">Preparation</span>
+              <T>Entrance Exam</T>{' '}<span className="text-blue-600"><T>Preparation</T></span>
             </h1>
             <p className="text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-              Structured preparation for India&apos;s top competitive examinations with mock tests,
-              study material, and personalised analytics.
+              <T>Structured preparation for India&apos;s top competitive examinations with mock tests,
+              study material, and personalised analytics.</T>
             </p>
           </div>
         </section>
@@ -189,19 +190,19 @@ export default function EntranceExamsPage() {
           <div className="container-wide">
             {examCategories.map((cat) => (
               <div key={cat.category} className="mb-14">
-                <h2 className="text-2xl font-display font-bold text-gray-900 mb-2">{cat.category}</h2>
-                <p className="text-sm text-gray-600 mb-6 max-w-2xl">{cat.summary}</p>
+                <h2 className="text-2xl font-display font-bold text-gray-900 mb-2"><T>{cat.category}</T></h2>
+                <p className="text-sm text-gray-600 mb-6 max-w-2xl"><T>{cat.summary}</T></p>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {cat.exams.map((exam) => (
                     <Link key={exam.slug} href={`/entrance-exams/${exam.slug}`} className="card-hover group p-6">
                       <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${exam.color} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform`}>
                         <exam.icon className="w-6 h-6 text-white" />
                       </div>
-                      <h3 className="font-display font-bold text-lg text-gray-900 mb-1 group-hover:text-brand-600 transition-colors">{exam.name}</h3>
-                      <p className="text-xs text-gray-500 mb-2">Conducted by: {exam.authority}</p>
-                      <p className="text-sm text-gray-600 mb-4 leading-relaxed">{exam.desc}</p>
+                      <h3 className="font-display font-bold text-lg text-gray-900 mb-1 group-hover:text-brand-600 transition-colors"><T>{exam.name}</T></h3>
+                      <p className="text-xs text-gray-500 mb-2"><T>Conducted by:</T>{' '}<T>{exam.authority}</T></p>
+                      <p className="text-sm text-gray-600 mb-4 leading-relaxed"><T>{exam.desc}</T></p>
                       <div className="flex items-center text-sm font-semibold text-brand-600">
-                        Start Preparing <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                        <T>Start Preparing</T>{' '}<ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                       </div>
                     </Link>
                   ))}
@@ -210,12 +211,12 @@ export default function EntranceExamsPage() {
             ))}
 
             <div className="bg-gray-50 rounded-2xl p-8 text-center">
-              <h3 className="font-display font-bold text-gray-900 mb-2">Looking for Another Exam?</h3>
+              <h3 className="font-display font-bold text-gray-900 mb-2"><T>Looking for Another Exam?</T></h3>
               <p className="text-sm text-gray-500 mb-4">
-                Contact us to ask about an entrance exam that is not listed here. We will share information only when it is available and can be verified.
+                <T>Contact us to ask about an entrance exam that is not listed here. We will share information only when it is available and can be verified.</T>
               </p>
               <p className="text-xs text-gray-600">
-                All examination information is sourced from official websites. Dates and patterns may change — always verify with the official conducting authority.
+                <T>All examination information is sourced from official websites. Dates and patterns may change — always verify with the official conducting authority.</T>
               </p>
             </div>
           </div>

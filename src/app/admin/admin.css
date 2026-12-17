@@ -1,0 +1,52 @@
+/* Admin portal look. Everything is scoped to .admin-shell so the public site is unaffected,
+   and the shared .card / .input-field / table styles upgrade every admin page at once. */
+.admin-shell { min-height: 100vh; background: #f4f6fb; color: #0f172a; }
+
+.admin-sidebar {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 60; display: flex; width: 264px; flex-direction: column;
+  background: linear-gradient(185deg, #0b1533 0%, #0f1f4a 55%, #132a63 100%);
+  transform: translateX(-100%); transition: transform .25s ease;
+}
+.admin-sidebar.is-open { transform: none; }
+.admin-backdrop { position: fixed; inset: 0; z-index: 55; background: rgba(2, 6, 23, .55); }
+.admin-main { min-width: 0; }
+
+.admin-brand { display: flex; align-items: center; gap: .6rem; padding: 1.1rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+.admin-brand-tag { border-radius: 999px; border: 1px solid rgba(125,211,252,.35); padding: .1rem .55rem; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #7dd3fc; }
+.admin-nav-title { padding: 0 .75rem .35rem; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(148,163,184,.75); }
+.admin-nav-link { display: flex; align-items: center; gap: .7rem; border-radius: .7rem; padding: .55rem .75rem; font-size: .85rem; font-weight: 500; color: #cbd5e1; transition: background .15s, color .15s; }
+.admin-nav-link:hover { background: rgba(255,255,255,.07); color: #fff; }
+.admin-nav-link.is-active { background: linear-gradient(90deg, #2563eb, #1d4ed8); color: #fff; font-weight: 700; box-shadow: 0 10px 22px -12px rgba(37,99,235,.9); }
+
+.admin-topbar { position: sticky; top: 0; z-index: 40; display: flex; height: 64px; align-items: center; gap: .75rem; border-bottom: 1px solid #e5e9f2; background: rgba(255,255,255,.9); padding: 0 1.5rem; backdrop-filter: blur(14px); }
+.admin-avatar { display: grid; height: 2.25rem; width: 2.25rem; place-items: center; border-radius: .75rem; background: linear-gradient(135deg, #2563eb, #38bdf8); font-weight: 800; color: #fff; }
+.admin-icon-btn { display: grid; height: 2.25rem; width: 2.25rem; place-items: center; border-radius: .6rem; border: 1px solid #e2e8f0; background: #fff; color: #475569; }
+.admin-icon-btn:hover:not(:disabled) { border-color: #93c5fd; color: #1d4ed8; }
+.admin-icon-btn:disabled { opacity: .35; }
+
+.admin-content { padding: 1.5rem; }
+.admin-shell .admin-content h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; color: #0b1533; }
+.admin-subtitle { margin-top: .25rem; font-size: .875rem; color: #64748b; }
+
+.admin-shell .card { border-radius: 1rem; border: 1px solid #e5e9f2; background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 14px 32px -24px rgba(15,23,42,.35); }
+.admin-shell .input-field { border-radius: .65rem; border-color: #dbe1ec; }
+.admin-shell .btn-primary { background: #1d4ed8; color: #fff; box-shadow: 0 10px 20px -12px rgba(29,78,216,.8); }
+.admin-shell .btn-primary:hover:not(:disabled) { background: #1e40af; }
+.admin-shell table thead tr { background: #f8fafc; }
+.admin-shell table th { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
+.admin-shell table tbody tr:hover { background: #f8faff; }
+
+.admin-chip { border-radius: 999px; border: 1px solid #dbe1ec; background: #fff; padding: .4rem .9rem; font-size: .8rem; font-weight: 600; color: #475569; }
+.admin-chip:hover { border-color: #93c5fd; color: #1d4ed8; }
+.admin-chip-active, .admin-chip-active:hover { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
+
+.admin-stat { display: flex; align-items: center; gap: 1rem; padding: 1.15rem 1.25rem; }
+.admin-stat-icon { display: grid; height: 2.75rem; width: 2.75rem; flex-shrink: 0; place-items: center; border-radius: .85rem; }
+.admin-badge { display: inline-flex; border-radius: 999px; padding: .15rem .6rem; font-size: .68rem; font-weight: 800; letter-spacing: .04em; }
+
+@media (min-width: 1024px) {
+  .admin-sidebar { transform: none; }
+  .admin-backdrop, .admin-menu-btn { display: none; }
+  .admin-main { margin-left: 264px; }
+  .admin-content { padding: 2rem 2.5rem; }
+}

@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import { useState } from 'react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -7,11 +8,11 @@ import {
   Mail, Phone, MapPin, Send, Loader2, CheckCircle2,
   Clock, MessageCircle,
 } from 'lucide-react';
+import { PhoneLink, EmailLink, WhatsAppLink, PhoneText, EmailText, HoursText, AddressText, CityText, MapLink, useInterests } from '@/components/site/SiteContact';
 
-const WHATSAPP_NUMBER = '919597437333'; 
-const PHONE_DISPLAY   = '+91 95974 37333'; 
 
 export default function ContactPage() {
+  const interests = useInterests();
   const [form, setForm] = useState({
     name: '', email: '', phone: '',
     interest: '', message: '', consentGiven: false,
@@ -50,13 +51,13 @@ export default function ContactPage() {
         <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-16 relative overflow-hidden border-b border-slate-200/80">
           <div className="container-wide text-center relative z-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-4">
-              Admissions &amp; Enquiries
+              <T>Admissions &amp; Enquiries</T>
             </div>
             <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 tracking-tight">
-              Contact <span className="text-blue-600">Global Minds Academy</span>
+              <T>Contact</T>{' '}<span className="text-blue-600"><T>Global Minds Academy</T></span>
             </h1>
             <p className="text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-              Located in Perumbakkam, Chennai. Call, WhatsApp, or fill the form — we respond within 2 hours on working days.
+              <T>Located in Perumbakkam, Chennai. Call, WhatsApp, or fill the form — we respond within 2 hours on working days.</T>
             </p>
           </div>
         </section>
@@ -64,25 +65,23 @@ export default function ContactPage() {
         {/* Quick contact bar */}
         <section className="bg-brand-600 py-4">
           <div className="container-wide flex flex-wrap items-center justify-center gap-6 text-white text-sm font-medium">
-            <a href={`tel:${PHONE_DISPLAY.replace(/\s/g,'')}`} className="flex items-center gap-2 hover:text-amber-300 transition-colors">
+            <PhoneLink className="flex items-center gap-2 hover:text-amber-300 transition-colors">
               <Phone className="w-4 h-4" />
-              {PHONE_DISPLAY}
-            </a>
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hi%2C%20I%27m%20interested%20in%20Global%20Minds%20Academy`}
-              target="_blank" rel="noopener noreferrer"
+              <PhoneText />
+            </PhoneLink>
+            <WhatsAppLink target="_blank" rel="noopener noreferrer"
               className="flex items-center gap-2 hover:text-amber-300 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
-              WhatsApp Us
-            </a>
-            <a href="mailto:globalminds.learn@gmail.com" className="flex items-center gap-2 hover:text-amber-300 transition-colors">
+              <T>WhatsApp Us</T>
+            </WhatsAppLink>
+            <EmailLink className="flex items-center gap-2 hover:text-amber-300 transition-colors">
               <Mail className="w-4 h-4" />
-              globalminds.learn@gmail.com
-            </a>
+              <EmailText />
+            </EmailLink>
             <span className="flex items-center gap-2 text-white/80">
               <Clock className="w-4 h-4" />
-              Mon–Sat 8 AM – 8 PM
+              <HoursText />
             </span>
           </div>
         </section>
@@ -94,7 +93,7 @@ export default function ContactPage() {
               {/* Contact Info */}
               <div className="lg:col-span-2 space-y-8">
                 <div>
-                  <h2 className="text-xl font-display font-bold text-gray-900 mb-5">Our Details</h2>
+                  <h2 className="text-xl font-display font-bold text-gray-900 mb-5"><T>Our Details</T></h2>
                   <div className="space-y-5">
 
                     <div className="flex items-start gap-4">
@@ -102,13 +101,10 @@ export default function ContactPage() {
                         <MapPin className="w-5 h-5 text-brand-600" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-gray-900 mb-1">Centre Address</h3>
+                        <h3 className="font-semibold text-gray-900 mb-1"><T>Centre Address</T></h3>
                         <p className="text-sm text-gray-600 leading-relaxed">
-                          Global Minds Academy<br />
-                          Perumbakkam Main Road,<br />
-                          Near Perumbakkam Bus Terminus,<br />
-                          Perumbakkam, Chennai – 600 100<br />
-                          Tamil Nadu, India
+                          <T>Global Minds Academy</T><br />
+                          <AddressText />
                         </p>
                       </div>
                     </div>
@@ -118,17 +114,15 @@ export default function ContactPage() {
                         <Phone className="w-5 h-5 text-brand-600" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-gray-900 mb-1">Phone / WhatsApp</h3>
-                        <a href={`tel:${PHONE_DISPLAY.replace(/\s/g,'')}`} className="text-sm text-brand-600 font-semibold hover:underline block">
-                          {PHONE_DISPLAY}
-                        </a>
-                        <a
-                          href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hi%2C%20I%27m%20interested%20in%20Global%20Minds%20Academy`}
-                          target="_blank" rel="noopener noreferrer"
+                        <h3 className="font-semibold text-gray-900 mb-1"><T>Phone / WhatsApp</T></h3>
+                        <PhoneLink className="text-sm text-brand-600 font-semibold hover:underline block">
+                          <PhoneText />
+                        </PhoneLink>
+                        <WhatsAppLink target="_blank" rel="noopener noreferrer"
                           className="text-xs text-emerald-600 font-medium hover:underline mt-0.5 block"
                         >
-                          Click to WhatsApp →
-                        </a>
+                          <T>Click to WhatsApp →</T>
+                        </WhatsAppLink>
                       </div>
                     </div>
 
@@ -137,10 +131,10 @@ export default function ContactPage() {
                         <Mail className="w-5 h-5 text-brand-600" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
-                        <a href="mailto:globalminds.learn@gmail.com" className="text-sm text-brand-600 hover:underline">
-                          globalminds.learn@gmail.com
-                        </a>
+                        <h3 className="font-semibold text-gray-900 mb-1"><T>Email</T></h3>
+                        <EmailLink className="text-sm text-brand-600 hover:underline">
+                          <EmailText />
+                        </EmailLink>
                       </div>
                     </div>
 
@@ -149,10 +143,8 @@ export default function ContactPage() {
                         <Clock className="w-5 h-5 text-brand-600" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-gray-900 mb-1">Working Hours</h3>
-                        <p className="text-sm text-gray-600">Monday – Saturday</p>
-                        <p className="text-sm text-gray-600">8:00 AM – 8:00 PM</p>
-                        <p className="text-xs text-gray-600 mt-1">Sundays: by appointment only</p>
+                        <h3 className="font-semibold text-gray-900 mb-1"><T>Working Hours</T></h3>
+                        <p className="text-sm text-gray-600"><HoursText /></p>
                       </div>
                     </div>
                   </div>
@@ -162,16 +154,13 @@ export default function ContactPage() {
                 <div className="rounded-2xl overflow-hidden border border-gray-200 aspect-video bg-gray-100 flex items-center justify-center">
                   <div className="text-center text-gray-600 p-4">
                     <MapPin className="w-8 h-8 mx-auto mb-2 opacity-40" />
-                    <p className="text-xs font-medium text-gray-600">Perumbakkam, Chennai</p>
-                    <p className="text-xs text-gray-600 mt-1">Near Bus Terminus</p>
-                    <a
-                      href="https://maps.google.com/?q=Global+Minds+Academy,+Perumbakkam+Main+Road,+Near+Perumbakkam+Bus+Terminus,+Perumbakkam,+Chennai,+Tamil+Nadu+600100"
-                      target="_blank" rel="noopener noreferrer"
+                    <p className="text-xs font-medium text-gray-600"><CityText /></p>
+                    <MapLink
                       aria-label="Open Global Minds Academy location in Google Maps"
                       className="text-xs text-brand-600 hover:underline mt-2 inline-block font-medium"
                     >
-                      Open in Google Maps →
-                    </a>
+                      <T>Open in Google Maps →</T>
+                    </MapLink>
                   </div>
                 </div>
               </div>
@@ -179,74 +168,65 @@ export default function ContactPage() {
               {/* Enquiry Form */}
               <div className="lg:col-span-3">
                 <div className="card p-6 sm:p-8">
-                  <h2 className="text-xl font-display font-bold text-gray-900 mb-2">Send an Enquiry</h2>
-                  <p className="text-sm text-gray-500 mb-6">We reply within 2 hours on working days (Mon–Sat, 8 AM – 8 PM).</p>
+                  <h2 className="text-xl font-display font-bold text-gray-900 mb-2"><T>Send an Enquiry</T></h2>
+                  <p className="text-sm text-gray-500 mb-6"><T>We reply within 2 hours on working days (</T><HoursText />).</p>
 
                   {success && (
                     <div className="bg-success-50 text-success-600 px-4 py-3 rounded-xl text-sm mb-6 flex items-center gap-2">
                       <CheckCircle2 className="w-5 h-5 shrink-0" />
-                      {success}
+                      <T>{success}</T>
                     </div>
                   )}
                   {error && (
-                    <div className="bg-danger-50 text-danger-600 px-4 py-3 rounded-xl text-sm mb-6">{error}</div>
+                    <div className="bg-danger-50 text-danger-600 px-4 py-3 rounded-xl text-sm mb-6"><T>{error}</T></div>
                   )}
 
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1"><T>Full Name *</T></label>
                         <input id="name" type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input-field" required placeholder="Parent or student name" />
                       </div>
                       <div>
-                        <label htmlFor="cphone" className="block text-sm font-medium text-gray-700 mb-1">Phone / WhatsApp *</label>
+                        <label htmlFor="cphone" className="block text-sm font-medium text-gray-700 mb-1"><T>Phone / WhatsApp *</T></label>
                         <input id="cphone" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="input-field" required minLength={10} placeholder="+91 9XXXXXXXXX" />
                       </div>
                     </div>
                     <div>
-                      <label htmlFor="cemail" className="block text-sm font-medium text-gray-700 mb-1">Email (optional)</label>
+                      <label htmlFor="cemail" className="block text-sm font-medium text-gray-700 mb-1"><T>Email (optional)</T></label>
                       <input id="cemail" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="input-field" placeholder="For appointment confirmation" />
                     </div>
                     <div>
-                      <label htmlFor="interest" className="block text-sm font-medium text-gray-700 mb-1">I am interested in</label>
+                      <label htmlFor="interest" className="block text-sm font-medium text-gray-700 mb-1"><T>I am interested in</T></label>
                       <select id="interest" value={form.interest} onChange={(e) => setForm({ ...form, interest: e.target.value })} className="input-field">
                         <option value="">Select programme</option>
-                        <option value="JEE Main Preparation">JEE Main Preparation</option>
-                        <option value="JEE Advanced Preparation">JEE Advanced Preparation</option>
-                        <option value="NEET UG Preparation">NEET UG Preparation</option>
-                        <option value="Olympiad Preparation">Olympiad Preparation</option>
-                        <option value="Offline Batch">Offline Batch (Perumbakkam Centre)</option>
-                        <option value="Online Classes">Online Live Classes</option>
-                        <option value="Demo Class">Book a Free Demo Class</option>
-                        <option value="Other">Other</option>
+                        {interests.map((name) => <option key={name} value={name}>{name}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                      <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1"><T>Message</T></label>
                       <textarea id="message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="input-field min-h-[90px]" rows={3} placeholder="Tell us about your question or the programme you're interested in." />
                     </div>
                     <div className="flex items-start gap-3">
                       <input id="consent" type="checkbox" checked={form.consentGiven} onChange={(e) => setForm({ ...form, consentGiven: e.target.checked })} className="mt-1 rounded border-gray-300" required />
                       <label htmlFor="consent" className="text-sm text-gray-600">
-                        I consent to Global Minds Academy contacting me about this enquiry. I have read the{' '}
-                        <a href="/privacy" className="text-brand-600 underline">Privacy Policy</a>.
+                        <T>I consent to Global Minds Academy contacting me about this enquiry. I have read the</T>{' '}
+                        <a href="/privacy" className="text-brand-600 underline"><T>Privacy Policy</T></a>.
                       </label>
                     </div>
                     <button type="submit" disabled={loading} className="btn-primary w-full">
                       {loading
                         ? <Loader2 className="w-5 h-5 animate-spin" />
-                        : <><Send className="w-4 h-4" />Submit Enquiry</>
+                        : <><Send className="w-4 h-4" /><T>Submit Enquiry</T></>
                       }
                     </button>
                     <p className="text-xs text-gray-600 text-center">
-                      Or WhatsApp us directly:{' '}
-                      <a
-                        href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hi%2C%20I%27m%20interested%20in%20Global%20Minds%20Academy`}
-                        target="_blank" rel="noopener noreferrer"
+                      <T>Or WhatsApp us directly:</T>{' '}
+                      <WhatsAppLink target="_blank" rel="noopener noreferrer"
                         className="text-emerald-600 font-semibold hover:underline"
                       >
-                        {PHONE_DISPLAY}
-                      </a>
+                        <PhoneText />
+                      </WhatsAppLink>
                     </p>
                   </form>
                 </div>

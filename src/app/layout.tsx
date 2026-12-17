@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
 import Providers from '@/components/providers/Providers';
 import SiteVisualTheme from '@/components/layout/SiteVisualTheme';
+import { ContactProvider } from '@/components/site/SiteContact';
+import { TextProvider } from '@/components/site/SiteText';
+import { getContact, getContent, getTextOverrides } from '@/lib/content/server';
 import './globals.css';
+
+// Admin saves refresh pages at once; this is the fallback refresh interval.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: {
@@ -38,11 +44,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [contact, overrides, interests] = await Promise.all([getContact(), getTextOverrides(), getContent('forms.interests')]);
+
   return (
     <html lang="en" className="scroll-smooth">
       <head>
@@ -54,13 +62,17 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="GMA" />
       </head>
       <body className="min-h-screen flex flex-col font-sans">
-        <Providers>
-          <SiteVisualTheme>{children}</SiteVisualTheme>
-        </Providers>
+        <ContactProvider contact={contact} interests={interests.map((item) => item.name)}>
+          <TextProvider overrides={overrides}>
+            <Providers>
+              <SiteVisualTheme>{children}</SiteVisualTheme>
+            </Providers>
+          </TextProvider>
+        </ContactProvider>
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              if (typeof window !== 'undefined' && 'serviceWorker' in navigator && '${process.env.NODE_ENV}' === 'production') {
+              if (typeof window !== 'undefined' && 'serviceWorker' in navigator && !window.location.hostname.startsWith('admin.') && '${process.env.NODE_ENV}' === 'production') {
                 window.addEventListener('load', function() {
                   navigator.serviceWorker.register('/sw.js').catch(function() {});
                 });

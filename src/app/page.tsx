@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
@@ -6,7 +7,9 @@ import PremiumHomePage from '@/components/home/PremiumHomePage';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import ConnectSection from '@/components/home/ConnectSection';
 import CTASection from '@/components/home/CTASection';
+import type { ContactDetails } from '@/lib/content/schema';
 import prisma from '@/lib/db';
+import { getContact, getContent } from '@/lib/content/server';
 import { Megaphone } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -25,17 +28,17 @@ export const metadata: Metadata = {
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
-const organizationJsonLd = {
+const organizationJsonLd = (contact: ContactDetails) => ({
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
   name: 'Global Minds Academy',
   url: BASE_URL,
   logo: `${BASE_URL}/logo-new.png`,
-  telephone: '+91-95974-37333',
-  email: 'globalminds.learn@gmail.com',
+  telephone: contact.phone,
+  email: contact.email,
   description: 'Expert tuition for Classes 6-12 and JEE/NEET preparation in Perumbakkam, Chennai.',
-  address: { '@type': 'PostalAddress', streetAddress: 'Perumbakkam Main Road', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
-};
+  address: { '@type': 'PostalAddress', streetAddress: contact.address, addressCountry: 'IN' },
+});
 
 export default async function HomePage() {
   let announcement: { title: string; body?: string; ctaHref?: string; ctaLabel?: string } | null = null;
@@ -52,25 +55,25 @@ export default async function HomePage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(await getContact())).replace(/</g, '\\u003c') }} />
       <Navbar />
       <main>
         {announcement && (
           <div className="bg-brand-700 text-white pt-20 pb-2.5 px-4 text-center text-xs sm:text-sm">
             <div className="container-wide flex flex-wrap items-center justify-center gap-2">
               <Megaphone className="w-4 h-4 text-amber-300 shrink-0" />
-              <span className="font-semibold">{announcement.title}</span>
-              {announcement.body && <span className="text-white/85">{announcement.body}</span>}
+              <span className="font-semibold"><T>{announcement.title}</T></span>
+              {announcement.body && <span className="text-white/85"><T>{announcement.body}</T></span>}
               {announcement.ctaHref && (
                 <Link href={announcement.ctaHref} className="underline font-bold text-amber-200 hover:text-white ml-1">
-                  {announcement.ctaLabel || 'Learn more'} &rarr;
+                  <T>{announcement.ctaLabel || 'Learn more'}</T> &rarr;
                 </Link>
               )}
             </div>
           </div>
         )}
         <PremiumHomePage />
-        <TestimonialsSection />
+        <TestimonialsSection ratings={await getContent('home.ratings')} />
         <ConnectSection />
         <CTASection />
       </main>

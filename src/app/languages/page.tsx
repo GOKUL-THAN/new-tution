@@ -1,3 +1,4 @@
+import { T } from '@/components/site/SiteText';
 import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -20,13 +21,13 @@ export default function LanguagesPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs font-semibold mb-4">
                 <Globe className="w-4 h-4 text-teal-600" />
-                日本語 · Deutsch · Français
+                <T>日本語 · Deutsch · Français</T>
               </div>
               <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 tracking-tight">
-                Language <span className="text-brand-700">Learning Hub</span>
+                <T>Language</T>{' '}<span className="text-brand-700"><T>Learning Hub</T></span>
               </h1>
               <p className="text-lg text-slate-600 leading-relaxed">
-                Master school board languages and international certifications (JLPT, Goethe/DSD, DELF) with structured grammar, vocabulary, audio pronunciation, and guided speaking practice.
+                <T>Master school board languages and international certifications (JLPT, Goethe/DSD, DELF) with structured grammar, vocabulary, audio pronunciation, and guided speaking practice.</T>
               </p>
             </div>
           </div>

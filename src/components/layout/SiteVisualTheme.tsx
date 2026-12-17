@@ -1,6 +1,6 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { usePathname, useSelectedLayoutSegment } from 'next/navigation';
 
 type Topic =
   | 'learning'
@@ -46,9 +46,12 @@ function getTopic(pathname: string | null): Topic {
 
 export default function SiteVisualTheme({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  // On the admin site the address has no "/admin", so go by the rendered route.
+  const segment = useSelectedLayoutSegment();
+  const topic = segment === 'admin' || segment === 'admin-login' ? 'portal' : getTopic(pathname);
 
   return (
-    <div id="site-visual-theme" data-topic={getTopic(pathname)} className="flex min-h-screen flex-col">
+    <div id="site-visual-theme" data-topic={topic} className="flex min-h-screen flex-col">
       {children}
     </div>
   );

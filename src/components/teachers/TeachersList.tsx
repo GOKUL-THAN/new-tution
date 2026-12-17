@@ -1,5 +1,6 @@
 'use client';
 
+import { T } from '@/components/site/SiteText';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
@@ -85,15 +86,15 @@ export default function TeachersList() {
   }, []);
 
   if (loading) {
-    return <p className="text-center text-slate-500" role="status">Loading teacher profiles…</p>;
+    return <p className="text-center text-slate-500" role="status"><T>Loading teacher profiles…</T></p>;
   }
 
   if (error) {
     return (
       <div className="mx-auto max-w-xl rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center">
-        <p className="text-slate-700" role="alert">{error}</p>
+        <p className="text-slate-700" role="alert"><T>{error}</T></p>
         <Link href="/contact" className="mt-4 inline-flex font-semibold text-brand-700 hover:underline">
-          Contact the academy
+          <T>Contact the academy</T>
         </Link>
       </div>
     );
@@ -103,12 +104,12 @@ export default function TeachersList() {
     return (
       <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center">
         <h2 className="text-xl font-display font-bold text-slate-900 mb-2">
-          No public teacher profiles yet
+          <T>No public teacher profiles yet</T>
         </h2>
         <p className="text-slate-600 mb-5">
-          Only verified teachers who opt in are shown here. Contact us to ask about available classes.
+          <T>Only verified teachers who opt in are shown here. Contact us to ask about available classes.</T>
         </p>
-        <Link href="/contact" className="btn-primary">Ask About Classes</Link>
+        <Link href="/contact" className="btn-primary"><T>Ask About Classes</T></Link>
       </div>
     );
   }
@@ -136,25 +137,25 @@ export default function TeachersList() {
                   aria-hidden="true"
                   className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-lg font-bold text-brand-700"
                 >
-                  {initials}
+                  <T>{initials}</T>
                 </div>
               )}
               <div>
-                <h2 className="font-display font-bold text-slate-900">{fullName}</h2>
+                <h2 className="font-display font-bold text-slate-900"><T>{fullName}</T></h2>
                 {teacher.qualification && (
-                  <p className="text-sm text-slate-500">{teacher.qualification}</p>
+                  <p className="text-sm text-slate-500"><T>{teacher.qualification}</T></p>
                 )}
               </div>
             </div>
-            {teacher.user.bio && <p className="text-sm leading-relaxed text-slate-600 mb-4">{teacher.user.bio}</p>}
+            {teacher.user.bio && <p className="text-sm leading-relaxed text-slate-600 mb-4"><T>{teacher.user.bio}</T></p>}
             {teacher.experience && (
-              <p className="text-sm text-slate-600 mb-4">Experience: {teacher.experience}</p>
+              <p className="text-sm text-slate-600 mb-4"><T>Experience:</T>{' '}<T>{teacher.experience}</T></p>
             )}
             {subjects.length > 0 && (
               <div className="flex flex-wrap gap-2">
                 {subjects.map((subject) => (
                   <span key={subject} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
-                    {subject}
+                    <T>{subject}</T>
                   </span>
                 ))}
               </div>
