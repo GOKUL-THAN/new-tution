@@ -430,27 +430,10 @@ header [class*="absolute"][class*="top-full"] [class*="bg-white"] {
   }
 }
 
-/* ── Photography: page backgrounds, running photo strip, scroll motion ───── */
-#site-visual-theme { --page-photo: url('/media/photos/students-class.jpg'); --section-photo: url('/media/photos/open-books.jpg'); }
-#site-visual-theme[data-topic='school'] { --page-photo: url('/media/photos/hands-up.jpg'); --section-photo: url('/media/photos/empty-class.jpg'); }
-#site-visual-theme[data-topic='exams'] { --page-photo: url('/media/photos/math-board.jpg'); --section-photo: url('/media/photos/writing.jpg'); }
-#site-visual-theme[data-topic='languages'] { --page-photo: url('/media/photos/japan.jpg'); --section-photo: url('/media/photos/bookshelves.jpg'); }
-#site-visual-theme[data-topic='courses'] { --page-photo: url('/media/photos/online.jpg'); --section-photo: url('/media/photos/desk.jpg'); }
-#site-visual-theme[data-topic='pathways'] { --page-photo: url('/media/photos/graduation.jpg'); --section-photo: url('/media/photos/library-walk.jpg'); }
-#site-visual-theme[data-topic='support'] { --page-photo: url('/media/photos/classroom.jpg'); }
-#site-visual-theme[data-topic='resources'] { --page-photo: url('/media/photos/library-lamps.jpg'); --section-photo: url('/media/photos/desk.jpg'); }
-#site-visual-theme[data-topic='documents'] { --page-photo: url('/media/photos/bookshelves.jpg'); }
-#site-visual-theme[data-topic='portal'] { --page-photo: url('/media/photos/library-walk.jpg'); }
-#site-visual-theme:is([data-page^='neet']) { --page-photo: url('/media/photos/medical.jpg'); --section-photo: url('/media/photos/lab.jpg'); }
-#site-visual-theme[data-page^='jee'] { --page-photo: url('/media/photos/physics.jpg'); }
-#site-visual-theme[data-page='languages-french'] { --page-photo: url('/media/photos/paris.jpg'); }
-#site-visual-theme[data-page='languages-german'] { --page-photo: url('/media/photos/germany.jpg'); }
-
-/* Page header banners: photo under a navy veil, with light text. */
+/* ── Page header banners & portal/auth surfaces (gradient-only, no photos) ───── */
+/* Page header banners: navy gradient with light text. */
 #site-visual-theme main section[class*="pt-32"] {
-  background-image: linear-gradient(100deg, rgba(7, 18, 45, 0.93) 0%, rgba(13, 34, 82, 0.8) 55%, rgba(29, 78, 216, 0.45) 100%), var(--page-photo) !important;
-  background-size: cover;
-  background-position: center;
+  background-image: linear-gradient(100deg, rgba(7, 18, 45, 0.96) 0%, rgba(13, 34, 82, 0.92) 55%, rgba(29, 78, 216, 0.85) 100%) !important;
 }
 #site-visual-theme main section[class*="pt-32"] :is(h1, h2, h3, p, li, a, span, strong):not([class*="bg-white"], [class*="bg-white"] *, [class*="bg-slate"], [class*="bg-slate"] *, [class*="bg-blue-"], [class*="bg-blue-"] *, [class*="bg-brand-"], [class*="bg-brand-"] *, [class*="bg-teal-"], [class*="bg-teal-"] *, [class*="bg-emerald-"], [class*="bg-emerald-"] *, [class*="bg-amber-"], [class*="bg-amber-"] *, .btn-highlight, .btn-highlight *, .btn-primary, .btn-primary *, .btn-accent, .btn-accent *) {
   color: #FFFFFF;
@@ -458,44 +441,18 @@ header [class*="absolute"][class*="top-full"] [class*="bg-white"] {
 }
 #site-visual-theme main section[class*="pt-32"] [class*="bg-clip-text"] { background: none; color: #7DD3FC; -webkit-text-fill-color: currentColor; }
 
-/* Soft photo texture behind tinted sections, stronger photo behind solid bands. */
-#site-visual-theme main section.section-padding:is([class*="bg-gray-50"], [class*="bg-slate-50"]) {
-  background-image: linear-gradient(rgba(248, 250, 252, 0.92), rgba(248, 250, 252, 0.95)), var(--section-photo);
-  background-size: cover;
-  background-position: center;
-}
-#site-visual-theme main section.section-padding[class*="bg-brand-600"] {
-  background-image: linear-gradient(rgba(15, 40, 100, 0.86), rgba(29, 78, 216, 0.82)), var(--page-photo);
-  background-size: cover;
-  background-position: center;
-}
-
-/* Portals: faint backdrop so tables and forms stay readable. */
+/* Portals: clean light surface so tables and forms stay readable. */
 #site-visual-theme[data-topic='portal'] > div.min-h-screen {
-  background: linear-gradient(rgba(246, 248, 252, 0.93), rgba(246, 248, 252, 0.96)), var(--page-photo) center / cover fixed;
+  background: #f6f8fc;
 }
 
 /* Sign-in side panel. */
 #site-visual-theme .auth-visual {
-  background: linear-gradient(160deg, rgba(7, 18, 45, 0.9), rgba(29, 78, 216, 0.62)), url('/media/photos/students-class.jpg') center / cover;
+  background: linear-gradient(160deg, rgba(7, 18, 45, 0.96), rgba(29, 78, 216, 0.88));
 }
 #site-visual-theme .auth-visual :is(h1, h2, p, span) { color: #FFFFFF; }
 #site-visual-theme .auth-visual img { background: #FFFFFF; border-radius: 14px; padding: 6px 10px; }
 
-/* Running photos. */
-.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
-.marquee-reverse { animation-direction: reverse; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee-card { position: relative; flex-shrink: 0; width: 300px; height: 196px; margin-right: 1rem; overflow: hidden; border-radius: 20px; }
-.marquee-card img { transition: transform 500ms ease; }
-.marquee-card:hover img { transform: scale(1.08); }
-.marquee-card figcaption { position: absolute; inset: auto 0 0 0; padding: 2rem 1rem 0.75rem; font-family: var(--font-display); font-weight: 700; color: #FFFFFF; background: linear-gradient(transparent, rgba(5, 14, 35, 0.85)); }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@media (max-width: 640px) { .marquee-card { width: 220px; height: 144px; } }
-@media (prefers-reduced-motion: reduce) { .marquee > div { overflow-x: auto; } }
-
-/* Scroll reveal and banner zoom. */
+/* Scroll reveal. */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 700ms ease, transform 700ms ease; }
 .reveal.reveal-in { opacity: 1; transform: none; }
-.ken-burns { animation: ken-burns 18s ease-in-out infinite alternate; }
-@keyframes ken-burns { to { transform: scale(1.1); } }

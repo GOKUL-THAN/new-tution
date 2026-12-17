@@ -1,7 +1,6 @@
 
 import { T } from '@/components/site/SiteText';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   ArrowRight, Atom, BookOpen, Languages, Phone,
   CheckCircle2, Users, MapPin, ExternalLink,
@@ -12,8 +11,6 @@ import {
 import EnquiryForm from '@/components/forms/EnquiryForm';
 import { getAllContent, getContact } from '@/lib/content/server';
 import { telHref } from '@/lib/content/schema';
-import BackgroundVideo from '@/components/media/BackgroundVideo';
-import PhotoMarquee from '@/components/media/PhotoMarquee';
 
 /* Text is edited in the admin portal (Website Content). Colours and icons stay here. */
 
@@ -52,8 +49,6 @@ export default async function PremiumHomePage() {
       <section className="relative isolate overflow-hidden pt-20 sm:pt-24"
         style={{ background: 'linear-gradient(135deg, #102A43 0%, #163A63 55%, #2563EB 100%)' }}>
 
-        {/* Classroom video under a navy veil so the headline stays readable */}
-        <BackgroundVideo id="35954" />
         <div className="pointer-events-none absolute inset-0"
           style={{ background: 'linear-gradient(100deg, rgba(7,18,45,0.94) 0%, rgba(13,34,82,0.82) 50%, rgba(29,78,216,0.4) 100%)' }} />
 
@@ -114,19 +109,17 @@ export default async function PremiumHomePage() {
             </div>
           </div>
 
-          {/* Right — real photo + floating cards */}
+          {/* Right — gradient showcase + floating cards */}
           <div className="relative hidden min-h-[480px] items-center justify-center lg:flex">
-            {/* Real photo — students in classroom (Unsplash, free to use) */}
-            <div className="relative h-[400px] w-[380px] overflow-hidden rounded-3xl shadow-2xl shadow-black/50">
-              <Image
-                src="/media/photos/students-class.jpg"
-                alt="Students studying together in a classroom"
-                fill
-                sizes="380px"
-                className="object-cover ken-burns"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07163a]/60 via-transparent to-transparent" />
+            <div
+              className="relative flex h-[400px] w-[380px] flex-col items-center justify-center overflow-hidden rounded-3xl border border-white/15 p-8 text-center shadow-2xl shadow-black/50"
+              style={{ background: 'linear-gradient(145deg, rgba(15,40,100,0.95) 0%, rgba(30,64,175,0.85) 100%)' }}
+            >
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-400/20 border border-sky-300/30">
+                <GraduationCap className="h-8 w-8 text-sky-300" />
+              </div>
+              <p className="font-display text-2xl font-black text-white"><T>Personalised Learning</T></p>
+              <p className="mt-2 text-sm text-sky-100/80"><T>Small batches, structured tests, and dedicated mentorship for every student.</T></p>
             </div>
 
             {/* Floating stat cards */}
@@ -163,11 +156,8 @@ export default async function PremiumHomePage() {
         </div>
       </section>
 
-      {/* Running photos */}
-      <div className="bg-white"><PhotoMarquee /></div>
-
       {/* ══════════════════════════════════════════════════════════════
-          PROGRAMMES — 3 large cards with real photos
+          PROGRAMMES — 3 large cards
       ══════════════════════════════════════════════════════════════ */}
       <section className="section-padding bg-slate-50" id="programmes">
         <div className="container-wide">
@@ -191,15 +181,14 @@ export default async function PremiumHomePage() {
                 const [label, link] = line.split('|').map((part) => part.trim());
                 return { l: label, h: link?.startsWith('/') ? link : p.href || '/' };
               });
-              const imgRight = idx % 2 === 0;
               return (
                 <div key={p.title}
-                  className="group grid overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 lg:grid-cols-2">
+                  className="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
                   {/* Top colour accent */}
                   <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${style.grad} opacity-0 group-hover:opacity-100 transition-opacity`} />
 
-                  {/* Content side */}
-                  <div className={`flex flex-col justify-center p-7 sm:p-10 ${imgRight ? 'lg:order-1' : 'lg:order-2'}`}>
+                  {/* Content */}
+                  <div className="flex flex-col justify-center p-7 sm:p-10">
                     <span className={`inline-block w-fit px-3 py-1 rounded-full border text-xs font-bold mb-4 ${style.light}`}><T>{p.eyebrow}</T></span>
                     <h3 className="font-display font-black text-slate-900 text-3xl mb-3"><T>{p.title}</T></h3>
                     <p className="text-slate-600 leading-relaxed mb-6"><T>{p.desc}</T></p>
@@ -215,19 +204,6 @@ export default async function PremiumHomePage() {
                       className="inline-flex items-center gap-2 font-bold text-sm text-brand-700 hover:text-brand-800 group-hover:gap-3 transition-all">
                       <T>View full programme</T>{' '}<ArrowRight className="w-4 h-4" />
                     </Link>
-                  </div>
-
-                  {/* Photo side */}
-                  <div className={`relative min-h-[260px] lg:min-h-[340px] overflow-hidden ${imgRight ? 'lg:order-2' : 'lg:order-1'}`}>
-                    {p.image && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={p.image} alt={p.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-                    {/* Overlay badge */}
-                    <div className="absolute bottom-4 left-4 rounded-xl border border-white/40 bg-white/90 px-3 py-2 backdrop-blur-sm shadow-lg">
-                      <p className="text-xs font-black text-slate-900"><T>{p.eyebrow}</T></p>
-                    </div>
                   </div>
                 </div>
               );
@@ -338,10 +314,11 @@ export default async function PremiumHomePage() {
         </div>
       </section>
 
-      {/* Video band */}
-      <section className="relative isolate overflow-hidden py-24 sm:py-32 text-center">
-        <BackgroundVideo id="4619" />
-        <div className="absolute inset-0 bg-[#07122d]/70" />
+      {/* CTA band */}
+      <section
+        className="relative isolate overflow-hidden py-24 sm:py-32 text-center"
+        style={{ background: 'linear-gradient(135deg, #07122d 0%, #0d2252 55%, #1d4ed8 100%)' }}
+      >
         <div className="container-wide relative">
           <h2 className="font-display font-black text-white text-4xl sm:text-6xl"><T>Learn. Practise. Achieve.</T></h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-white"><T>Concept classes, regular tests and doubt clearing for boards and entrance exams.</T></p>
@@ -357,20 +334,22 @@ export default async function PremiumHomePage() {
       <section className="section-padding bg-slate-50" id="why-gma">
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left — photo */}
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[420px]">
-              <Image
-                src="/media/photos/classroom.jpg"
-                alt="A teacher leading a small class"
-                fill
-                sizes="(max-width:1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-              {/* Overlay info */}
-              <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/25 bg-slate-950/45 p-4 backdrop-blur-md">
-                <p className="font-display font-black text-white text-lg"><T>Max 15 students per batch</T></p>
-                <p className="text-white/70 text-sm mt-0.5"><T>Personalised attention guaranteed — always</T></p>
+            {/* Left — highlight card */}
+            <div
+              className="relative flex flex-col justify-between rounded-3xl overflow-hidden shadow-2xl p-8 sm:p-10 min-h-[360px]"
+              style={{ background: 'linear-gradient(135deg, #0a2550 0%, #1e40af 100%)' }}
+            >
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-sky-300/30 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-sky-200">
+                <Users className="h-3.5 w-3.5" />
+                <T>Small Batch Advantage</T>
+              </div>
+              <div className="my-8">
+                <p className="font-display font-black text-white text-3xl sm:text-4xl leading-tight"><T>Max 15 students per batch</T></p>
+                <p className="text-sky-100/80 text-base mt-3 leading-relaxed"><T>Personalised attention guaranteed — always. Every student gets individual doubt clearing, weekly test reviews, and direct mentor guidance.</T></p>
+              </div>
+              <div className="flex flex-wrap gap-3 text-xs font-semibold text-white/90">
+                <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2"><CheckCircle2 className="h-3.5 w-3.5 text-sky-300" /> <T>Weekly Tests</T></span>
+                <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2"><CheckCircle2 className="h-3.5 w-3.5 text-sky-300" /> <T>Parent Updates</T></span>
               </div>
             </div>
 
@@ -429,21 +408,14 @@ export default async function PremiumHomePage() {
             <div className="lg:col-span-2">
               <p className="text-xs font-bold uppercase tracking-widest text-sky-300 mb-3"><T>Our Centre</T></p>
               <div className="rounded-3xl overflow-hidden border border-white/10 bg-white/6 backdrop-blur-sm">
-                {/* Real map photo */}
-                <div className="relative h-44 overflow-hidden">
-                  <Image
-                    src="/media/photos/library-walk.jpg"
-                    alt=""
-                    fill
-                    sizes="400px"
-                    className="object-cover opacity-60"
-                  />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <div className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center shadow-xl mb-1">
-                      <MapPin className="w-6 h-6 text-white fill-white/30" />
-                    </div>
-                    <div className="w-4 h-2 bg-blue-600/30 rounded-full blur-sm" />
+                <div
+                  className="relative h-36 overflow-hidden flex flex-col items-center justify-center"
+                  style={{ background: 'linear-gradient(135deg, rgba(10,37,80,0.9), rgba(30,64,175,0.85))' }}
+                >
+                  <div className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center shadow-xl mb-1">
+                    <MapPin className="w-6 h-6 text-white fill-white/30" />
                   </div>
+                  <div className="w-4 h-2 bg-blue-600/30 rounded-full blur-sm" />
                 </div>
                 <div className="p-5 text-center">
                   <p className="font-display font-black text-white text-base"><T>{contact.city}</T></p>

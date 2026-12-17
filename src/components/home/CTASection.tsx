@@ -1,13 +1,13 @@
 import { T } from '@/components/site/SiteText';
 import Link from 'next/link';
-import BackgroundVideo from '@/components/media/BackgroundVideo';
 import { ArrowRight, BookOpen, Sparkles } from 'lucide-react';
 
 export default function CTASection() {
   return (
-    <section className="section-padding isolate relative overflow-hidden">
-      <BackgroundVideo id="4519" />
-      <div className="absolute inset-0 bg-[#07122d]/75" />
+    <section
+      className="section-padding isolate relative overflow-hidden"
+      style={{ background: 'linear-gradient(135deg, #07122d 0%, #0d2252 55%, #1d4ed8 100%)' }}
+    >
 
       <div className="container-wide relative z-10 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-sm font-semibold mb-6 shadow-sm">

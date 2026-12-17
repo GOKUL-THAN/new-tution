@@ -194,26 +194,22 @@ KEY WEBSITE PAGES:
     fields: [
       f('eyebrow', 'Small label'), f('title', 'Title'), f('desc', 'Description', { multiline: true }),
       f('href', 'Page link', { link: true }), f('pills', 'Quick links, one per line as Name | /page', { multiline: true }),
-      f('image', 'Photo address (a file in the site, for example /media/photos/lab.jpg)', { link: true }),
     ],
     defaults: [
       {
         eyebrow: 'Classes 6–12', title: 'School Tuition', href: '/school-tuition',
         desc: 'Board-aligned subject teaching for CBSE, IB and Cambridge IGCSE. Small batches of 15, taught in English and Tamil.',
         pills: 'CBSE | /boards/cbse\nIB | /boards/ib\nIGCSE | /boards/igcse',
-        image: '/media/photos/hands-up.jpg',
       },
       {
         eyebrow: 'Engineering & Medical Entrance', title: 'JEE & NEET', href: '/entrance-exams',
         desc: 'Concept-first preparation with daily DPPs, weekly tests, full-length mocks and error analysis sessions.',
         pills: 'JEE Main | /jee-main\nJEE Advanced | /jee-advanced\nNEET UG | /neet',
-        image: '/media/photos/physics.jpg',
       },
       {
         eyebrow: 'Japanese · French · German', title: 'Language Learning', href: '/languages',
         desc: 'Structured speaking, listening, reading and writing from beginner to advanced — JLPT, Goethe and DELF pathways.',
         pills: 'Japanese | /languages/japanese\nFrench | /languages/french\nGerman | /languages/german',
-        image: '/media/photos/japan.jpg',
       },
     ],
   },

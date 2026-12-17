@@ -1,8 +1,6 @@
 import { T } from '@/components/site/SiteText';
 import Link from 'next/link';
 import Image from 'next/image';
-import PhotoMarquee from '@/components/media/PhotoMarquee';
-import FooterStrip from '@/components/media/FooterStrip';
 import { PhoneText, EmailText, CityText } from '@/components/site/SiteContact';
 
 const footerLinks = {
@@ -48,7 +46,6 @@ export default function Footer() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(231,173,63,0.12),transparent_28rem)]" />
       <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full border-[42px] border-white/[0.025]" />
       <div className="relative">
-      <FooterStrip><PhotoMarquee /></FooterStrip>
       <div className="container-wide section-padding">
         <div className="mb-10 flex flex-col gap-5 border-b border-white/10 pb-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
