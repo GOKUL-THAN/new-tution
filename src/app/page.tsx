@@ -7,9 +7,8 @@ import PremiumHomePage from '@/components/home/PremiumHomePage';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import ConnectSection from '@/components/home/ConnectSection';
 import CTASection from '@/components/home/CTASection';
-import type { ContactDetails } from '@/lib/content/schema';
 import prisma from '@/lib/db';
-import { getContact, getContent } from '@/lib/content/server';
+import { getContent } from '@/lib/content/server';
 import { Megaphone } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -23,22 +22,10 @@ export const metadata: Metadata = {
     title: 'Global Minds Academy — Build Skills | Own the Future',
     description: 'School tuition, JEE, NEET, and competitive exam preparation in Perumbakkam, Chennai.',
     url: process.env.NEXT_PUBLIC_APP_URL,
+    images: [{ url: '/logo-new.png', alt: 'Global Minds Academy logo' }],
   },
+  alternates: { canonical: '/' },
 };
-
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-
-const organizationJsonLd = (contact: ContactDetails) => ({
-  '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
-  name: 'Global Minds Academy',
-  url: BASE_URL,
-  logo: `${BASE_URL}/logo-new.png`,
-  telephone: contact.phone,
-  email: contact.email,
-  description: 'Expert tuition for Classes 6-12 and JEE/NEET preparation in Perumbakkam, Chennai.',
-  address: { '@type': 'PostalAddress', streetAddress: contact.address, addressCountry: 'IN' },
-});
 
 export default async function HomePage() {
   let announcement: { title: string; body?: string; ctaHref?: string; ctaLabel?: string } | null = null;
@@ -55,7 +42,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd(await getContact())).replace(/</g, '\\u003c') }} />
       <Navbar />
       <main>
         {announcement && (

@@ -31,6 +31,9 @@ export type Permission =
   | 'reports:read'
   | 'audit:read'
   | 'settings:manage'
+  | 'monitoring:read'
+  | 'security:manage'
+  | 'approvals:review'
   | 'teacher:portal'
   | 'parent:portal'
   | 'student:portal';
@@ -82,6 +85,9 @@ const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
     'reports:read',
     'audit:read',
     'settings:manage',
+    'monitoring:read',
+    'security:manage',
+    'approvals:review',
     'teacher:portal',
   ],
   ACADEMIC_ADMIN: [
@@ -108,6 +114,8 @@ const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
     'testimonials:manage',
     'notifications:send',
     'reports:read',
+    'monitoring:read',
+    'approvals:review',
     'teacher:portal',
   ],
   FINANCE_ADMIN: [

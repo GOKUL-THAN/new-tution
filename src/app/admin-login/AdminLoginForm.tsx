@@ -17,6 +17,8 @@ export default function AdminLoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [mfaRequired, setMfaRequired] = useState(false);
+  const [mfaCode, setMfaCode] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,12 +29,13 @@ export default function AdminLoginForm() {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, ...(mfaRequired ? { mfaCode } : {}) }),
       });
 
       const data = await res.json();
 
       if (!res.ok) {
+        if (data.mfaRequired) setMfaRequired(true);
         setError(data.error || 'Login failed');
         setLoading(false);
         return;
@@ -106,6 +109,23 @@ export default function AdminLoginForm() {
               </button>
             </div>
           </div>
+
+          {mfaRequired && (
+            <div>
+              <label htmlFor="mfaCode" className="text-sm font-medium text-gray-700">Authenticator code</label>
+              <input
+                id="mfaCode"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                autoFocus
+                value={mfaCode}
+                onChange={(e) => setMfaCode(e.target.value)}
+                className="input-field mt-1 tracking-widest"
+                placeholder="6-digit code or backup code"
+                required
+              />
+            </div>
+          )}
 
           <button type="submit" disabled={loading} className="btn-primary w-full btn-lg">
             {loading ? (

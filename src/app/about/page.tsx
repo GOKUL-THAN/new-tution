@@ -9,6 +9,7 @@ import {
   Lightbulb, Shield, Globe, CheckCircle2, MapPin, Mail,
 } from 'lucide-react';
 import { PhoneLink, EmailLink, PhoneText, EmailText } from '@/components/site/SiteContact';
+import PageHero from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -46,52 +47,15 @@ export default function AboutPage() {
       <Navbar />
       <main>
         {/* Hero — Premium Light Theme */}
-        <section className="bg-gradient-to-b from-slate-50 via-teal-50/30 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(56,189,248,0.05),transparent_50%)] pointer-events-none" />
-          <div className="container-wide relative z-10">
-            <div className="grid lg:grid-cols-2 gap-10 items-center">
-              <div>
-                <div className="flex items-center gap-3.5 mb-5">
-                  <Image src="/logo-new.png" alt="Global Minds Academy" width={224} height={56} priority />
-                  <div>
-                    <p className="font-display font-black text-xl text-brand-800 uppercase tracking-wide"><T>GLOBAL MINDS</T></p>
-                    <p className="text-[10px] text-accent-600 uppercase tracking-widest font-bold"><T>BUILD SKILLS | OWN THE FUTURE</T></p>
-                  </div>
-                </div>
-                <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5 leading-tight tracking-tight">
-                  <T>About</T>{' '}<span className="text-brand-600"><T>Global Minds Academy</T></span>
-                </h1>
-                <p className="text-lg text-slate-600 leading-relaxed mb-6">
-                  <T>Founded in 2020 in Perumbakkam, Chennai, Global Minds Academy was built with one
-                  purpose: to give every student in the OMR corridor access to quality coaching that
-                  was previously only available in distant coaching hubs. We focus on dedicated JEE
-                  and NEET preparation, with structured lessons, practice, and student support.</T>
-                </p>
-                <div className="flex items-center gap-2 text-slate-600 text-sm font-medium">
-                  <MapPin className="w-4 h-4 text-blue-600 shrink-0" />
-                  <span><T>Perumbakkam, Chennai, Tamil Nadu, India</T></span>
-                </div>
-                <div className="flex items-center gap-2 text-slate-600 text-sm mt-2 font-medium">
-                  <Mail className="w-4 h-4 text-blue-600 shrink-0" />
-                  <EmailLink className="hover:text-blue-600 text-slate-700 transition-colors">
-                    <EmailText />
-                  </EmailLink>
-                </div>
-              </div>
-              {/* Learning pathways */}
-              <div className="grid grid-cols-2 gap-4">
-                {overview.map((s) => (
-                  <div key={s.value} className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm shadow-slate-100/50 hover:shadow-md hover:border-teal-300 transition-all text-center">
-                    <p className={`${s.label === 'Learning formats' ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'} font-display font-black text-blue-600 mb-1`}><T>{s.value}</T></p>
-                    <p className="font-bold text-slate-800 text-sm"><T>{s.label}</T></p>
-                    <p className="text-slate-500 text-xs mt-0.5"><T>{s.sub}</T></p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"About Us"}]}
+          badge="About Global Minds Academy"
+          icon="graduation-cap"
+          title="Building skills. Opening academic possibilities."
+          text="A Perumbakkam, Chennai institution providing school tuition, entrance-examination guidance, language programmes and academic resources."
+          actions={[{"label":"Explore admissions","href":"/admissions","accent":true},{"label":"Contact the academy","href":"/contact"}]}
+          stats={[{"value":"2020","label":"Academy year recorded"},{"value":"Chennai","label":"Local academic community"},{"value":"Online · In‑person","label":"Learning formats"},{"value":"JEE · NEET","label":"Entrance exam coaching"}]}
+        />
 
         {/* Mission */}
         <section className="section-padding bg-white">

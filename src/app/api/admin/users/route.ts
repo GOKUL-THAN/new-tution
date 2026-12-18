@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth';
 import prisma from '@/lib/db';
 import { generateResetToken, hashPassword, hashResetToken } from '@/lib/auth';
+import { recordAudit } from '@/lib/audit';
 import { Prisma } from '@prisma/client';
 import { z } from 'zod';
 
@@ -18,6 +19,7 @@ const createStudentSchema = z.object({
   email: z.string().trim().email().toLowerCase(),
   phone: z.string().trim().max(30).optional(),
   courseId: z.string().min(1).optional(),
+  role: z.enum(['STUDENT', 'TEACHER']).default('STUDENT'),
 });
 
 const userRoles = [
@@ -115,7 +117,7 @@ export async function POST(request: NextRequest) {
     }
 
     let course: { id: string } | null = null;
-    if (parsed.data.courseId) {
+    if (parsed.data.courseId && parsed.data.role === 'STUDENT') {
     course = await prisma.course.findFirst({
       where: { id: parsed.data.courseId, status: 'PUBLISHED' },
       select: { id: true },
@@ -139,12 +141,12 @@ export async function POST(request: NextRequest) {
         email: parsed.data.email,
         phone: parsed.data.phone || null,
         passwordHash,
-        role: 'STUDENT',
+        role: parsed.data.role,
         status: 'PENDING_VERIFICATION',
         emailVerified: false,
         resetToken: hashResetToken(setupToken),
         resetExpiry,
-        studentProfile: { create: {} },
+        ...(parsed.data.role === 'TEACHER' ? { teacherProfile: { create: {} } } : { studentProfile: { create: {} } }),
       },
       select: {
         id: true,
@@ -161,20 +163,14 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    await transaction.auditLog.create({
-      data: {
-        userId: admin.id,
-        action: 'CREATE_STUDENT_ACCOUNT',
-        entity: 'User',
-        entityId: created.id,
-        metadata: {
-          role: 'STUDENT',
-          courseId: course?.id ?? null,
-        },
-      },
+    return created;
     });
 
-    return created;
+    await recordAudit({
+      request, userId: admin.id, userRole: admin.role,
+      action: parsed.data.role === 'TEACHER' ? 'CREATE_TEACHER_ACCOUNT' : 'CREATE_STUDENT_ACCOUNT',
+      entity: 'User', entityId: student.id,
+      next: { email: student.email, role: parsed.data.role, courseId: course?.id ?? null },
     });
 
     return NextResponse.json({

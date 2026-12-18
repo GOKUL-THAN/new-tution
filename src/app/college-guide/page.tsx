@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer';
 import CollegeGuideClient from '@/components/college/CollegeGuideClient';
 import prisma from '@/lib/db';
 import { ExternalLink, GraduationCap, AlertCircle, ArrowRight } from 'lucide-react';
+import PageHero from '@/components/layout/PageHero';
 
 export const dynamic = 'force-dynamic';
 
@@ -92,27 +93,14 @@ export default async function CollegeGuidePage() {
     <>
       <Navbar />
       <main>
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-16 relative overflow-hidden border-b border-slate-200/80">
-          <div className="container-wide relative z-10">
-            <nav className="flex items-center gap-2 text-sm text-slate-500 mb-6 font-medium" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-slate-900 transition-colors"><T>Home</T></Link>
-              <span>/</span>
-              <span className="text-slate-900 font-semibold"><T>College Guide</T></span>
-            </nav>
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-5 shadow-xs">
-                <GraduationCap className="w-4 h-4 text-blue-600" />
-                <T>IITs · NITs · AIIMS · TN Colleges &amp; Counselling</T>
-              </div>
-              <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5 tracking-tight">
-                <T>Higher Education</T>{' '}<span className="text-blue-600"><T>College Guide</T></span>
-              </h1>
-              <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
-                <T>Explore and compare engineering, medical, and university institutions across India and Tamil Nadu. All official portal links are maintained for verification.</T>
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"College Guide"}]}
+          badge="IITs · NITs · AIIMS · TN Colleges · Counselling"
+          icon="graduation-cap"
+          title="Higher Education College Guide"
+          text="Explore engineering, medical and university institutions across India and Tamil Nadu. Use official portals to verify courses, fees, cutoffs and admission dates."
+          actions={[{"label":"Explore career pathways","href":"/career-paths","accent":true},{"label":"Ask academic guidance","href":"/contact"}]}
+        />
 
         <section className="bg-amber-50 border-b border-amber-200">
           <div className="container-wide py-4">

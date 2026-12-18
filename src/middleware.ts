@@ -20,6 +20,29 @@ const PROTECTED_PREFIXES = ['/student', '/teacher', '/parent'];
 /** Pages an admin needs that are shared with the main site. */
 const SHARED_ADMIN_HOST_PATHS = ['/forgot-password', '/reset-password'];
 
+const SAFE_METHODS = ['GET', 'HEAD', 'OPTIONS'];
+
+/** CSRF defence: a state-changing API call carrying an Origin must come from this same host. */
+function isCrossSiteWrite(request: NextRequest): boolean {
+  if (SAFE_METHODS.includes(request.method)) return false;
+  const origin = request.headers.get('origin');
+  if (!origin) return false;
+  try {
+    const host = (request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '').toLowerCase();
+    return new URL(origin).host.toLowerCase() !== host;
+  } catch {
+    return true;
+  }
+}
+
+/** Optional IP allow-list for the admin site: ADMIN_ALLOWED_IPS="1.2.3.4,5.6.7.8". */
+function isIpBlockedFromAdmin(request: NextRequest): boolean {
+  const allowed = (process.env.ADMIN_ALLOWED_IPS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  if (allowed.length === 0) return false;
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || '';
+  return !allowed.includes(ip);
+}
+
 function isUnder(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
@@ -49,6 +72,10 @@ function redirectToLogin(request: NextRequest) {
 
 function handleAdminHost(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (isIpBlockedFromAdmin(request)) {
+    return new NextResponse('Forbidden', { status: 403 });
+  }
 
   if (isUnder(pathname, '/api')) return NextResponse.next();
   if (SHARED_ADMIN_HOST_PATHS.includes(pathname)) return NextResponse.next();
@@ -85,6 +112,9 @@ function handlePublicHost(request: NextRequest) {
 }
 
 export async function middleware(request: NextRequest) {
+  if (isUnder(request.nextUrl.pathname, '/api') && isCrossSiteWrite(request)) {
+    return NextResponse.json({ error: 'Cross-site request blocked' }, { status: 403 });
+  }
   return isAdminHost(request.headers.get('host'))
     ? handleAdminHost(request)
     : handlePublicHost(request);

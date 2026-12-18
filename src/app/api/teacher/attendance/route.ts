@@ -3,6 +3,7 @@ import { requirePermission } from '@/lib/auth';
 import prisma from '@/lib/db';
 import { createNotification } from '@/lib/notifications';
 import { z } from 'zod';
+import { recordAudit } from '@/lib/audit';
 
 export const dynamic = 'force-dynamic';
 
@@ -123,6 +124,14 @@ export async function POST(request: NextRequest) {
         }
       }
     }
+
+    const tally: Record<string, number> = {};
+    for (const rec of parsed.data.records) tally[rec.status] = (tally[rec.status] ?? 0) + 1;
+    await recordAudit({
+      request, userId: marker.id, userRole: marker.role, action: 'MARK_ATTENDANCE', entity: 'AttendanceRecord',
+      entityId: parsed.data.batchId ?? null,
+      next: { date: parsed.data.date, sessionName: parsed.data.sessionName, mode: parsed.data.mode, students: results.length, summary: tally },
+    });
 
     return NextResponse.json({ count: results.length }, { status: 201 });
   } catch (err) {

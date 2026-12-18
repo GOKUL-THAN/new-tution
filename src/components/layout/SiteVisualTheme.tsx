@@ -52,7 +52,7 @@ export default function SiteVisualTheme({ children }: { children: React.ReactNod
   const topic = segment === 'admin' || segment === 'admin-login' ? 'portal' : getTopic(pathname);
 
   return (
-    <div id="site-visual-theme" data-topic={topic} data-page={pathname?.split('/').filter(Boolean).slice(0, 2).join('-') || 'home'} className="flex min-h-screen flex-col">
+    <div id="site-visual-theme" data-topic={topic} data-audience={topic === 'portal' ? 'portal' : 'public'} data-page={pathname?.split('/').filter(Boolean).slice(0, 2).join('-') || 'home'} className="flex min-h-screen flex-col">
       {children}
       <ScrollReveal />
     </div>

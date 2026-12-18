@@ -6,12 +6,12 @@ import Image from 'next/image';
 import { useSelectedLayoutSegment } from 'next/navigation';
 import {
   Activity, BarChart3, Bell, BookOpen, CalendarDays, ClipboardCheck, CreditCard, FileText, GraduationCap,
-  Layers, LayoutTemplate, LogOut, Menu, MessageSquare, Quote, Settings, Shield, Users, X, type LucideIcon,
+  Layers, LayoutTemplate, LogOut, Menu, MessageSquare, Quote, Settings, Shield, ShieldAlert, Eye, ClipboardList, Users, X, type LucideIcon,
 } from 'lucide-react';
 
 const ICONS: Record<string, LucideIcon> = {
   Activity, BarChart3, Bell, BookOpen, CalendarDays, ClipboardCheck, CreditCard, FileText, GraduationCap,
-  Layers, LayoutTemplate, MessageSquare, Quote, Settings, Shield, Users,
+  Layers, LayoutTemplate, MessageSquare, Quote, Settings, Shield, ShieldAlert, Eye, ClipboardList, Users,
 };
 
 export interface AdminNavGroup {

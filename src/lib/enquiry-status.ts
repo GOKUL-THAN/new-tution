@@ -14,3 +14,11 @@ export const ENQUIRY_SOURCE_LABELS: Record<string, string> = {
   WEBSITE: 'Website form',
   CAREER_ASSESSMENT: 'Career assessment',
 };
+
+/** Human label for an enquiry source, including the attribution format WEBSITE|channel|landing-path. */
+export function enquirySourceLabel(source: string | null | undefined): string {
+  const s = source ?? 'WEBSITE';
+  const [base, channel, path] = s.split('|');
+  const label = ENQUIRY_SOURCE_LABELS[base] ?? base;
+  return channel ? `${label} · ${channel}${path ? ` · ${path}` : ''}` : label;
+}

@@ -6,6 +6,9 @@ import { PhoneText, EmailText, CityText } from '@/components/site/SiteContact';
 const footerLinks = {
   Programmes: [
     { label: 'School Tuition',        href: '/school-tuition' },
+    { label: 'CBSE Board',            href: '/boards/cbse' },
+    { label: 'IB Board',              href: '/boards/ib' },
+    { label: 'IGCSE Board',           href: '/boards/igcse' },
     { label: 'JEE Preparation',       href: '/jee' },
     { label: 'JEE Main',              href: '/jee-main' },
     { label: 'JEE Advanced',          href: '/jee-advanced' },
@@ -15,8 +18,8 @@ const footerLinks = {
     { label: 'Language Hub',          href: '/languages' },
   ],
   'Learning Modes': [
-    { label: 'Student Login',         href: '/login' },
-    { label: 'Student / Parent Register', href: '/register' },
+    { label: 'Login / Portal',         href: '/login' },
+    { label: 'Create an Account', href: '/register' },
   ],
   Resources: [
     { label: 'Study Planner',         href: '/study-planner' },
@@ -42,7 +45,7 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-brand-100 bg-gradient-to-b from-brand-950 via-brand-900 to-[#031013] text-slate-300">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#102544] text-slate-300">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(231,173,63,0.12),transparent_28rem)]" />
       <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full border-[42px] border-white/[0.025]" />
       <div className="relative">

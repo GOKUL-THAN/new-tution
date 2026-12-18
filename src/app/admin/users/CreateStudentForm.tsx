@@ -26,6 +26,7 @@ export default function CreateStudentForm({ courses }: { courses: CourseOption[]
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [courseId, setCourseId] = useState('');
+  const [role, setRole] = useState<'STUDENT' | 'TEACHER'>('STUDENT');
   const [createdStudent, setCreatedStudent] = useState<CreatedStudent | null>(null);
   const [error, setError] = useState('');
   const [copyMessage, setCopyMessage] = useState('');
@@ -47,7 +48,8 @@ export default function CreateStudentForm({ courses }: { courses: CourseOption[]
           lastName,
           email,
           phone: phone || undefined,
-          courseId: courseId || undefined,
+          courseId: role === 'STUDENT' ? courseId || undefined : undefined,
+          role,
         }),
       });
       const data = await response.json();
@@ -89,7 +91,7 @@ export default function CreateStudentForm({ courses }: { courses: CourseOption[]
         </div>
         <div>
           <h2 id="create-student-heading" className="text-lg font-display font-bold text-gray-900">
-            Create a student account
+            Create a {role === 'TEACHER' ? 'teacher' : 'student'} account
           </h2>
           <p className="text-sm text-gray-500 mt-1">
             For students approved for admission. You will receive a one-time password setup link to share privately.
@@ -184,6 +186,14 @@ export default function CreateStudentForm({ courses }: { courses: CourseOption[]
           />
         </div>
         <div className="sm:col-span-2">
+          <label htmlFor="account-role" className="block text-sm font-medium text-gray-700 mb-1">Account type</label>
+          <select id="account-role" value={role} onChange={(event) => setRole(event.target.value as 'STUDENT' | 'TEACHER')} className="input-field">
+            <option value="STUDENT">Student</option>
+            <option value="TEACHER">Teacher</option>
+          </select>
+        </div>
+        {role === 'STUDENT' && (
+        <div className="sm:col-span-2">
           <label htmlFor="student-course" className="block text-sm font-medium text-gray-700 mb-1">
             Published course (optional)
           </label>
@@ -199,10 +209,11 @@ export default function CreateStudentForm({ courses }: { courses: CourseOption[]
             ))}
           </select>
         </div>
+        )}
         <div className="sm:col-span-2">
           <button type="submit" disabled={loading} className="btn-primary">
             {loading ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <UserPlus className="w-4 h-4" aria-hidden="true" />}
-            Create student account
+            Create {role === 'TEACHER' ? 'teacher' : 'student'} account
           </button>
         </div>
       </form>

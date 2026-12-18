@@ -72,17 +72,17 @@ function LoginForm() {
             </div>
           </Link>
           <h1 className="text-3xl font-display font-black text-slate-900 mb-4">
-            <T>Welcome Back</T>
+            <T>Welcome back to your learning workspace</T>
           </h1>
           <p className="text-slate-600 font-medium leading-relaxed">
-            <T>Sign in to access your Student Portal, Parent Dashboard, or Faculty Workspace.</T>
+            <T>Sign in to access your Student Portal, Parent Dashboard, Faculty Workspace, or Administration Panel.</T>
           </p>
         </div>
       </div>
 
       {/* Right Panel - Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 bg-gray-50">
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_24px_70px_-32px_rgba(5,12,38,0.38)] sm:p-9">
           <Link href="/" className="lg:hidden flex items-center gap-2.5 mb-8">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={160} height={40} priority className="shrink-0" />
             <div className="text-left">
@@ -92,7 +92,7 @@ function LoginForm() {
           </Link>
 
           <h2 className="text-2xl font-display font-bold text-gray-900 mb-2"><T>Sign in to your account</T></h2>
-          <p className="text-gray-500 mb-8"><T>Access your student, parent, or instructor account.</T></p>
+          <p className="text-gray-500 mb-8"><T>Access your student, parent, instructor, or admin account.</T></p>
 
           {verified === '1' && (
             <div className="flex items-center gap-2 bg-success-50 text-success-700 px-4 py-3 rounded-xl text-sm mb-6">

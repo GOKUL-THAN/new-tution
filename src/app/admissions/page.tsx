@@ -5,6 +5,7 @@ import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Phone, Mail, GraduationCap, ClipboardList, Users } from 'lucide-react';
 import { PhoneLink, EmailLink, PhoneText, EmailText, HoursText } from '@/components/site/SiteContact';
+import PageHero from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Admissions — Enrol at Perumbakkam, Chennai',
@@ -46,20 +47,14 @@ export default function AdmissionsPage() {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
-          <div className="container-wide relative z-10 text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-4">
-              <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-              <T>Admissions &amp; Enrolment</T>
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 tracking-tight">
-              <T>Admissions &amp;</T>{' '}<span className="text-blue-600"><T>Enrolment</T></span>
-            </h1>
-            <p className="text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-              <T>Simple, transparent, and student-first. JEE and NEET preparation in Perumbakkam, Chennai, since 2020.</T>
-            </p>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Admissions"}]}
+          badge="Admissions & Enrolment"
+          icon="graduation-cap"
+          title="Admissions & enrolment"
+          text="Begin with a programme enquiry, speak with the academic team and confirm availability, fees and next steps before enrolment."
+          actions={[{"label":"Send an enquiry","href":"/contact","accent":true},{"label":"Explore programmes","href":"/school-tuition"}]}
+        />
 
         {/* Enrolment Steps */}
         <section className="section-padding">

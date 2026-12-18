@@ -4,6 +4,8 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Target, Stethoscope, Atom, FileText, GraduationCap, Scale, Palette, Shield, Landmark } from 'lucide-react';
+import PageHero from '@/components/layout/PageHero';
+import FaqSection from '@/components/layout/FaqSection';
 
 export const metadata: Metadata = {
   title: 'Entrance Exam Preparation',
@@ -169,22 +171,14 @@ export default function EntranceExamsPage() {
       <Navbar />
       <main>
         {/* Hero — Premium Light Theme */}
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
-          <div className="container-wide text-center relative z-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-4 shadow-xs">
-              <GraduationCap className="w-4 h-4 text-blue-600" />
-              <T>National &amp; State Level Entrances</T>
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 tracking-tight">
-              <T>Entrance Exam</T>{' '}<span className="text-blue-600"><T>Preparation</T></span>
-            </h1>
-            <p className="text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-              <T>Structured preparation for India&apos;s top competitive examinations with mock tests,
-              study material, and personalised analytics.</T>
-            </p>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Entrance Exams"}]}
+          badge="National & State Level Entrances"
+          icon="graduation-cap"
+          title="Entrance examination resources"
+          text="Explore engineering, medical, university, law, defence and professional examinations. Each pathway is presented as information; actual coaching availability must be confirmed."
+          actions={[{"label":"Explore JEE Main","href":"/jee-main","accent":true},{"label":"Explore NEET UG","href":"/neet"}]}
+        />
 
         <section className="section-padding">
           <div className="container-wide">
@@ -221,6 +215,10 @@ export default function EntranceExamsPage() {
             </div>
           </div>
         </section>
+        <FaqSection
+          title="Entrance Examination FAQs"
+          items={[{"q":"Does every listed examination have academy coaching?","a":"No. The entrance-exam catalogue includes information resources as well as programmes that may be available. Coaching availability is confirmed by enquiry."},{"q":"Where should I verify eligibility and dates?","a":"Use the official conducting authority website linked from the relevant examination page or the official authority named in the exam notice."},{"q":"Can examination patterns change?","a":"Yes. Patterns, fees, dates and eligibility can change from one academic year to another."},{"q":"How do I choose an examination?","a":"Start with your class or degree stage, intended course, eligibility and career goal. The academy can help discuss the appropriate public information and learning pathway."}]}
+        />
       </main>
       <Footer />
     </>

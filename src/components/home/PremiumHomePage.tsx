@@ -1,6 +1,7 @@
 
 import { T } from '@/components/site/SiteText';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowRight, Atom, BookOpen, Languages, Phone,
   CheckCircle2, Users, MapPin, ExternalLink,
@@ -14,6 +15,11 @@ import { telHref } from '@/lib/content/schema';
 
 /* Text is edited in the admin portal (Website Content). Colours and icons stay here. */
 
+const PROGRAMME_PHOTOS = [
+  'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800&q=80&auto=format&fit=crop',
+];
 const PROGRAMME_STYLES = [
   { grad: 'from-[#0a2550] to-[#1e40af]', light: 'bg-blue-50 text-blue-700 border-blue-200' },
   { grad: 'from-[#0d1b2a] to-[#1b4332]', light: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
@@ -24,7 +30,7 @@ const EXAM_COLOURS = ['blue', 'indigo', 'emerald', 'orange', 'sky', 'slate'].map
 );
 const AVATAR_COLOURS = ['from-emerald-500 to-teal-600', 'from-blue-500 to-indigo-600', 'from-violet-500 to-purple-600'];
 const WHY_ICONS = [Users, Zap, ShieldCheck, Trophy, Globe, Clock];
-const FLOAT_CARDS = ['-left-6 top-12 border-white/15 bg-white/10', '-right-4 top-24 border-white/15 bg-white/10', '-left-4 bottom-20 border-sky-400/40 bg-sky-400/20', '-right-6 bottom-10 border-white/15 bg-white/10'];
+const FLOAT_CARDS = ['-left-6 top-12 border-white/15 bg-white/10', '-right-4 top-24 border-white/15 bg-white/10', '-left-4 bottom-20 border-amber-400/30 bg-amber-400/15', '-right-6 bottom-10 border-white/15 bg-white/10'];
 
 const lines = (value = '') => value.split('\n').map((line) => line.trim()).filter(Boolean);
 const initials = (name = '') => name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
@@ -47,10 +53,7 @@ export default async function PremiumHomePage() {
           HERO — Full-bleed dark gradient + real photo collage overlay
       ══════════════════════════════════════════════════════════════ */}
       <section className="relative isolate overflow-hidden pt-20 sm:pt-24"
-        style={{ background: 'linear-gradient(135deg, #102A43 0%, #163A63 55%, #2563EB 100%)' }}>
-
-        <div className="pointer-events-none absolute inset-0"
-          style={{ background: 'linear-gradient(100deg, rgba(7,18,45,0.94) 0%, rgba(13,34,82,0.82) 50%, rgba(29,78,216,0.4) 100%)' }} />
+        style={{ background: 'linear-gradient(135deg, #020917 0%, #07163a 30%, #0c2d6b 60%, #122b55 100%)' }}>
 
         {/* Subtle dot grid */}
         <div className="pointer-events-none absolute inset-0 opacity-[0.07]"
@@ -68,25 +71,26 @@ export default async function PremiumHomePage() {
           <div className="text-center lg:text-left">
             {/* Badge */}
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-white/8 px-4 py-1.5 backdrop-blur-xl">
-              <span className="h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.9)] animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.9)] animate-pulse" />
               <span className="text-xs font-bold uppercase tracking-widest text-sky-200"><T>{hero.badge}</T></span>
             </div>
 
             <h1 className="font-display font-black leading-[1.03] tracking-tight text-white text-5xl sm:text-6xl lg:text-7xl">
               <T>{hero.titleTop}</T><br />
-              <span style={{ background: 'linear-gradient(90deg, #38BDF8 0%, #60A5FA 55%, #2563EB 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              <span style={{ background: 'linear-gradient(90deg, #fbbf24 0%, #f59e0b 50%, #ef8c00 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                 <T>{hero.titleBottom}</T>
               </span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-sky-100/80 lg:mx-0">
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-blue-100/80 lg:mx-0">
               <T>{hero.text}</T>
             </p>
 
             {/* CTAs */}
             <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Link href="/school-tuition"
-                className="btn-highlight inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-black text-slate-950 shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:shadow-xl">
+                className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-black text-slate-900 shadow-lg shadow-amber-500/30 transition hover:-translate-y-0.5 hover:shadow-xl"
+                style={{ background: 'linear-gradient(135deg, #fbbf24, #f59e0b)' }}>
                 <T>Explore Programmes</T>{' '}<ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="#connect"
@@ -103,23 +107,25 @@ export default async function PremiumHomePage() {
             <div className="mt-7 flex flex-wrap justify-center gap-2 lg:justify-start">
               {(hero.chips ?? '').split(',').map((t) => t.trim()).filter(Boolean).map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/8 px-3 py-1.5 text-xs font-semibold text-white/70 backdrop-blur-sm">
-                  <ShieldCheck className="h-3 w-3 text-sky-400" /> <T>{t}</T>
+                  <ShieldCheck className="h-3 w-3 text-amber-400" /> <T>{t}</T>
                 </span>
               ))}
             </div>
           </div>
 
-          {/* Right — gradient showcase + floating cards */}
+          {/* Right — real photo + floating cards */}
           <div className="relative hidden min-h-[480px] items-center justify-center lg:flex">
-            <div
-              className="relative flex h-[400px] w-[380px] flex-col items-center justify-center overflow-hidden rounded-3xl border border-white/15 p-8 text-center shadow-2xl shadow-black/50"
-              style={{ background: 'linear-gradient(145deg, rgba(15,40,100,0.95) 0%, rgba(30,64,175,0.85) 100%)' }}
-            >
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-400/20 border border-sky-300/30">
-                <GraduationCap className="h-8 w-8 text-sky-300" />
-              </div>
-              <p className="font-display text-2xl font-black text-white"><T>Personalised Learning</T></p>
-              <p className="mt-2 text-sm text-sky-100/80"><T>Small batches, structured tests, and dedicated mentorship for every student.</T></p>
+            {/* Real photo — students in classroom (Unsplash, free to use) */}
+            <div className="relative h-[400px] w-[380px] overflow-hidden rounded-3xl shadow-2xl shadow-black/50">
+              <Image
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=760&q=80&auto=format&fit=crop"
+                alt="Students learning together at Global Minds Academy"
+                fill
+                sizes="380px"
+                className="object-cover"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#07163a]/60 via-transparent to-transparent" />
             </div>
 
             {/* Floating stat cards */}
@@ -181,14 +187,16 @@ export default async function PremiumHomePage() {
                 const [label, link] = line.split('|').map((part) => part.trim());
                 return { l: label, h: link?.startsWith('/') ? link : p.href || '/' };
               });
+              const imgRight = idx % 2 === 0;
+              const photoSrc = PROGRAMME_PHOTOS[idx % PROGRAMME_PHOTOS.length];
               return (
                 <div key={p.title}
-                  className="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+                  className="group relative grid overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 lg:grid-cols-2">
                   {/* Top colour accent */}
                   <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${style.grad} opacity-0 group-hover:opacity-100 transition-opacity`} />
 
-                  {/* Content */}
-                  <div className="flex flex-col justify-center p-7 sm:p-10">
+                  {/* Content side */}
+                  <div className={`flex flex-col justify-center p-7 sm:p-10 ${imgRight ? 'lg:order-1' : 'lg:order-2'}`}>
                     <span className={`inline-block w-fit px-3 py-1 rounded-full border text-xs font-bold mb-4 ${style.light}`}><T>{p.eyebrow}</T></span>
                     <h3 className="font-display font-black text-slate-900 text-3xl mb-3"><T>{p.title}</T></h3>
                     <p className="text-slate-600 leading-relaxed mb-6"><T>{p.desc}</T></p>
@@ -205,6 +213,22 @@ export default async function PremiumHomePage() {
                       <T>View full programme</T>{' '}<ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
+
+                  {/* Photo side */}
+                  <div className={`relative min-h-[260px] lg:min-h-[340px] overflow-hidden ${imgRight ? 'lg:order-2' : 'lg:order-1'}`}>
+                    <Image
+                      src={photoSrc}
+                      alt={p.title}
+                      fill
+                      sizes="(max-width:1024px) 100vw, 50vw"
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+                    {/* Overlay badge */}
+                    <div className="absolute bottom-4 left-4 rounded-xl border border-white/40 bg-white/90 px-3 py-2 backdrop-blur-sm shadow-lg">
+                      <p className="text-xs font-black text-slate-900"><T>{p.eyebrow}</T></p>
+                    </div>
+                  </div>
                 </div>
               );
             })}
@@ -217,7 +241,7 @@ export default async function PremiumHomePage() {
       ══════════════════════════════════════════════════════════════ */}
       {stories.length > 0 && (
       <section className="section-padding" id="stories"
-        style={{ background: 'linear-gradient(135deg, #102A43 0%, #163A63 55%, #2563EB 100%)' }}>
+        style={{ background: 'linear-gradient(135deg, #020917 0%, #07163a 50%, #0c2061 100%)' }}>
         <div className="container-wide">
           <div className="text-center mb-12">
             <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4">
@@ -225,7 +249,7 @@ export default async function PremiumHomePage() {
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-black text-white mb-3">
               <T>What Students</T>{' '}
-              <span style={{ background: 'linear-gradient(90deg, #38BDF8, #2563EB)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              <span style={{ background: 'linear-gradient(90deg, #fbbf24, #f59e0b)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                 <T>Are Saying</T>
               </span>
             </h2>
@@ -314,19 +338,6 @@ export default async function PremiumHomePage() {
         </div>
       </section>
 
-      {/* CTA band */}
-      <section
-        className="relative isolate overflow-hidden py-24 sm:py-32 text-center"
-        style={{ background: 'linear-gradient(135deg, #07122d 0%, #0d2252 55%, #1d4ed8 100%)' }}
-      >
-        <div className="container-wide relative">
-          <h2 className="font-display font-black text-white text-4xl sm:text-6xl"><T>Learn. Practise. Achieve.</T></h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-white"><T>Concept classes, regular tests and doubt clearing for boards and entrance exams.</T></p>
-          <Link href="/admissions" className="btn-highlight mt-8 inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-black">
-            <T>Apply for Admission</T>{' '}<ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
 
       {/* ══════════════════════════════════════════════════════════════
           WHY GMA — grid of 6 value points with real classroom photo
@@ -334,22 +345,20 @@ export default async function PremiumHomePage() {
       <section className="section-padding bg-slate-50" id="why-gma">
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left — highlight card */}
-            <div
-              className="relative flex flex-col justify-between rounded-3xl overflow-hidden shadow-2xl p-8 sm:p-10 min-h-[360px]"
-              style={{ background: 'linear-gradient(135deg, #0a2550 0%, #1e40af 100%)' }}
-            >
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-sky-300/30 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-sky-200">
-                <Users className="h-3.5 w-3.5" />
-                <T>Small Batch Advantage</T>
-              </div>
-              <div className="my-8">
-                <p className="font-display font-black text-white text-3xl sm:text-4xl leading-tight"><T>Max 15 students per batch</T></p>
-                <p className="text-sky-100/80 text-base mt-3 leading-relaxed"><T>Personalised attention guaranteed — always. Every student gets individual doubt clearing, weekly test reviews, and direct mentor guidance.</T></p>
-              </div>
-              <div className="flex flex-wrap gap-3 text-xs font-semibold text-white/90">
-                <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2"><CheckCircle2 className="h-3.5 w-3.5 text-sky-300" /> <T>Weekly Tests</T></span>
-                <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2"><CheckCircle2 className="h-3.5 w-3.5 text-sky-300" /> <T>Parent Updates</T></span>
+            {/* Left — photo */}
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[420px]">
+              <Image
+                src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80&auto=format&fit=crop"
+                alt="Classroom teaching at Global Minds Academy"
+                fill
+                sizes="(max-width:1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              {/* Overlay info */}
+              <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-white/25 bg-slate-950/45 p-4 backdrop-blur-md">
+                <p className="font-display font-black text-white text-lg"><T>Max 15 students per batch</T></p>
+                <p className="text-white/70 text-sm mt-0.5"><T>Personalised attention guaranteed — always</T></p>
               </div>
             </div>
 
@@ -400,7 +409,7 @@ export default async function PremiumHomePage() {
           LOCATION + CONTACT — dark split layout
       ══════════════════════════════════════════════════════════════ */}
       <section className="section-padding" id="connect"
-        style={{ background: 'linear-gradient(135deg, #102A43 0%, #163A63 55%, #2563EB 100%)' }}>
+        style={{ background: 'linear-gradient(135deg, #020917 0%, #07163a 60%, #0a2550 100%)' }}>
         <div className="container-wide">
           <div className="grid lg:grid-cols-5 gap-8 items-start">
 
@@ -408,14 +417,21 @@ export default async function PremiumHomePage() {
             <div className="lg:col-span-2">
               <p className="text-xs font-bold uppercase tracking-widest text-sky-300 mb-3"><T>Our Centre</T></p>
               <div className="rounded-3xl overflow-hidden border border-white/10 bg-white/6 backdrop-blur-sm">
-                <div
-                  className="relative h-36 overflow-hidden flex flex-col items-center justify-center"
-                  style={{ background: 'linear-gradient(135deg, rgba(10,37,80,0.9), rgba(30,64,175,0.85))' }}
-                >
-                  <div className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center shadow-xl mb-1">
-                    <MapPin className="w-6 h-6 text-white fill-white/30" />
+                {/* Real map photo */}
+                <div className="relative h-44 overflow-hidden">
+                  <Image
+                    src="https://images.unsplash.com/photo-1524813686514-a57563d77965?w=600&q=80&auto=format&fit=crop"
+                    alt="Perumbakkam, Chennai area"
+                    fill
+                    sizes="400px"
+                    className="object-cover opacity-60"
+                  />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center shadow-xl mb-1">
+                      <MapPin className="w-6 h-6 text-white fill-white/30" />
+                    </div>
+                    <div className="w-4 h-2 bg-blue-600/30 rounded-full blur-sm" />
                   </div>
-                  <div className="w-4 h-2 bg-blue-600/30 rounded-full blur-sm" />
                 </div>
                 <div className="p-5 text-center">
                   <p className="font-display font-black text-white text-base"><T>{contact.city}</T></p>
@@ -424,7 +440,7 @@ export default async function PremiumHomePage() {
                     <a href={contact.mapUrl}
                       target="_blank" rel="noopener noreferrer"
                       className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold px-3 py-2.5 rounded-xl transition text-slate-900"
-                      style={{ background: 'linear-gradient(135deg, #38BDF8, #2563EB)' }}>
+                      style={{ background: 'linear-gradient(135deg, #fbbf24, #f59e0b)' }}>
                       <ExternalLink className="w-3.5 h-3.5" />{' '}<T>Open in Maps</T>
                     </a>
                     <a href={telHref(contact.phone)}

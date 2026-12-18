@@ -27,6 +27,8 @@ const initialForm: FormState = {
   consentGiven: false,
 };
 
+import { enquirySource } from '@/lib/attribution';
+
 export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
   const interests = useInterests();
   const [form, setForm] = useState<FormState>(initialForm);
@@ -44,7 +46,7 @@ export default function EnquiryForm({ onSuccess }: EnquiryFormProps) {
       const res = await fetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, source: enquirySource() }),
       });
 
       const data = await res.json();

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requirePermission } from '@/lib/auth';
 import prisma from '@/lib/db';
 import { z } from 'zod';
+import { notifyAdmins, recordAudit } from '@/lib/audit';
 
 export const dynamic = 'force-dynamic';
 
@@ -84,6 +85,22 @@ export async function PATCH(request: NextRequest) {
           user: { select: { firstName: true, lastName: true, email: true, phone: true, bio: true } },
         },
       });
+    });
+
+    const before: Record<string, unknown> = {};
+    const after: Record<string, unknown> = {};
+    for (const key of ['firstName', 'lastName', 'phone', 'bio'] as const) {
+      if (d[key] !== undefined && d[key] !== user[key]) { before[key] = user[key]; after[key] = d[key]; }
+    }
+    await recordAudit({
+      request, userId: user.id, userRole: user.role, action: 'UPDATE_OWN_PROFILE', entity: 'User', entityId: user.id,
+      previous: before, next: { ...after, ...(d.qualification !== undefined ? { qualification: d.qualification } : {}), ...(d.subjects !== undefined ? { subjects: d.subjects } : {}) },
+      metadata: { fields: Object.keys(d) },
+    });
+    await notifyAdmins({
+      title: 'Teacher profile updated',
+      message: `${user.firstName} ${user.lastName} (${user.email}) updated their profile.`,
+      type: 'INFO', link: `/users/${user.id}`, includeAcademic: true,
     });
 
     return NextResponse.json({ teacher });

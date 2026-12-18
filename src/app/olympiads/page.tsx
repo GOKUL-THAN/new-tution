@@ -2,14 +2,19 @@ import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import FaqBlock from '@/components/seo/FaqBlock';
+import { pageMetadata } from '@/lib/seo';
+import { PAGE_FAQS } from '@/data/seo/pageFaqs';
 import Link from 'next/link';
 import { ArrowRight, Trophy, Star, BookOpen, CheckCircle2, AlertCircle } from 'lucide-react';
+import PageHero from '@/components/layout/PageHero';
+import FaqSection from '@/components/layout/FaqSection';
 
-export const metadata: Metadata = {
-  title: 'Olympiad Preparation — IMO, NSO, IEO & HBCSE',
-  description:
-    'Prepare for national and international Olympiads — IMO, NSO, IEO, HBCSE Olympiads, and more. Build problem-solving skills beyond the classroom.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Olympiad Coaching in Chennai — IMO, NSO, IEO & HBCSE | Global Minds Academy",
+  description: "Olympiad preparation in Perumbakkam, Chennai: IMO, NSO, IEO and HBCSE pathway. Problem-solving beyond the textbook, mock olympiad tests and weakness analysis.",
+  path: '/olympiads',
+});
 
 const olympiads = [
   {
@@ -59,32 +64,14 @@ export default function OlympiadsPage() {
       <Navbar />
       <main>
         {/* Hero — Premium Light Theme */}
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
-          <div className="container-wide relative z-10">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-6 shadow-xs">
-                <Trophy className="w-4 h-4 text-blue-600" />
-                <T>National &amp; International Olympiads</T>
-              </div>
-              <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-6 tracking-tight">
-                <T>Olympiad</T>{' '}<span className="text-blue-600"><T>Preparation</T></span>
-              </h1>
-              <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
-                <T>Build deep problem-solving skills through mathematics, science, and language competitions.
-                Prepare for IMO, NSO, IEO, and HBCSE Olympiads.</T>
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/register" className="btn-highlight inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/25 transition-colors">
-                  <T>Start Preparation</T>{' '}<ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link href="/admissions" className="inline-flex items-center gap-2 border border-slate-300 bg-white text-slate-700 px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-slate-50 shadow-xs transition-colors">
-                  <T>Explore Admissions</T>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Olympiads"}]}
+          badge="National & International Olympiads"
+          icon="trophy"
+          title="Olympiad preparation"
+          text="Build subject depth, mathematical reasoning and scientific problem-solving through competition-specific study pathways."
+          actions={[{"label":"Ask about availability","href":"/contact","accent":true},{"label":"Explore admissions","href":"/admissions"}]}
+        />
 
         {/* What We Offer */}
         <section className="section-padding bg-gray-50">
@@ -144,7 +131,12 @@ export default function OlympiadsPage() {
             </div>
           </div>
         </section>
+        <FaqSection
+          title="Olympiad FAQs"
+          items={[{"q":"What is the difference between SOF and HBCSE Olympiads?","a":"SOF programmes such as IMO and NSO are separate competition programmes, while HBCSE coordinates stages for several national science and mathematics Olympiad selections in India. Check the organiser’s current eligibility and schedule."},{"q":"Are Olympiad preparation programmes offered by the academy?","a":"Olympiad availability should be confirmed directly. The academy can discuss information and subject preparation only for programmes it currently offers."},{"q":"How should students prepare?","a":"Build syllabus concepts first, practise logical reasoning and unfamiliar problem types, review solutions and repeat weaker topics."},{"q":"Can I assume that qualifying leads to international representation?","a":"No. International selection depends on the specific Olympiad organiser and current selection stages."}]}
+        />
       </main>
+      <FaqBlock faqs={PAGE_FAQS["olympiads"]} />
       <Footer />
     </>
   );

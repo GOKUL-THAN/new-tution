@@ -2,18 +2,24 @@ import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import FaqBlock from '@/components/seo/FaqBlock';
+import { pageMetadata } from '@/lib/seo';
+import { PAGE_FAQS } from '@/data/seo/pageFaqs';
 import Link from 'next/link';
 import {
   ArrowRight, Target, BookOpen, GraduationCap, CheckCircle2,
   Atom, Clock, FileText, BarChart3, ClipboardCheck, Users, Zap, Phone,
 } from 'lucide-react';
 import { PhoneLink, PhoneText } from '@/components/site/SiteContact';
+import DetailHero from '@/components/layout/DetailHero';
+import FaqSection from '@/components/layout/FaqSection';
+import BenefitCards from '@/components/layout/BenefitCards';
 
-export const metadata: Metadata = {
-  title: 'JEE Preparation — Main & Advanced',
-  description:
-    'Comprehensive JEE Main & Advanced preparation at Global Minds Academy, Perumbakkam Chennai. Full syllabus, chapter-wise DPPs, mock tests, small batches, and dropper batches from ₹5,000/month.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "JEE Coaching in Chennai (Perumbakkam, OMR) — Main & Advanced | Global Minds Academy",
+  description: "JEE Main and Advanced coaching in Perumbakkam, Chennai. Full syllabus, chapter-wise DPPs, mock tests, small batches and dropper batches from ₹5,000/month.",
+  path: '/jee',
+});
 
 const syllabus = [
   {
@@ -184,44 +190,22 @@ export default function JEEPage() {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
-          <div className="container-wide relative z-10">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-6 shadow-xs">
-                <Atom className="w-4 h-4 text-blue-600" />
-                <T>Engineering Entrance · JEE Main &amp; Advanced</T>
-              </div>
-              <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-6 tracking-tight">
-                <T>JEE Main &amp;</T>{' '}<span className="text-blue-600"><T>Advanced Preparation</T></span>
-              </h1>
-              <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
-                <T>Structured preparation for India&apos;s most competitive engineering entrance examinations.
-                Master Physics, Chemistry, and Mathematics with expert-designed courses, chapter-wise DPPs,
-                and mock tests — at our Perumbakkam centre or online.</T>
-              </p>
-              <div className="grid sm:grid-cols-2 gap-4 mb-8 text-sm">
-                {[
-                  { label: 'Starting Fee', value: '₹5,000/month' },
-                  { label: 'Batch Size', value: 'Max 15 students' },
-                ].map((stat) => (
-                  <div key={stat.label} className="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-xs">
-                    <p className="text-xs text-gray-500"><T>{stat.label}</T></p>
-                    <p className="font-bold text-gray-900"><T>{stat.value}</T></p>
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/register" className="btn-highlight btn bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-500/25 px-7 py-3.5 text-sm font-bold rounded-xl transition-colors inline-flex items-center gap-2">
-                  <T>Enrol Now</T>{' '}<ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link href="/contact" className="btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 px-7 py-3.5 text-sm font-semibold rounded-xl shadow-xs transition-colors inline-flex items-center gap-2">
-                  <T>Free Counselling</T>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        <DetailHero
+          crumbs={[{ label: 'Home', href: '/' }, { label: 'Entrance Exams', href: '/entrance-exams' }, { label: 'JEE' }]}
+          badge="Engineering Entrance · JEE Main & Advanced"
+          icon="atom"
+          title="JEE preparation with conceptual clarity"
+          text="Explore preparation information for Physics, Chemistry and Mathematics. Confirm current programme availability, format and schedule directly with the academy."
+          actions={[
+            { label: 'Explore JEE Main', href: '/jee-main', accent: true, arrow: true },
+            { label: 'Explore JEE Advanced', href: '/jee-advanced' },
+            { label: 'Official website', href: 'https://jeemain.nta.nic.in/', external: true },
+          ]}
+        />
+
+        <BenefitCards
+          items={[{"icon":"target","title":"Concept foundations","text":"Build the principles behind Physics, Chemistry and Mathematics topics."},{"icon":"book-open","title":"Chapter practice","text":"Practise progressively harder questions from the current syllabus."},{"icon":"clipboard-check","title":"Timed review","text":"Use mock work to practise selection, speed and error review."},{"icon":"bar-chart3","title":"Progress planning","text":"Review mistakes and revise weak topics in a structured plan."}]}
+        />
 
         {/* JEE Main vs Advanced */}
         <section className="section-padding bg-white">
@@ -417,7 +401,7 @@ export default function JEEPage() {
               <T>Call us at</T>{' '}<PhoneLink className="text-white font-bold hover:underline"><PhoneText /></PhoneLink>{' '}<T>to book a free demo class or fill the enquiry form.</T>
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/register" className="btn-highlight inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
+              <Link href="/register" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
                 <T>Enrol Now</T>{' '}<ArrowRight className="w-4 h-4" />
               </Link>
               <PhoneLink className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
@@ -436,7 +420,12 @@ export default function JEEPage() {
             </p>
           </div>
         </section>
+        <FaqSection
+          title="JEE Preparation FAQs"
+          items={[{"q":"How are JEE Main and JEE Advanced different?","a":"JEE Main is associated with NIT, IIIT and participating institution pathways. JEE Advanced is a separate examination for candidates who meet the current JEE Main shortlisting rules."},{"q":"Which subjects are required?","a":"Core preparation subjects are Physics, Chemistry and Mathematics for the standard B.E./B.Tech pathway."},{"q":"Does the pattern remain fixed?","a":"No. Dates, question types, duration and marking rules can change. Use the latest NTA and JEE Advanced notices."},{"q":"Can the academy confirm available JEE coaching?","a":"Yes. Current availability, format and schedule must be confirmed directly with the academy."}]}
+        />
       </main>
+      <FaqBlock faqs={PAGE_FAQS["jee"]} />
       <Footer />
     </>
   );

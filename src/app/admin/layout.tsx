@@ -27,6 +27,12 @@ const adminNav: { title: string; items: NavItem[] }[] = [
     { label: 'Tests & Mocks', href: '/tests', icon: 'ClipboardCheck', permission: 'tests:write' },
     { label: 'Exam Catalogue', href: '/exams', icon: 'GraduationCap', permission: 'exams:write' },
   ] },
+  { title: 'Control Center', items: [
+    { label: 'Portal Monitoring', href: '/monitoring', icon: 'Eye', permission: 'monitoring:read' },
+    { label: 'Teacher Approvals', href: '/approvals', icon: 'ClipboardList', permission: 'approvals:review' },
+    { label: 'Security & Alerts', href: '/security', icon: 'ShieldAlert', permission: 'admin:dashboard' },
+    { label: 'SEO & Visibility', href: '/seo', icon: 'BarChart3', permission: 'monitoring:read' },
+  ] },
   { title: 'Operations', items: [
     { label: 'Users & Roles', href: '/users', icon: 'Users', permission: 'users:read' },
     { label: 'Fees & Payments', href: '/payments', icon: 'CreditCard', permission: 'payments:read' },

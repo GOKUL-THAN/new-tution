@@ -3,15 +3,22 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import FaqBlock from '@/components/seo/FaqBlock';
+import { pageMetadata } from '@/lib/seo';
+import { PAGE_FAQS } from '@/data/seo/pageFaqs';
 import prisma from '@/lib/db';
 import { CheckCircle2, ArrowRight, BookOpen, Target, Clock, FileText } from 'lucide-react';
+import PageHero from '@/components/layout/PageHero';
+import FaqSection from '@/components/layout/FaqSection';
+import BenefitCards from '@/components/layout/BenefitCards';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'JEE Main Preparation',
-  description: 'Comprehensive JEE Main preparation for Paper 1 (B.E./B.Tech), Paper 2A (B.Arch) and Paper 2B (B.Planning). Full-length mock tests, structured curriculum, and personalised study plans.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "JEE Main Coaching in Chennai (Perumbakkam, OMR) — Global Minds Academy",
+  description: "JEE Main preparation in Perumbakkam, Chennai: Class 11, Class 12 and dropper batches, chapter-wise practice, timed mocks and error analysis. Small batches of up to 15. Free demo class.",
+  path: '/jee-main',
+});
 
 const subjects = [
   { name: 'Physics', topics: ['Mechanics', 'Thermodynamics', 'Electrostatics', 'Optics', 'Modern Physics', 'Waves & Sound'] },
@@ -41,37 +48,18 @@ export default async function JEEMainPage() {
       <Navbar />
       <main className="flex-1">
         {/* Hero — Premium Light Theme */}
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
-          <div className="container-wide relative z-10">
-            <nav className="flex items-center gap-2 text-sm text-slate-500 mb-6 font-medium" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-slate-900 transition-colors"><T>Home</T></Link>
-              <span>/</span>
-              <Link href="/entrance-exams" className="hover:text-slate-900 transition-colors"><T>Entrance Exams</T></Link>
-              <span>/</span>
-              <span className="text-slate-900 font-semibold"><T>JEE Main</T></span>
-            </nav>
-            <div className="max-w-3xl">
-              <span className="inline-block bg-blue-50 text-blue-900 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-blue-200/80 mb-4 shadow-xs">
-                <T>Engineering Entrance</T>
-              </span>
-              <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 leading-tight tracking-tight">
-                <T>JEE Main</T>{' '}<span className="text-blue-600"><T>Preparation</T></span>
-              </h1>
-              <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                <T>Joint Entrance Examination (Main) — conducted by NTA for admission to NITs, IIITs, and other centrally funded technical institutions. Qualifying score also determines eligibility for JEE Advanced.</T>
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/register" className="btn-highlight btn bg-blue-600 text-white hover:bg-blue-700 px-7 py-3.5 rounded-xl font-bold shadow-md shadow-blue-500/25 inline-flex items-center gap-2 transition-colors">
-                  <T>Start Preparation</T>{' '}<ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link href="/contact" className="btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 px-7 py-3.5 rounded-xl font-semibold shadow-xs transition-colors">
-                  <T>Free Counselling</T>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Entrance Exams","href":"/entrance-exams"},{"label":"JEE Main"}]}
+          badge="Engineering Entrance"
+          icon="target"
+          title="JEE Main Preparation"
+          text="A national entrance-examination resource covering subject preparation, B.E./B.Tech and architecture/planning pathways, revision planning and official updates."
+          actions={[{"label":"Create an account","href":"/register","accent":true},{"label":"Ask about preparation","href":"/contact"}]}
+        />
+
+        <BenefitCards
+          items={[{"icon":"target","title":"Concept clarity","text":"Build a strong foundation in Physics, Chemistry and Mathematics."},{"icon":"book-open","title":"Chapter practice","text":"Work through current syllabus topics with increasing difficulty."},{"icon":"file-text","title":"Official resources","text":"Compare preparation plans with the latest NTA notification and syllabus."},{"icon":"clock","title":"Timed preparation","text":"Use mock work to improve selection, speed and error review."}]}
+        />
 
       {/* Exam pattern */}
       <section className="section-padding bg-white">
@@ -167,7 +155,12 @@ export default async function JEEMainPage() {
           </div>
         </div>
       </section>
+        <FaqSection
+          title="JEE Main FAQs"
+          items={[{"q":"Who conducts JEE Main?","a":"JEE Main is conducted by the National Testing Agency (NTA). Confirm the latest conducting process, dates and notices from the official NTA website."},{"q":"Which courses can JEE Main lead to?","a":"JEE Main is associated with engineering, architecture and planning admission pathways in participating institutions. Eligibility and course options depend on the current official notification."},{"q":"Which subjects are covered?","a":"The standard B.E./B.Tech pathway covers Physics, Chemistry and Mathematics. Architecture and planning papers include additional subjects or aptitude components."},{"q":"How should I begin preparation?","a":"Start with the current syllabus, build NCERT and core concept clarity, practise chapter questions, review errors and schedule timed mock tests."},{"q":"Can JEE Main eligibility rules change?","a":"Yes. Qualifying examinations, age or attempt rules, domicile requirements and category provisions must be checked in the current information bulletin."},{"q":"Are the numbers shown here guaranteed?","a":"No. Exam patterns and numbers are variable. Use this page as an orientation and verify the current details on jeemain.nta.nic.in."}]}
+        />
       </main>
+      <FaqBlock faqs={PAGE_FAQS["jee-main"]} />
       <Footer />
     </div>
   );

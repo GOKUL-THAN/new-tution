@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import prisma from '@/lib/db';
 import { z } from 'zod';
+import { recordAudit } from '@/lib/audit';
 
 export const dynamic = 'force-dynamic';
 
@@ -90,6 +91,11 @@ export async function POST(request: NextRequest) {
         submittedAt: new Date(),
         status: 'SUBMITTED',
       },
+    });
+
+    await recordAudit({
+      request, userId: user.id, userRole: user.role, action: 'SUBMIT_ASSIGNMENT', entity: 'AssignmentSubmission', entityId: submission.id,
+      metadata: { assignmentId: assignment.id },
     });
 
     return NextResponse.json({ submission }, { status: 201 });

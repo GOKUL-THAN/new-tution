@@ -5,6 +5,8 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CareerAssessmentClient from '@/components/career/CareerAssessmentClient';
 import { ArrowRight, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react';
+import PageHero from '@/components/layout/PageHero';
+import FaqSection from '@/components/layout/FaqSection';
 
 export const metadata: Metadata = {
   title: 'Career Paths — Engineering, Medicine, Commerce, Arts & More',
@@ -179,25 +181,14 @@ export default function CareerPathsPage() {
       <Navbar />
       <main>
         {/* Hero — Premium Light Theme */}
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
-          <div className="container-wide relative z-10">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-5 shadow-xs">
-                <span>🎓</span>
-                <T>Plan Your Next Step</T>
-              </div>
-              <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5 tracking-tight">
-                <T>Career</T>{' '}<span className="text-blue-600"><T>Pathways &amp; Guidance</T></span>
-              </h1>
-              <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
-                <T>From Engineering to Medicine, Commerce to Law — understand every pathway,
-                the entrance exams required, and where each path can lead.
-                All information from official institutional sources.</T>
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Career Paths"}]}
+          badge="Plan Your Next Step"
+          icon="compass"
+          title="Career pathways & guidance"
+          text="Explore engineering, medicine, commerce, science, law and defence pathways, including subject requirements and official examination routes."
+          actions={[{"label":"Ask academic guidance","href":"/contact","accent":true},{"label":"Explore colleges","href":"/college-guide"}]}
+        />
 
         {/* Disclaimer */}
         <section className="bg-amber-50 border-b border-amber-200">
@@ -308,6 +299,10 @@ export default function CareerPathsPage() {
             </div>
           </div>
         </section>
+        <FaqSection
+          title="Career Pathway FAQs"
+          items={[{"q":"Which subjects should I choose in school?","a":"Subject selection depends on the intended career and the school’s subject options. Engineering commonly requires Mathematics and Science, while medical pathways commonly require Biology and related science subjects."},{"q":"Do all careers require an entrance examination?","a":"No. Some careers use entrance examinations, while others depend on direct degree admission, portfolio requirements or later professional selection."},{"q":"Can I change my career direction later?","a":"Many routes offer subject or degree overlap, but requirements differ by institution. Review prerequisites and official eligibility before changing a pathway."},{"q":"Does Global Minds Academy guarantee admission or employment?","a":"No. Academic guidance does not guarantee admission, ranking, employment or a specific outcome. Use official authorities and institutions for decisions."}]}
+        />
       </main>
       <Footer />
     </>

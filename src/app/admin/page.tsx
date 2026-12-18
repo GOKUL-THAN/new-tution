@@ -4,6 +4,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { hasPermission } from '@/lib/rbac';
 import prisma from '@/lib/db';
 import { ENQUIRY_STATUS_STYLES } from '@/lib/enquiry-status';
+import ControlCenter from '@/components/admin/ControlCenter';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin Dashboard', robots: { index: false, follow: false } };
@@ -49,6 +50,10 @@ export default async function AdminDashboardPage() {
         <h1>Welcome back, {user.firstName}</h1>
         <p className="admin-subtitle">Here is what is happening at the academy.</p>
       </div>
+
+      {hasPermission(user.role, 'monitoring:read') && (
+        <ControlCenter canSeeSecurity={hasPermission(user.role, 'security:manage')} />
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <Stat icon={Inbox} label="New enquiries" value={newEnquiries} note="Waiting for a first call" href="/enquiries" tone="bg-blue-100 text-blue-700" />

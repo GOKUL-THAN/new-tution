@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Phone, Mail, CheckCircle2, Plus, Search, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
-import { ENQUIRY_SOURCE_LABELS, ENQUIRY_STATUSES, ENQUIRY_STATUS_STYLES } from '@/lib/enquiry-status';
+import { enquirySourceLabel, ENQUIRY_STATUSES, ENQUIRY_STATUS_STYLES } from '@/lib/enquiry-status';
 import { classifyEnquiry, ENQUIRY_CLASSIFICATIONS, type EnquiryClassification } from '@/lib/enquiry-classification';
 
 interface EnquiryItem {
@@ -194,7 +194,7 @@ export default function AdminEnquiriesPage() {
                   <span className={`admin-badge ${ENQUIRY_STATUS_STYLES[enq.status] ?? 'bg-slate-100 text-slate-700'}`}>{enq.status.replace(/_/g, ' ')}</span>
                 </p>
                 <p className="mt-0.5 text-xs text-slate-400">
-                  {new Date(enq.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })} · {enq.referenceNo} · {ENQUIRY_SOURCE_LABELS[enq.source ?? 'WEBSITE'] ?? enq.source}
+                  {new Date(enq.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })} · {enq.referenceNo} · {enquirySourceLabel(enq.source)}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
                   {enq.phone && <a href={`tel:${enq.phone}`} className="flex items-center gap-1 text-blue-700"><Phone className="h-3.5 w-3.5" /> {enq.phone}</a>}

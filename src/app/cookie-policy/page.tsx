@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import PageHero from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
@@ -67,16 +68,16 @@ export default function CookiePolicyPage() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
       <Navbar />
-      <main className="flex-1 pt-32 pb-20">
-        <div className="container-wide max-w-3xl">
-          <nav className="flex items-center gap-2 text-sm text-slate-500 mb-8" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-brand-600"><T>Home</T></Link>
-            <span>/</span>
-            <span className="text-slate-900 font-semibold"><T>Cookie Policy</T></span>
-          </nav>
+      <main className="flex-1">
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Cookie Policy"}]}
+          badge="Legal"
+          title="Cookie Policy"
+          text="Information about how this website uses essential and optional browser technologies."
+        />
+        <div className="container-wide max-w-3xl py-12 sm:py-16">
 
           <div className="card p-8 sm:p-10 border border-slate-200 shadow-sm">
-            <h1 className="text-3xl font-display font-black text-slate-900 mb-2"><T>Cookie Policy</T></h1>
             <p className="text-sm text-slate-500 mb-8"><T>Last updated: October 2026</T></p>
 
             <p className="text-slate-600 leading-relaxed mb-8">

@@ -3,12 +3,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import FaqBlock from '@/components/seo/FaqBlock';
+import { pageMetadata } from '@/lib/seo';
+import { PAGE_FAQS } from '@/data/seo/pageFaqs';
 import { CheckCircle2, ArrowRight, BookOpen, Zap, Target } from 'lucide-react';
+import PageHero from '@/components/layout/PageHero';
+import FaqSection from '@/components/layout/FaqSection';
+import BenefitCards from '@/components/layout/BenefitCards';
 
-export const metadata: Metadata = {
-  title: 'JEE Advanced Preparation',
-  description: 'Expert JEE Advanced preparation for IIT admissions. Conceptual depth, problem-solving workshops, and full-length JEE Advanced pattern mock tests.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "JEE Advanced Coaching in Chennai (Perumbakkam, OMR) — Global Minds Academy",
+  description: "JEE Advanced preparation in Perumbakkam, Chennai: conceptual depth, problem-solving workshops and Advanced-pattern mock tests in small batches.",
+  path: '/jee-advanced',
+});
 
 const papers = [
   { name: 'Paper 1', details: '3 sections — Physics, Chemistry, Mathematics. Mixed question types including MCQ (single & multiple correct), numerical value, and matching.' },
@@ -30,37 +37,18 @@ export default function JEEAdvancedPage() {
       <Navbar />
       <main className="flex-1">
         {/* Hero — Premium Light Theme */}
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
-          <div className="container-wide relative z-10">
-            <nav className="flex items-center gap-2 text-sm text-slate-500 mb-6 font-medium" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-slate-900 transition-colors"><T>Home</T></Link>
-              <span>/</span>
-              <Link href="/jee" className="hover:text-slate-900 transition-colors"><T>JEE</T></Link>
-              <span>/</span>
-              <span className="text-slate-900 font-semibold"><T>JEE Advanced</T></span>
-            </nav>
-            <div className="max-w-3xl">
-              <span className="inline-block bg-blue-50 text-blue-900 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-blue-200/80 mb-4 shadow-xs">
-                <T>IIT Admission Pathway</T>
-              </span>
-              <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 leading-tight tracking-tight">
-                <T>JEE Advanced</T>{' '}<span className="text-blue-600"><T>Preparation</T></span>
-              </h1>
-              <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                <T>The gateway to the IITs — among the most challenging undergraduate engineering entrance examinations in India. Conducted by one of the IITs on a rotational basis. Only JEE Main qualifiers (top ~2.5 lakh) are eligible.</T>
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/register" className="btn-highlight btn bg-blue-600 text-white hover:bg-blue-700 px-7 py-3.5 rounded-xl font-bold shadow-md shadow-blue-500/25 inline-flex items-center gap-2 transition-colors">
-                  <T>Start Preparation</T>{' '}<ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link href="/jee-main" className="btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 px-7 py-3.5 rounded-xl font-semibold shadow-xs transition-colors">
-                  <T>JEE Main First</T>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"JEE","href":"/jee"},{"label":"JEE Advanced"}]}
+          badge="IIT Admission Pathway"
+          icon="target"
+          title="JEE Advanced Preparation"
+          text="A subject and strategy resource for JEE Main-qualified candidates preparing for the advanced IIT admission process."
+          actions={[{"label":"Review JEE Main","href":"/jee-main","accent":true},{"label":"Ask about preparation","href":"/contact"}]}
+        />
+
+        <BenefitCards
+          items={[{"icon":"target","title":"Deep concepts","text":"Develop multi-step reasoning across Physics, Chemistry and Mathematics."},{"icon":"zap","title":"Advanced problem solving","text":"Practise unfamiliar, multi-concept and numerical problems."},{"icon":"clock","title":"Time management","text":"Plan paper selection and time allocation under realistic conditions."},{"icon":"bar-chart3","title":"Error analysis","text":"Classify mistakes and revise weak concepts before the next timed attempt."}]}
+        />
 
       {/* Eligibility note */}
       <section className="bg-amber-50 border-b border-amber-200">
@@ -162,7 +150,12 @@ export default function JEEAdvancedPage() {
           </div>
         </div>
       </section>
+        <FaqSection
+          title="JEE Advanced FAQs"
+          items={[{"q":"How is JEE Advanced related to JEE Main?","a":"JEE Advanced is only for candidates who meet the JEE Main shortlisting rules for the current year. JEE Main and JEE Advanced are separate examinations with separate official notices."},{"q":"How many papers are there?","a":"JEE Advanced is conducted in two compulsory papers. The official brochure provides the current format and question types."},{"q":"Which subjects are included?","a":"Physics, Chemistry and Mathematics are the core subjects across both papers."},{"q":"What preparation style works best?","a":"Build deep conceptual understanding, practise multi-concept problems, review mistakes and use timed papers only after strong fundamentals."},{"q":"How does JoSAA fit in?","a":"JoSAA manages counselling and seat allocation for participating institutions, subject to the current scheme. Verify choices, eligibility and rounds on josaa.nic.in."},{"q":"Can the pattern change?","a":"Yes. The paper structure, question types and marking rules can change by year. Always use the official JEE Advanced brochure."}]}
+        />
       </main>
+      <FaqBlock faqs={PAGE_FAQS["jee-advanced"]} />
       <Footer />
     </div>
   );

@@ -2,6 +2,9 @@ import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import FaqBlock from '@/components/seo/FaqBlock';
+import { pageMetadata } from '@/lib/seo';
+import { PAGE_FAQS } from '@/data/seo/pageFaqs';
 import Link from 'next/link';
 import prisma from '@/lib/db';
 import {
@@ -9,14 +12,17 @@ import {
   FileText, ClipboardCheck, Users, Zap, Phone, AlertCircle,
 } from 'lucide-react';
 import { PhoneLink, PhoneText } from '@/components/site/SiteContact';
+import PageHero from '@/components/layout/PageHero';
+import FaqSection from '@/components/layout/FaqSection';
+import BenefitCards from '@/components/layout/BenefitCards';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'NEET UG Preparation — Biology, Physics & Chemistry',
-  description:
-    'Comprehensive NEET UG preparation at Global Minds Academy, Perumbakkam Chennai. Full Biology, Physics & Chemistry syllabus (180 compulsory questions, 720 marks, 3 hours), mock tests, and dropper batches.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: "NEET UG Coaching in Chennai (Perumbakkam, OMR) — Biology, Physics, Chemistry",
+  description: "NEET UG coaching in Perumbakkam, Chennai: NCERT-first Biology, Physics and Chemistry, mock tests and dropper batches. Batches of up to 15 students. Free demo class.",
+  path: '/neet',
+});
 
 const questionPattern = [
   {
@@ -178,44 +184,18 @@ export default async function NEETPage() {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
-          <div className="container-wide relative z-10">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-6 shadow-xs">
-                <Stethoscope className="w-4 h-4 text-blue-600" />
-                <T>Medical Entrance · NEET UG</T>
-              </div>
-              <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-6 tracking-tight">
-                <T>NEET UG</T>{' '}<span className="text-blue-600"><T>Preparation</T></span>
-              </h1>
-              <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
-                <T>Comprehensive preparation for India&apos;s national medical entrance examination.
-                Master Biology, Physics, and Chemistry with NCERT-first strategy, expert guidance, and
-                NEET-pattern mock tests — at our Perumbakkam centre or online.</T>
-              </p>
-              <div className="grid sm:grid-cols-2 gap-4 mb-8 text-sm">
-                {[
-                  { label: 'Starting Fee', value: '₹5,000/month' },
-                  { label: 'Batch Size', value: 'Max 15 students' },
-                ].map((stat) => (
-                  <div key={stat.label} className="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-xs">
-                    <p className="text-xs text-gray-500"><T>{stat.label}</T></p>
-                    <p className="font-bold text-gray-900"><T>{stat.value}</T></p>
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/register" className="btn-highlight btn bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-500/25 px-7 py-3.5 text-sm font-bold rounded-xl transition-colors inline-flex items-center gap-2">
-                  <T>Enrol Now</T>{' '}<ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link href="/contact" className="btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 px-7 py-3.5 text-sm font-semibold rounded-xl shadow-xs transition-colors inline-flex items-center gap-2">
-                  <T>Free Counselling</T>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Entrance Exams","href":"/entrance-exams"},{"label":"NEET UG"}]}
+          badge="Medical Entrance · NEET UG"
+          icon="stethoscope"
+          title="NEET UG Preparation"
+          text="Explore Biology, Physics and Chemistry study guidance, syllabus planning, revision methods and official NEET counselling information."
+          actions={[{"label":"Create an account","href":"/register","accent":true},{"label":"Ask about preparation","href":"/contact"}]}
+        />
+
+        <BenefitCards
+          items={[{"icon":"stethoscope","title":"Biology focus","text":"Organise NCERT-led Botany and Zoology revision with clear diagrams and terminology."},{"icon":"zap","title":"Physics practice","text":"Build numerical confidence through concepts, units and stepwise problem solving."},{"icon":"book-open","title":"Chemistry revision","text":"Connect physical, organic and inorganic concepts with regular recall and practice."},{"icon":"bar-chart3","title":"Progress review","text":"Use timed practice and error review to guide each revision cycle."}]}
+        />
 
         {/* Exam Overview */}
         <section className="section-padding bg-white">
@@ -418,7 +398,7 @@ export default async function NEETPage() {
               <T>Call us at</T>{' '}<PhoneLink className="text-white font-bold hover:underline"><PhoneText /></PhoneLink>{' '}<T>to book a free demo class or fill the enquiry form.</T>
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/register" className="btn-highlight inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
+              <Link href="/register" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
                 <T>Enrol Now</T>{' '}<ArrowRight className="w-4 h-4" />
               </Link>
               <PhoneLink className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">
@@ -440,7 +420,12 @@ export default async function NEETPage() {
             </p>
           </div>
         </section>
+        <FaqSection
+          title="NEET UG FAQs"
+          items={[{"q":"Who conducts NEET UG?","a":"The National Testing Agency conducts NEET UG. Eligibility, syllabus and the current examination process should be verified on neet.nta.nic.in."},{"q":"Which subjects are tested?","a":"The core subject areas are Physics, Chemistry and Biology, with Botany and Zoology included within Biology."},{"q":"What courses can NEET UG support?","a":"NEET UG is used for pathways including MBBS and, subject to current rules, BDS, AYUSH, veterinary and allied-health programmes."},{"q":"How should I plan NCERT revision?","a":"Use the current official syllabus as a checklist, read relevant NCERT chapters carefully, make short recall notes and practise official-style questions."},{"q":"How are admissions and counselling handled?","a":"Admission and counselling procedures depend on the applicable quota and authority. Verify AIQ and state procedures with MCC or the relevant state counselling authority."},{"q":"Do counselling dates and cutoffs stay fixed?","a":"No. Dates, cutoffs, seat counts and eligibility rules vary by year and category. Use the latest official notices only."}]}
+        />
       </main>
+      <FaqBlock faqs={PAGE_FAQS["neet"]} />
       <Footer />
     </>
   );

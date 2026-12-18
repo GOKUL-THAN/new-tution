@@ -4,10 +4,15 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import DetailHero from '@/components/layout/DetailHero';
 import BoardClassesClient from '@/components/boards/BoardClassesClient';
 import { EDUCATION_BOARDS, getBoardBySlug } from '@/data/education';
 import { ArrowRight, ExternalLink, CheckCircle2, BookOpen, Users, Clock, GraduationCap, Phone, Star, Zap } from 'lucide-react';
 import { PhoneLink, PhoneText } from '@/components/site/SiteContact';
+import FaqBlock from '@/components/seo/FaqBlock';
+import JsonLdScript from '@/components/seo/JsonLd';
+import { courseJsonLd, pageMetadata } from '@/lib/seo';
+import { boardFaqs } from '@/data/seo/pageFaqs';
 
 interface PageProps {
   params: Promise<{ boardSlug: string }>;
@@ -22,10 +27,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { boardSlug } = await params;
   const board = getBoardBySlug(boardSlug);
   if (!board) return { title: 'Board Not Found' };
-  return {
-    title: `${board.menuName} Tuition — Classes ${board.classes[0]}–${board.classes[board.classes.length - 1]}`,
-    description: `${board.menuName} tuition at Global Minds Academy, Perumbakkam Chennai. Expert teachers, small batches, online and offline. Classes ${board.classes[0]}–${board.classes[board.classes.length - 1]}.`,
-  };
+  return pageMetadata({
+    title: `${board.menuName} Tuition in Chennai (Perumbakkam) — Classes ${board.classes[0]}–${board.classes[board.classes.length - 1]}`,
+    description: `${board.menuName} tuition at Global Minds Academy, Perumbakkam, Chennai. Small batches of up to 15, English and Tamil teaching, online and offline. Classes ${board.classes[0]}–${board.classes[board.classes.length - 1]}. Free demo class.`,
+    path: `/boards/${board.slug}`,
+  });
 }
 
 // Board-specific brochure data
@@ -62,7 +68,7 @@ const BOARD_DETAILS: Record<string, {
       'Recorded classes available for revision',
     ],
     color: 'bg-brand-700',
-    gradient: 'from-brand-800 via-brand-700 to-brand-600',
+    gradient: 'from-midnight-950 via-electric-700 to-electric-500',
   },
   icse: {
     tagline: 'Detailed, analytical CISCE syllabus — expert support for ICSE and ISC students',
@@ -86,7 +92,7 @@ const BOARD_DETAILS: Record<string, {
       'Detailed feedback on writing and analytical questions',
     ],
     color: 'bg-emerald-700',
-    gradient: 'from-emerald-600 to-teal-700',
+    gradient: 'from-midnight-950 via-electric-700 to-electric-500',
   },
   'tn-state-board': {
     tagline: 'Tamil Nadu Samacheer Kalvi — expert tuition from Perumbakkam',
@@ -156,7 +162,7 @@ const BOARD_DETAILS: Record<string, {
       'Experience with students applying to US, UK, and global universities',
     ],
     color: 'bg-brand-700',
-    gradient: 'from-brand-800 via-brand-700 to-brand-600',
+    gradient: 'from-midnight-950 via-violet-800 to-purple-500',
   },
   igcse: {
     tagline: 'Cambridge IGCSE and A Level — structured expert coaching online and offline',
@@ -181,7 +187,7 @@ const BOARD_DETAILS: Record<string, {
       'Guidance on Cambridge coursework and portfolio components',
     ],
     color: 'bg-brand-700',
-    gradient: 'from-brand-800 via-brand-700 to-brand-600',
+    gradient: 'from-midnight-950 via-cyan-800 to-electric-500',
   },
 };
 
@@ -200,51 +206,23 @@ export default async function BoardDetailPage({ params, searchParams }: PageProp
 
   return (
     <>
+      <JsonLdScript data={courseJsonLd({ name: `${board.menuName} tuition, ${classRange}`, description: details.tagline, path: `/boards/${board.slug}`, audience: classRange })} />
       <Navbar />
       <main className="min-h-screen bg-white">
         {/* Hero */}
-        <section className={`relative overflow-hidden bg-gradient-to-br ${details.gradient} pt-32 pb-16`}>
-          <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-accent-400/15 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-brand-300/10 blur-3xl" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/10 via-transparent to-black/5" />
-          <div className="container-wide relative z-10 max-w-5xl">
-            <Link href="/school-tuition" className="mb-6 inline-flex items-center gap-1 text-sm font-medium text-white/80 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-              <T>← School Tuition</T>
-            </Link>
-            <div className="mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm"><T>{board.curriculum}</T> · <T>{classRange}</T></div>
-            <h1 className="text-4xl sm:text-5xl font-display font-black text-white mb-4 tracking-tight"><T>{board.menuName}</T></h1>
-            <p className="text-white/80 text-lg max-w-2xl leading-relaxed mb-6"><T>{details.tagline}</T></p>
-            <div className="flex flex-wrap gap-2 mb-8">
-              {details.highlights.map((h) => (
-                <span key={h} className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm"><T>{h}</T></span>
-              ))}
-            </div>
-            <div className="grid sm:grid-cols-3 gap-4 mb-8">
-              {[
-                { label: 'Classes', value: classRange },
-                { label: 'Starting Fee', value: details.feeRange },
-                { label: 'Batch Size', value: 'Max 15 students' },
-              ].map((s) => (
-                <div key={s.label} className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm">
-                  <p className="text-white/60 text-xs"><T>{s.label}</T></p>
-                  <p className="text-white font-bold"><T>{s.value}</T></p>
-                </div>
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-slate-900 px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-gray-50 shadow-lg">
-                <T>Free Counselling</T>{' '}<ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link href="/admissions" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10">
-                <T>Admissions & Fees</T>
-              </Link>
-              <a href={board.officialWebsite} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10">
-                <T>Official Website</T>{' '}<ExternalLink className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-        </section>
+        <DetailHero
+          gradient={details.gradient}
+          crumbs={[{ label: 'Home', href: '/' }, { label: 'School Tuition', href: '/school-tuition' }, { label: board.menuName }]}
+          badge={`${board.curriculum} · ${classRange}`}
+          title={board.menuName}
+          text={details.tagline}
+          chips={details.highlights}
+          actions={[
+            { label: 'Ask about this programme', href: '/contact', accent: true, arrow: true },
+            { label: 'Admissions & fees', href: '/admissions' },
+            { label: 'Official website', href: board.officialWebsite, external: true },
+          ]}
+        />
 
         {/* Who is this for */}
         <section className="section-padding bg-white">
@@ -395,6 +373,7 @@ export default async function BoardDetailPage({ params, searchParams }: PageProp
             </div>
           </div>
         </section>
+        <FaqBlock faqs={boardFaqs(board.menuName, board.classes[0], board.classes[board.classes.length - 1])} />
       </main>
       <Footer />
     </>

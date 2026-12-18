@@ -3,6 +3,7 @@ import { getCurrentUser } from '@/lib/auth';
 import prisma from '@/lib/db';
 import { createNotification } from '@/lib/notifications';
 import { z } from 'zod';
+import { recordAudit } from '@/lib/audit';
 
 export const dynamic = 'force-dynamic';
 
@@ -204,6 +205,12 @@ export async function POST(
       type: 'TEST',
       category: 'ACADEMIC',
       link: `/student/results/${attemptId}`,
+    });
+
+    await recordAudit({
+      request, userId: user.id, userRole: user.role, action: 'SUBMIT_EXAM', entity: 'TestAttempt', entityId: attemptId,
+      next: { scored: gradedAttempt.scored, totalMarks: finalTotalMarks, percentage },
+      metadata: { test: attempt.test.title },
     });
 
     return NextResponse.json({

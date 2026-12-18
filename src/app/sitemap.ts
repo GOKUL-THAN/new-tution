@@ -2,8 +2,12 @@ import { MetadataRoute } from 'next';
 import prisma from '@/lib/db';
 import { EDUCATION_BOARDS } from '@/data/education';
 import { LANGUAGE_PROFILES } from '@/data/languages';
+import { SITE_URL } from '@/lib/seo';
+import { SUBJECT_PAGES } from '@/data/seo/subjects';
+import { AREA_PAGES } from '@/data/seo/areas';
+import { BLOG_POSTS } from '@/data/blog/posts';
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+const BASE_URL = SITE_URL;
 
 const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/`, changeFrequency: 'weekly', priority: 1.0 },
@@ -41,7 +45,13 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/admissions`, changeFrequency: 'monthly', priority: 0.7 },
   { url: `${BASE_URL}/college-guide`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${BASE_URL}/career-paths`, changeFrequency: 'monthly', priority: 0.7 },
-  { url: `${BASE_URL}/login`, changeFrequency: 'yearly', priority: 0.4 },
+  { url: `${BASE_URL}/areas-we-serve`, changeFrequency: 'monthly', priority: 0.8 },
+  ...AREA_PAGES.map((a) => ({ url: `${BASE_URL}/tuition-centre/${a.slug}`, changeFrequency: 'monthly' as const, priority: 0.8 })),
+  ...SUBJECT_PAGES.map((s) => ({ url: `${BASE_URL}/tuition/${s.slug}`, changeFrequency: 'monthly' as const, priority: 0.8 })),
+  { url: `${BASE_URL}/blog`, changeFrequency: 'weekly', priority: 0.7 },
+  ...BLOG_POSTS.map((p) => ({ url: `${BASE_URL}/blog/${p.slug}`, changeFrequency: 'monthly' as const, priority: 0.6, lastModified: new Date(p.published) })),
+  { url: `${BASE_URL}/batches`, changeFrequency: 'monthly', priority: 0.7 },
+  { url: `${BASE_URL}/teachers`, changeFrequency: 'monthly', priority: 0.6 },
   { url: `${BASE_URL}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
   { url: `${BASE_URL}/terms`, changeFrequency: 'yearly', priority: 0.3 },
   { url: `${BASE_URL}/refund-policy`, changeFrequency: 'yearly', priority: 0.3 },

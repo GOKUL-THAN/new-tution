@@ -4,6 +4,8 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Link from 'next/link';
 import { ArrowRight, Calendar, Target, Clock, BarChart3, CheckCircle2, Zap } from 'lucide-react';
+import PageHero from '@/components/layout/PageHero';
+import FaqSection from '@/components/layout/FaqSection';
 
 export const metadata: Metadata = {
   title: 'Study Planner — Organise Your Preparation',
@@ -33,32 +35,14 @@ export default function StudyPlannerPage() {
       <Navbar />
       <main>
         {/* Hero — Premium Light Theme */}
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-20 relative overflow-hidden border-b border-slate-200/80">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.06),transparent_60%)] pointer-events-none" />
-          <div className="container-wide relative z-10">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-6 shadow-xs">
-                <Calendar className="w-4 h-4 text-blue-600" />
-                <T>Organise · Plan · Succeed</T>
-              </div>
-              <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-6 tracking-tight">
-                <T>Smart Study</T>{' '}<span className="text-blue-600"><T>Planner</T></span>
-              </h1>
-              <p className="text-lg text-slate-600 mb-8 max-w-2xl leading-relaxed">
-                <T>Stop studying randomly. Build a structured, realistic plan aligned to your exam dates.
-                Track every chapter, session, and revision cycle — all in one place.</T>
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/student/planner" className="inline-flex items-center gap-2 bg-blue-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-500/25 transition-colors">
-                  <T>Open Study Planner</T>{' '}<ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link href="/register" className="inline-flex items-center gap-2 border border-slate-300 bg-white text-slate-700 px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-slate-50 shadow-xs transition-colors">
-                  <T>Create Free Account</T>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Resources","href":"/search"},{"label":"Study Planner"}]}
+          badge="Plan · Practise · Review"
+          icon="calendar"
+          title="Smart Study Planner"
+          text="Build a realistic daily and weekly plan around syllabus topics, revision, timed practice, breaks and progress reviews."
+          actions={[{"label":"Open student login","href":"/login","accent":true},{"label":"Ask for guidance","href":"/contact"}]}
+        />
 
         {/* Features */}
         <section className="section-padding bg-gray-50">
@@ -112,6 +96,10 @@ export default function StudyPlannerPage() {
             </Link>
           </div>
         </section>
+        <FaqSection
+          title="Study Planner FAQs"
+          items={[{"q":"Can the planner create a JEE or NEET schedule for me?","a":"This public page explains planning principles. Automatically generated plans depend on the features available in the student portal."},{"q":"How many study hours should I plan?","a":"Use the hours you can sustain consistently. A balanced plan includes concept study, practice, revision, tests, sleep and breaks."},{"q":"How often should I take mock tests?","a":"Start with topic tests, then add timed sectional and full-length tests when the relevant syllabus is ready."},{"q":"What if I miss a planned task?","a":"Move it into the next feasible study block instead of doubling the next day. Review the plan weekly and adjust the workload."}]}
+        />
       </main>
       <Footer />
     </>

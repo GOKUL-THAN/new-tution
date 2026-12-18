@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { AlertCircle, ArrowRight, ExternalLink } from 'lucide-react';
+import PageHero from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Exam Results & Official Portals',
@@ -21,17 +22,13 @@ export default function ResultsPage() {
     <>
       <Navbar />
       <main>
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-16 border-b border-slate-200/80">
-          <div className="container-wide max-w-4xl text-center">
-            <p className="text-sm font-semibold text-brand-700 mb-3"><T>Global Minds Academy</T></p>
-            <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5">
-              <T>Exam Results &amp;</T>{' '}<span className="text-blue-600"><T>Official Portals</T></span>
-            </h1>
-            <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-              <T>Use the relevant examination authority for official results, dates, and eligibility information.</T>
-            </p>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Results"}]}
+          badge="Global Minds Academy"
+          title="Exam results & official portals"
+          text="Use the relevant examination authority for official results, dates and eligibility information."
+          actions={[{"label":"Explore examinations","href":"/entrance-exams","accent":true},{"label":"Ask the academy","href":"/contact"}]}
+        />
 
         <section className="section-padding">
           <div className="container-wide max-w-4xl">

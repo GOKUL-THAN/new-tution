@@ -3,6 +3,7 @@ import { requirePermission } from '@/lib/auth';
 import prisma from '@/lib/db';
 import { createNotification } from '@/lib/notifications';
 import { z } from 'zod';
+import { recordAudit } from '@/lib/audit';
 
 export const dynamic = 'force-dynamic';
 
@@ -87,6 +88,11 @@ export async function POST(request: NextRequest) {
       },
     });
 
+    await recordAudit({
+      request, userId: user.id, userRole: user.role, action: 'CREATE_ASSIGNMENT', entity: 'Assignment', entityId: assignment.id,
+      next: { title: assignment.title, totalMarks: assignment.totalMarks, dueDate: assignment.dueDate, isPublished: assignment.isPublished },
+    });
+
     return NextResponse.json({ assignment }, { status: 201 });
   } catch (err) {
     if (err instanceof Error && (err.message === 'UNAUTHORIZED' || err.message === 'FORBIDDEN')) {
@@ -98,12 +104,16 @@ export async function POST(request: NextRequest) {
 
 export async function PATCH(request: NextRequest) {
   try {
-    await requirePermission('teacher:portal');
+    const grader = await requirePermission('teacher:portal');
     const body = await request.json();
     const parsed = gradeSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json({ error: 'Validation failed' }, { status: 400 });
     }
+    const before = await prisma.assignmentSubmission.findUnique({
+      where: { id: parsed.data.submissionId },
+      select: { marks: true, feedback: true, status: true },
+    });
 
     const updated = await prisma.assignmentSubmission.update({
       where: { id: parsed.data.submissionId },
@@ -123,6 +133,12 @@ export async function PATCH(request: NextRequest) {
       type: 'ASSIGNMENT',
       category: 'ACADEMIC',
       link: '/student/assignments',
+    });
+
+    await recordAudit({
+      request, userId: grader.id, userRole: grader.role, action: 'GRADE_ASSIGNMENT', entity: 'AssignmentSubmission', entityId: updated.id,
+      previous: before, next: { marks: updated.marks, feedback: updated.feedback, status: updated.status },
+      metadata: { studentId: updated.userId, assignment: updated.assignment.title },
     });
 
     return NextResponse.json({ submission: updated });

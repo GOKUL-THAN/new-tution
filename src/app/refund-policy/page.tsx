@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { EmailText } from '@/components/site/SiteContact';
+import PageHero from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Cancellation & Refund Policy',
@@ -14,21 +15,12 @@ export default function RefundPolicyPage() {
     <div className="min-h-screen flex flex-col bg-slate-50">
       <Navbar />
       <main className="flex-1">
-        <section className="relative overflow-hidden bg-gradient-to-r from-[#10284f] via-[#183d70] to-[#10284f] pt-32 pb-12 text-white">
-          <div className="pointer-events-none absolute inset-0 opacity-20">
-            <div className="absolute -left-20 -top-32 h-80 w-80 rounded-full border-[40px] border-white/20" />
-            <div className="absolute -right-10 -top-20 h-72 w-72 rounded-full border-[32px] border-teal-200/30" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,0.2),transparent_65%)]" />
-          </div>
-          <div className="container-wide relative text-center">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-teal-200">
-              <T>Global Minds Academy</T>
-            </p>
-            <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
-              <T>Cancellation / Refund Policy</T>
-            </h1>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Refund Policy"}]}
+          badge="Legal"
+          title="Cancellation & Refund Policy"
+          text="Information about course, batch and payment cancellation terms."
+        />
 
         <section className="bg-[#f3f4f6] px-4 py-14 sm:py-20">
           <article className="container-wide relative max-w-4xl rounded border border-slate-200 bg-white px-6 pb-8 pt-10 shadow-sm sm:px-10 sm:pb-10">

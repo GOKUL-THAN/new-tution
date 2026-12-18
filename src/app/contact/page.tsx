@@ -2,6 +2,7 @@
 
 import { T } from '@/components/site/SiteText';
 import { useState } from 'react';
+import { enquirySource } from '@/lib/attribution';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import {
@@ -9,6 +10,7 @@ import {
   Clock, MessageCircle,
 } from 'lucide-react';
 import { PhoneLink, EmailLink, WhatsAppLink, PhoneText, EmailText, HoursText, AddressText, CityText, MapLink, useInterests } from '@/components/site/SiteContact';
+import PageHero from '@/components/layout/PageHero';
 
 
 export default function ContactPage() {
@@ -30,7 +32,7 @@ export default function ContactPage() {
       const res = await fetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, source: enquirySource() }),
       });
       const data = await res.json() as { error?: string; referenceNo?: string };
       if (!res.ok) { setError(data.error ?? 'Failed to submit. Please try again.'); return; }
@@ -48,19 +50,14 @@ export default function ContactPage() {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-16 relative overflow-hidden border-b border-slate-200/80">
-          <div className="container-wide text-center relative z-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-4">
-              <T>Admissions &amp; Enquiries</T>
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-4 tracking-tight">
-              <T>Contact</T>{' '}<span className="text-blue-600"><T>Global Minds Academy</T></span>
-            </h1>
-            <p className="text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
-              <T>Located in Perumbakkam, Chennai. Call, WhatsApp, or fill the form — we respond within 2 hours on working days.</T>
-            </p>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Contact"}]}
+          badge="Admissions & Enquiries"
+          icon="message-circle"
+          title="Contact Global Minds Academy"
+          text="Located in Perumbakkam, Chennai. Call, WhatsApp or use the enquiry form to ask about programmes and admissions."
+          actions={[{"label":"Send an enquiry","href":"#enquiry-form","accent":true},{"label":"+91 95974 37333","href":"tel:+919597437333"}]}
+        />
 
         {/* Quick contact bar */}
         <section className="bg-brand-600 py-4">

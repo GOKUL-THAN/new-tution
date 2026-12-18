@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer';
 import TeachersList from '@/components/teachers/TeachersList';
 import prisma from '@/lib/db';
 import { GraduationCap, Star, BookOpen, Award } from 'lucide-react';
+import PageHero from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Our Faculty — Expert Teachers',
@@ -83,22 +84,14 @@ export default async function TeachersPage() {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="bg-gradient-to-b from-slate-50 via-blue-50/25 to-white pt-32 pb-16 relative overflow-hidden border-b border-slate-200/80">
-          <div className="container-wide relative z-10">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-900 text-xs font-semibold mb-6">
-                <GraduationCap className="w-4 h-4 text-blue-600" />
-                <T>Expert Faculty · Verified Qualifications</T>
-              </div>
-              <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-900 mb-5 tracking-tight">
-                <T>Our</T>{' '}<span className="text-blue-600"><T>Faculty</T></span>
-              </h1>
-              <p className="text-lg text-slate-600 max-w-2xl leading-relaxed">
-                <T>Experienced, qualified teachers who support JEE and NEET aspirants with subject-focused instruction.</T>
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Faculty"}]}
+          badge="Verified Faculty Profiles"
+          icon="graduation-cap"
+          title="Our faculty"
+          text="Public profiles appear only when the academy has approved names, subject specialisations and verified qualifications."
+          actions={[{"label":"Ask about teaching support","href":"/contact","accent":true},{"label":"Explore admissions","href":"/admissions"}]}
+        />
 
         {/* Stats */}
         <section className="bg-white border-b border-gray-100 py-8">

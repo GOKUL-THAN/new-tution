@@ -4,7 +4,7 @@ import jwt, { type SignOptions } from 'jsonwebtoken';
 import { cookies } from 'next/headers';
 import prisma from './db';
 import type { User, UserRole } from '@prisma/client';
-import { hasPermission, type Permission } from './rbac';
+import { ADMIN_PANEL_ROLES, hasPermission, type Permission } from './rbac';
 
 function getJwtSecret(): string {
   const secret = process.env.JWT_SECRET;
@@ -28,8 +28,17 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
   return bcrypt.compare(password, hash);
 }
 
+/** Admin-panel sessions are shorter than ordinary ones and also expire when idle. */
+export const ADMIN_SESSION_HOURS = parseInt(process.env.ADMIN_SESSION_HOURS || '12', 10);
+export const ADMIN_IDLE_MINUTES = parseInt(process.env.ADMIN_IDLE_MINUTES || '60', 10);
+
+export function isAdminRole(role: UserRole): boolean {
+  return ADMIN_PANEL_ROLES.includes(role);
+}
+
 export function generateToken(payload: { userId: string; role: UserRole }): string {
-  return jwt.sign(payload, getJwtSecret(), { expiresIn: JWT_EXPIRY });
+  const expiresIn = isAdminRole(payload.role) ? `${ADMIN_SESSION_HOURS}h` : JWT_EXPIRY;
+  return jwt.sign(payload, getJwtSecret(), { expiresIn: expiresIn as SignOptions['expiresIn'] });
 }
 
 export function verifyToken(token: string): { userId: string; role: UserRole } | null {
@@ -47,11 +56,14 @@ export function hashSessionToken(token: string): string {
 export async function createSessionRecord(params: {
   userId: string;
   token: string;
+  role?: UserRole;
   userAgent?: string | null;
   ipAddress?: string | null;
 }) {
   try {
-    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    const lifetimeMs =
+      params.role && isAdminRole(params.role) ? ADMIN_SESSION_HOURS * 60 * 60 * 1000 : 7 * 24 * 60 * 60 * 1000;
+    const expiresAt = new Date(Date.now() + lifetimeMs);
     await prisma.session.create({
       data: {
         userId: params.userId,
@@ -77,6 +89,24 @@ export async function revokeSessionByToken(token: string | undefined) {
   }
 }
 
+async function touchAdminSession(token: string): Promise<boolean> {
+  const session = await prisma.session.findUnique({
+    where: { token: hashSessionToken(token) },
+    select: { id: true, expiresAt: true, lastSeenAt: true },
+  });
+  if (!session) return false;
+  const now = Date.now();
+  const idleLimitMs = ADMIN_IDLE_MINUTES * 60 * 1000;
+  if (session.expiresAt.getTime() <= now || now - session.lastSeenAt.getTime() > idleLimitMs) {
+    await prisma.session.deleteMany({ where: { id: session.id } }).catch(() => {});
+    return false;
+  }
+  if (now - session.lastSeenAt.getTime() > 60_000) {
+    await prisma.session.update({ where: { id: session.id }, data: { lastSeenAt: new Date(now) } }).catch(() => {});
+  }
+  return true;
+}
+
 export async function getCurrentUser(): Promise<User | null> {
   try {
     const cookieStore = await cookies();
@@ -89,6 +119,10 @@ export async function getCurrentUser(): Promise<User | null> {
     const user = await prisma.user.findUnique({
       where: { id: decoded.userId, status: 'ACTIVE' },
     });
+    if (!user) return null;
+
+    // Admin-panel accounts need a live server-side session (revocable, expires when idle).
+    if (isAdminRole(user.role) && !(await touchAdminSession(token))) return null;
 
     return user;
   } catch {

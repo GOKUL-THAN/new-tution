@@ -52,6 +52,11 @@ model User {
   preferredLang   String        @default("en")
   timezone        String        @default("Asia/Kolkata")
   lastLoginAt     DateTime?
+  failedLoginCount Int          @default(0)
+  lockedUntil     DateTime?
+  mfaEnabled      Boolean       @default(false)
+  mfaSecret       String?
+  mfaBackupCodes  String[]
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
 
@@ -99,6 +104,7 @@ model Session {
   userAgent String?
   ipAddress String?
   expiresAt DateTime
+  lastSeenAt DateTime @default(now())
   createdAt DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -1044,13 +1050,38 @@ model AuditLog {
   entityId   String?
   metadata   Json?
   ipAddress  String?
+  userRole      String?
+  previousValue Json?
+  newValue      Json?
+  userAgent     String?
+  status        String   @default("SUCCESS")
   createdAt  DateTime @default(now())
 
   user User? @relation(fields: [userId], references: [id])
 
+  @@index([action])
+  @@index([status])
   @@index([entity, entityId])
   @@index([userId])
   @@index([createdAt])
+}
+
+// Updates submitted by teachers that an admin must approve before they take effect
+model ChangeRequest {
+  id           String    @id @default(cuid())
+  requesterId  String
+  entity       String
+  entityId     String?
+  summary      String
+  payload      Json
+  status       String    @default("PENDING") // PENDING, APPROVED, REJECTED
+  reviewedById String?
+  reviewNote   String?
+  reviewedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([status, createdAt])
+  @@index([requesterId])
 }
 
 model SiteConfig {

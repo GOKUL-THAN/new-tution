@@ -3,6 +3,7 @@
 import { T } from '@/components/site/SiteText';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import {
   Menu, X, ChevronDown, BookOpen, FlaskConical, Award,
@@ -55,6 +56,7 @@ const navigation = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -82,10 +84,9 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-        ? 'bg-white/92 backdrop-blur-2xl shadow-xl shadow-brand-950/10 border-b border-brand-100'
-        : 'bg-white/88 backdrop-blur-2xl border-b border-brand-100'
+        ? 'bg-white/95 backdrop-blur-2xl shadow-xl shadow-brand-950/10 border-b border-brand-100'
+        : 'bg-white/95 backdrop-blur-2xl border-b border-brand-100'
         }`}
-      style={{ backgroundColor: '#FFFFFF' }}
     >
       <div className="h-[3px] bg-gradient-to-r from-brand-700 via-accent-400 to-brand-500" />
       <nav className="container-wide" aria-label="Main navigation">
@@ -158,7 +159,7 @@ export default function Navbar() {
                   href={item.href!}
                   target={'external' in item && item.external ? '_blank' : undefined}
                   rel={'external' in item && item.external ? 'noopener noreferrer' : undefined}
-                  className="flex shrink-0 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-semibold text-brand-800 transition-all hover:-translate-y-0.5 hover:bg-brand-50 hover:text-brand-700 hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                  className={`flex shrink-0 items-center whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-semibold transition-all hover:-translate-y-0.5 hover:bg-brand-50 hover:text-brand-700 hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 ${pathname === item.href ? 'bg-brand-50 text-brand-700' : 'text-brand-800'}`}
                 >
                   <T>{item.label}</T>
                 </Link>
@@ -169,9 +170,15 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <Link
               href="/admissions"
-              className="hidden lg:inline-flex items-center justify-center rounded-xl bg-accent-400 px-4 py-2.5 text-[13px] font-black text-slate-950 shadow-lg shadow-accent-700/20 transition-all hover:-translate-y-0.5 hover:bg-accent-300"
+              className="hidden md:inline-flex items-center justify-center rounded-xl bg-[#D5A94D] px-4 py-2.5 text-[13px] font-bold text-[#102544] shadow-md transition hover:-translate-y-0.5 hover:bg-[#E2BC68]"
             >
               <T>Admissions</T>
+            </Link>
+            <Link
+              href="/login"
+              className="hidden lg:inline-flex items-center justify-center rounded-xl border border-brand-200 bg-white px-3 py-2 text-[13px] font-semibold text-[#233b63] shadow-sm transition-all hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+            >
+              <T>Login</T>
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -185,7 +192,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div id="mobile-navigation" className={`lg:hidden bg-white opacity-100 rounded-2xl shadow-xl mt-2 mb-4 p-4 border border-brand-200 max-h-[80vh] overflow-y-auto ${isOpen ? 'animate-fade-in' : 'hidden'}`}>
+        <div id="mobile-navigation" className={`lg:hidden bg-white opacity-100 rounded-2xl shadow-xl mt-2 mb-4 p-4 border border-gray-100 max-h-[80vh] overflow-y-auto ${isOpen ? 'animate-fade-in' : 'hidden'}`}>
           <div className="flex items-center gap-2.5 px-2 pb-4 border-b border-gray-100 mb-2">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={152} height={38} priority />
           </div>
@@ -228,7 +235,7 @@ export default function Navbar() {
                   target={'external' in item && item.external ? '_blank' : undefined}
                   rel={'external' in item && item.external ? 'noopener noreferrer' : undefined}
                   onClick={() => setIsOpen(false)}
-                  className="block px-4 py-3 text-sm font-medium text-gray-700 rounded-xl hover:bg-brand-50"
+                  className={`block px-4 py-3 text-sm font-medium rounded-xl hover:bg-brand-50 ${pathname === item.href ? 'bg-brand-50 text-brand-700' : 'text-gray-700'}`}
                 >
                   <T>{item.label}</T>
                 </Link>
@@ -237,11 +244,11 @@ export default function Navbar() {
           </div>
           <div className="mt-4 pt-4 border-t border-gray-100 space-y-2">
             <Link
-              href="/admissions"
+              href="/login"
               onClick={() => setIsOpen(false)}
-              className="block w-full text-center rounded-xl bg-accent-400 px-5 py-3 text-sm font-black text-slate-950"
+              className="block w-full text-center btn-primary"
             >
-              <T>Admissions</T>
+              <T>Login</T>
             </Link>
           </div>
         </div>

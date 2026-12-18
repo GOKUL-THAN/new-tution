@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import prisma from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
 import { redirect } from 'next/navigation';
@@ -10,13 +11,22 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AdminUsersPage() {
+export default async function AdminUsersPage({ searchParams }: { searchParams: Record<string, string | undefined> }) {
   const user = await getCurrentUser();
   if (!user) return null;
   if (!['ACADEMIC_ADMIN', 'SUPER_ADMIN'].includes(user.role)) redirect('/');
 
   const [users, courses] = await Promise.all([
     prisma.user.findMany({
+      where: {
+        ...(searchParams.role ? { role: searchParams.role as never } : {}),
+        ...(searchParams.status ? { status: searchParams.status as never } : {}),
+        ...(searchParams.q ? { OR: [
+          { firstName: { contains: searchParams.q, mode: 'insensitive' as const } },
+          { lastName: { contains: searchParams.q, mode: 'insensitive' as const } },
+          { email: { contains: searchParams.q, mode: 'insensitive' as const } },
+        ] } : {}),
+      },
       select: {
         id: true, email: true, firstName: true, lastName: true,
         role: true, status: true, emailVerified: true, createdAt: true, lastLoginAt: true,
@@ -40,6 +50,14 @@ export default async function AdminUsersPage() {
 
       <CreateStudentForm courses={courses} />
 
+      <form action="/users" className="card flex flex-wrap items-center gap-2 p-3">
+        <input name="q" defaultValue={searchParams.q} placeholder="Search name or email" className="input-field w-56" />
+        <select name="role" defaultValue={searchParams.role ?? ''} className="input-field w-44"><option value="">All roles</option>{['STUDENT', 'PARENT', 'TEACHER', 'MENTOR', 'ADMISSION_COUNSELLOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'FINANCE_ADMIN', 'SUPER_ADMIN'].map((r) => <option key={r} value={r}>{r.replace(/_/g, ' ')}</option>)}</select>
+        <select name="status" defaultValue={searchParams.status ?? ''} className="input-field w-44"><option value="">Any status</option>{['ACTIVE', 'PENDING_VERIFICATION', 'SUSPENDED', 'DEACTIVATED'].map((s) => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}</select>
+        <button className="btn-primary">Filter</button>
+        <Link href="/users" className="btn-secondary">Reset</Link>
+      </form>
+
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -60,7 +78,7 @@ export default async function AdminUsersPage() {
                         {u.firstName[0]}{u.lastName[0]}
                       </div>
                       <div>
-                        <p className="font-medium text-gray-900">{u.firstName} {u.lastName}</p>
+                        <Link href={`/users/${u.id}`} className="font-medium text-blue-700 hover:underline">{u.firstName} {u.lastName}</Link>
                         <p className="text-xs text-gray-400">{u.email}</p>
                       </div>
                     </div>

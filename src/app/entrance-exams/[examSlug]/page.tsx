@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import prisma from '@/lib/db';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import DetailHero from '@/components/layout/DetailHero';
 import Link from 'next/link';
 import { ArrowRight, ExternalLink, GraduationCap, AlertCircle, CheckCircle2, BookOpen, FileText, BarChart3, ClipboardCheck, Phone } from 'lucide-react';
 import { PhoneLink, PhoneText } from '@/components/site/SiteContact';
@@ -42,8 +43,8 @@ const CATEGORY_LABEL: Record<string, string> = {
 };
 
 const CATEGORY_COLOR: Record<string, string> = {
-  ENGINEERING: 'from-blue-600 to-indigo-700', MEDICAL: 'from-emerald-600 to-sky-700',
-  UNIVERSITY: 'from-violet-600 to-purple-700', PROFESSIONAL: 'from-slate-700 to-gray-800', OLYMPIAD: 'from-amber-500 to-orange-600',
+  ENGINEERING: 'from-midnight-950 via-electric-700 to-electric-500', MEDICAL: 'from-midnight-950 via-cyan-800 to-electric-500',
+  UNIVERSITY: 'from-midnight-950 via-violet-800 to-purple-500', PROFESSIONAL: 'from-midnight-950 via-electric-700 to-electric-500', OLYMPIAD: 'from-midnight-950 via-amber-700 to-amber-500',
 };
 
 const GMA_OFFERINGS: Record<string, { offer: string[]; subjects: string[] }> = {
@@ -87,7 +88,7 @@ export default async function ExamDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const gradient = CATEGORY_COLOR[exam.category] ?? 'from-blue-600 to-indigo-700';
+  const gradient = CATEGORY_COLOR[exam.category] ?? 'from-midnight-950 via-electric-700 to-electric-500';
   const offering = GMA_OFFERINGS[exam.category] ?? GMA_OFFERINGS['PROFESSIONAL'];
 
   return (
@@ -95,36 +96,19 @@ export default async function ExamDetailPage({ params }: PageProps) {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className={`bg-gradient-to-b ${gradient} pt-32 pb-16 relative overflow-hidden`}>
-          <div className="absolute inset-0 bg-black/10 pointer-events-none" />
-          <div className="container-wide relative z-10 max-w-4xl">
-            <Link href="/entrance-exams" className="inline-flex items-center gap-1 text-white/70 text-sm mb-6 hover:text-white font-medium transition-colors">
-              <T>&#8592; All Entrance Exams</T>
-            </Link>
-            <div className="inline-block px-3 py-1 rounded-full bg-slate-950/25 ring-1 ring-white/30 text-white text-xs font-bold mb-4"><T>{CATEGORY_LABEL[exam.category] ?? exam.category}</T></div>
-            <h1 className="text-4xl sm:text-5xl font-display font-black text-white mb-3 tracking-tight"><T>{exam.name}</T></h1>
-            {exam.conductingAuth && (
-              <p className="text-white/70 text-sm mb-4 font-medium"><T>Conducted by:</T>{' '}<span className="text-white font-semibold"><T>{exam.conductingAuth}</T></span></p>
-            )}
-            {exam.description && (
-              <p className="text-white/80 text-base mb-8 max-w-2xl leading-relaxed"><T>{exam.description}</T></p>
-            )}
-            <div className="flex flex-wrap gap-4">
-              <Link href="/register" className="btn-highlight inline-flex items-center gap-2 bg-white text-slate-900 px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-gray-50 shadow-lg">
-                <T>Start Preparation</T>{' '}<ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link href="/contact" className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10">
-                <T>Free Counselling</T>
-              </Link>
-              {exam.officialWebsite && (
-                <a href={exam.officialWebsite} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-7 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/10">
-                  <T>Official Website</T>{' '}<ExternalLink className="w-4 h-4" />
-                </a>
-              )}
-            </div>
-          </div>
-        </section>
+        <DetailHero
+          gradient={gradient}
+          crumbs={[{ label: 'Home', href: '/' }, { label: 'Entrance Exams', href: '/entrance-exams' }, { label: exam.name }]}
+          badge={CATEGORY_LABEL[exam.category] ?? exam.category}
+          title={exam.name}
+          text={exam.description ?? undefined}
+          chips={exam.conductingAuth ? [`Conducting authority: ${exam.conductingAuth}`] : []}
+          actions={[
+            { label: 'Ask about preparation', href: '/contact', accent: true, arrow: true },
+            { label: 'View all exams', href: '/entrance-exams' },
+            ...(exam.officialWebsite ? [{ label: 'Official website', href: exam.officialWebsite, external: true }] : []),
+          ]}
+        />
 
         <section className="section-padding bg-white">
           <div className="container-wide max-w-4xl">
@@ -289,7 +273,7 @@ export default async function ExamDetailPage({ params }: PageProps) {
               <T>Call</T>{' '}<PhoneLink className="text-white font-bold hover:underline"><PhoneText /></PhoneLink>{' '}<T>to book a free demo class or fill the enquiry form.</T>
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/register" className="btn-highlight inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
+              <Link href="/register" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-3 rounded-xl font-semibold hover:bg-gray-50 shadow-xl">
                 <T>Enrol Now</T>{' '}<ArrowRight className="w-4 h-4" />
               </Link>
               <PhoneLink className="inline-flex items-center gap-2 border-2 border-white/30 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white/10">

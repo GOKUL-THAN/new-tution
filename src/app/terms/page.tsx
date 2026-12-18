@@ -2,6 +2,7 @@ import { T } from '@/components/site/SiteText';
 import { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import PageHero from '@/components/layout/PageHero';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -12,10 +13,15 @@ export default function TermsPage() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
       <Navbar />
-      <main className="flex-1 pt-32 pb-20">
-        <div className="container-wide max-w-3xl">
+      <main className="flex-1">
+        <PageHero
+          crumbs={[{"label":"Home","href":"/"},{"label":"Terms of Service"}]}
+          badge="Legal"
+          title="Terms of Service"
+          text="Rules and conditions for using the Global Minds Academy website and learning platform."
+        />
+        <div className="container-wide max-w-3xl py-12 sm:py-16">
           <div className="card p-8 sm:p-10 border border-slate-200 shadow-sm">
-            <h1 className="text-3xl font-display font-black text-slate-900 mb-2"><T>Terms of Service</T></h1>
             <p className="text-sm text-slate-500 mb-8"><T>Last updated: October 2026</T></p>
 
           <div className="prose prose-gray max-w-none space-y-6 text-sm leading-relaxed text-gray-600">
