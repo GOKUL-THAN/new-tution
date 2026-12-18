@@ -1,6 +1,6 @@
 // PM2 Ecosystem Config — Global Minds Academy
 // Usage:
-//   Start:   pm2 start ecosystem.config.js
+//   Start:   pm2 start ops/ecosystem.config.js
 //   Reload:  pm2 reload global-minds
 //   Stop:    pm2 stop global-minds
 //   Logs:    pm2 logs global-minds

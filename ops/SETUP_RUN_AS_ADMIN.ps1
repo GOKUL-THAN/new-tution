@@ -2,7 +2,7 @@
 # Global Minds Academy — Database Setup (MUST RUN AS ADMINISTRATOR)
 # Right-click → "Run with PowerShell" as Administrator
 # OR: Open PowerShell as Admin, then:
-#     cd "d:\new tution website" ; .\SETUP_RUN_AS_ADMIN.ps1
+#     cd "d:\new tution website" ; .\ops\SETUP_RUN_AS_ADMIN.ps1
 # ================================================================
 
 $PG      = "C:\Program Files\PostgreSQL\18\bin"
@@ -109,6 +109,6 @@ Write-Host "  Database            : $DB" -ForegroundColor White
 Write-Host ""
 Write-Host "  Now run the deploy script (normal PowerShell):" -ForegroundColor Yellow
 Write-Host "  cd '$PROJECT'" -ForegroundColor White
-Write-Host "  .\DEPLOY.ps1" -ForegroundColor White
+Write-Host "  .\ops\DEPLOY.ps1" -ForegroundColor White
 Write-Host ""
 Read-Host "Press Enter to exit"

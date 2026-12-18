@@ -1,6 +1,6 @@
 # Global Minds Academy — One-time setup script
 # Run this AFTER editing .env.local with your PostgreSQL password.
-# Usage: .\setup.ps1
+# Usage: .\ops\setup.ps1
 
 param(
     [string]$PgPassword = "postgres",

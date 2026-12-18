@@ -1,7 +1,7 @@
 # ================================================================
 # Global Minds Academy — Deploy Script
 # Run this AFTER the database is running (see SETUP_RUN_AS_ADMIN.ps1)
-# Usage:  cd "d:\new tution website" ; .\DEPLOY.ps1
+# Usage:  cd "d:\new tution website" ; .\ops\DEPLOY.ps1
 # ================================================================
 
 $PROJECT = "d:\new tution website"
@@ -70,7 +70,7 @@ Write-OK "Cleared old PM2 process"
 
 # ── Start with PM2 ───────────────────────────────────────────────────────────
 Write-Step 9 "Starting with PM2"
-pm2 start ecosystem.config.js
+pm2 start ops/ecosystem.config.js
 Start-Sleep -Seconds 4
 pm2 status
 Write-OK "Application started"

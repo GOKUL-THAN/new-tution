@@ -199,7 +199,8 @@ src/
   lib/                # Auth, Prisma, validation, and content helpers
 public/               # Logos, PWA assets, and offline page
 docs/                 # Architecture and operating documentation
-scripts/              # Test and maintenance scripts
+tests/                # Automated test suites
+ops/                  # Deployment, setup and PM2 scripts
 ```
 
 ## Authentication and administration
@@ -237,12 +238,12 @@ npm run start
 For PM2:
 
 ```powershell
-pm2 start ecosystem.config.js
+pm2 start ops/ecosystem.config.js
 pm2 status
 pm2 logs global-minds
 ```
 
-The ecosystem file starts one instance of `npm run start` on port 3000. Review `ecosystem.config.js` and update absolute paths for the target server.
+The ecosystem file starts one instance of `npm run start` on port 3000. Review `ops/ecosystem.config.js` and update absolute paths for the target server.
 
 ## Health endpoint
 
@@ -254,7 +255,7 @@ The endpoint reports application and database health. Point uptime monitoring or
 
 ## Testing
 
-The repository includes a Node-based test runner and standalone test suites under `scripts/`. Run:
+The repository includes a Node-based test runner and standalone test suites under `tests/`. Run:
 
 ```powershell
 npm test
