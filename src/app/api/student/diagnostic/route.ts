@@ -66,6 +66,7 @@ export async function GET(request: NextRequest) {
     }
 
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    if (user.role !== 'STUDENT') return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
     const reports = await prisma.diagnosticReport.findMany({
       where: { userId: user.id },
@@ -84,6 +85,7 @@ export async function POST(request: NextRequest) {
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    if (user.role !== 'STUDENT') return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
     const body = await request.json();
     const parsed = submitDiagnosticSchema.safeParse(body);

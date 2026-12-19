@@ -53,6 +53,7 @@ const navigation = [
     href: 'https://globalmindstechnologies.com/courses',
     external: true,
   },
+  { label: 'Login', href: '/login' },
 ];
 
 export default function Navbar() {

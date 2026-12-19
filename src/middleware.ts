@@ -1,26 +1,80 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { isAdminHost } from '@/lib/adminHost';
+import { jwtVerify } from 'jose';
+import { isAdminAllowedOnHost, isAdminHost } from '@/lib/adminHost';
 
 /**
- * Next.js Middleware — host separation and Edge route protection
+ * Next.js Middleware — host separation, Edge JWT verification, and role protection
  *
  * Admin host (admin.example.com): serves only the admin panel, without "/admin"
  * in the address. "/users" is rendered by src/app/admin/users, and "/login" by
  * src/app/admin-login.
  *
- * Every other host: the admin pages and admin APIs do not exist (404).
+ * Public custom domain (example.com): admin pages and admin APIs return 404.
+ * Preview/default hosts (*.vercel.app, localhost): admin routes are also accessible
+ * under /admin and /admin-login when ADMIN_HOSTS is unset.
  *
- * Only cookie presence is checked here. Full database-backed status and role
- * checks run inside layout server components and API routes.
+ * Full database-backed status, role, and idle-session checks also run inside
+ * layout server components and API routes via getCurrentUser().
  */
 
-const PROTECTED_PREFIXES = ['/student', '/teacher', '/parent'];
+const PROTECTED_PREFIXES = ['/admin', '/student', '/teacher', '/parent'];
+
+const ADMIN_ROLES = new Set([
+  'SUPER_ADMIN',
+  'ACADEMIC_ADMIN',
+  'FINANCE_ADMIN',
+  'CONTENT_EDITOR',
+  'ADMISSION_COUNSELLOR',
+]);
+const TEACHER_ROLES = new Set(['TEACHER', 'MENTOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN']);
 
 /** Pages an admin needs that are shared with the main site. */
 const SHARED_ADMIN_HOST_PATHS = ['/forgot-password', '/reset-password'];
 
 const SAFE_METHODS = ['GET', 'HEAD', 'OPTIONS'];
+
+function getEdgeJwtSecret(): Uint8Array | null {
+  const secret = process.env.JWT_SECRET;
+  if (secret && secret.length >= 32) {
+    return new TextEncoder().encode(secret);
+  }
+  if (process.env.NODE_ENV !== 'production') {
+    return new TextEncoder().encode('gma-dev-fallback-secret-32chars!!');
+  }
+  return null;
+}
+
+async function verifyEdgeToken(token: string | undefined): Promise<{ userId: string; role: string } | null> {
+  if (!token) return null;
+  const secret = getEdgeJwtSecret();
+  if (!secret) return null;
+  try {
+    const { payload } = await jwtVerify(token, secret);
+    if (typeof payload.userId === 'string' && typeof payload.role === 'string') {
+      return { userId: payload.userId, role: payload.role };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function getPortalHomeForRole(role: string): string {
+  if (role === 'STUDENT') return '/student/dashboard';
+  if (role === 'PARENT') return '/parent/dashboard';
+  if (role === 'TEACHER' || role === 'MENTOR') return '/teacher/dashboard';
+  if (ADMIN_ROLES.has(role)) return '/admin';
+  return '/login';
+}
+
+function isRoleAllowedForPath(pathname: string, role: string): boolean {
+  if (isUnder(pathname, '/admin')) return ADMIN_ROLES.has(role);
+  if (isUnder(pathname, '/student')) return role === 'STUDENT';
+  if (isUnder(pathname, '/parent')) return role === 'PARENT';
+  if (isUnder(pathname, '/teacher')) return TEACHER_ROLES.has(role);
+  return true;
+}
 
 /** CSRF defence: a state-changing API call carrying an Origin must come from this same host. */
 function isCrossSiteWrite(request: NextRequest): boolean {
@@ -61,16 +115,26 @@ function rewriteTo(request: NextRequest, pathname: string) {
   return response;
 }
 
-function redirectToLogin(request: NextRequest) {
+function redirectToLogin(request: NextRequest, clearCookie = false) {
   const { pathname } = request.nextUrl;
   const url = request.nextUrl.clone();
   url.pathname = '/login';
   url.search = '';
   if (pathname !== '/') url.searchParams.set('next', pathname);
-  return NextResponse.redirect(url);
+  const response = NextResponse.redirect(url);
+  if (clearCookie) {
+    response.cookies.set('auth_token', '', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 0,
+      path: '/',
+    });
+  }
+  return response;
 }
 
-function handleAdminHost(request: NextRequest) {
+async function handleAdminHost(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (isIpBlockedFromAdmin(request)) {
@@ -87,25 +151,50 @@ function handleAdminHost(request: NextRequest) {
   if (pathname === '/admin-login') return redirectTo(request, '/login');
   if (pathname === '/login') return rewriteTo(request, '/admin-login');
 
-  if (!request.cookies.get('auth_token')?.value) return redirectToLogin(request);
+  const token = request.cookies.get('auth_token')?.value;
+  if (!token) return redirectToLogin(request);
+
+  const decoded = await verifyEdgeToken(token);
+  if (getEdgeJwtSecret()) {
+    if (!decoded) return redirectToLogin(request, true);
+    if (!ADMIN_ROLES.has(decoded.role)) return redirectToLogin(request, true);
+  }
 
   return rewriteTo(request, pathname === '/' ? '/admin' : `/admin${pathname}`);
 }
 
-function handlePublicHost(request: NextRequest) {
+async function handlePublicHost(request: NextRequest, host: string | null) {
   const { pathname } = request.nextUrl;
+  const adminAllowed = isAdminAllowedOnHost(host);
 
-  if (isUnder(pathname, '/api/admin')) {
-    return NextResponse.json({ error: 'Not found' }, { status: 404 });
-  }
-  if (isUnder(pathname, '/admin') || pathname === '/admin-login') {
-    // No page exists at this path, so the normal "not found" page is shown.
-    return rewriteTo(request, '/_not-available');
+  if (!adminAllowed) {
+    if (isUnder(pathname, '/api/admin')) {
+      return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    }
+    if (isUnder(pathname, '/admin') || pathname === '/admin-login') {
+      // No page exists at this path, so the normal "not found" page is shown.
+      return rewriteTo(request, '/_not-available');
+    }
   }
 
   const isProtected = PROTECTED_PREFIXES.some((prefix) => isUnder(pathname, prefix));
-  if (isProtected && !request.cookies.get('auth_token')?.value) {
+  if (!isProtected) {
+    return NextResponse.next();
+  }
+
+  const token = request.cookies.get('auth_token')?.value;
+  if (!token) {
     return redirectToLogin(request);
+  }
+
+  const decoded = await verifyEdgeToken(token);
+  if (getEdgeJwtSecret()) {
+    if (!decoded) {
+      return redirectToLogin(request, true);
+    }
+    if (!isRoleAllowedForPath(pathname, decoded.role)) {
+      return redirectTo(request, getPortalHomeForRole(decoded.role));
+    }
   }
 
   return NextResponse.next();
@@ -115,9 +204,10 @@ export async function middleware(request: NextRequest) {
   if (isUnder(request.nextUrl.pathname, '/api') && isCrossSiteWrite(request)) {
     return NextResponse.json({ error: 'Cross-site request blocked' }, { status: 403 });
   }
-  return isAdminHost(request.headers.get('host'))
+  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
+  return isAdminHost(host)
     ? handleAdminHost(request)
-    : handlePublicHost(request);
+    : handlePublicHost(request, host);
 }
 
 export const config = {

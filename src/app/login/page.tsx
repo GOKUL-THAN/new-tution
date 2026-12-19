@@ -39,18 +39,21 @@ function LoginForm() {
       }
 
       const next = searchParams.get('next');
+      const safeNext = next && /^\/(?![/\\])/.test(next) ? next : null;
+      let target = '/student/dashboard';
       if (data.user.role === 'STUDENT') {
-        router.push(next?.startsWith('/student/') ? next : '/student/dashboard');
+        target = safeNext?.startsWith('/student/') ? safeNext : '/student/dashboard';
       } else if (data.user.role === 'PARENT') {
-        router.push(next?.startsWith('/parent/') ? next : '/parent/dashboard');
+        target = safeNext?.startsWith('/parent/') ? safeNext : '/parent/dashboard';
       } else if (['TEACHER', 'MENTOR'].includes(data.user.role)) {
-        router.push(next?.startsWith('/teacher/') ? next : '/teacher/dashboard');
+        target = safeNext?.startsWith('/teacher/') ? safeNext : '/teacher/dashboard';
       } else if (data.redirectTo) {
-        router.push(next?.startsWith('/admin') ? next : data.redirectTo);
+        target = safeNext?.startsWith('/admin') ? safeNext : data.redirectTo;
       } else {
-        router.push('/admin');
+        target = '/admin';
       }
-      router.refresh();
+      window.location.assign(target);
+      return;
     } catch {
       setError('Network error. Please check your connection.');
     } finally {

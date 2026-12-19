@@ -4,7 +4,7 @@ import { createSessionRecord, generateToken, isAdminRole, ADMIN_SESSION_HOURS, v
 import { loginSchema } from '@/lib/validations';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 import { ADMIN_PANEL_ROLES, getPortalHome } from '@/lib/rbac';
-import { isAdminHost } from '@/lib/adminHost';
+import { isAdminAllowedOnHost, isAdminHost } from '@/lib/adminHost';
 import { hashBackupCode, notifyAdmins, recordAudit } from '@/lib/audit';
 import { decryptField } from '@/lib/crypto';
 import { verifyTotp } from '@/lib/totp';
@@ -135,9 +135,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
     }
 
-    // Staff with admin-panel roles sign in only on the admin site, and nobody else does.
-    // Same message as a bad password, so the response reveals nothing about the account.
-    if (isAdminHost(request.headers.get('host')) !== ADMIN_PANEL_ROLES.includes(user.role)) {
+    // Staff with admin-panel roles can sign in on admin hosts (or dev/vercel preview hosts when
+    // ADMIN_HOSTS is unset); non-admin users cannot sign in on dedicated admin.* hosts.
+    const requestHost = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
+    const isAdminUser = ADMIN_PANEL_ROLES.includes(user.role);
+    if (isAdminHost(requestHost) && !isAdminUser) {
+      return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
+    }
+    if (!isAdminHost(requestHost) && isAdminUser && !isAdminAllowedOnHost(requestHost)) {
       return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
     }
 

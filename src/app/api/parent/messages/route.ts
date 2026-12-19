@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCurrentUser } from '@/lib/auth';
+import { requirePermission } from '@/lib/auth';
+import { apiError } from '@/lib/apiAuth';
 import prisma from '@/lib/db';
 import { createNotification } from '@/lib/notifications';
 import { z } from 'zod';
@@ -14,8 +15,7 @@ const msgSchema = z.object({
 
 export async function GET() {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const user = await requirePermission('parent:portal');
 
     const [messages, contacts] = await Promise.all([
       prisma.directMessage.findMany({
@@ -38,15 +38,14 @@ export async function GET() {
     ]);
 
     return NextResponse.json({ messages, contacts });
-  } catch {
-    return NextResponse.json({ error: 'Failed to load messages' }, { status: 500 });
+  } catch (error) {
+    return apiError(error, 'Failed to load messages');
   }
 }
 
 export async function POST(request: NextRequest) {
   try {
-    const user = await getCurrentUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const user = await requirePermission('parent:portal');
 
     const body = await request.json();
     const parsed = msgSchema.safeParse(body);
@@ -72,7 +71,7 @@ export async function POST(request: NextRequest) {
     });
 
     return NextResponse.json({ message }, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: 'Failed to send message' }, { status: 500 });
+  } catch (error) {
+    return apiError(error, 'Failed to send message');
   }
 }
