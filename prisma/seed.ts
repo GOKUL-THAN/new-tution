@@ -203,21 +203,22 @@ async function main() {
     update: { isVerified: true, showOnWebsite: true },
   });
 
-  // Admin
+  // Super Admin
+  const adminPasswordHash = await bcrypt.hash('GlobalMinds@2026', 12);
   const adminUser = await prisma.user.upsert({
-    where: { email: 'admin@demo.com' },
+    where: { email: 'globalminds@gmail.com' },
     create: {
-      email: 'admin@demo.com',
-      passwordHash: demoPassword,
-      firstName: 'Admin',
-      lastName: 'Demo',
+      email: 'globalminds@gmail.com',
+      passwordHash: adminPasswordHash,
+      firstName: 'Global Minds',
+      lastName: 'Admin',
       role: 'SUPER_ADMIN',
       status: 'ACTIVE',
       emailVerified: true,
       preferredLang: 'en',
       timezone: 'Asia/Kolkata',
     },
-    update: { status: 'ACTIVE', emailVerified: true, role: 'SUPER_ADMIN' },
+    update: { passwordHash: adminPasswordHash, status: 'ACTIVE', emailVerified: true, role: 'SUPER_ADMIN' },
   });
 
   // Parent
@@ -991,7 +992,7 @@ async function main() {
   console.log('  student@demo.com  â†’  STUDENT');
   console.log('  teacher@demo.com  â†’  TEACHER');
   console.log('  parent@demo.com   â†’  PARENT');
-  console.log('  admin@demo.com    â†’  SUPER_ADMIN');
+  console.log('  globalminds@gmail.com  â†’  SUPER_ADMIN (password: GlobalMinds@2026)');
   console.log('');
   console.log('âš   Remove or change demo accounts before production deployment.');
 }
