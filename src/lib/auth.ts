@@ -3,10 +3,11 @@ import { isLoginAllowed } from './loginAllowlist';
 ﻿import bcrypt from 'bcryptjs';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import jwt, { type SignOptions } from 'jsonwebtoken';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import prisma from './db';
 import type { User, UserRole } from '@prisma/client';
 import { ADMIN_PANEL_ROLES, hasPermission, type Permission } from './rbac';
+import { pickTokenFromGetter, resolvePortalFromContext } from './authCookies';
 
 function getJwtSecret(): string {
   const secret = process.env.JWT_SECRET;
@@ -113,10 +114,20 @@ async function touchSession(token: string): Promise<boolean> {
   return true;
 }
 
+export async function getActiveAuthToken(): Promise<{ token: string | undefined; cookieName: string }> {
+  const [cookieStore, headerStore] = await Promise.all([cookies(), headers()]);
+  const portal = resolvePortalFromContext({
+    pathname: headerStore.get('x-pathname'),
+    host: headerStore.get('x-forwarded-host') ?? headerStore.get('host'),
+    referer: headerStore.get('referer'),
+    portalHint: headerStore.get('x-portal'),
+  });
+  return pickTokenFromGetter((name) => cookieStore.get(name)?.value, portal);
+}
+
 async function loadCurrentUser(): Promise<User | null> {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('auth_token')?.value;
+    const { token } = await getActiveAuthToken();
     if (!token) return null;
 
     const decoded = verifyToken(token);

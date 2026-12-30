@@ -2,6 +2,13 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { jwtVerify } from 'jose';
 import { isAdminAllowedOnHost, isAdminHost } from '@/lib/adminHost';
+import {
+  LEGACY_AUTH_COOKIE,
+  PORTAL_COOKIE_NAMES,
+  pickTokenFromGetter,
+  portalFromPath,
+  type PortalKey,
+} from '@/lib/authCookies';
 
 /**
  * Next.js Middleware — host separation, Edge JWT verification, and role protection
@@ -114,23 +121,31 @@ function redirectTo(request: NextRequest, pathname: string) {
   return NextResponse.redirect(url);
 }
 
+function nextWithPathname(request: NextRequest) {
+  const headers = new Headers(request.headers);
+  headers.set('x-pathname', request.nextUrl.pathname);
+  return NextResponse.next({ request: { headers } });
+}
+
 function rewriteTo(request: NextRequest, pathname: string) {
+  const headers = new Headers(request.headers);
+  headers.set('x-pathname', pathname);
   const url = request.nextUrl.clone();
   url.pathname = pathname;
-  const response = NextResponse.rewrite(url);
+  const response = NextResponse.rewrite(url, { request: { headers } });
   response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   return response;
 }
 
-function redirectToLogin(request: NextRequest, clearCookie = false) {
+function redirectToLogin(request: NextRequest, clearCookieName?: string) {
   const { pathname } = request.nextUrl;
   const url = request.nextUrl.clone();
   url.pathname = '/login';
   url.search = '';
   if (pathname !== '/') url.searchParams.set('next', pathname);
   const response = NextResponse.redirect(url);
-  if (clearCookie) {
-    response.cookies.set('auth_token', '', {
+  if (clearCookieName) {
+    response.cookies.set(clearCookieName, '', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
@@ -141,6 +156,10 @@ function redirectToLogin(request: NextRequest, clearCookie = false) {
   return response;
 }
 
+function readPortalToken(request: NextRequest, portal: PortalKey | null) {
+  return pickTokenFromGetter((name) => request.cookies.get(name)?.value, portal);
+}
+
 async function handleAdminHost(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -148,8 +167,8 @@ async function handleAdminHost(request: NextRequest) {
     return new NextResponse('Forbidden', { status: 403 });
   }
 
-  if (isUnder(pathname, '/api')) return NextResponse.next();
-  if (SHARED_ADMIN_HOST_PATHS.includes(pathname)) return NextResponse.next();
+  if (isUnder(pathname, '/api')) return nextWithPathname(request);
+  if (SHARED_ADMIN_HOST_PATHS.includes(pathname)) return nextWithPathname(request);
 
   if (pathname === '/super-admin/dashboard') return redirectTo(request, '/dashboard');
 
@@ -157,15 +176,15 @@ async function handleAdminHost(request: NextRequest) {
   if (isUnder(pathname, '/admin')) {
     return redirectTo(request, pathname.slice('/admin'.length) || '/');
   }
-  if (pathname === '/login') return NextResponse.next();
+  if (pathname === '/login') return nextWithPathname(request);
 
-  const token = request.cookies.get('auth_token')?.value;
+  const { token, cookieName } = readPortalToken(request, 'admin');
   if (!token) return redirectToLogin(request);
 
   const decoded = await verifyEdgeToken(token);
   if (getEdgeJwtSecret()) {
-    if (!decoded) return redirectToLogin(request, true);
-    if (!ADMIN_ROLES.has(decoded.role)) return redirectToLogin(request, true);
+    if (!decoded) return redirectToLogin(request, cookieName || LEGACY_AUTH_COOKIE);
+    if (!ADMIN_ROLES.has(decoded.role)) return redirectToLogin(request, cookieName || PORTAL_COOKIE_NAMES.admin);
   }
 
   return rewriteTo(request, pathname === '/' ? '/admin' : `/admin${pathname}`);
@@ -192,10 +211,11 @@ async function handlePublicHost(request: NextRequest, host: string | null) {
 
   const isProtected = PROTECTED_PREFIXES.some((prefix) => isUnder(pathname, prefix));
   if (!isProtected) {
-    return NextResponse.next();
+    return nextWithPathname(request);
   }
 
-  const token = request.cookies.get('auth_token')?.value;
+  const portal = portalFromPath(pathname, host);
+  const { token, cookieName } = readPortalToken(request, portal);
   if (!token) {
     return redirectToLogin(request);
   }
@@ -203,7 +223,7 @@ async function handlePublicHost(request: NextRequest, host: string | null) {
   const decoded = await verifyEdgeToken(token);
   if (getEdgeJwtSecret()) {
     if (!decoded) {
-      return redirectToLogin(request, true);
+      return redirectToLogin(request, cookieName || LEGACY_AUTH_COOKIE);
     }
     if (!isRoleAllowedForPath(pathname, decoded.role)) {
       return redirectTo(request, getPortalHomeForRole(decoded.role));
@@ -211,7 +231,7 @@ async function handlePublicHost(request: NextRequest, host: string | null) {
   }
 
   // The Super Admin's dashboard is the admin dashboard under its own address.
-  return pathname === '/super-admin/dashboard' ? rewriteTo(request, '/admin/dashboard') : NextResponse.next();
+  return pathname === '/super-admin/dashboard' ? rewriteTo(request, '/admin/dashboard') : nextWithPathname(request);
 }
 
 export async function middleware(request: NextRequest) {

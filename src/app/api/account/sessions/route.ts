@@ -1,21 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCurrentUser, hashSessionToken } from '@/lib/auth';
+import { getActiveAuthToken, getCurrentUser, hashSessionToken } from '@/lib/auth';
 import prisma from '@/lib/db';
 import { apiError, readBody } from '@/lib/apiAuth';
 import { recordAudit } from '@/lib/audit';
 
 export const dynamic = 'force-dynamic';
 
-async function signedIn(request: NextRequest) {
-  const user = await getCurrentUser();
+async function signedIn() {
+  const [user, { token }] = await Promise.all([getCurrentUser(), getActiveAuthToken()]);
   if (!user) throw new Error('UNAUTHORIZED');
-  return { user, current: hashSessionToken(request.cookies.get('auth_token')?.value ?? '') };
+  return { user, current: hashSessionToken(token ?? '') };
 }
 
 /** The signed-in person's own devices. */
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
-    const { user, current } = await signedIn(request);
+    const { user, current } = await signedIn();
     const sessions = await prisma.session.findMany({
       where: { userId: user.id, expiresAt: { gt: new Date() } },
       select: { id: true, token: true, userAgent: true, ipAddress: true, lastSeenAt: true },
@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
 /** End one session by id, or every session except this one. */
 export async function DELETE(request: NextRequest) {
   try {
-    const { user, current } = await signedIn(request);
+    const { user, current } = await signedIn();
     const { id } = await readBody(request);
     const { count } = await prisma.session.deleteMany({
       where: { userId: user.id, token: { not: current }, ...(typeof id === 'string' ? { id } : {}) },

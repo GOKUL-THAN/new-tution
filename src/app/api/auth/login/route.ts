@@ -7,6 +7,7 @@ import { isLoginAllowed } from '@/lib/loginAllowlist';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 import { ADMIN_PANEL_ROLES, getPortalHome } from '@/lib/rbac';
 import { isAdminAllowedOnHost, isAdminHost } from '@/lib/adminHost';
+import { LEGACY_AUTH_COOKIE, cookieNameForRole } from '@/lib/authCookies';
 import { notifyAdmins, recordAudit } from '@/lib/audit';
 import { createNotification } from '@/lib/notifications';
 
@@ -214,12 +215,21 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    response.cookies.set('auth_token', token, {
+    const cookieName = cookieNameForRole(user.role);
+    response.cookies.set(cookieName, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
       // Without "Remember me" the cookie goes when the browser closes.
       ...(isAdminRole(user.role) || remember ? { maxAge: sessionHours(user.role, remember) * 60 * 60 } : {}),
+      path: '/',
+    });
+    // Clear legacy single-role cookie so older logins cannot shadow role-scoped cookies.
+    response.cookies.set(LEGACY_AUTH_COOKIE, '', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 0,
       path: '/',
     });
 
