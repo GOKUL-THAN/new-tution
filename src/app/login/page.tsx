@@ -5,6 +5,8 @@ import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { isAdminHost } from '@/lib/adminHost';
+import { loginErrors, type LoginErrors } from '@/lib/validations';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Loader2, CheckCircle } from 'lucide-react';
 
 function LoginForm() {
@@ -12,23 +14,34 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const verified = searchParams.get('verified');
   const reset = searchParams.get('reset');
+  const closed = searchParams.get('closed');
 
   const [email, setEmail] = useState('');
+  const [remember, setRemember] = useState(false);
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<LoginErrors>({});
+  const [capsLock, setCapsLock] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
     setError('');
+    const problems = loginErrors({ email, password });
+    setFieldErrors(problems);
+    const first = Object.keys(problems)[0];
+    if (first) {
+      document.getElementById(first)?.focus();
+      return;
+    }
+    setLoading(true);
 
     try {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, remember }),
       });
 
       const data = await res.json();
@@ -40,19 +53,14 @@ function LoginForm() {
 
       const next = searchParams.get('next');
       const safeNext = next && /^\/(?![/\\])/.test(next) ? next : null;
-      let target = '/student/dashboard';
-      if (data.user.role === 'STUDENT') {
-        target = safeNext?.startsWith('/student/') ? safeNext : '/student/dashboard';
-      } else if (data.user.role === 'PARENT') {
-        target = safeNext?.startsWith('/parent/') ? safeNext : '/parent/dashboard';
-      } else if (['TEACHER', 'MENTOR'].includes(data.user.role)) {
-        target = safeNext?.startsWith('/teacher/') ? safeNext : '/teacher/dashboard';
-      } else if (data.redirectTo) {
-        target = safeNext?.startsWith('/admin') ? safeNext : data.redirectTo;
-      } else {
-        target = '/admin';
-      }
-      window.location.assign(target);
+      // The server says which portal this account belongs to. A requested page is honoured only inside it.
+      const home: string = data.redirectTo;
+      const areaOf = (path: string) => path.split('/')[1].replace('super-admin', 'admin');
+      const area = areaOf(home);
+      const inArea = safeNext ? areaOf(safeNext) === area : false;
+      // The admin site's addresses have no "/admin" in front, so any requested page there is an admin page.
+      const onAdminSite = area === 'admin' && isAdminHost(window.location.host);
+      window.location.assign(safeNext && (inArea || onAdminSite) ? safeNext : home);
       return;
     } catch {
       setError('Network error. Please check your connection.');
@@ -67,12 +75,9 @@ function LoginForm() {
       <div className="auth-visual hidden lg:flex lg:w-1/2 bg-gradient-to-br from-slate-50 via-teal-50/50 to-emerald-50/50 border-r border-slate-200 relative items-center justify-center p-12">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(26,107,90,0.06),transparent_60%)] pointer-events-none" />
         <div className="relative z-10 text-center max-w-md">
-          <Link href="/" className="inline-flex items-center gap-3.5 mb-8">
+          <Link href="/" className="inline-flex flex-col items-center gap-2 mb-8">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={224} height={56} priority className="shrink-0" />
-            <div className="text-left">
-              <span className="font-display font-black text-2xl text-brand-800 block"><T>GLOBAL MINDS</T></span>
-              <span className="text-[10px] uppercase tracking-widest text-accent-600 font-bold"><T>BUILD SKILLS | OWN THE FUTURE</T></span>
-            </div>
+            <span className="text-[10px] uppercase tracking-widest text-accent-600 font-bold"><T>BUILD SKILLS | OWN THE FUTURE</T></span>
           </Link>
           <h1 className="text-3xl font-display font-black text-slate-900 mb-4">
             <T>Welcome back to your learning workspace</T>
@@ -86,16 +91,19 @@ function LoginForm() {
       {/* Right Panel - Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 bg-gray-50">
         <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_24px_70px_-32px_rgba(5,12,38,0.38)] sm:p-9">
-          <Link href="/" className="lg:hidden flex items-center gap-2.5 mb-8">
+          <Link href="/" className="lg:hidden flex flex-col items-center gap-2 mb-8">
             <Image src="/logo-new.png" alt="Global Minds Academy" width={160} height={40} priority className="shrink-0" />
-            <div className="text-left">
-              <span className="font-display font-black text-base text-brand-800 block"><T>GLOBAL MINDS</T></span>
-              <span className="text-[9px] uppercase tracking-widest text-accent-600 font-bold"><T>BUILD SKILLS | OWN THE FUTURE</T></span>
-            </div>
+            <span className="text-[9px] uppercase tracking-widest text-accent-600 font-bold"><T>BUILD SKILLS | OWN THE FUTURE</T></span>
           </Link>
 
           <h2 className="text-2xl font-display font-bold text-gray-900 mb-2"><T>Sign in to your account</T></h2>
-          <p className="text-gray-500 mb-8"><T>Access your student, parent, instructor, or admin account.</T></p>
+          <p className="text-gray-500 mb-8"><T>Enter your email and password. You will be taken to your own portal.</T></p>
+
+          {closed === '1' && (
+            <div role="status" className="mb-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
+              <T>New registrations are closed. Please contact the academy.</T>
+            </div>
+          )}
 
           {verified === '1' && (
             <div className="flex items-center gap-2 bg-success-50 text-success-700 px-4 py-3 rounded-xl text-sm mb-6">
@@ -117,22 +125,30 @@ function LoginForm() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} noValidate className="space-y-5">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1"><T>Email Address</T></label>
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1"><T>Email or User ID</T></label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <input
                   id="email"
-                  type="email"
+                  type="text"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                  }}
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  aria-describedby={fieldErrors.email ? 'email-error' : undefined}
+                  maxLength={254}
                   className="input-field pl-10"
                   placeholder="you@example.com"
+                  name="email"
                   required
-                  autoComplete="email"
+                  autoComplete="username"
                 />
               </div>
+              {fieldErrors.email && <p id="email-error" className="mt-1 text-xs font-medium text-danger-600"><T>{fieldErrors.email}</T></p>}
             </div>
 
             <div>
@@ -148,7 +164,14 @@ function LoginForm() {
                   id="password"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setFieldErrors((prev) => ({ ...prev, password: undefined }));
+                  }}
+                  aria-invalid={Boolean(fieldErrors.password)}
+                  aria-describedby={fieldErrors.password ? 'password-error' : undefined}
+                  onKeyUp={(e) => setCapsLock(e.getModifierState('CapsLock'))}
+                  maxLength={128}
                   className="input-field pl-10 pr-10"
                   placeholder="Enter your password"
                   required
@@ -163,7 +186,14 @@ function LoginForm() {
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
+              {fieldErrors.password && <p id="password-error" className="mt-1 text-xs font-medium text-danger-600"><T>{fieldErrors.password}</T></p>}
+              {capsLock && <p className="mt-1 text-xs font-medium text-amber-700"><T>Caps Lock is on</T></p>}
             </div>
+
+            <label className="flex items-center gap-2 text-sm text-gray-700">
+              <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
+              <T>Remember me on this device for 7 days</T>
+            </label>
 
             <button
               type="submit"
@@ -182,9 +212,9 @@ function LoginForm() {
           </form>
 
           <p className="mt-6 text-center text-sm text-gray-600">
-            <T>New student or parent?</T>{' '}
-            <Link href="/register" className="font-semibold text-brand-600 hover:text-brand-700">
-              <T>Create a free account</T>
+            <T>New student, parent or teacher? The academy creates your account.</T>{' '}
+            <Link href="/contact" className="font-semibold text-brand-600 hover:text-brand-700">
+              <T>Contact us</T>
             </Link>
           </p>
         </div>

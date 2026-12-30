@@ -9,7 +9,6 @@ type Props = {
   isSelf: boolean;
   canDelete: boolean;
   canChangeRole: boolean;
-  canResetMfa: boolean;
   isLocked: boolean;
   hasStudent: boolean;
   hasTeacher: boolean;
@@ -28,6 +27,18 @@ export default function UserControls(p: Props) {
   const [form, setForm] = useState(p.initial);
   const [role, setRole] = useState(p.role);
   const [status, setStatus] = useState(p.status);
+  const [link, setLink] = useState('');
+  const [child, setChild] = useState('');
+
+  const newLink = async () => {
+    setBusy(true); setMessage(null); setLink('');
+    try {
+      const res = await fetch(`/api/admin/users/${p.userId}/actions`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'reset_link' }) });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) setLink(data.setupUrl);
+      else setMessage({ ok: false, text: data.error || 'Request failed' });
+    } finally { setBusy(false); }
+  };
 
   const call = async (url: string, method: string, body?: unknown, okText = 'Saved') => {
     setBusy(true); setMessage(null);
@@ -79,13 +90,25 @@ export default function UserControls(p: Props) {
         )}
       </div>
 
+      {p.role === 'PARENT' && (
+        <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+          <input aria-label="Student email or user ID" value={child} onChange={(e) => setChild(e.target.value)} placeholder="Student email or user ID" className="input-field max-w-xs" />
+          <button disabled={busy || !child.trim()} className="btn-secondary" onClick={async () => { if (await call(`/api/admin/users/${p.userId}/actions`, 'POST', { action: 'link_student', student: child }, 'Child linked')) setChild(''); }}>Link child</button>
+        </div>
+      )}
+
+      {link && (
+        <label className="block text-sm"><span className="mb-1 block font-medium text-slate-700">Send this one-time password link privately. It expires in 24 hours.</span>
+          <input readOnly value={link} onFocus={(e) => e.currentTarget.select()} className="input-field text-xs" /></label>
+      )}
+
       <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+        <button disabled={busy} className="btn-secondary" onClick={newLink}>New password link</button>
         {p.isLocked && <button disabled={busy} className="btn-secondary" onClick={() => call(`/api/admin/users/${p.userId}/actions`, 'POST', { action: 'unlock' }, 'Account unlocked')}>Unlock account</button>}
         <button disabled={busy} className="btn-secondary" onClick={() => confirm('Sign this user out of every device?') && call(`/api/admin/users/${p.userId}/actions`, 'POST', { action: 'revoke_sessions' }, 'All sessions revoked')}>Sign out everywhere</button>
-        {p.canResetMfa && <button disabled={busy} className="btn-secondary" onClick={() => confirm('Reset MFA for this admin? They will need to enrol again.') && call(`/api/admin/users/${p.userId}/actions`, 'POST', { action: 'reset_mfa' }, 'MFA reset')}>Reset MFA</button>}
         {p.canDelete && !p.isSelf && (
           <button disabled={busy} className="ml-auto rounded-lg border border-red-300 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
-            onClick={async () => { if (confirm('Permanently delete this account? This cannot be undone. Deactivating is safer if the user has records.')) { if (await call(`/api/admin/users/${p.userId}`, 'DELETE', undefined, 'Account deleted')) router.push('/users'); } }}>
+            onClick={async () => { if (confirm('Permanently delete this account? This cannot be undone. Deactivating is safer if the user has records.')) { if (await call(`/api/admin/users/${p.userId}`, 'DELETE', undefined, 'Account deleted')) router.push(window.location.pathname.startsWith('/admin') ? '/admin/users' : '/users'); } }}>
             Delete account
           </button>
         )}

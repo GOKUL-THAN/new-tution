@@ -1,15 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import prisma from '@/lib/db';
+import { attachmentsFor, submissionPrefix } from '@/lib/assignmentFiles';
 import { z } from 'zod';
+import { blockedAssignmentIds } from '@/lib/studentAccess';
 import { recordAudit } from '@/lib/audit';
+import { httpUrl } from '@/lib/fields';
+import { readBody } from '@/lib/apiAuth';
 
 export const dynamic = 'force-dynamic';
 
 const submitAssignmentSchema = z.object({
   assignmentId: z.string().min(1),
   content: z.string().trim().min(1, 'Submission content is required').max(10000),
-  fileUrl: z.string().url('Must be a valid URL').optional().or(z.literal('')),
+  // A web link, or a file uploaded here.
+  fileUrl: httpUrl.or(z.string().regex(/^\/api\/files\/[a-z0-9]+$/)).optional().or(z.literal('')),
 });
 
 export async function GET() {
@@ -27,6 +32,7 @@ export async function GET() {
     const assignments = await prisma.assignment.findMany({
       where: {
         isPublished: true,
+        id: { notIn: await blockedAssignmentIds(user.id) },
         OR: [
           ...(courseIds.length > 0 ? [{ courseId: { in: courseIds } }] : []),
           { courseId: null },
@@ -43,7 +49,8 @@ export async function GET() {
       orderBy: [{ dueDate: 'asc' }, { createdAt: 'desc' }],
     });
 
-    return NextResponse.json({ assignments });
+    const files = await attachmentsFor(assignments.map((a) => a.id));
+    return NextResponse.json({ assignments: assignments.map((a) => ({ ...a, attachments: files.get(a.id) ?? [] })) });
   } catch (error) {
     console.error('Student assignments GET error:', error);
     return NextResponse.json({ error: 'Failed to load assignments' }, { status: 500 });
@@ -56,7 +63,7 @@ export async function POST(request: NextRequest) {
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     if (user.role !== 'STUDENT') return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
-    const body = await request.json();
+    const body = await readBody(request);
     const parsed = submitAssignmentSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
@@ -72,8 +79,34 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Assignment not found' }, { status: 404 });
     }
 
+    if ((await blockedAssignmentIds(user.id)).includes(assignment.id)) {
+      return NextResponse.json({ error: 'Your teacher has not allowed you to write this assignment' }, { status: 403 });
+    }
+
     if (assignment.dueDate && !assignment.allowLate && new Date() > assignment.dueDate) {
       return NextResponse.json({ error: 'Submission deadline has passed' }, { status: 400 });
+    }
+
+    if (assignment.courseId) {
+      const enrolled = await prisma.enrolment.findUnique({
+        where: { userId_courseId: { userId: user.id, courseId: assignment.courseId } },
+        select: { id: true },
+      });
+      if (!enrolled) return NextResponse.json({ error: 'You are not enrolled in this course' }, { status: 403 });
+    }
+
+    const previous = await prisma.assignmentSubmission.findUnique({
+      where: { assignmentId_userId: { assignmentId: assignment.id, userId: user.id } },
+      select: { status: true },
+    });
+    if (previous?.status === 'GRADED') {
+      return NextResponse.json({ error: 'This assignment has already been graded' }, { status: 400 });
+    }
+
+    // An uploaded file must be the student's own.
+    const uploaded = parsed.data.fileUrl?.startsWith('/api/files/') ? parsed.data.fileUrl.slice('/api/files/'.length) : null;
+    if (uploaded && !(await prisma.uploadedAsset.count({ where: { id: uploaded, filename: { startsWith: `${submissionPrefix(user.id)}~` } } }))) {
+      return NextResponse.json({ error: 'That file is not yours. Upload it again.' }, { status: 403 });
     }
 
     const submission = await prisma.assignmentSubmission.upsert({

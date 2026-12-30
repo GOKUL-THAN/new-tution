@@ -1,13 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { testActions, checkAction, dataError } from '@/lib/adminSchemas';
+import { readBody } from '@/lib/apiAuth';
 import { requirePermission } from '@/lib/auth';
 import prisma from '@/lib/db';
+import { publishProblem } from '@/lib/examRules';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: NextRequest) {
   try {
     const admin = await requirePermission('tests:write');
-    const body = await request.json();
+    const body = await readBody(request);
+    const invalid = checkAction(testActions, body).error;
+    if (invalid) return invalid;
 
     if (body?.action === 'ADD_QUESTION_TO_TEST') {
       const count = await prisma.testQuestion.count({ where: { testId: body.testId } });
@@ -25,6 +30,11 @@ export async function POST(request: NextRequest) {
     }
 
     if (body?.action === 'PUBLISH_TEST') {
+      if (body.isPublished) {
+        const draft = await prisma.test.findUnique({ where: { id: body.testId }, select: { examCategory: true, _count: { select: { questions: true } } } });
+        const problem = draft ? publishProblem(draft.examCategory, draft._count.questions) : 'Test not found';
+        if (problem) return NextResponse.json({ error: problem }, { status: 400 });
+      }
       const test = await prisma.test.update({
         where: { id: body.testId },
         data: { isPublished: Boolean(body.isPublished) },
@@ -58,6 +68,8 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ error: 'Unsupported action' }, { status: 400 });
   } catch (err) {
+    const known = dataError(err);
+    if (known) return known;
     if (err instanceof Error && (err.message === 'UNAUTHORIZED' || err.message === 'FORBIDDEN')) {
       return NextResponse.json({ error: err.message }, { status: err.message === 'UNAUTHORIZED' ? 401 : 403 });
     }

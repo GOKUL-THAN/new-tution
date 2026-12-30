@@ -6,9 +6,29 @@ const nextConfig = {
     ],
   },
   experimental: {
+    serverComponentsExternalPackages: ['pdf-parse'],
     serverActions: {
       bodySizeLimit: '2mb',
     },
+  },
+  async redirects() {
+    // Everything on the vercel.app hostname, sign-in and portals included, forwards to the real domain.
+    // Everyone signs in on the one login page; older addresses lead there.
+    const to = (source, destination) => ({ source, destination, permanent: false });
+    return [
+      to('/student/login', '/login'),
+      to('/parent/login', '/login'),
+      to('/teacher/login', '/login'),
+      to('/admin/login', '/login'),
+      to('/super-admin/login', '/login'),
+      to('/admin-login', '/login'),
+      {
+        source: '/:path((?!api|_next|sw\\.js|manifest\\.json|offline\\.html).*)',
+        has: [{ type: 'host', value: 'gmt-academy-ten.vercel.app' }],
+        destination: 'https://globalmindsacademy.space/:path',
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [
@@ -50,6 +70,14 @@ const nextConfig = {
               "form-action 'self'",
             ].join('; '),
           },
+        ],
+      },
+      // PDF exam attachments are shown inside the exam page; later entries win for the same header.
+      {
+        source: '/api/question-files/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
         ],
       },
     ];

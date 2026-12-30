@@ -2,6 +2,9 @@ import Link from 'next/link';
 import { ClipboardCheck, Clock, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { getCurrentUser } from '@/lib/auth';
 import prisma from '@/lib/db';
+import { finalizeExpired } from '@/lib/gradeAttempt';
+import { studentTestWhere } from '@/lib/testAccess';
+import { formatDateTime } from '@/lib/dates';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Tests & Mock Exams — Student Portal' };
@@ -10,9 +13,11 @@ export default async function StudentTestsPage() {
   const user = await getCurrentUser();
   if (!user) return null;
 
+  await finalizeExpired({ userId: user.id });
+
   const [tests, attempts] = await Promise.all([
     prisma.test.findMany({
-      where: { isPublished: true },
+      where: await studentTestWhere(user.id),
       include: {
         course: { select: { title: true } },
         _count: { select: { questions: true } },
@@ -48,9 +53,9 @@ export default async function StudentTestsPage() {
         <div className="card p-10 text-center text-gray-600">
           <ClipboardCheck className="w-10 h-10 text-brand-600 mx-auto mb-3" />
           <p className="font-semibold text-gray-900">No published tests available yet.</p>
-          <p className="text-xs text-gray-500 mt-1">Try Chapter Drills in Practice Hub or the Diagnostic Test.</p>
+          <p className="text-xs text-gray-500 mt-1">Try Chapter Drills in the Question Bank or the Diagnostic Test.</p>
           <Link href="/student/practice" className="btn-primary mt-4 text-xs px-5 py-2">
-            Open Practice Hub
+            Open Question Bank
           </Link>
         </div>
       ) : (
@@ -59,6 +64,10 @@ export default async function StudentTestsPage() {
             const myAttempts = attemptsByTest.get(t.id) ?? [];
             const inProgress = myAttempts.find((a) => a.status === 'IN_PROGRESS');
             const latestCompleted = myAttempts.find((a) => a.status !== 'IN_PROGRESS');
+
+            const now = new Date();
+            const notOpenYet = t.availableFrom && now < t.availableFrom;
+            const closed = t.availableUntil && now > t.availableUntil;
 
             return (
               <div key={t.id} className="card p-6 flex flex-col justify-between">
@@ -84,6 +93,12 @@ export default async function StudentTestsPage() {
                     <Link href={`/student/tests/${t.id}/take`} className="btn-primary text-xs px-4 py-2">
                       Resume Test <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
+                  ) : notOpenYet ? (
+                    <span className="text-xs font-semibold text-amber-700">Opens {formatDateTime(t.availableFrom!)}</span>
+                  ) : closed ? (
+                    <span className="text-xs font-semibold text-gray-400">Test window closed</span>
+                  ) : t._count.questions === 0 ? (
+                    <span className="text-xs font-semibold text-gray-400">Questions coming soon</span>
                   ) : myAttempts.length < t.maxAttempts ? (
                     <Link href={`/student/tests/${t.id}`} className="btn-primary text-xs px-4 py-2">
                       Start Test <ArrowRight className="w-3.5 h-3.5" />

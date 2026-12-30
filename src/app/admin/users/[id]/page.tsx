@@ -1,3 +1,4 @@
+import prisma from '@/lib/db';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth';
@@ -26,6 +27,7 @@ export default async function UserDetailPage({ params }: { params: { id: string 
   const { user, sessions, actorLogs, targetLogs, student, teacher } = snap;
   const canWrite = hasPermission(admin.role, 'users:write');
   const isSuper = admin.role === 'SUPER_ADMIN';
+  const detail = await prisma.accountDetail.findUnique({ where: { userId: user.id } });
   const locked = Boolean(user.lockedUntil && user.lockedUntil.getTime() > Date.now());
 
   const initial: Record<string, string | boolean> = {
@@ -42,14 +44,20 @@ export default async function UserDetailPage({ params }: { params: { id: string 
       <div>
         <Link href="/users" className="text-sm font-semibold text-blue-700">← Users &amp; roles</Link>
         <h1 className="mt-2">{user.firstName} {user.lastName}</h1>
-        <p className="admin-subtitle">{user.email} · {user.role.replace(/_/g, ' ')} · {user.status.replace(/_/g, ' ')}{locked && ' · LOCKED'}</p>
+        <p className="admin-subtitle">{detail && `${detail.loginId} · `}{user.email} · {user.role.replace(/_/g, ' ')} · {user.status.replace(/_/g, ' ')}{locked && ' · LOCKED'}</p>
+        {hasPermission(admin.role, 'monitoring:read') && ['STUDENT', 'TEACHER', 'MENTOR', 'PARENT'].includes(user.role) && (
+          <>
+          <Link href={`/users/${user.id}/record`} className="btn-primary mt-3 inline-flex px-4 py-2 text-sm">Open full portal record</Link>
+          <Link href={`/users/${user.id}/documents`} className="btn-secondary ml-2 mt-3 inline-flex px-4 py-2 text-sm">ID card &amp; certificates</Link>
+          </>
+        )}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Metric label="Last sign-in" value={user.lastLoginAt ? fmtDay(user.lastLoginAt) : 'Never'} />
         <Metric label="Joined" value={fmtDay(user.createdAt)} />
         <Metric label="Active sessions" value={sessions.length} />
-        <Metric label="Failed sign-ins" value={user.failedLoginCount} note={user.mfaEnabled ? 'MFA enabled' : undefined} />
+        <Metric label="Failed sign-ins" value={user.failedLoginCount} />
       </div>
 
       {student && (
@@ -86,7 +94,7 @@ export default async function UserDetailPage({ params }: { params: { id: string 
       {canWrite && (
         <Card title="Manage account">
           <UserControls
-            userId={user.id} isSelf={user.id === admin.id} canDelete={isSuper} canChangeRole={isSuper} canResetMfa={isSuper && user.mfaEnabled}
+            userId={user.id} isSelf={user.id === admin.id} canDelete={isSuper} canChangeRole={isSuper}
             isLocked={locked} hasStudent={Boolean(user.studentProfile)} hasTeacher={Boolean(user.teacherProfile)}
             initial={initial} role={user.role} status={user.status}
           />

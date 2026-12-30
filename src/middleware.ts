@@ -2,23 +2,35 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { jwtVerify } from 'jose';
 import { isAdminAllowedOnHost, isAdminHost } from '@/lib/adminHost';
+import {
+  LEGACY_AUTH_COOKIE,
+  PORTAL_COOKIE_NAMES,
+  pickTokenFromGetter,
+  portalFromPath,
+  type PortalKey,
+} from '@/lib/authCookies';
 
 /**
  * Next.js Middleware — host separation, Edge JWT verification, and role protection
  *
  * Admin host (admin.example.com): serves only the admin panel, without "/admin"
- * in the address. "/users" is rendered by src/app/admin/users, and "/login" by
- * src/app/admin-login.
+ * in the address. "/users" is rendered by src/app/admin/users. "/login" is the same
+ * sign-in page every account uses.
  *
- * Public custom domain (example.com): admin pages and admin APIs return 404.
- * Preview/default hosts (*.vercel.app, localhost): admin routes are also accessible
- * under /admin and /admin-login when ADMIN_HOSTS is unset.
+ * Other hosts: admin pages are under /admin, unless ADMIN_HOSTS is set, in which
+ * case they return 404 anywhere else.
  *
  * Full database-backed status, role, and idle-session checks also run inside
  * layout server components and API routes via getCurrentUser().
  */
 
-const PROTECTED_PREFIXES = ['/admin', '/student', '/teacher', '/parent'];
+/**
+ * Links inside the admin panel are written without "/admin" (the admin site has none in its addresses).
+ * Elsewhere, send those addresses to the admin page. Only names that no public page uses belong here.
+ */
+const ADMIN_ONLY_SECTIONS = ['/approvals', '/audit-logs', '/command', '/diary', '/enquiries', '/exam-monitor', '/feedback', '/finance', '/flashcards', '/forum', '/helpdesk', '/inventory', '/payroll', '/remarks', '/syllabus', '/meetings', '/staff', '/surveys', '/leave', '/library', '/monitoring', '/reports', '/payments', '/schedule', '/security', '/tuitions', '/users'];
+
+const PROTECTED_PREFIXES = ['/super-admin', '/admin', '/student', '/teacher', '/parent'];
 
 const ADMIN_ROLES = new Set([
   'SUPER_ADMIN',
@@ -64,11 +76,13 @@ function getPortalHomeForRole(role: string): string {
   if (role === 'STUDENT') return '/student/dashboard';
   if (role === 'PARENT') return '/parent/dashboard';
   if (role === 'TEACHER' || role === 'MENTOR') return '/teacher/dashboard';
-  if (ADMIN_ROLES.has(role)) return '/admin';
+  if (role === 'SUPER_ADMIN') return '/super-admin/dashboard';
+  if (ADMIN_ROLES.has(role)) return '/admin/dashboard';
   return '/login';
 }
 
 function isRoleAllowedForPath(pathname: string, role: string): boolean {
+  if (isUnder(pathname, '/super-admin')) return role === 'SUPER_ADMIN';
   if (isUnder(pathname, '/admin')) return ADMIN_ROLES.has(role);
   if (isUnder(pathname, '/student')) return role === 'STUDENT';
   if (isUnder(pathname, '/parent')) return role === 'PARENT';
@@ -107,23 +121,31 @@ function redirectTo(request: NextRequest, pathname: string) {
   return NextResponse.redirect(url);
 }
 
+function nextWithPathname(request: NextRequest) {
+  const headers = new Headers(request.headers);
+  headers.set('x-pathname', request.nextUrl.pathname);
+  return NextResponse.next({ request: { headers } });
+}
+
 function rewriteTo(request: NextRequest, pathname: string) {
+  const headers = new Headers(request.headers);
+  headers.set('x-pathname', pathname);
   const url = request.nextUrl.clone();
   url.pathname = pathname;
-  const response = NextResponse.rewrite(url);
+  const response = NextResponse.rewrite(url, { request: { headers } });
   response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   return response;
 }
 
-function redirectToLogin(request: NextRequest, clearCookie = false) {
+function redirectToLogin(request: NextRequest, clearCookieName?: string) {
   const { pathname } = request.nextUrl;
   const url = request.nextUrl.clone();
   url.pathname = '/login';
   url.search = '';
   if (pathname !== '/') url.searchParams.set('next', pathname);
   const response = NextResponse.redirect(url);
-  if (clearCookie) {
-    response.cookies.set('auth_token', '', {
+  if (clearCookieName) {
+    response.cookies.set(clearCookieName, '', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
@@ -134,6 +156,10 @@ function redirectToLogin(request: NextRequest, clearCookie = false) {
   return response;
 }
 
+function readPortalToken(request: NextRequest, portal: PortalKey | null) {
+  return pickTokenFromGetter((name) => request.cookies.get(name)?.value, portal);
+}
+
 async function handleAdminHost(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -141,23 +167,24 @@ async function handleAdminHost(request: NextRequest) {
     return new NextResponse('Forbidden', { status: 403 });
   }
 
-  if (isUnder(pathname, '/api')) return NextResponse.next();
-  if (SHARED_ADMIN_HOST_PATHS.includes(pathname)) return NextResponse.next();
+  if (isUnder(pathname, '/api')) return nextWithPathname(request);
+  if (SHARED_ADMIN_HOST_PATHS.includes(pathname)) return nextWithPathname(request);
+
+  if (pathname === '/super-admin/dashboard') return redirectTo(request, '/dashboard');
 
   // Keep "/admin" out of the address bar.
   if (isUnder(pathname, '/admin')) {
     return redirectTo(request, pathname.slice('/admin'.length) || '/');
   }
-  if (pathname === '/admin-login') return redirectTo(request, '/login');
-  if (pathname === '/login') return rewriteTo(request, '/admin-login');
+  if (pathname === '/login') return nextWithPathname(request);
 
-  const token = request.cookies.get('auth_token')?.value;
+  const { token, cookieName } = readPortalToken(request, 'admin');
   if (!token) return redirectToLogin(request);
 
   const decoded = await verifyEdgeToken(token);
   if (getEdgeJwtSecret()) {
-    if (!decoded) return redirectToLogin(request, true);
-    if (!ADMIN_ROLES.has(decoded.role)) return redirectToLogin(request, true);
+    if (!decoded) return redirectToLogin(request, cookieName || LEGACY_AUTH_COOKIE);
+    if (!ADMIN_ROLES.has(decoded.role)) return redirectToLogin(request, cookieName || PORTAL_COOKIE_NAMES.admin);
   }
 
   return rewriteTo(request, pathname === '/' ? '/admin' : `/admin${pathname}`);
@@ -171,18 +198,24 @@ async function handlePublicHost(request: NextRequest, host: string | null) {
     if (isUnder(pathname, '/api/admin')) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 });
     }
-    if (isUnder(pathname, '/admin') || pathname === '/admin-login') {
+    if (isUnder(pathname, '/admin') || isUnder(pathname, '/super-admin')) {
       // No page exists at this path, so the normal "not found" page is shown.
       return rewriteTo(request, '/_not-available');
     }
   }
 
-  const isProtected = PROTECTED_PREFIXES.some((prefix) => isUnder(pathname, prefix));
-  if (!isProtected) {
-    return NextResponse.next();
+  // "/courses" alone is the admin list; "/courses/<name>" is a public course page.
+  if (adminAllowed && (pathname === '/courses' || ADMIN_ONLY_SECTIONS.some((section) => isUnder(pathname, section)))) {
+    return redirectTo(request, `/admin${pathname}`);
   }
 
-  const token = request.cookies.get('auth_token')?.value;
+  const isProtected = PROTECTED_PREFIXES.some((prefix) => isUnder(pathname, prefix));
+  if (!isProtected) {
+    return nextWithPathname(request);
+  }
+
+  const portal = portalFromPath(pathname, host);
+  const { token, cookieName } = readPortalToken(request, portal);
   if (!token) {
     return redirectToLogin(request);
   }
@@ -190,14 +223,15 @@ async function handlePublicHost(request: NextRequest, host: string | null) {
   const decoded = await verifyEdgeToken(token);
   if (getEdgeJwtSecret()) {
     if (!decoded) {
-      return redirectToLogin(request, true);
+      return redirectToLogin(request, cookieName || LEGACY_AUTH_COOKIE);
     }
     if (!isRoleAllowedForPath(pathname, decoded.role)) {
       return redirectTo(request, getPortalHomeForRole(decoded.role));
     }
   }
 
-  return NextResponse.next();
+  // The Super Admin's dashboard is the admin dashboard under its own address.
+  return pathname === '/super-admin/dashboard' ? rewriteTo(request, '/admin/dashboard') : nextWithPathname(request);
 }
 
 export async function middleware(request: NextRequest) {

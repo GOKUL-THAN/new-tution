@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import { adminFetch } from '@/lib/adminFetch';
 import { useEffect, useState } from 'react';
 import { Plus } from 'lucide-react';
 
@@ -49,7 +51,7 @@ export default function AdminTestsPage() {
 
   const createTest = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch('/api/tests', {
+    const res = await adminFetch('/api/tests', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -67,7 +69,7 @@ export default function AdminTestsPage() {
 
   const addQuestion = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch('/api/admin/tests', {
+    const res = await adminFetch('/api/admin/tests', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'ADD_QUESTION_TO_TEST', testId: allocTestId, questionId: allocQuestionId }),
@@ -76,7 +78,7 @@ export default function AdminTestsPage() {
   };
 
   const togglePublish = async (t: TestItem) => {
-    await fetch('/api/admin/tests', {
+    await adminFetch('/api/admin/tests', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'PUBLISH_TEST', testId: t.id, isPublished: !t.isPublished }),
@@ -132,6 +134,9 @@ export default function AdminTestsPage() {
               <p className="font-bold text-sm text-gray-900">{t.title}</p>
               <p className="text-gray-500">{t.testType} · {t.durationMinutes} min · {t._count.questions} questions · {t._count.attempts} attempts</p>
             </div>
+            <div className="flex flex-wrap items-center gap-2">
+            <Link href={`/tests/${t.id}`} className="btn-secondary px-3 py-1.5">Edit &amp; assign</Link>
+            <Link href={`/tests/${t.id}/report`} className="btn-secondary px-3 py-1.5">Results</Link>
             <button
               type="button"
               onClick={() => togglePublish(t)}
@@ -141,6 +146,7 @@ export default function AdminTestsPage() {
             >
               {t.isPublished ? 'Published' : 'Publish Test'}
             </button>
+            </div>
           </div>
         ))}
       </div>

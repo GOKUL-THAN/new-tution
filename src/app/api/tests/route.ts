@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth, getCurrentUser } from '@/lib/auth';
 import prisma from '@/lib/db';
+import { studentTestWhere } from '@/lib/testAccess';
 import { z } from 'zod';
+import { readBody, intParam, queryParam } from '@/lib/apiAuth';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,16 +30,16 @@ export async function GET(request: NextRequest) {
   try {
     const user = await getCurrentUser();
     const isPrivileged =
-      user && ['MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN'].includes(user.role);
+      user && ['TEACHER', 'MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN'].includes(user.role);
 
     const { searchParams } = new URL(request.url);
-    const page = Math.max(1, parseInt(searchParams.get('page') ?? '1', 10));
-    const limit = Math.min(50, parseInt(searchParams.get('limit') ?? '20', 10));
-    const type = searchParams.get('type') ?? undefined;
-    const courseId = searchParams.get('courseId') ?? undefined;
+    const page = intParam(searchParams, 'page', 1, 1, 10000);
+    const limit = intParam(searchParams, 'limit', 20, 1, 50);
+    const type = queryParam(searchParams, 'type');
+    const courseId = queryParam(searchParams, 'courseId');
 
     const where = {
-      ...(isPrivileged ? {} : { isPublished: true }),
+      ...(isPrivileged ? {} : { AND: [user?.role === 'STUDENT' ? await studentTestWhere(user.id) : { id: 'none' }] }),
       ...(type ? { testType: type } : {}),
       ...(courseId ? { courseId } : {}),
     };
@@ -78,9 +80,9 @@ export async function GET(request: NextRequest) {
 // POST /api/tests — create a test (admin)
 export async function POST(request: NextRequest) {
   try {
-    const user = await requireAuth(['MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN']);
+    const user = await requireAuth(['TEACHER', 'MENTOR', 'CONTENT_EDITOR', 'ACADEMIC_ADMIN', 'SUPER_ADMIN']);
 
-    const body = await request.json();
+    const body = await readBody(request);
     const parsed = createTestSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(

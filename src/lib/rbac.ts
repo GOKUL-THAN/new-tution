@@ -109,6 +109,8 @@ const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
     'tuitions:manage',
     'batches:manage',
     'attendance:mark',
+    'payments:read',
+    'payments:write',
     'activities:manage',
     'colleges:manage',
     'testimonials:manage',
@@ -183,7 +185,8 @@ export function getPortalHome(role: UserRole): string {
     case 'MENTOR':
       return '/teacher/dashboard';
     default:
-      if (ADMIN_PANEL_ROLES.includes(role)) return '/admin';
+      if (role === 'SUPER_ADMIN') return '/super-admin/dashboard';
+      if (ADMIN_PANEL_ROLES.includes(role)) return '/admin/dashboard';
       return '/login';
   }
 }

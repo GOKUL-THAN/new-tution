@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/db';
+import { PRIVATE_PREFIXES } from '@/lib/assignmentFiles';
+import { QUESTION_FILE_PREFIX } from '@/lib/questionFiles';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +16,8 @@ export async function GET(
       select: { mimeType: true, dataBase64: true, filename: true },
     });
 
-    if (!asset) {
+    // Exam and assignment files are served only by routes that check who is asking.
+    if (!asset || [QUESTION_FILE_PREFIX, ...PRIVATE_PREFIXES].some((prefix) => asset.filename.startsWith(prefix))) {
       return NextResponse.json({ error: 'Asset not found' }, { status: 404 });
     }
 

@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requirePermission } from '@/lib/auth';
 import prisma from '@/lib/db';
+import { attachmentsFor } from '@/lib/assignmentFiles';
 import { createNotification } from '@/lib/notifications';
 import { z } from 'zod';
 import { recordAudit } from '@/lib/audit';
+import { isTeachingAdmin, ownCourseWhere } from '@/lib/teacherAccess';
+import { readBody } from '@/lib/apiAuth';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,7 +52,8 @@ export async function GET() {
       orderBy: { createdAt: 'desc' },
     });
 
-    return NextResponse.json({ assignments });
+    const files = await attachmentsFor(assignments.map((a) => a.id));
+    return NextResponse.json({ assignments: assignments.map((a) => ({ ...a, attachments: files.get(a.id) ?? [] })) });
   } catch (err) {
     if (err instanceof Error && (err.message === 'UNAUTHORIZED' || err.message === 'FORBIDDEN')) {
       return NextResponse.json({ error: err.message }, { status: err.message === 'UNAUTHORIZED' ? 401 : 403 });
@@ -67,10 +71,15 @@ export async function POST(request: NextRequest) {
       update: {},
     });
 
-    const body = await request.json();
+    const body = await readBody(request);
     const parsed = createAssignmentSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: 'Validation failed' }, { status: 400 });
+      return NextResponse.json({ error: 'Title needs at least 3 characters and marks must be 1 to 1000' }, { status: 400 });
+    }
+
+    if (parsed.data.courseId) {
+      const own = await prisma.course.count({ where: { AND: [{ id: parsed.data.courseId }, ownCourseWhere(user)] } });
+      if (!own) return NextResponse.json({ error: 'You can only set work for your own courses' }, { status: 403 });
     }
 
     const assignment = await prisma.assignment.create({
@@ -105,15 +114,26 @@ export async function POST(request: NextRequest) {
 export async function PATCH(request: NextRequest) {
   try {
     const grader = await requirePermission('teacher:portal');
-    const body = await request.json();
+    const body = await readBody(request);
     const parsed = gradeSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json({ error: 'Validation failed' }, { status: 400 });
     }
     const before = await prisma.assignmentSubmission.findUnique({
       where: { id: parsed.data.submissionId },
-      select: { marks: true, feedback: true, status: true },
+      select: {
+        marks: true, feedback: true, status: true,
+        assignment: { select: { totalMarks: true, teacher: { select: { userId: true } } } },
+      },
     });
+    if (!before) return NextResponse.json({ error: 'Submission not found' }, { status: 404 });
+    if (!isTeachingAdmin(grader.role) && before.assignment.teacher.userId !== grader.id) {
+      return NextResponse.json({ error: 'You can only grade your own assignments' }, { status: 403 });
+    }
+    const max = before.assignment.totalMarks;
+    if (max !== null && parsed.data.marks > max) {
+      return NextResponse.json({ error: `Marks cannot be more than ${max}` }, { status: 400 });
+    }
 
     const updated = await prisma.assignmentSubmission.update({
       where: { id: parsed.data.submissionId },
